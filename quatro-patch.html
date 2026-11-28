@@ -578,6 +578,28 @@ button.iv-tag.on { font-weight: 600; }
 .ops-go-t { color: var(--ink-soft); }
 .ops-back { display: flex; width: fit-content; margin-top: 8px; }
 .prep-t tr.q-hi td { background: rgba(168,134,60,.10); }
+/* Edit buttons and the edit form */
+.ed-btn { display: inline-flex; align-items: center; gap: 3px; font: inherit; font-size: 12px; line-height: 1.3; margin: 4px 6px 0 0;
+  padding: 2px 9px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; color: var(--ink); cursor: pointer; }
+.ed-btn:hover { background: var(--limestone); }
+.prep-t .ed-btn { margin-top: 6px; }
+.inv-t .ed-btn.iv-ed { margin: 0 0 0 6px; padding: 1px 7px; font-size: 11.5px; vertical-align: 1px; opacity: .8; }
+.inv-t .ed-btn.iv-ed:hover { opacity: 1; }
+@media (min-width: 720px) { .inv-t .iv-ed .ed-t { display: none; } }
+.ed-mark { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-left: 4px; }
+.ed-form { display: grid; gap: 10px; }
+.ed-f { display: grid; gap: 3px; }
+.ed-l { font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
+.ed-form input, .ed-form textarea { font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; width: 100%; box-sizing: border-box; }
+.ed-form textarea { resize: vertical; line-height: 1.45; }
+.ed-form input:focus, .ed-form textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.ed-hint { font-size: 12px; color: var(--ink-soft); margin: 0; }
+.ed-b { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 46px; }
+.ed-b button { font: inherit; font-size: 14px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; cursor: pointer; }
+.ed-b .ed-save { background: var(--ink); color: var(--limestone); border-color: var(--ink); }
+.ed-b .ed-reset { margin-left: auto; color: #9E2B3B; border-color: #E0B3AA; }
+@media print { .ed-btn { display: none; } }
+
 /* Prep and FIFO: sort and kind */
 .prep-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 10px; }
 .prep-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -2609,6 +2631,8 @@ body.cmt-on #root { cursor: crosshair; }
           et({ en: "More about this line", nl: "Meer over deze regel" }) + '"></button>' +
           '<span class="iv-name" contenteditable="true" data-f="name" data-ph="' +
           et({ en: "Name this line", nl: "Geef deze regel een naam" }) + '">' + esc(nm) + "</span>" +
+          '<button type="button" class="ed-btn iv-ed" data-ivedit="' + id + '" title="' + et({ en: "Edit this line", nl: "Deze regel aanpassen" }) + '">&#9998;<span class="ed-t"> ' +
+          et({ en: "Edit", nl: "Aanpassen" }) + "</span></button>" +
           '<button class="iv-del" type="button" data-del="' + id + '" title="' +
           et({ en: "Delete row", nl: "Regel verwijderen" }) + '">&times;</button>' +
           (gl ? '<span class="iv-gl">' + esc(gl) + "</span>" : "") +
@@ -4313,7 +4337,7 @@ body.cmt-on #root { cursor: crosshair; }
   function prepRows() {
     var rows = PREP2.map(function (r, i) { return { r: r, i: i, k: kindOf(r) }; })
       .filter(function (x) { return PVIEW.k === "all" || x.k === PVIEW.k; });
-    var name = function (x) { return tt(x.r[0]).toLowerCase(); };
+    var name = function (x) { return pf(x.r, 0).toLowerCase(); };
     if (PVIEW.s === "az" || PVIEW.s === "za") {
       var d = PVIEW.s === "za" ? -1 : 1;
       rows.sort(function (a, b) { return d * name(a).localeCompare(name(b), isNl() ? "nl" : "en"); });
@@ -4362,6 +4386,135 @@ body.cmt-on #root { cursor: crosshair; }
     var y = window.scrollY || 0; render(); window.scrollTo(0, y);
   });
 
+  /* ---- Edit a line (28.11.26) ----
+     A prep line or an inventory line opens a small form in the sheet. A
+     prep edit is kept in this browser per field and per language, like the
+     ingredient cards: an edit in Dutch does not overwrite the English, and
+     each language keeps its own text. "Back to the original" drops the
+     edits of that line. */
+  var LS_PREPED = "quatro-prep-edits-v1";
+  var PREPED = load(LS_PREPED, {});
+  var PF = ["item", "yield", "keeps", "home", "method", "flag"];
+  function pf(r, i) {
+    var e = PREPED[prepId(r)], k = PF[i];
+    if (e && e[k + "_" + LANG] != null) return e[k + "_" + LANG];
+    return tt(r[i]);
+  }
+  function edSheet(title, body) {
+    var sh = document.getElementById("sheet"), sc = document.getElementById("scrim");
+    if (!sh) return;
+    var sw = document.getElementById("sheet-swatch");
+    if (sw) sw.style.background = "var(--gold)";
+    document.getElementById("sheet-name").textContent = title;
+    document.getElementById("sheet-body").innerHTML = body;
+    sh.hidden = false;
+    requestAnimationFrame(function () {
+      sh.classList.add("open"); if (sc) sc.classList.add("open");
+      var f = document.querySelector("#sheet-body .ed-form input, #sheet-body .ed-form textarea");
+      if (f) f.focus();
+    });
+  }
+  function edField(name, label, value, area, extra) {
+    return '<label class="ed-f"><span class="ed-l">' + et(label) + "</span>" +
+      (area ? '<textarea name="' + name + '" rows="4">' + esc(value) + "</textarea>"
+            : '<input name="' + name + '" value="' + esc(value) + '"' + (extra || "") + ">") + "</label>";
+  }
+  function edButtons(resetAttr) {
+    return '<div class="ed-b"><button type="submit" class="ed-save">' + et({ en: "Save", nl: "Opslaan" }) + "</button>" +
+      '<button type="button" class="ed-cancel" data-edcancel="1">' + et({ en: "Cancel", nl: "Annuleren" }) + "</button>" +
+      (resetAttr ? '<button type="button" class="ed-reset" ' + resetAttr + ">" + et({ en: "Back to the original", nl: "Terug naar het origineel" }) + "</button>" : "") + "</div>";
+  }
+  var PEDL = [{ en: "Item", nl: "Item" }, { en: "Yield", nl: "Opbrengst" }, { en: "Keeps", nl: "Houdbaar" },
+              { en: "Home", nl: "Plek" }, { en: "Pre-batch instructions", nl: "Voorbereiding vooraf" }, { en: "Note in red", nl: "Opmerking in rood" }];
+  function openPrepEdit(id) {
+    var r = PREP2.filter(function (x) { return prepId(x) === id; })[0];
+    if (!r) return;
+    edSheet(tt({ en: "Edit: ", nl: "Aanpassen: " }) + pf(r, 0),
+      '<form class="ed-form" data-ped="' + esc(id) + '">' +
+      PF.map(function (k, i) { return edField(k, PEDL[i], pf(r, i), i >= 4); }).join("") +
+      '<p class="ed-hint">' + et({ en: "Saved in this browser, in the language you are reading. The other language keeps its own text.",
+                                   nl: "Wordt in deze browser bewaard, in de taal die je nu leest. De andere taal houdt zijn eigen tekst." }) + "</p>" +
+      edButtons(PREPED[id] ? 'data-pedreset="' + esc(id) + '"' : "") + "</form>");
+  }
+  function openInvEdit(id) {
+    var r = rowById(id);
+    if (!r) return;
+    edSheet(tt({ en: "Edit: ", nl: "Aanpassen: " }) + rowName(r),
+      '<form class="ed-form" data-ied="' + esc(id) + '">' +
+      edField("name", { en: "Name", nl: "Naam" }, rowName(r)) +
+      edField("cat", { en: "Category", nl: "Categorie" }, catLabel(r.cat), false, ' list="ed-cats"') +
+      '<datalist id="ed-cats">' + catsInUse().map(function (c) { return '<option value="' + esc(c) + '"></option>'; }).join("") + "</datalist>" +
+      edField("need", { en: "Per week, in " + unitLabel(r.unit), nl: "Per week, in " + unitLabel(r.unit) }, r.need == null ? "" : dec(r.need), false, ' inputmode="decimal"') +
+      edField("note", { en: "Note", nl: "Notitie" }, rowNote(r), true) +
+      '<p class="ed-hint">' + et({ en: "The name and the note are for the language you are reading. Everything else is in the table too.",
+                                   nl: "De naam en de notitie gelden voor de taal die je nu leest. De rest staat ook in de tabel." }) + "</p>" +
+      edButtons("") + "</form>");
+  }
+  function edClose() {
+    if (typeof closeSheet === "function") closeSheet();
+    else { var sh = document.getElementById("sheet"); if (sh) { sh.classList.remove("open"); sh.hidden = true; } }
+  }
+  function edFlash(sel) {
+    var y = window.scrollY || 0;
+    render(); window.scrollTo(0, y);
+    setTimeout(function () {
+      var el = document.querySelector(sel);
+      if (el) { el.classList.add("iv-flash"); setTimeout(function () { el.classList.remove("iv-flash"); }, 2600); }
+    }, 60);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t || (typeof CMTMODE !== "undefined" && CMTMODE)) return;
+    var a = t.closest("[data-pedit]");
+    if (a) { e.preventDefault(); openPrepEdit(a.getAttribute("data-pedit")); return; }
+    a = t.closest("[data-ivedit]");
+    if (a) { e.preventDefault(); e.stopPropagation(); openInvEdit(a.getAttribute("data-ivedit")); return; }
+    if (t.closest("[data-edcancel]")) { edClose(); return; }
+    a = t.closest("[data-pedreset]");
+    if (a) {
+      var pid = a.getAttribute("data-pedreset");
+      delete PREPED[pid]; save(LS_PREPED, PREPED);
+      edClose(); edFlash('#root tr[data-prep="' + CSS.escape(pid) + '"]');
+    }
+  }, true);
+  document.addEventListener("submit", function (e) {
+    var f = e.target;
+    if (!f || !f.classList || !f.classList.contains("ed-form")) return;
+    e.preventDefault();
+    var val = function (n) { var x = f.elements[n]; return x ? String(x.value).trim() : ""; };
+    var pid = f.getAttribute("data-ped"), iid = f.getAttribute("data-ied");
+    if (pid) {
+      var r = PREP2.filter(function (x) { return prepId(x) === pid; })[0];
+      if (!r) return;
+      var ed = PREPED[pid] || {};
+      PF.forEach(function (k, i) {
+        var v = val(k), key = k + "_" + LANG;
+        if (v === tt(r[i])) delete ed[key]; else ed[key] = v;
+      });
+      if (Object.keys(ed).length) PREPED[pid] = ed; else delete PREPED[pid];
+      save(LS_PREPED, PREPED);
+      edClose(); edFlash('#root tr[data-prep="' + CSS.escape(pid) + '"]');
+    } else if (iid) {
+      var row = rowById(iid);
+      if (!row) return;
+      var nm = val("name");
+      if (nm) { if (isNl()) row.nameNl = nm; else row.name = nm; }
+      var nt = val("note");
+      if (isNl()) row.noteNl = nt; else row.note = nt;
+      var c = val("cat");
+      if (c) {
+        /* typed in Dutch, filed under the stored English name */
+        var hit = null;
+        for (var k in CAT_NL) if (CAT_NL[k] === c) hit = k;
+        row.cat = hit || c;
+      }
+      var need = val("need");
+      row.need = need === "" ? null : (parseQty(need) == null ? row.need : parseQty(need));
+      persist();
+      edClose(); edFlash('#root tr.inv-r[data-id="' + CSS.escape(iid) + '"]');
+    }
+  });
+
   function prepHTML() {
     return '<section class="section"><div class="section-head"><div class="smallcaps">' +
       esc(ui("runsheet")) + "</div><h2>" + esc(ui("prep")) + "</h2></div>" +
@@ -4395,16 +4548,19 @@ body.cmt-on #root { cursor: crosshair; }
           var r = x.r, id = prepId(r), hi = typeof PREPHI !== "undefined" && PREPHI === id;
           var band = PVIEW.s === "kind" && x.k !== last ? '<tr class="prep-g"><td colspan="6">' + kindLabel(x.k) + "</td></tr>" : "";
           last = x.k;
-          return band + '<tr data-prep="' + esc(id) + '" data-kind="' + x.k + '"' + (hi ? ' class="q-hi"' : "") + "><td><b>" + et(r[0]) + "</b>" +
+          var edited = !!PREPED[id];
+          return band + '<tr data-prep="' + esc(id) + '" data-kind="' + x.k + '"' + (hi ? ' class="q-hi"' : "") + "><td><b>" + esc(pf(r, 0)) + "</b>" +
           (PVIEW.s === "kind" ? "" : '<span class="prep-k">' + kindLabel(x.k) + "</span>") +
+          '<button type="button" class="ed-btn" data-pedit="' + esc(id) + '">&#9998; ' + et({ en: "Edit", nl: "Aanpassen" }) + "</button>" +
+          (edited ? '<span class="ed-mark">' + et({ en: "edited", nl: "aangepast" }) + "</span>" : "") +
           (hi ? '<button type="button" class="ops-back" data-backops="' + esc(id) + '">&larr; ' +
                 et({ en: "Back to Order of operations", nl: "Terug naar Volgorde van werken" }) + "</button>" : "") +
-          "</td><td>" + et(r[1]) + "</td>" +
-          "<td>" + et(r[2]) + "</td><td>" + et(r[3]) + "</td>" +
-          "<td>" + madeCell(id, r[2]) + "</td>" +
-          '<td class="qmethod">' + (tt(r[4]) ? et(r[4])
+          "</td><td>" + esc(pf(r, 1)) + "</td>" +
+          "<td>" + esc(pf(r, 2)) + "</td><td>" + esc(pf(r, 3)) + "</td>" +
+          "<td>" + madeCell(id, pf(r, 2)) + "</td>" +
+          '<td class="qmethod">' + (pf(r, 4) ? esc(pf(r, 4))
             : '<span class="qdash">' + et({ en: "Nothing to batch", nl: "Niets voor te bereiden" }) + "</span>") +
-          (tt(r[5]) ? '<div class="qflag">' + et(r[5]) + "</div>" : "") +
+          (pf(r, 5) ? '<div class="qflag">' + esc(pf(r, 5)) + "</div>" : "") +
           noteBox(id, { en: "Note for " + tt(r[0]) + ".", nl: "Notitie voor " + tt(r[0]) + "." }) +
           "</td></tr>";
         }).join("");
