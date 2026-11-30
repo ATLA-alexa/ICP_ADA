@@ -820,20 +820,45 @@ button.isl-stop:hover, button.isl-stop:focus { background: rgba(168,134,60,.14);
 /* ---- comments ------------------------------------------------------------
    A layer over the whole file: turn it on, click anything, leave a note.
    Nothing here prints and nothing here touches the app's own data.         */
-#cmt-fab { position: fixed; right: 16px; bottom: 16px; z-index: 60;
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px;
-  border: 1px solid var(--gold-pale); border-radius: 999px; background: #fff;
-  box-shadow: 0 6px 22px rgba(26,22,16,.16); cursor: pointer;
-  font: inherit; font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
-  color: var(--gold); }
+/* The switch sits in the top bar, next to EN/NL, where it is always on
+   screen. It used to float bottom-right, where it read as part of a card and
+   could sit under the viewer's own buttons. */
+#cmt-fab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border: 1px solid var(--gold); border-radius: 999px; background: #fff;
+  cursor: pointer; font: inherit; font-size: 12px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+#cmt-fab.cf-float { position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  box-shadow: 0 6px 22px rgba(26,22,16,.16); }
 #cmt-fab:hover { background: rgba(168,134,60,.10); }
-#cmt-fab .cf-i { font-size: 15px; line-height: 1; }
+#cmt-fab .cf-i { font-size: 14px; line-height: 1; }
 #cmt-fab .cf-n { min-width: 18px; height: 18px; border-radius: 999px; background: var(--gold);
   color: #fff; font-size: 11px; line-height: 18px; text-align: center; padding: 0 4px;
   letter-spacing: 0; }
 body.cmt-on #cmt-fab { background: var(--gold); color: #fff; border-color: var(--gold); }
 body.cmt-on #cmt-fab .cf-n { background: #fff; color: var(--gold); }
 
+/* While the mode is on, a bar at the bottom says so in words, with the two
+   things to do next: see the notes, or stop. */
+#cmt-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 60;
+  width: min(600px, calc(100vw - 20px)); box-sizing: border-box; display: none;
+  align-items: center; gap: 8px; padding: 9px 9px 9px 13px; border-radius: 14px;
+  background: var(--ink); color: var(--limestone); box-shadow: 0 10px 30px rgba(26,22,16,.3); }
+body.cmt-on #cmt-bar { display: flex; }
+body.cmt-list #cmt-bar, body.cmt-composing #cmt-bar { display: none; }
+#cmt-bar .cb-dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--gold);
+  box-shadow: 0 0 0 0 rgba(168,134,60,.7); animation: cbpulse 1.8s ease-out infinite; }
+@keyframes cbpulse { 0% { box-shadow: 0 0 0 0 rgba(168,134,60,.7); }
+  80%, 100% { box-shadow: 0 0 0 9px rgba(168,134,60,0); } }
+@media (prefers-reduced-motion: reduce) { #cmt-bar .cb-dot { animation: none; } }
+#cmt-bar .cb-t { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.35; }
+#cmt-bar .cb-t b { display: block; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gold-pale); font-weight: 600; }
+#cmt-bar button { flex: none; font: inherit; font-size: 12.5px; padding: 8px 11px; border-radius: 9px;
+  border: 1px solid rgba(255,255,255,.35); background: transparent; color: inherit; cursor: pointer;
+  white-space: nowrap; }
+#cmt-bar #cmt-done { background: var(--gold); border-color: var(--gold); color: #fff; }
+/* Room at the foot of the page so the bar never hides the last row. */
+body.cmt-on #root { padding-bottom: 84px; }
 /* In comment mode every block that can take a note says so on hover. */
 body.cmt-on #root tr:hover, body.cmt-on #root .ops-c:hover, body.cmt-on #root .build:hover,
 body.cmt-on #root .panel:hover, body.cmt-on #root .bk-page:hover, body.cmt-on #root .warn:hover,
@@ -874,15 +899,23 @@ body.cmt-on #root { cursor: crosshair; }
   width: min(360px, 92vw); background: #fff; border-left: 1px solid var(--gold-pale);
   box-shadow: -8px 0 30px rgba(26,22,16,.14); transform: translateX(105%);
   transition: transform .2s ease; display: flex; flex-direction: column; }
+#cmt-panel:not(.open) { box-shadow: none; }
 #cmt-panel.open { transform: none; }
 #cmt-panel .cp-h { display: flex; align-items: center; gap: 8px; padding: 13px 14px;
   border-bottom: 1px solid var(--gold-pale); }
 #cmt-panel .cp-h b { font-family: 'Marcellus', Georgia, serif; letter-spacing: .12em;
   text-transform: uppercase; font-size: 13px; color: var(--gold); }
-#cmt-panel #cmt-close { margin-left: auto; border: 0; background: none; font: inherit;
+#cmt-panel #cmt-mode { margin-left: auto; font: inherit; font-size: 12px; padding: 6px 11px;
+  border-radius: 999px; border: 1px solid var(--gold); background: var(--gold); color: #fff;
+  cursor: pointer; white-space: nowrap; }
+body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
+#cmt-panel #cmt-close { margin-left: 4px; border: 0; background: none; font: inherit;
   font-size: 22px; line-height: 1; color: var(--ink-soft); cursor: pointer; }
 #cmt-panel .cp-body { flex: 1; overflow-y: auto; padding: 12px 14px; }
-#cmt-panel .cp-empty { font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+#cmt-panel .cp-empty { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+#cmt-panel .cp-empty b { color: var(--ink); }
+#cmt-panel .cp-state { margin: 0 0 12px; padding: 8px 10px; border-radius: 9px; font-size: 13px;
+  line-height: 1.4; background: rgba(168,134,60,.10); color: var(--ink); }
 #cmt-panel .cp-g { margin-bottom: 16px; }
 #cmt-panel .cp-g h4 { margin: 0 0 7px; font-size: 10px; letter-spacing: .18em;
   text-transform: uppercase; color: var(--gold); }
@@ -894,9 +927,12 @@ body.cmt-on #root { cursor: crosshair; }
 #cmt-panel .cp-f button { flex: 1; padding: 8px 6px; font-size: 12px; }
 @media (max-width: 720px) {
   #cmt-panel { width: 100vw; border-left: 0; }
-  #cmt-fab { right: 10px; bottom: 10px; padding: 9px 13px; font-size: 12px; }
+  #cmt-fab.cf-float { right: 10px; bottom: 10px; }
+  #cmt-bar { bottom: 10px; }
+  #cmt-bar .cb-t { font-size: 12.5px; }
+  #cmt-bar button { padding: 8px 9px; font-size: 12px; }
 }
-@media print { #cmt-fab, #cmt-panel, #cmt-compose { display: none !important; }
+@media print { #cmt-fab, #cmt-panel, #cmt-compose, #cmt-bar { display: none !important; }
   #root .has-cmt { box-shadow: none; } #root .has-cmt::after { display: none; } }
 </style>
 <script>
@@ -6579,12 +6615,14 @@ body.cmt-on #root { cursor: crosshair; }
       et({ en: "Save comment", nl: "Opmerking opslaan" }) + "</button>" +
       '<button type="button" id="cc-cancel">' + et({ en: "Cancel", nl: "Annuleren" }) + "</button></div>";
     box.classList.add("open");
+    document.body.classList.add("cmt-composing");
     var ta = document.getElementById("cc-t");
     if (ta) ta.focus();
   }
   function cmtCloseCompose() {
     var box = document.getElementById("cmt-compose");
     if (box) box.classList.remove("open");
+    document.body.classList.remove("cmt-composing");
     CMTOPEN = null;
   }
 
@@ -6599,12 +6637,18 @@ body.cmt-on #root { cursor: crosshair; }
   }
   function cmtPanelHTML() {
     if (!CMT.length) {
-      return '<p class="cp-empty">' +
-        et({ en: "No comments yet. Turn comment mode on, then click any row, card or block on the page.",
-             nl: "Nog geen opmerkingen. Zet de opmerkingenmodus aan en klik dan op een regel, kaart of blok." }) + "</p>";
+      return '<p class="cp-empty">' + (CMTMODE
+        ? tt({ en: "<b>Comment mode is on.</b> Close this list (&times;), then tap any row, card or block on the page. A box opens to type your note, and every note you save shows up here.",
+               nl: "<b>Opmerkingenmodus staat aan.</b> Sluit deze lijst (&times;) en tik dan op een regel, kaart of blok op de pagina. Er opent een vak voor je opmerking, en elke opgeslagen opmerking komt hier te staan." })
+        : tt({ en: "<b>No notes yet.</b> Tap <b>Start commenting</b> above (or <b>&#9998; Comment</b> in the top bar), then tap any row, card or block on the page to leave a note on it.",
+               nl: "<b>Nog geen opmerkingen.</b> Tik hierboven op <b>Opmerking maken</b> (of op <b>&#9998; Opmerking</b> in de bovenbalk) en tik dan op een regel, kaart of blok om er iets bij te zetten." })) +
+        "</p>";
     }
     var g = cmtGroup();
-    return g.order.map(function (w) {
+    return (CMTMODE ? "" : '<p class="cp-state">' +
+      tt({ en: "Comment mode is off. Tap <b>Start commenting</b> to add more.",
+           nl: "Opmerkingenmodus staat uit. Tik op <b>Opmerking maken</b> om meer toe te voegen." }) + "</p>") +
+      g.order.map(function (w) {
       return '<div class="cp-g"><h4>' + esc(w) + "</h4>" + g.by[w].map(function (c) {
         return '<div class="cp-i"><div class="cp-q">' + esc(c.label) + "</div>" +
           '<div class="cp-t">' + esc(c.text) + "</div>" +
@@ -6634,6 +6678,8 @@ body.cmt-on #root { cursor: crosshair; }
     }
     var n = document.getElementById("cmt-n");
     if (n) { n.textContent = CMT.length; n.style.display = CMT.length ? "" : "none"; }
+    var lb = document.getElementById("cmt-list");
+    if (lb) lb.textContent = tt({ en: "Notes", nl: "Notities" }) + " (" + CMT.length + ")";
     cmtMark();
   }
 
@@ -6662,6 +6708,17 @@ body.cmt-on #root { cursor: crosshair; }
                                       : { en: "Comment", nl: "Opmerking" });
     var t = document.querySelector("#cmt-panel .cp-title");
     if (t) t.textContent = tt({ en: "Comments", nl: "Opmerkingen" });
+    var sw = document.getElementById("cmt-mode");
+    if (sw) {
+      sw.textContent = tt(CMTMODE ? { en: "Stop commenting", nl: "Stoppen" }
+                                  : { en: "\u270E Start commenting", nl: "\u270E Opmerking maken" });
+      sw.setAttribute("aria-pressed", String(CMTMODE));
+    }
+    var bt = document.querySelector("#cmt-bar .cb-t");
+    if (bt) bt.innerHTML = tt({ en: "<b>Comment mode on</b>Tap any row, card or block to leave a note.",
+                                nl: "<b>Opmerkingenmodus aan</b>Tik op een regel, kaart of blok voor een opmerking." });
+    var dn = document.getElementById("cmt-done");
+    if (dn) dn.textContent = tt({ en: "Done", nl: "Klaar" });
     var m = { "cmt-copy":  { en: "Copy all",  nl: "Alles kopieren" },
               "cmt-dl":    { en: "Download",  nl: "Downloaden" },
               "cmt-clear": { en: "Clear all", nl: "Alles wissen" } };
@@ -6692,12 +6749,24 @@ body.cmt-on #root { cursor: crosshair; }
       fab.setAttribute("aria-pressed", "false");
       fab.innerHTML = '<span class="cf-i">&#9998;</span><span class="cf-l"></span>' +
         '<span id="cmt-n" class="cf-n"></span>';
-      document.body.appendChild(fab);
+      var bar = document.querySelector(".topbar-inner");
+      if (bar) bar.appendChild(fab);
+      else { fab.classList.add("cf-float"); document.body.appendChild(fab); }
+    }
+    if (!document.getElementById("cmt-bar")) {
+      var cb = document.createElement("div");
+      cb.id = "cmt-bar";
+      cb.setAttribute("role", "status");
+      cb.innerHTML = '<span class="cb-dot"></span><span class="cb-t"></span>' +
+        '<button type="button" id="cmt-list"></button>' +
+        '<button type="button" id="cmt-done"></button>';
+      document.body.appendChild(cb);
     }
     if (!document.getElementById("cmt-panel")) {
       var panel = document.createElement("div");
       panel.id = "cmt-panel";
       panel.innerHTML = '<div class="cp-h"><b class="cp-title"></b>' +
+        '<button type="button" id="cmt-mode" aria-pressed="false"></button>' +
         '<button type="button" id="cmt-close" aria-label="Close">&times;</button></div>' +
         '<div class="cp-body"></div>' +
         '<div class="cp-f"><button type="button" id="cmt-copy"></button>' +
@@ -6733,28 +6802,39 @@ body.cmt-on #root { cursor: crosshair; }
     }
   }
 
+  function cmtList(open) {
+    var p = document.getElementById("cmt-panel");
+    if (p) p.classList.toggle("open", open);
+    document.body.classList.toggle("cmt-list", open);
+    if (open) { cmtRenderPanel(); cmtFit(); }
+  }
+  function cmtSetMode(on) {
+    CMTMODE = on;
+    document.body.classList.toggle("cmt-on", CMTMODE);
+    var fab = document.getElementById("cmt-fab");
+    if (fab) fab.setAttribute("aria-pressed", String(CMTMODE));
+    if (CMTMODE) cmtList(false); else cmtCloseCompose();
+    cmtLabels(); cmtRenderPanel(); cmtFit();
+  }
+
   /* ---- wiring: the comment layer's own controls ---- */
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (!t.closest) return;
 
-    if (t.closest("#cmt-fab")) {
-      CMTMODE = !CMTMODE;
-      document.body.classList.toggle("cmt-on", CMTMODE);
-      var fab = document.getElementById("cmt-fab");
-      if (fab) fab.setAttribute("aria-pressed", String(CMTMODE));
-      var p = document.getElementById("cmt-panel");
-      if (p) p.classList.toggle("open", CMTMODE);
-      if (!CMTMODE) cmtCloseCompose();
-      cmtLabels(); cmtRenderPanel(); cmtFit();
+    /* The top-bar switch, the panel's own switch and Done all flip the same
+       mode. Turning it on shuts the list, because on a phone the list covers
+       the page and the whole point is to tap the page. */
+    if (t.closest("#cmt-fab") || t.closest("#cmt-mode") || t.closest("#cmt-done")) {
+      cmtSetMode(t.closest("#cmt-done") ? false : !CMTMODE);
       e.preventDefault(); e.stopPropagation();
       return;
     }
+    if (t.closest("#cmt-list")) {
+      cmtList(true); e.preventDefault(); e.stopPropagation(); return;
+    }
     if (t.closest("#cmt-close")) {
-      var p2 = document.getElementById("cmt-panel");
-      if (p2) p2.classList.remove("open");
-      e.preventDefault(); e.stopPropagation();
-      return;
+      cmtList(false); e.preventDefault(); e.stopPropagation(); return;
     }
     var del = t.closest("[data-cmtdel]");
     if (del) {
@@ -6811,7 +6891,7 @@ body.cmt-on #root { cursor: crosshair; }
     if (!CMTMODE) return;
     var t = e.target;
     if (!t.closest) return;
-    if (t.closest("#cmt-fab") || t.closest("#cmt-panel") ||
+    if (t.closest("#cmt-fab") || t.closest("#cmt-panel") || t.closest("#cmt-bar") ||
         t.closest("#cmt-compose") || t.closest(".topbar") || t.closest(".sheet")) return;
     var root = cmtRoot();
     if (!root || !root.contains(t)) return;
@@ -6824,10 +6904,7 @@ body.cmt-on #root { cursor: crosshair; }
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (CMTOPEN) { cmtCloseCompose(); return; }
-    if (CMTMODE) {
-      var fab = document.getElementById("cmt-fab");
-      if (fab) fab.click();
-    }
+    if (CMTMODE) cmtSetMode(false);
   }, false);
 
   /* Keep the marks, the count and the panel right across every re-render and
@@ -6842,6 +6919,9 @@ body.cmt-on #root { cursor: crosshair; }
            to be put back after every draw or comment mode dies on a tab or
            language change. */
         document.body.classList.toggle("cmt-on", CMTMODE);
+        document.body.classList.toggle("cmt-composing", !!CMTOPEN);
+        var cpo = document.getElementById("cmt-panel");
+        document.body.classList.toggle("cmt-list", !!(cpo && cpo.classList.contains("open")));
         labelWide();
         ivPinLayout();
         coffeeMount();
