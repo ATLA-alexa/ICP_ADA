@@ -3778,9 +3778,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var ROWS = load(LS_ROWS, null) || SEED.slice();
   var HAVE = load(LS_HAVE, {});
-  /* Stock only the parked drinks use (30.11.26). Coconut water stays: it
-     is half of the blue rail bottle, which the Ocean Mojito still takes. */
-  var PARK_KEYS = { "Lychee juice": 1, "Lychees in syrup, cordial": 1, "Cranberry juice": 1,
+  /* Stock only the parked drinks use (30.11.26). Coconut water joined on
+     01.12.26: it only went into the Lychee Siren's blue rail mix. */
+  var PARK_KEYS = { "Lychee juice": 1, "Lychees in syrup, cordial": 1, "Cranberry juice": 1, "Coconut water": 1,
     "Maple syrup, Maple Gold": 1, "Monin grenadine": 1, "Green grapes": 1, "Basil": 1,
     "Rosemary": 1, "Thyme": 1, "Fine sea salt": 1, "Blowtorch": 1 };
   var LS_PARKROWS = "quatro-inv-parked-v1";
@@ -5626,7 +5626,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ["R","#D9C24E",{en:"Yellow",nl:"Geel"},{en:"Passionfruit juice",nl:"Passievruchtensap"},"Tropical Velvet",""],
     ["R","#3E7A32",{en:"Green",nl:"Groen"},{en:"Apple and pear juice, Van de Boom Peer met appel, AH",nl:"Appel-perensap, Van de Boom Peer met appel, AH"},"The Hulk, Tropical Velvet",""],
     ["R","#FFFFFF",{en:"White",nl:"Wit"},{en:"Lychee juice",nl:"Lycheesap"},"Lychee Siren",""],
-    ["R","#4C4C9D",{en:"Blue",nl:"Blauw"},{en:"BPT-coconut mixture",nl:"BPT-kokosmengsel"},"Lychee Siren, Ocean Mojito",""]
+    /* 01.12.26: the coconut mix was the Lychee Siren's. The Ocean Mojito
+       takes its butterfly pea from the blue squeeze bottle, not the rail. */
+    ["R","#4C4C9D",{en:"Blue",nl:"Blauw"},{en:"BPT-coconut mixture",nl:"BPT-kokosmengsel"},"Lychee Siren",""]
   ];
   var RAIL_ST = {
     L: { label:{en:"Left station",nl:"Linkerstation"},
@@ -5790,8 +5792,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
            nl: "Achteraan de Monin-siropen, met schenktuit en rechtop: vanille, rietsuiker, vanille" },
          { en: "Two vanillas on purpose, one within reach of each station. They stand between the stations so either end reaches the cane sugar.",
            nl: "Met opzet twee keer vanille, een binnen bereik van elk station. Ze staan tussen de stations zodat beide einden bij de rietsuiker kunnen." }],
-        [{ en: "In front of them, the Ocean Mojito bottles: cassis, mint syrup, sparkling water, BPT infusion",
-           nl: "Daarvoor de Ocean Mojito-flessen: cassis, muntsiroop, bruiswater, BPT-infusie" },
+        [{ en: "In front of them, the Ocean Mojito bottles: cassis, mint syrup, sparkling water, and the butterfly pea in the blue squeeze bottle",
+           nl: "Daarvoor de Ocean Mojito-flessen: cassis, muntsiroop, bruiswater, en de vlindererwt in de blauwe knijpfles" },
          { en: "Straight in front of the syrups, so the Mojito is made from the middle and neither station gives up its own order.",
            nl: "Recht voor de siropen, zodat de Mojito vanuit het midden gemaakt wordt en geen van beide stations zijn eigen volgorde opgeeft." }],
         [{ en: "The cubed ice bucket, at the back, with the blue scoop", nl: "De bak met ijsblokjes, achteraan, met de blauwe schep" }],
@@ -5805,9 +5807,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       span:  { en: "Builds the Tropical Velvet and the Spicy Jalapeno Mule, and the other half of the Ocean Mojito.",
                nl: "Maakt de Tropical Velvet en de Spicy Jalapeno Mule, en de andere helft van de Ocean Mojito." },
       items: [
-        [{ en: "On the rail, left to right: apple-pear juice, passion fruit juice, butterfly pea coconut water",
-           nl: "In de speedrail, van links naar rechts: appel-perensap, passievruchtensap, kokoswater met vlindererwt" },
-         { en: "Green, yellow and blue caps.", nl: "Groene, gele en blauwe doppen." }],
+        [{ en: "On the rail, left to right: apple-pear juice, passion fruit juice",
+           nl: "In de speedrail, van links naar rechts: appel-perensap, passievruchtensap" },
+         { en: "Green and yellow caps.", nl: "Groene en gele doppen." }],
         [{ en: "In front of the rail, the squeeze bottles: passionfruit puree, Boiron lime",
            nl: "Voor de speedrail de knijpflessen: passievruchtenpuree, Boiron limoen" }],
         [{ en: "The right holder, one bucket per item, left to right", nl: "De rechterhouder, een bakje per item, van links naar rechts" }, null, "right"],
@@ -5966,8 +5968,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     [{en:"Butterfly pea tea",nl:"Vlindererwtthee"},
      {en:"2.5 L",nl:"2,5 L"},
      {en:"5 days",nl:"5 dagen"},
-     {en:"Speedrail blue bottle FR1A middle. The 3 L pitcher, a semi-clear plastic measuring jug or a mixing jug with a handle, FR1A bottom shelf.",
-      nl:"Blauwe speedrailfles FR1A midden. De kan van 3 L, een semi-transparante kunststof maatbeker of een mengkan met handvat, FR1A onderste plank."},
+     {en:"The blue squeeze bottle at the middle station, for the Ocean Mojito; its prebatch refill bottle FR1A middle. The 3 L pitcher, a semi-clear plastic measuring jug or a mixing jug with a handle, FR1A bottom shelf.",
+      nl:"De blauwe knijpfles op het middenstation, voor de Ocean Mojito; de prebatchfles om bij te vullen FR1A midden. De kan van 3 L, een semi-transparante kunststof maatbeker of een mengkan met handvat, FR1A onderste plank."},
      {en:"BOILED water, straight off the boil, into the semi-clear plastic measuring jug. Fill to 2.5 litres. Up to 10 g dried flowers, or one loose handful. Steep 20 minutes, then drain into one prebatch bottle AND one large butterfly pea squeeze bottle.",
       nl:"GEKOOKT water, direct van de kook, in de semi-transparante kunststof maatbeker. Vul tot 2,5 liter. Tot 10 g gedroogde bloemen, of een losse handvol. 20 minuten laten trekken, dan afgieten in een prebatchfles EN een grote vlindererwt-knijpfles."},
      {en:"The squeeze bottle is filled from this same batch. There is no separate strong infusion to make any more.",
@@ -6059,8 +6061,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      {en:"72 hours maximum",nl:"Maximaal 72 uur"},
      {en:"FR1A middle shelf. Spares in FR1 and on the dry storage bottom shelves.",
       nl:"FR1A middelste plank. Reserves in FR1 en op de onderste planken van de droogvoorraad."},
-     {en:"The six: pineapple juice, hibiscus tea, orange juice, passionfruit juice, apple and pear juice, and the butterfly pea with coconut water.",
-      nl:"De zes: ananassap, hibiscusthee, sinaasappelsap, passievruchtensap, appel-perensap, en de vlindererwt met kokoswater."},
+     {en:"The five: pineapple juice, hibiscus tea, orange juice, passionfruit juice, apple and pear juice. The butterfly pea is not on the rail: it is the blue squeeze bottle.",
+      nl:"De vijf: ananassap, hibiscusthee, sinaasappelsap, passievruchtensap, appel-perensap. De vlindererwt staat niet in de speedrail: dat is de blauwe knijpfles."},
      ""],
     [{en:"Cut garnish and jalapeno slices",nl:"Gesneden garnering en jalapenoschijfjes"},
      {en:"Tubs",nl:"Bakjes"},
@@ -7969,8 +7971,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      ================================================================== */
   var F1 = [
     ["A",{en:"Top",nl:"Boven"},
-         {en:"Boiron lemon, Boiron lime, coconut water",
-          nl:"Boiron citroen, Boiron limoen, kokoswater"}],
+         {en:"Boiron lemon, Boiron lime",
+          nl:"Boiron citroen, Boiron limoen"}],
     ["A",{en:"Middle",nl:"Midden"},
          {en:"Rail refills",nl:"Bijvulling voor de speedrail"}],
     ["A",{en:"Bottom",nl:"Onder"},
@@ -8513,8 +8515,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      { en: "The brutes, for the Lychee Siren and the Amsterdam Sunrise. The martini coupes stay: the Tropical Velvet is served in them",
        nl: "De brutes, voor de Lychee Siren en de Amsterdam Sunrise. De martini coupes blijven: de Tropical Velvet wordt erin geserveerd" }],
     [{ en: "Fridge 1", nl: "Koeling 1" },
-     { en: "FR1A top: lychee juice. FR1 B and C, top and middle: the grape tub and the 200 g basil box. FR1C top: the RT-M, always 2 x 700 ml",
-       nl: "FR1A boven: lycheesap. FR1 B en C, boven en midden: de druivenbak en de basilicumbak van 200 g. FR1C boven: de RT-M, altijd 2 x 700 ml" }],
+     { en: "FR1A top: lychee juice and coconut water. FR1 B and C, top and middle: the grape tub and the 200 g basil box. FR1C top: the RT-M, always 2 x 700 ml",
+       nl: "FR1A boven: lycheesap en kokoswater. FR1 B en C, boven en midden: de druivenbak en de basilicumbak van 200 g. FR1C boven: de RT-M, altijd 2 x 700 ml" }],
     [{ en: "Dry compartments", nl: "Droogvakken" },
      { en: "Left, top shelf: the Monin grenadine. Right, top shelf: Grand Gérard lychees, cranberry in glass bottles, lychee in plastic bottles",
        nl: "Links, bovenste plank: de Monin grenadine. Rechts, bovenste plank: Grand Gérard lychees, cranberry in glazen flessen, lychee in plastic flessen" }],
