@@ -654,6 +654,13 @@ button.iv-tag.on { font-weight: 600; }
 
 /* Prep and FIFO: sort and kind */
 .prep-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 10px; }
+/* Inventory reads like Prep and FIFO (01.12.26): one sort, one row of
+   chips; everything else folds into More tools. */
+.iv-xtools, .iv-how { margin: 0 0 12px; }
+.iv-xtools > summary, .iv-how > summary { cursor: pointer; font-size: 13px; color: var(--gold); font-weight: 600;
+  padding: 6px 0; list-style-position: inside; }
+.iv-xtools[open] > summary, .iv-how[open] > summary { margin-bottom: 8px; }
+.iv-xtools > summary .iv-xtools-n { font-weight: 400; color: var(--ink-soft); }
 .prep-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
 .prep-tools .ivf { display: inline-flex; align-items: center; gap: 8px; }
 .prep-tools select { font: inherit; font-size: 13px; padding: 6px 10px; min-height: 34px; border: 1px solid var(--gold-pale);
@@ -1441,6 +1448,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!r) return;
     if (typeof closeSheet === "function") closeSheet();
     FILTER = "all";
+    if (IVVIEW.d !== "all" && deptOf(r) !== IVVIEW.d) { IVVIEW.d = "all"; save(LS_IVVIEW, IVVIEW); }
     var gk = groupOf(r, calcRow(r).cls);
     if (IVFOLD[gk]) delete IVFOLD[gk];
     IVOPEN[id] = true;
@@ -1629,9 +1637,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         "price yet. Add them to INV_ITEMS, then this notice disappears.";
     root.insertBefore(d, root.firstChild);
   }
-  new MutationObserver(invBanner).observe(document.getElementById("root") || document.body,
-    { childList: true, subtree: true });
-  invBanner();
+  /* Retired 01.12.26: both Boiron lines are in the inventory, but they read
+     by Sligro's names now, so the text scan never found them and the
+     banner told everyone they were missing. */
 
 
   /* ==================================================================
@@ -2973,6 +2981,86 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     invRender();
   });
 
+  /* The view, as on Prep and FIFO: one Sort, and a chip per Sligro
+     department (plus one for the other shops) that narrows the list to it.
+     Remembered in this browser; it is a way of looking, not a change. */
+  var LS_IVVIEW = "quatro-inv-view-v1";
+  var IVVIEW = load(LS_IVVIEW, null) || { d: "all", more: false };
+  var DEPT_W = {
+    "Aardappelen, Groenten & Fruit":   { en: "Fruit and veg", nl: "Groente en fruit" },
+    "Kaas, zuivel & vleeswaren":       { en: "Dairy and eggs", nl: "Zuivel en eieren" },
+    "Maaltijden, snacks & IJs":        { en: "Ice", nl: "IJs" },
+    "Kruidenierswaren":                { en: "Groceries", nl: "Kruidenierswaren" },
+    "Dranken":                         { en: "Drinks", nl: "Dranken" },
+    "Non-food":                        { en: "Non-food", nl: "Non-food" },
+    "Was, reiniging & hygi\u00ebne papier": { en: "Cleaning and paper", nl: "Schoonmaak en papier" }
+  };
+  function deptOf(r) {
+    var c = String(r.cat || ""), cut = c.indexOf(" / ");
+    return cut < 0 ? "other" : c.slice(0, cut);
+  }
+  function deptLabel(d) {
+    return d === "other" ? tt({ en: "Other shops", nl: "Andere winkels" }) : tt(DEPT_W[d] || d);
+  }
+  function ivSortVal() {
+    if (GROUPBY === "status") return "buy";
+    if (GROUPBY === "sup") return "shop";
+    if (GROUPBY !== "cat") return "more";
+    if (!SORT) return "own";
+    if (SORT.col === "item") return SORT.dir === -1 ? "za" : "az";
+    return "more";
+  }
+  function ivToolsHTML() {
+    var n = {}, order = [];
+    ROWS.forEach(function (r) { var d = deptOf(r); if (!n[d]) { n[d] = 0; if (d !== "other") order.push(d); } n[d]++; });
+    if (n.other) order.push("other");
+    if (IVVIEW.d !== "all" && !n[IVVIEW.d]) IVVIEW.d = "all";
+    var sv = ivSortVal();
+    var chip = function (d, label, count) {
+      return '<button type="button" class="prep-kb" data-ivdept="' + esc(d) + '" aria-pressed="' + (IVVIEW.d === d) + '">' +
+        esc(label) + ' <span class="prep-kn">' + count + "</span></button>";
+    };
+    return '<div class="prep-tools iv-tools"><span class="ivf"><span class="smallcaps">' + et({ en: "Sort", nl: "Sorteer" }) + "</span>" +
+      '<select id="iv-view"' + (sv === "own" ? "" : ' class="on"') + ">" +
+      [["own", { en: "Sligro order", nl: "Volgorde van Sligro" }], ["az", { en: "A to Z", nl: "A tot Z" }],
+       ["za", { en: "Z to A", nl: "Z tot A" }], ["buy", { en: "Still to buy first", nl: "Nog kopen eerst" }],
+       ["shop", { en: "By shop", nl: "Per winkel" }]]
+        .concat(sv === "more" ? [["more", { en: "Set in More tools", nl: "Ingesteld bij Meer" }]] : [])
+        .map(function (o) {
+          return '<option value="' + o[0] + '"' + (sv === o[0] ? " selected" : "") + ">" + et(o[1]) + "</option>";
+        }).join("") + "</select></span>" +
+      '<div class="prep-kinds" role="group" aria-label="' + et({ en: "Show one department", nl: "Toon een afdeling" }) + '">' +
+      chip("all", tt({ en: "All", nl: "Alles" }), ROWS.length) +
+      order.map(function (d) { return chip(d, deptLabel(d), n[d]); }).join("") +
+      "</div></div>";
+  }
+  document.addEventListener("change", function (e) {
+    if (!e.target || e.target.id !== "iv-view") return;
+    var v = e.target.value;
+    if (v === "more") return;
+    GROUPBY = v === "buy" ? "status" : v === "shop" ? "sup" : "cat";
+    SORT = v === "az" ? { col: "item", dir: 1 } : v === "za" ? { col: "item", dir: -1 } : null;
+    save(LS_SORT, SORT);
+    var y = window.scrollY || 0; invRender(); window.scrollTo(0, y);
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-ivdept]");
+    if (!b || CMTMODE) return;
+    IVVIEW.d = b.getAttribute("data-ivdept"); save(LS_IVVIEW, IVVIEW);
+    var y = window.scrollY || 0; invRender(); window.scrollTo(0, y);
+  });
+  /* toggle does not bubble: listen in the capture phase */
+  document.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (!d || !d.matches || !d.matches("details.iv-xtools")) return;
+    IVVIEW.more = d.open; save(LS_IVVIEW, IVVIEW);
+  }, true);
+
+  /* More tools opens by itself while something set there is in force, so a
+     filter or a manager is never at work out of sight. */
+  function ivMoreOpen() {
+    return !!(IVVIEW.more || MGR || FILTER !== "all" || ivSortVal() === "more");
+  }
   function invHTML() {
     var totNeed = 0, totHave = 0, totBuy = 0, unpriced = [];
     if (GROUPBY.indexOf("x:") === 0 && !colById(GROUPBY.slice(2))) GROUPBY = "cat";
@@ -2992,6 +3080,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       if (FILTER === "covered" && c.cls !== "covered") return null;
       if (FILTER === "note" && !hasNote(r)) return null;
       if (FILTER === "nopri" && (c.priced || packPriced(r))) return null;
+      if (IVVIEW.d !== "all" && deptOf(r) !== IVVIEW.d) return null;
       if (FILTER.indexOf("sup:") === 0 && (r.supplier || "TBD") !== FILTER.slice(4)) return null;
       if (FILTER.indexOf("xs:") === 0) {
         var fp = FILTER.split(":");
@@ -3085,12 +3174,18 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       esc(ui("runsheet")) + "</div><h2>" + esc(ui("inventory")) + "</h2></div>" +
       '<h3 style="font-size:20px;margin-top:8px">' +
       et({ en: "Staff", nl: "Personeel" }) + "</h3>" +
+      ivToolsHTML() +
+      '<details class="iv-how"><summary>' + et({ en: "How Inventory works", nl: "Zo werkt Voorraad" }) + "</summary>" +
       '<p class="legend">' +
       et({ en: "Laid out like the Sligro list: Sligro's headings, in Sligro's order, each line with its brand, Sligro's name, the article number, the pack and today's price, so counting here looks like ordering there. Order says how many packs go in the cart. What comes from another shop follows, under that shop's name. ",
            nl: "Ingedeeld als de Sligro-lijst: de rubrieken van Sligro, in de volgorde van Sligro, elke regel met het merk, de naam bij Sligro, het artikelnummer, de verpakking en de prijs van vandaag, zodat tellen hier eruitziet als bestellen daar. Bestellen zegt hoeveel verpakkingen in de winkelwagen gaan. Wat uit een andere winkel komt staat daarna, onder de naam van die winkel. " }) +
       et({ en: "Every cell is editable: tap it and type. Drag a line by its handle to move it, into another group to re-file it. Drag a column heading, or use Columns, to rearrange, hide or add columns. + New line sits at the foot of each group. Everything saves to this browser.",
-           nl: "Elke cel is aan te passen: tik erop en typ. Sleep een regel aan zijn handvat om hem te verplaatsen, naar een andere groep om hem anders in te delen. Sleep een kolomkop, of gebruik Kolommen, om kolommen te verschuiven, te verbergen of toe te voegen. + Nieuwe regel staat onderaan elke groep. Alles wordt in deze browser bewaard." }) + "</p>" +
+           nl: "Elke cel is aan te passen: tik erop en typ. Sleep een regel aan zijn handvat om hem te verplaatsen, naar een andere groep om hem anders in te delen. Sleep een kolomkop, of gebruik Kolommen, om kolommen te verschuiven, te verbergen of toe te voegen. + Nieuwe regel staat onderaan elke groep. Alles wordt in deze browser bewaard." }) + "</p></details>" +
       dayDotHTML() +
+      '<details class="iv-xtools"' + (ivMoreOpen() ? " open" : "") + "><summary>" +
+        et({ en: "More tools", nl: "Meer" }) + ' <span class="iv-xtools-n">' +
+        et({ en: "show, stack, sort by column, fold, add a row, columns, units, shops", nl: "tonen, stapelen, sorteren op kolom, inklappen, regel toevoegen, kolommen, eenheden, winkels" }) +
+        "</span></summary>" +
       '<div class="inv-filters"><span class="ivf"><span class="smallcaps">' +
       et({ en: "Show", nl: "Toon" }) + "</span>" +
       '<select id="iv-filter"' + (FILTER === "all" ? "" : ' class="on"') + ">" +
@@ -3138,14 +3233,17 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       mbtn("iv-shops", "shops", { en: "Shops", nl: "Winkels" }) +
       '<button type="button" id="iv-reset">' +
       et({ en: "Reset to defaults", nl: "Terug naar standaard" }) + "</button></div>" +
-      mgrHTML() +
+      mgrHTML() + "</details>" +
       /* The two controls looked alike and read alike, so it was not obvious
          which did what. This says, in a sentence, what each has just done. */
       '<p class="iv-state' + (FILTER === "all" ? "" : " on") + '">' +
-      (FILTER === "all"
+      (FILTER === "all" && IVVIEW.d === "all"
         ? et({ en: "Showing every line", nl: "Alle regels zichtbaar" })
+        : FILTER === "all"
+        ? et({ en: "Showing ", nl: "Zichtbaar: " }) + "<b>" + esc(deptLabel(IVVIEW.d)) + "</b>"
         : et({ en: "Showing only ", nl: "Alleen " }) + "<b>" + esc(filterLabel()) + "</b>" +
-          et({ en: " lines", nl: " regels zichtbaar" })) +
+          et({ en: " lines", nl: " regels zichtbaar" }) +
+          (IVVIEW.d !== "all" ? et({ en: " in ", nl: " in " }) + "<b>" + esc(deptLabel(IVVIEW.d)) + "</b>" : "")) +
       ": <b>" + shown + "</b>" + et({ en: " of ", nl: " van de " }) + ROWS.length +
       et({ en: ", stacked into ", nl: ", gestapeld in " }) + "<b>" + groups.length + "</b> " +
       et({ en: "groups by ", nl: "groepen op " }) + esc(groupLabel()) + "." +
@@ -6654,6 +6752,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   /* Straight to a heading in Inventory, laid out by category, open. */
   function goInvCat(key) {
     FILTER = "all"; GROUPBY = "cat";
+    if (IVVIEW.d !== "all") { IVVIEW.d = "all"; save(LS_IVVIEW, IVVIEW); }
     if (IVFOLD[key]) delete IVFOLD[key];
     if (!openTab("inventory")) return;
     setTimeout(function () {
