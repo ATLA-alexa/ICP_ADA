@@ -597,16 +597,23 @@ button.iv-tag.on { font-weight: 600; }
 .dry-note { font-family: var(--body); text-transform: none; letter-spacing: 0; font-size: 11.5px; color: var(--ink-soft); font-style: italic; }
 .lr-w { padding-top: 10px; padding-bottom: 10px; }
 .lr-t { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
-.lr { display: grid; grid-template-columns: 3fr 1.15fr; gap: 6px; align-items: stretch; }
-.lr-p { border: 1px solid var(--gold-pale); border-radius: 10px; padding: 5px; background: #fff; }
-.lr-d { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-.lr-b { font: inherit; font-weight: 700; font-size: 14px; letter-spacing: .08em; color: var(--ink); padding: 12px 0; min-height: 44px;
-  border: 1px solid var(--limestone-deep); border-radius: 8px; background: var(--limestone); cursor: pointer; }
+.lr { display: grid; grid-template-columns: 3fr 1fr; gap: 6px; align-items: stretch; }
+.lr-p { border: 1px solid var(--gold-pale); border-radius: 10px; padding: 5px; background: #fff; min-width: 0; }
+.lr-us { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.lr-unit { border: 1px solid var(--limestone-deep); border-radius: 8px; padding: 4px; min-width: 0; }
+.lr-h { font-size: 12px; font-weight: 700; letter-spacing: .1em; color: var(--gold); text-align: center; margin-bottom: 3px; }
+.lr-d { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.lr-b { font: inherit; font-weight: 700; font-size: 13px; letter-spacing: .04em; color: var(--ink); padding: 0; min-height: 42px; min-width: 0;
+  border: 1px solid var(--limestone-deep); border-radius: 6px; background: var(--limestone); cursor: pointer; }
 .lr-b:hover, .lr-b:focus-visible { border-color: var(--gold); color: var(--gold); }
+.lr-f { font-size: 10.5px; color: var(--ink-soft); text-align: center; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lr-cap { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); text-align: center; margin-top: 5px; }
-.lr-n { font-size: 12.5px; letter-spacing: .02em; line-height: 1.2; padding: 8px 4px; border-style: dashed; border-color: var(--gold-pale); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; }
+.lr-n { font-size: 12.5px; letter-spacing: .02em; line-height: 1.2; padding: 8px 4px; border-style: dashed; border-color: var(--gold-pale);
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; }
 .lr-s { font-weight: 400; font-size: 10.5px; color: var(--ink-soft); }
-#q-milkfr.iv-flash { animation: ivflash 2.4s ease-out; }
+@media (max-width: 760px) { .lr-x { display: none; } }
+@media (max-width: 560px) { .lr { grid-template-columns: 1fr; } .lr-n { flex-direction: row; gap: 6px; min-height: 40px; } .lr-us { gap: 4px; } .lr-unit { padding: 3px; } }
+#q-milkfr.iv-flash, .sf-c.iv-flash { animation: ivflash 2.4s ease-out; }
 .dry { display: grid; gap: 10px; margin-top: 6px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .dry-c { border: 1px solid var(--limestone-deep); border-radius: 10px; padding: 10px 12px; background: var(--limestone); }
 .dry-n { font-family: 'Marcellus', Georgia, serif; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
@@ -1056,49 +1063,49 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      house = we make it, shows yield, keep window and where it lives
      Keys are matched loosely against the ingredient name shown in Builds. */
   var SRC = {
-    "lychee juice":        { t:"buy", shop:"Sligro 149110", pack:"Maaza, 12 x 50 cl, 20.95", home:"Rail slot 3, spare carton FR1 bottom" },
-    "lychee cordial":      { t:"house", from:"Amazing Oriental canned lychees, 2.59 a can", yield:"700 ml", keeps:"NOT SET IN THE FILE", home:"FR2 top tier, 700 ml bottle",
+    "lychee juice":        { t:"buy", shop:"Sligro 149110", pack:"Maaza, 12 x 50 cl, 20.95", home:"Rail slot 3, spare carton FRA1 bottom" },
+    "lychee cordial":      { t:"house", from:"Amazing Oriental canned lychees, 2.59 a can", yield:"700 ml", keeps:"NOT SET IN THE FILE", home:"FRA2 top tier, 700 ml bottle",
                              warn:"This has no keep window written anywhere. Write yield, keep time and method before anyone batches it. A day dot with no keep time is a guess with a date on it." },
     "lychee-lime cordial": { t:"house", from:"25 ml lychee cordial squeeze plus 15 ml Boiron lime puree", yield:"40 ml per drink, made to order", keeps:"Made to order, not stored", home:"Built at the station",
                              note:"Carried to the table in a brute and poured over the indigo. Current workaround: poured from a jigger." },
-    "bpt-infused coconut water": { t:"house", from:"Butterfly pea flower infused into coconut water, not into water", yield:"NOT SET IN THE FILE", keeps:"NOT SET IN THE FILE", home:"FR2 top tier",
+    "bpt-infused coconut water": { t:"house", from:"Butterfly pea flower infused into coconut water, not into water", yield:"NOT SET IN THE FILE", keeps:"NOT SET IN THE FILE", home:"FRA2 top tier",
                              warn:"The Lychee Siren changed from a float of butterfly pea tea to coconut water infused with the flower, and nothing says how much flower, how much coconut water, how long it steeps or how long it keeps. Write that down before anyone batches it." },
-    "coco lopez": { t:"buy", shop:"NOT YET DECIDED", pack:"NOT PRICED YET", home:"Second tier, FR3",
+    "coco lopez": { t:"buy", shop:"NOT YET DECIDED", pack:"NOT PRICED YET", home:"Second tier, FRA3",
                              warn:"New in the Pina Colada, 45 ml a drink, about 6.3 L a week. No supplier and no price on file, so it does not show in the weekly order total yet." },
     "pineapple chunks, big": { t:"house", from:"The Albert Heijn pineapple garnish", yield:"Cut to order", keeps:"Same day", home:"F2A top tier, garnish tub",
                              note:"Three big chunks on a garnish stick per Pina Colada, from the back of the pineapple box. This replaced the cocktail cherry." },
-    "lychees, from the can": { t:"buy", shop:"Sligro 119699", pack:"Grand Gérard, 3 x 567 g cans, 6.42", home:"Dry store, open can FR3 bottom tier",
+    "lychees, from the can": { t:"buy", shop:"Sligro 119699", pack:"Grand Gérard, 3 x 567 g cans, 6.42", home:"Dry store, open can FRA3 bottom tier",
                              note:"Two are muddled in the shaker for each Lychee Siren. The syrup from the same can is what the lychee cordial is pressed from." },
-    "golden glitter lychee": { t:"house", from:"Canned lychees and edible gold glitter spray", yield:"Cut to order", keeps:"Same day", home:"FR3, garnish tub",
+    "golden glitter lychee": { t:"house", from:"Canned lychees and edible gold glitter spray", yield:"Cut to order", keeps:"Same day", home:"FRA3, garnish tub",
                              note:"One per Lychee Siren." },
-    "coconut water":       { t:"buy", shop:"Sligro 57133", pack:"Healthy People, 1 L carton, 2.37", home:"FR1 bottom tier",
+    "coconut water":       { t:"buy", shop:"Sligro 57133", pack:"Healthy People, 1 L carton, 2.37", home:"FRA1 bottom tier",
                              warn:"NOT ON THE BUY LIST. Until it is bought, Lychee Siren cannot be made." },
-    "butterfly pea tea":   { t:"house", from:"Amazing Oriental dried butterfly pea flower, 3.15 per 50 g", yield:"2.5 L, and the squeeze bottle is drawn off the same batch", keeps:"5 days", home:"FR1 bottom shelf, 3 L pitcher",
+    "butterfly pea tea":   { t:"house", from:"Amazing Oriental dried butterfly pea flower, 3.15 per 50 g", yield:"2.5 L, and the squeeze bottle is drawn off the same batch", keeps:"5 days", home:"FRA1 bottom shelf, 3 L pitcher",
                              note:"Two bottles in the fridge at all times: it is re-batched before the old one runs out. Steep 20 minutes, then drain into one prebatch bottle and one large squeeze bottle, and that squeeze bottle is what the Ocean Mojito floats." },
-    "lime juice":          { t:"buy", shop:"Boiron, via Sligro 217504", pack:"Pasteurised lime puree, 1 kg", home:"FR1 rail slot 1",
+    "lime juice":          { t:"buy", shop:"Boiron, via Sligro 217504", pack:"Pasteurised lime puree, 1 kg", home:"FRA1 rail slot 1",
                              note:"Boiron pasteurised puree, not hand squeezed. Fresh limes are still bought, but only for wedges and garnish." },
-    "lemon juice":         { t:"buy", shop:"Boiron, via Sligro 217502", pack:"Pasteurised lemon puree, 1 kg", home:"FR1 rail slot 2",
+    "lemon juice":         { t:"buy", shop:"Boiron, via Sligro 217502", pack:"Pasteurised lemon puree, 1 kg", home:"FRA1 rail slot 2",
                              note:"Boiron pasteurised puree, not hand squeezed. Fresh lemons are still bought for the rim wedge and garnish." },
     "rosemary-lemon sea salt": { t:"house", from:"Sea salt, rosemary, lemon zest", yield:"Small bowl, enough for service", keeps:"1 week airtight", home:"Station 3 dry store",
                              note:"Microwave the rosemary between paper towel, 4 x 30 seconds, until it crumbles but is still green. Grind coarse, mix 3 tsp with the salt and a whole lemon zest." },
-    "rosemary-thyme maple cordial": { t:"house", from:"Sprague's maple syrup, Sligro 66308, 10.60 per 237 ml, plus fresh rosemary and thyme", yield:"1 L", keeps:"2 weeks", home:"FR3 top shelf, 2 x 700 ml squeeze bottles" },
-    "sparkling water":     { t:"buy", shop:"Sligro 164317", pack:"Spa Intense, 28 x 25 cl, 9.27", home:"FR1 bottom tier, 7 chilled" },
+    "rosemary-thyme maple cordial": { t:"house", from:"Sprague's maple syrup, Sligro 66308, 10.60 per 237 ml, plus fresh rosemary and thyme", yield:"1 L", keeps:"2 weeks", home:"FRA3 top shelf, 2 x 700 ml squeeze bottles" },
+    "sparkling water":     { t:"buy", shop:"Sligro 164317", pack:"Spa Intense, 28 x 25 cl, 9.27", home:"FRA1 bottom tier, 7 chilled" },
     "rosemary":            { t:"buy", shop:"Sligro 517366", pack:"DeliHerbs, 70 g bag, 2.09", home:"Bar box, big kitchen fridge" },
     "thyme":               { t:"buy", shop:"Sligro 514627", pack:"DeliHerbs, 70 g bag, 2.09", home:"Bar box, big kitchen fridge" },
-    "green grapes":        { t:"buy", shop:"Sligro 137373", pack:"500 g tub, 2.68", home:"Grape tub, FR2/3 top and middle shelves" },
-    "basil":               { t:"buy", shop:"Sligro 38351", pack:"DeliHerbs, 200 g tub, price TBD", home:"Basil box, FR2/3 top and middle shelves",
+    "green grapes":        { t:"buy", shop:"Sligro 137373", pack:"500 g tub, 2.68", home:"Grape tub, FRA2/3 top and middle shelves" },
+    "basil":               { t:"buy", shop:"Sligro 38351", pack:"DeliHerbs, 200 g tub, price TBD", home:"Basil box, FRA2/3 top and middle shelves",
                              note:"Press once only. A second press turns it bitter." },
-    "apple and pear juice":{ t:"buy", shop:"Albert Heijn", pack:"Van de Boom Peer met appel, 1 L, 2 for 3.99", home:"FR1 rail slot 5" },
-    "apple-pear":          { t:"buy", shop:"Albert Heijn", pack:"Van de Boom Peer met appel, 1 L, 2 for 3.99", home:"FR1 rail slot 5" },
+    "apple and pear juice":{ t:"buy", shop:"Albert Heijn", pack:"Van de Boom Peer met appel, 1 L, 2 for 3.99", home:"FRA1 rail slot 5" },
+    "apple-pear":          { t:"buy", shop:"Albert Heijn", pack:"Van de Boom Peer met appel, 1 L, 2 for 3.99", home:"FRA1 rail slot 5" },
     "simple syrup":        { t:"buy", shop:"Sligro 399836", pack:"Monin Rietsuiker, 1 L, 11.06", home:"Squeeze bottle, second tier right of the rail",
                              note:"Bought in. Do not batch this by hand." },
     "caramelised pear":    { t:"house", from:"Conference pears, Sligro 173559, 4.32 per 2 kg", yield:"Cut to order", keeps:"Same day", home:"F2A top tier, garnish tub",
                              note:"Brown sugar spread over the slice with a spoon, for when the pear returns to the build.",
                              warn:"NOT IN USE. The pear garnish was dropped: the basil leaf is settled as The Hulk's garnish. The caramelised pear stays here only in case it comes back." },
-    "hibiscus tea":        { t:"house", from:"Amazing Oriental dried hibiscus, 3.89 per 125 g", yield:"2 L strong", keeps:"5 days", home:"FR1 bottom shelf, 3 L pitcher" },
-    "strawberries":        { t:"buy", shop:"Sligro 507714", pack:"500 g punnet, 4.32", home:"Strawberry box, FR2/3 top and middle shelves",
+    "hibiscus tea":        { t:"house", from:"Amazing Oriental dried hibiscus, 3.89 per 125 g", yield:"2 L strong", keeps:"5 days", home:"FRA1 bottom shelf, 3 L pitcher" },
+    "strawberries":        { t:"buy", shop:"Sligro 507714", pack:"500 g punnet, 4.32", home:"Strawberry box, FRA2/3 top and middle shelves",
                              note:"Open question: check Sligro for a dried strawberry line as a fallback when fresh is out of season." },
-    "strawberry puree":    { t:"buy", shop:"Boiron, via Sligro 412540", pack:"1 kg, 9.56", home:"Frozen in the kitchen freezer at the baking station, thawed in FR3 middle; squeeze bottle in FR3 bottom",
+    "strawberry puree":    { t:"buy", shop:"Boiron, via Sligro 412540", pack:"1 kg, 9.56", home:"Frozen in the kitchen freezer at the baking station, thawed in FRA3 middle; squeeze bottle in FRA3 bottom",
                              warn:"Once decanted into a squeeze bottle it keeps 2 DAYS, not a week. Day dot it and bin it on day three." },
     "foam drops":          { t:"buy", shop:"EKOPLAZA", pack:"Fee Foam, 250 g, 3.19", home:"Station 3 dry store",
                              note:"Plant foamer. No eggs are stocked, so this is the foam in every drink that calls for one." },
@@ -1107,29 +1114,29 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "vanilla syrup":       { t:"buy", shop:"Sligro 399789", pack:"Monin Vanille, 1 L, 12.69", home:"Squeeze bottle, second tier right of the rail" },
     "jalapeno":            { t:"buy", shop:"Sligro 204506", pack:"200 g tub, 3.03", home:"Bar box, big kitchen fridge, sliced into the garnish tub at open",
                              note:"Seeds out as standard. Ask the guest before leaving them in." },
-    "ginger beer":         { t:"buy", shop:"Sligro 155571", pack:"Royal Club, 6 x 1 L, 8.32", home:"FR2 bottom tier, laid on their side",
+    "ginger beer":         { t:"buy", shop:"Sligro 155571", pack:"Royal Club, 6 x 1 L, 8.32", home:"FRA2 bottom tier, laid on their side",
                              note:"A 1 L bottle is 300 mm and will not stand under a 297 mm shelf. Lay it down, it is sealed." },
     "mint":                { t:"buy", shop:"Sligro 185323", pack:"DeliHerbs, 200 g tub, 5.05", home:"Mint box, fridge under the coffee machine, bottom shelf above the 2 L orange juices, laid flat" },
-    "cassis syrup":        { t:"buy", shop:"Boiron, via Sligro 148497", pack:"Coulis, 500 g, 7.19", home:"Frozen in the kitchen freezer at the baking station, thawed in FR3 middle; squeeze bottle in FR3 bottom",
+    "cassis syrup":        { t:"buy", shop:"Boiron, via Sligro 148497", pack:"Coulis, 500 g, 7.19", home:"Frozen in the kitchen freezer at the baking station, thawed in FRA3 middle; squeeze bottle in FRA3 bottom",
                              warn:"STAINS. This squeeze bottle is dedicated for life and never rotated onto another product." },
-    "fresh mint syrup":    { t:"house", from:"Jade's recipe, blanched mint and simple syrup", yield:"500 ml", keeps:"1 week", home:"FR3 top shelf, 4 x 700 ml squeeze bottles",
+    "fresh mint syrup":    { t:"house", from:"Jade's recipe, blanched mint and simple syrup", yield:"500 ml", keeps:"1 week", home:"FRA3 top shelf, 4 x 700 ml squeeze bottles",
                              note:"Blanch 100 g mint 30 seconds, shock in ice water, pat dry, blend with 500 ml 1:1 syrup, strain fine." },
-    "cranberry juice":     { t:"buy", shop:"Sligro 203732", pack:"Prominent, 6 x 1 L, 19.84", home:"FR1 bottom tier" },
-    "grenadine":           { t:"buy", shop:"Sligro 508396", pack:"Monin Grenadine, 70 cl, price TBD", home:"DRY shelf 4, squeeze bottle in FR3 top",
+    "cranberry juice":     { t:"buy", shop:"Sligro 203732", pack:"Prominent, 6 x 1 L, 19.84", home:"FRA1 bottom tier" },
+    "grenadine":           { t:"buy", shop:"Sligro 508396", pack:"Monin Grenadine, 70 cl, price TBD", home:"DRY shelf 4, squeeze bottle in FRA3 top",
                              warn:"Now the 70 cl bottle. The 1 L one was 320 mm and fit no shelf in the cabinet, so check this one stands before moving it out of dry store. STAINS, dedicated squeeze bottle." },
-    "passionfruit juice":  { t:"buy", shop:"Sligro 144652", pack:"Maaza Passievrucht, 6 x 1 L, price TBD", home:"FR1 bottom tier" },
-    "passionfruit puree":  { t:"buy", shop:"Boiron, via Sligro 98831", pack:"1 kg, 12.50", home:"Frozen in the kitchen freezer at the baking station, thawed in FR3 middle; squeeze bottle in FR3 bottom" },
+    "passionfruit juice":  { t:"buy", shop:"Sligro 144652", pack:"Maaza Passievrucht, 6 x 1 L, price TBD", home:"FRA1 bottom tier" },
+    "passionfruit puree":  { t:"buy", shop:"Boiron, via Sligro 98831", pack:"1 kg, 12.50", home:"Frozen in the kitchen freezer at the baking station, thawed in FRA3 middle; squeeze bottle in FRA3 bottom" },
     "fresh passion fruit": { t:"buy", shop:"Sligro 515194", pack:"2 kg box, 15.39", home:"Bar box, big kitchen fridge", note:"Garnish only. Never juiced." },
-    "pineapple juice":     { t:"buy", shop:"Sligro 223812", pack:"Appelsientje, 8 x 1 L, 20.39", home:"FR1 bottom tier" },
-    "coconut cream":       { t:"buy", shop:"Sligro 416507", pack:"Kara, 1 L, 6.06", home:"Open can FR3 bottom tier",
+    "pineapple juice":     { t:"buy", shop:"Sligro 223812", pack:"Appelsientje, 8 x 1 L, 20.39", home:"FRA1 bottom tier" },
+    "coconut cream":       { t:"buy", shop:"Sligro 416507", pack:"Kara, 1 L, 6.06", home:"Open can FRA3 bottom tier",
                              note:"Stir before every use, it separates in the can." },
-    "condensed milk":      { t:"buy", shop:"Sligro 32347", pack:"Melkan, 12 x 30.5 cl, 16.05", home:"Wide-bore squeeze bottle, FR3 top",
+    "condensed milk":      { t:"buy", shop:"Sligro 32347", pack:"Melkan, 12 x 30.5 cl, 16.05", home:"Wide-bore squeeze bottle, FRA3 top",
                              warn:"Too thick for a standard nozzle, it needs the wide mouth bottle. Keeps 2 DAYS once decanted." },
     "ice cubes":           { t:"house", from:"The ice machine in the barista zone", yield:"Insulated bin at station 2", keeps:"Filled at open and again at the midpoint", home:"Station 2",
                              warn:"Depends on the machine being repaired in time. If it is not, ice cubes are Sligro 215254 in 2 kg bags, and someone has to carry them." },
     "ice":                 { t:"house", from:"The ice machine in the barista zone", yield:"Insulated bin at station 2", keeps:"Filled at open and again at the midpoint", home:"Station 2",
                              warn:"Depends on the machine being repaired in time." },
-    "cocktail cherries":   { t:"buy", shop:"NOT YET DECIDED", pack:"Jar of about 20, last seen at 1.99", home:"Open jar, FR3 bottom tier" }
+    "cocktail cherries":   { t:"buy", shop:"NOT YET DECIDED", pack:"Jar of about 20, last seen at 1.99", home:"Open jar, FRA3 bottom tier" }
   };
 
   var order = Object.keys(SRC).sort(function (a, b) { return b.length - a.length; });
@@ -1236,21 +1243,21 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "Pasteurised lime puree, 1 kg": "Gepasteuriseerde limoenpuree, 1 kg",
     "Royal Club, 3 L for 9.96": "Royal Club, 3 L voor 9,96",
     "Built at the station": "Wordt op het station opgebouwd",
-    "DRY shelf 4, squeeze bottle in FR3 top": "DROOG plank 4, knijpfles in FR3 boven",
-    "FR1 bottom tier": "FR1 onderste plank",
-    "FR1 bottom tier, 7 chilled": "FR1 onderste plank, 7 gekoeld",
-    "FR1 rail slot 1": "FR1 speedrail slot 1",
-    "FR1 rail slot 2": "FR1 speedrail slot 2",
+    "DRY shelf 4, squeeze bottle in FRA3 top": "DROOG plank 4, knijpfles in FRA3 boven",
+    "FRA1 bottom tier": "FRA1 onderste plank",
+    "FRA1 bottom tier, 7 chilled": "FRA1 onderste plank, 7 gekoeld",
+    "FRA1 rail slot 1": "FRA1 speedrail slot 1",
+    "FRA1 rail slot 2": "FRA1 speedrail slot 2",
     "Fridge under the coffee machine, bottom shelf, 3 x 2 L; the open one on the rail": "Koeling onder de koffiemachine, onderste plank, 3 x 2 L; de open fles in de speedrail",
-    "FR1 rail slot 5": "FR1 speedrail slot 5",
-    "FR2 bottom tier, laid on their side": "FR2 onderste plank, plat gelegd",
-    "FR2 top tier": "FR2 bovenste plank",
-    "FR2 top tier, 2 x 700 ml bottles": "FR2 bovenste plank, 2 flessen van 700 ml",
-    "FR2 top tier, 4 x 700 ml bottles": "FR2 bovenste plank, 4 flessen van 700 ml",
-    "FR2 top tier, 700 ml bottle": "FR2 bovenste plank, fles van 700 ml",
-    "FR1 bottom shelf, 3 L pitcher": "FR1 onderste plank, kan van 3 L",
-    "FR3 top shelf, 2 x 700 ml squeeze bottles": "FR3 bovenste plank, 2 knijpflessen van 700 ml",
-    "FR3 top shelf, 4 x 700 ml squeeze bottles": "FR3 bovenste plank, 4 knijpflessen van 700 ml",
+    "FRA1 rail slot 5": "FRA1 speedrail slot 5",
+    "FRA2 bottom tier, laid on their side": "FRA2 onderste plank, plat gelegd",
+    "FRA2 top tier": "FRA2 bovenste plank",
+    "FRA2 top tier, 2 x 700 ml bottles": "FRA2 bovenste plank, 2 flessen van 700 ml",
+    "FRA2 top tier, 4 x 700 ml bottles": "FRA2 bovenste plank, 4 flessen van 700 ml",
+    "FRA2 top tier, 700 ml bottle": "FRA2 bovenste plank, fles van 700 ml",
+    "FRA1 bottom shelf, 3 L pitcher": "FRA1 onderste plank, kan van 3 L",
+    "FRA3 top shelf, 2 x 700 ml squeeze bottles": "FRA3 bovenste plank, 2 knijpflessen van 700 ml",
+    "FRA3 top shelf, 4 x 700 ml squeeze bottles": "FRA3 bovenste plank, 4 knijpflessen van 700 ml",
     "F2A bottom tier, cut from the whole fruit": "F2A onderste plank, uit de hele vrucht gesneden",
     "F2A top tier": "F2A bovenste plank",
     "F2A top tier, damp cloth": "F2A bovenste plank, vochtige doek",
@@ -1261,18 +1268,18 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "Bar box, big kitchen fridge": "Barbak, grote koeling in de keuken",
     "Bar box, big kitchen fridge, sliced into the garnish tub at open": "Barbak, grote koeling in de keuken, bij opening in het garneringsbakje gesneden",
     "Cut from the whole oranges in the bar box, big kitchen fridge": "Gesneden van de hele sinaasappels in de barbak, grote koeling in de keuken",
-    "Grape tub, FR2/3 top and middle shelves": "Druivenbak, FR2/3 bovenste en middelste plank",
-    "Basil box, FR2/3 top and middle shelves": "Basilicumbak, FR2/3 bovenste en middelste plank",
-    "Strawberry box, FR2/3 top and middle shelves": "Aardbeienbak, FR2/3 bovenste en middelste plank",
+    "Grape tub, FRA2/3 top and middle shelves": "Druivenbak, FRA2/3 bovenste en middelste plank",
+    "Basil box, FRA2/3 top and middle shelves": "Basilicumbak, FRA2/3 bovenste en middelste plank",
+    "Strawberry box, FRA2/3 top and middle shelves": "Aardbeienbak, FRA2/3 bovenste en middelste plank",
     "Mint box, fridge under the coffee machine, bottom shelf above the 2 L orange juices, laid flat": "Muntbak, koeling onder de koffiemachine, onderste plank boven de sinaasappelsap van 2 L, plat gelegd",
-    "Frozen in the kitchen freezer at the baking station, thawed in FR3 middle; squeeze bottle in FR3 bottom": "Bevroren in de vriezer bij het bakstation in de keuken, ontdooid in FR3 midden; knijpfles in FR3 onder",
-    "Open can FR3 bottom tier": "Aangebroken blik FR3 onderste plank",
-    "Open jar, FR3 bottom tier": "Aangebroken pot, FR3 onderste plank",
-    "Rail slot 3, spare carton FR1 bottom": "Speedrail slot 3, reservepak FR1 onderin",
+    "Frozen in the kitchen freezer at the baking station, thawed in FRA3 middle; squeeze bottle in FRA3 bottom": "Bevroren in de vriezer bij het bakstation in de keuken, ontdooid in FRA3 midden; knijpfles in FRA3 onder",
+    "Open can FRA3 bottom tier": "Aangebroken blik FRA3 onderste plank",
+    "Open jar, FRA3 bottom tier": "Aangebroken pot, FRA3 onderste plank",
+    "Rail slot 3, spare carton FRA1 bottom": "Speedrail slot 3, reservepak FRA1 onderin",
     "Squeeze bottle, second tier right of the rail": "Knijpfles, tweede rij rechts van de speedrail",
     "Station 3 dry store": "Station 3 droogvoorraad",
-    "Tub in FR3 bottom, squeeze bottle in FR3 top": "Emmer in FR3 onderin, knijpfles in FR3 boven",
-    "Wide-bore squeeze bottle, FR3 top": "Knijpfles met wijde opening, FR3 boven",
+    "Tub in FRA3 bottom, squeeze bottle in FRA3 top": "Emmer in FRA3 onderin, knijpfles in FRA3 boven",
+    "Wide-bore squeeze bottle, FRA3 top": "Knijpfles met wijde opening, FRA3 boven",
     "25 ml lychee cordial squeeze plus 25 ml Boiron lime puree": "25 ml lycheecordial uit de knijpfles plus 25 ml Boiron limoenpuree",
     "Amazing Oriental canned lychees, 2.59 a can": "Amazing Oriental lychees uit blik, 2,59 per blik",
     "Amazing Oriental dried butterfly pea flower, 3.15 per 50 g": "Amazing Oriental gedroogde vlindererwtbloem, 3,15 per 50 g",
@@ -1681,7 +1688,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ["Dairy and creams","Coco Lopez, cream of coconut","TBD",6.3,U.L,null,"NEW, from the Pina Colada rebuild. 45 ml a drink. NO PRICE AND NO SUPPLIER YET.","Coco Lopez, kokosroom","NIEUW, uit de herbouwde Pina Colada. 45 ml per drankje. NOG GEEN PRIJS EN GEEN LEVERANCIER."],
     ["Juices","Cranberry juice","AH",11.2,U.L,2.49,"","Cranberrysap",""],
     ["Juices","Passion fruit juice","AH",5.6,U.L,6.78,"","Passievruchtensap",""],
-    ["Soft drinks","Ginger beer, Royal Club","AH",21,U.L,3.32,"1 L bottles are 300 mm. They lie down in FR2 bottom.","Ginger beer, Royal Club","Flessen van 1 L zijn 300 mm. Die liggen plat in FR2 onderin."],
+    ["Soft drinks","Ginger beer, Royal Club","AH",21,U.L,3.32,"1 L bottles are 300 mm. They lie down in FRA2 bottom.","Ginger beer, Royal Club","Flessen van 1 L zijn 300 mm. Die liggen plat in FRA2 onderin."],
     ["Water","Soda water, Spa Rood","AH",16.1,U.L,0.50,"","Bruiswater, Spa Rood",""],
     ["Purees and cordials","Boiron lime puree, pasteurised","Sligro",17.5,U.L,null,"Every lime dose in the five drinks pours this, not hand squeezed fruit.","Boiron limoenpuree, gepasteuriseerd","Elke limoendosering in de vijf drankjes komt hieruit, niet uit met de hand geperst fruit."],
     ["Purees and cordials","Boiron lemon puree, pasteurised","Sligro",6.3,U.L,null,"Hibiscus Royale 40 ml.","Boiron citroenpuree, gepasteuriseerd","Hibiscus Royale 40 ml."],
@@ -4342,8 +4349,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     [{en:"Butterfly pea tea",nl:"Vlindererwtthee"},
      {en:"2.5 L",nl:"2,5 L"},
      {en:"5 days",nl:"5 dagen"},
-     {en:"The blue squeeze bottle at the middle station, for the Ocean Mojito; its prebatch refill bottle FR1 middle. The 3 L pitcher, a semi-clear plastic measuring jug or a mixing jug with a handle, FR1 bottom shelf.",
-      nl:"De blauwe knijpfles op het middenstation, voor de Ocean Mojito; de prebatchfles om bij te vullen FR1 midden. De kan van 3 L, een semi-transparante kunststof maatbeker of een mengkan met handvat, FR1 onderste plank."},
+     {en:"The blue squeeze bottle at the middle station, for the Ocean Mojito; its prebatch refill bottle FRA1 middle. The 3 L pitcher, a semi-clear plastic measuring jug or a mixing jug with a handle, FRA1 bottom shelf.",
+      nl:"De blauwe knijpfles op het middenstation, voor de Ocean Mojito; de prebatchfles om bij te vullen FRA1 midden. De kan van 3 L, een semi-transparante kunststof maatbeker of een mengkan met handvat, FRA1 onderste plank."},
      {en:"BOILED water, straight off the boil, into the semi-clear plastic measuring jug. Fill to 2.5 litres. Up to 10 g dried flowers, or one loose handful. Steep 20 minutes, then drain into one prebatch bottle AND one large butterfly pea squeeze bottle.",
       nl:"GEKOOKT water, direct van de kook, in de semi-transparante kunststof maatbeker. Vul tot 2,5 liter. Tot 10 g gedroogde bloemen, of een losse handvol. 20 minuten laten trekken, dan afgieten in een prebatchfles EN een grote vlindererwt-knijpfles."},
      {en:"The squeeze bottle is filled from this same batch. There is no separate strong infusion to make any more.",
@@ -4352,8 +4359,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      {en:"2.5 L per pitcher, two pitchers, 5 L in all",nl:"2,5 L per kan, twee kannen, 5 L in totaal"},
      {en:"48 HOURS MAX. Past that it turns bitter and Achraf will not be happy.",
       nl:"MAXIMAAL 48 UUR. Daarna wordt hij bitter en is Achraf niet blij."},
-     {en:"Speedrail red bottle FR1 middle. The 3 L pitcher, FR1 bottom shelf.",
-      nl:"Rode speedrailfles FR1 midden. De kan van 3 L, FR1 onderste plank."},
+     {en:"Speedrail red bottle FRA1 middle. The 3 L pitcher, FRA1 bottom shelf.",
+      nl:"Rode speedrailfles FRA1 midden. De kan van 3 L, FRA1 onderste plank."},
      {en:"10 g dried hibiscus PER PITCHER, two pitchers of 2.5 L, 5 L in all. WARM water, not hot: boiling water is what draws the bitterness out. Leave it to macerate OVERNIGHT rather than steeping it fast, and it comes out deep and tart instead of harsh.",
       nl:"10 g gedroogde hibiscus PER KAN, twee kannen van 2,5 L, 5 L in totaal. WARM water, niet heet: kokend water trekt juist de bitterheid eruit. Laat het een NACHT macereren in plaats van snel te laten trekken, dan wordt hij diep en zuur in plaats van scherp."},
      {en:"Overnight and warm, not fast and hot. This is the opposite of how the butterfly pea is made, which does take boiled water.",
@@ -4361,23 +4368,23 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     [{en:"Rosemary-thyme maple cordial",nl:"Rozemarijn-tijm-ahornsiroop"},
      {en:"2 x 700 ml squeeze bottles, always 2 in the fridge",nl:"2 knijpflessen van 700 ml, altijd 2 in de koeling"},
      {en:"About 2 months refrigerated",nl:"Ongeveer 2 maanden gekoeld"},
-     {en:"FR3 top shelf. Maple syrup bottles in dry storage, lower shelf. Rosemary and thyme in the kitchen fridge.",
-      nl:"FR3 bovenste plank. Flessen ahornsiroop in de droogvoorraad, onderste plank. Rozemarijn en tijm in de keukenkoeling."},
+     {en:"FRA3 top shelf. Maple syrup bottles in dry storage, lower shelf. Rosemary and thyme in the kitchen fridge.",
+      nl:"FRA3 bovenste plank. Flessen ahornsiroop in de droogvoorraad, onderste plank. Rozemarijn en tijm in de keukenkoeling."},
      {en:"In a large pot combine 1 L of maple syrup, which is 4 bottles, with 4 to 5 big rosemary sprigs, 4 to 5 thyme sprigs and 500 ml water. Bring to a boil, then simmer. Let it cool completely before it goes in the fridge.",
       nl:"Doe in een grote pan 1 L ahornsiroop, dat zijn 4 flessen, met 4 tot 5 grote takjes rozemarijn, 4 tot 5 takjes tijm en 500 ml water. Aan de kook brengen, dan laten sudderen. Volledig laten afkoelen voordat hij de koeling in gaat."},
      ""],
     [{en:"Lychee cordial",nl:"Lycheecordial"},
      {en:"Large squeeze bottle",nl:"Grote knijpfles"},
      {en:"5 days, house rule",nl:"5 dagen, huisregel"},
-     {en:"FR3 top or middle shelf. When it runs out, press fresh lychee juice from the can into the large squeeze bottle. Cans in dry storage. Make sure no lychee flesh blocks the neck, and put the lychees themselves into a condiment box.",
-      nl:"FR3 bovenste of middelste plank. Als hij op is, pers vers lycheesap uit blik in de grote knijpfles. Blikken in de droogvoorraad. Zorg dat er geen lycheevruchtvlees in de hals blijft steken, en doe de lychees zelf in een condimentenbakje."},
+     {en:"FRA3 top or middle shelf. When it runs out, press fresh lychee juice from the can into the large squeeze bottle. Cans in dry storage. Make sure no lychee flesh blocks the neck, and put the lychees themselves into a condiment box.",
+      nl:"FRA3 bovenste of middelste plank. Als hij op is, pers vers lycheesap uit blik in de grote knijpfles. Blikken in de droogvoorraad. Zorg dat er geen lycheevruchtvlees in de hals blijft steken, en doe de lychees zelf in een condimentenbakje."},
      "",
      {en:"House rule is 5 days. The research in the same brief puts decanted canned lychee juice at 2 to 3 days. The shorter figure is the safer one if the bottle smells or tastes at all off.",
       nl:"De huisregel is 5 dagen. Het onderzoek in dezelfde brief zet afgetapt lycheesap uit blik op 2 tot 3 dagen. Het kortere getal is het veiligste zodra de fles ook maar iets afwijkends ruikt of smaakt."}],
     [{en:"Lychee-lime cordial",nl:"Lychee-limoencordial"},
      {en:"Small squeeze bottle",nl:"Kleine knijpfles"},
      {en:"5 days, house rule",nl:"5 dagen, huisregel"},
-     {en:"FR3 top or middle shelf.",nl:"FR3 bovenste of middelste plank."},
+     {en:"FRA3 top or middle shelf.",nl:"FRA3 bovenste of middelste plank."},
      {en:"Fill the small squeeze bottle half Boiron lime, half lychee cordial.",
       nl:"Vul de kleine knijpfles half met Boiron limoen, half met lycheecordial."},
      {en:"Inherits the shorter of its two parts, so it can never outlast the lychee cordial.",
@@ -4385,40 +4392,40 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     [{en:"Coconut cream from the can",nl:"Kokosroom uit blik"},
      {en:"Small squeeze bottle",nl:"Kleine knijpfles"},
      {en:"4 days",nl:"4 dagen"},
-     {en:"FR3 top or middle shelf.",nl:"FR3 bovenste of middelste plank."},
+     {en:"FRA3 top or middle shelf.",nl:"FRA3 bovenste of middelste plank."},
      {en:"Fill the small squeeze bottle using a funnel and a spoon. Tap the bottle on the board to help the cream go through. Stir before every use, it separates.",
       nl:"Vul de kleine knijpfles met een trechter en een lepel. Tik de fles op de snijplank zodat de room zakt. Voor elk gebruik doorroeren, hij scheidt."},
      ""],
     [{en:"Boiron lemon puree",nl:"Boiron citroenpuree"},
      {en:"Squeeze bottle",nl:"Knijpfles"},
      {en:"8 days once opened",nl:"8 dagen na openen"},
-     {en:"Big carton FR1 top. Small squeeze bottle at the station.",
-      nl:"Groot pak FR1 boven. Kleine knijpfles op het station."},
+     {en:"Big carton FRA1 top. Small squeeze bottle at the station.",
+      nl:"Groot pak FRA1 boven. Kleine knijpfles op het station."},
      "",
      {en:"Boiron pasteurised puree is 8 days refrigerated once opened, not 3 weeks. Same for every Boiron line.",
       nl:"Gepasteuriseerde Boiron-puree is 8 dagen gekoeld na openen, geen 3 weken. Dat geldt voor elke Boiron-lijn."}],
     [{en:"Boiron lime puree",nl:"Boiron limoenpuree"},
      {en:"Squeeze bottle",nl:"Knijpfles"},
      {en:"8 days once opened",nl:"8 dagen na openen"},
-     {en:"Big carton FR1 top. Small squeeze bottle at the station.",
-      nl:"Groot pak FR1 boven. Kleine knijpfles op het station."},
+     {en:"Big carton FRA1 top. Small squeeze bottle at the station.",
+      nl:"Groot pak FRA1 boven. Kleine knijpfles op het station."},
      "",""],
     [{en:"Boiron strawberry puree",nl:"Boiron aardbeienpuree"},
      {en:"Squeeze bottle",nl:"Knijpfles"},
      {en:"8 days once opened",nl:"8 dagen na openen"},
-     {en:"Frozen in the kitchen freezer at the baking station, thawed in FR3, middle shelf. Big squeeze bottle between the condiment holders.",
-      nl:"Bevroren in de vriezer bij het bakstation in de keuken, ontdooid in FR3, middelste plank. Grote knijpfles tussen de condimentenhouders."},
+     {en:"Frozen in the kitchen freezer at the baking station, thawed in FRA3, middle shelf. Big squeeze bottle between the condiment holders.",
+      nl:"Bevroren in de vriezer bij het bakstation in de keuken, ontdooid in FRA3, middelste plank. Grote knijpfles tussen de condimentenhouders."},
      "",""],
     [{en:"Boiron passionfruit puree",nl:"Boiron passievruchtenpuree"},
      {en:"Squeeze bottle",nl:"Knijpfles"},
      {en:"8 days once opened",nl:"8 dagen na openen"},
-     {en:"Frozen in the kitchen freezer at the baking station, thawed in FR3, middle shelf. Big squeeze bottle between the condiment holders.",
-      nl:"Bevroren in de vriezer bij het bakstation in de keuken, ontdooid in FR3, middelste plank. Grote knijpfles tussen de condimentenhouders."},
+     {en:"Frozen in the kitchen freezer at the baking station, thawed in FRA3, middle shelf. Big squeeze bottle between the condiment holders.",
+      nl:"Bevroren in de vriezer bij het bakstation in de keuken, ontdooid in FRA3, middelste plank. Grote knijpfles tussen de condimentenhouders."},
      "",""],
     [{en:"Jade's homemade mint syrup",nl:"Zelfgemaakte muntsiroop van Jade"},
      {en:"About 1.5 L a batch. Always 4 x 700 ml squeeze bottles in the fridge.",nl:"Ongeveer 1,5 L per batch. Altijd 4 knijpflessen van 700 ml in de koeling."},
      {en:"About 2 months refrigerated",nl:"Ongeveer 2 maanden gekoeld"},
-     {en:"FR3 top shelf.",nl:"FR3 bovenste plank."},
+     {en:"FRA3 top shelf.",nl:"FRA3 bovenste plank."},
      {en:"The sugar is what pulls the flavour out of the mint, so this is a cooked syrup, not a blended one. 1 kg sugar, 500 g water, 100 g mint, all into the pot together. Lowest possible heat for 2 to 3 hours, never boiling. Cover it and leave it a further day. No blending, no straining. Stronger alternative: 500 g mint to 500 g sugar makes a natural syrup, much more intense, and more expensive.",
       nl:"De suiker trekt de smaak uit de munt, dus dit is een gekookte siroop, geen geblende. 1 kg suiker, 500 g water, 100 g munt, alles samen in de pan. Op het laagst mogelijke vuur 2 tot 3 uur, nooit laten koken. Afdekken en nog een dag laten staan. Niet blenden, niet zeven. Sterker alternatief: 500 g munt op 500 g suiker geeft een natuurlijke siroop, veel intenser, en duurder."},
      {en:"Your note says 1 kg sugar with 1.5 kg water in one breath and 500 g water in the next. Written here as 500 g. Confirm.",
@@ -4426,15 +4433,15 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     [{en:"Condensed milk, decanted",nl:"Gecondenseerde melk, afgetapt"},
      {en:"Squeeze bottle",nl:"Knijpfles"},
      {en:"7 days",nl:"7 dagen"},
-     {en:"Wide-bore squeeze bottle, FR3.",nl:"Knijpfles met wijde opening, FR3."},
+     {en:"Wide-bore squeeze bottle, FRA3.",nl:"Knijpfles met wijde opening, FRA3."},
      {en:"Too thick for a standard nozzle. Wide mouth and a large bore, or it will not pour in service.",
       nl:"Te dik voor een standaardtuit. Wijde hals en een grote opening, anders schenkt hij niet tijdens de service."},
      ""],
     [{en:"All speedrail juices, juiced or decanted at open",nl:"Alle speedrailsappen, geperst of afgetapt bij opening"},
      {en:"Rail bottles",nl:"Speedrailflessen"},
      {en:"72 hours maximum",nl:"Maximaal 72 uur"},
-     {en:"FR1 middle shelf. Spares in the Polar chiller (FR1 to FR3) and on the dry storage bottom shelves.",
-      nl:"FR1 middelste plank. Reserves in de Polar chiller (FR1 t/m FR3) en op de onderste planken van de droogvoorraad."},
+     {en:"FRA1 middle shelf. Spares in FRA and on the dry storage bottom shelves.",
+      nl:"FRA1 middelste plank. Reserves in FRA en op de onderste planken van de droogvoorraad."},
      {en:"The five: pineapple juice, hibiscus tea, orange juice, passionfruit juice, apple and pear juice. The butterfly pea is not on the rail: it is the blue squeeze bottle.",
       nl:"De vijf: ananassap, hibiscusthee, sinaasappelsap, passievruchtensap, appel-perensap. De vlindererwt staat niet in de speedrail: dat is de blauwe knijpfles."},
      ""],
@@ -4442,8 +4449,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      {en:"Tubs",nl:"Bakjes"},
      {en:"Leaves and strawberries 24 hours if not same day. Lime wedges, pineapple chunks, jalapenos and orange zest 48 hours. In the end it is about discarding whatever no longer looks right.",
       nl:"Blaadjes en aardbeien 24 uur als ze niet dezelfde dag op gaan. Limoenpartjes, ananasstukjes, jalapenos en sinaasappelzeste 48 uur. Uiteindelijk gaat het erom alles weg te gooien wat er niet meer goed uitziet."},
-     {en:"Condiment boxes FR2 middle shelf. Fresh citrus and fruit in the big right cooler in the kitchen.",
-      nl:"Condimentenbakken FR2 middelste plank. Verse citrus en fruit in de grote rechterkoeling in de keuken."},
+     {en:"Condiment boxes FRA2 middle shelf. Fresh citrus and fruit in the big right cooler in the kitchen.",
+      nl:"Condimentenbakken FRA2 middelste plank. Verse citrus en fruit in de grote rechterkoeling in de keuken."},
      "",
      {en:"Full garnish list is on the Rail tab, one bucket per item.",
       nl:"De volledige garneringslijst staat op het tabblad Speedrail, een bakje per item."}],
@@ -6357,7 +6364,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
          {en:"The strawberry box",nl:"De aardbeienbak"}],
     ["B",{en:"Bottom",nl:"Onder"},
          {en:"All the open cartons and boxes, used first when the rail is refilled",nl:"Alle aangebroken pakken en dozen, die als eerste gebruikt worden bij het bijvullen van de speedrail"}],
-    /* FR3 is a hybrid, as the bar described it on 27.11.26 */
+    /* FRA3 is a hybrid, as the bar described it on 27.11.26 */
     ["C",{en:"Top",nl:"Boven"},
          {en:"Experimental squeeze bottles for new drinks, plus Jade's mint syrup (4 x 700 ml). A backup when the bottom shelf runs out; otherwise leave it alone",
           nl:"Experimentele knijpflessen voor nieuwe drankjes, plus de muntsiroop van Jade (4 x 700 ml). Reserve als de onderste plank op is; laat het verder met rust"}],
@@ -6369,9 +6376,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           nl:"De knijpflessen die in de productie gebruikt worden. De afgedekte gaan hier bij sluiting in"}]
   ];
   /* The fridge underneath the coffee machine (01.12.26): a normal fridge,
-     right after FR3 and not part of the Polar. The mint and ginger boxes
-     were filed under the Polar as an unnamed door until the bar put it right.
-     The Polar back bar chiller is FR1, FR2 and FR3, left to right. */
+     right after FRC. The mint and ginger boxes were filed under FRA as an
+     unnamed door until the bar put it right. Behind the bar, left to right:
+     FRA, FRB and FRC, the Polar back bar chillers, doors 1 to 3 each. */
   var MILKFR = [
     [{ en: "Top, left to right", nl: "Boven, van links naar rechts" },
      [{ en: "whole milk, 3 rows", nl: "volle melk, 3 rijen" }, { en: "oat milk, 1 row", nl: "havermelk, 1 rij" },
@@ -6418,13 +6425,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       ] }
   ];
   /* What must always be there, as the bar set it on 27.11.26: the bar box
-     in the big kitchen fridge, and the fruit and herb boxes in FR1 to FR3. */
+     in the big kitchen fridge, and the fruit and herb boxes in FRA. */
   var MINSTOCK = [
     { name: { en: "Bar box, big kitchen fridge", nl: "Barbak, grote koeling in de keuken" },
       items: [{ en: "4 oranges", nl: "4 sinaasappels" }, { en: "10 limes", nl: "10 limoenen" }, { en: "8 lemons", nl: "8 citroenen" },
               { en: "8 passion fruit", nl: "8 passievruchten" }, { en: "about 500 g ginger", nl: "ongeveer 500 g gember" },
               { en: "the 200 g jalapenos from Sligro", nl: "de 200 g jalapenos van Sligro" }] },
-    { name: { en: "FR2 and FR3, top and middle shelves", nl: "FR2 en FR3, bovenste en middelste plank" },
+    { name: { en: "FRA2 and FRA3, top and middle shelves", nl: "FRA2 en FRA3, bovenste en middelste plank" },
       items: [{ en: "at least 1 tub of strawberries, in the strawberry box", nl: "minstens 1 bak aardbeien, in de aardbeienbak" }] },
     { name: { en: "Fridge under the coffee machine, bottom, above the 2 L orange juices, laid flat", nl: "Koeling onder de koffiemachine, onder, boven de sinaasappelsap van 2 L, plat gelegd" },
       items: [{ en: "the mint box, with 200 g mint", nl: "de muntbak, met 200 g munt" }, { en: "the ginger box", nl: "de gemberbak" }] }
@@ -6449,32 +6456,35 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }).join("") + "</div>";
   }
 
-  /* Behind the bar, left to right (01.12.26): the three Polar doors FR1,
-     FR2 and FR3, then the normal fridge under the coffee machine. Each tile
-     jumps to what lives behind that door. */
+  /* Behind the bar, left to right (01.12.26): the three Polar back bar
+     chillers FRA, FRB and FRC, doors 1 to 3 each, then the normal fridge
+     under the coffee machine. Each door jumps to what lives behind it. */
+  var LRU = [["A", { en: "mocktails", nl: "mocktails" }], ["B", { en: "soft drinks", nl: "frisdrank" }], ["C", { en: "soft drinks", nl: "frisdrank" }]];
   function lrHTML() {
-    var d = ["1", "2", "3"].map(function (n) {
-      return '<button type="button" class="lr-b" data-lrgo="' + n + '">FR' + n + "</button>";
-    }).join("");
     return '<div class="panel lr-w" id="q-lr"><div class="lr-t">' + et({ en: "Behind the bar, left to right", nl: "Achter de bar, van links naar rechts" }) + "</div>" +
-      '<div class="lr"><div class="lr-p"><div class="lr-d">' + d + "</div>" +
-      '<div class="lr-cap">' + et({ en: "Polar back bar chiller", nl: "Polar back bar chiller" }) + "</div></div>" +
+      '<div class="lr"><div class="lr-p"><div class="lr-us">' + LRU.map(function (u) {
+        return '<div class="lr-unit"><div class="lr-h">FR' + u[0] + '</div><div class="lr-d">' + ["1", "2", "3"].map(function (n) {
+          return '<button type="button" class="lr-b" data-lrgo="FR' + u[0] + n + '" aria-label="FR' + u[0] + n + '"><span class="lr-x">FR' + u[0] + "</span>" + n + "</button>";
+        }).join("") + '</div><div class="lr-f">' + et(u[1]) + "</div></div>";
+      }).join("") + "</div>" +
+      '<div class="lr-cap">' + et({ en: "Polar back bar chillers", nl: "Polar back bar chillers" }) + "</div></div>" +
       '<button type="button" class="lr-b lr-n" data-lrgo="milk">' + et({ en: "Normal fridge", nl: "Gewone koeling" }) +
       '<span class="lr-s">' + et({ en: "under the coffee machine", nl: "onder de koffiemachine" }) + "</span></button></div></div>";
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-lrgo]");
     if (!b) return;
-    var g = b.getAttribute("data-lrgo"), hit = [];
-    if (g === "milk") { var m = document.getElementById("q-milkfr"); if (m) hit = [m]; }
-    else hit = Array.prototype.filter.call(document.querySelectorAll("tr[data-frdoor]"), function (tr) {
-      return tr.getAttribute("data-frdoor").split("/").indexOf(g) >= 0;
+    var g = b.getAttribute("data-lrgo"), hit = [], el;
+    if (g === "milk") { el = document.getElementById("q-milkfr"); if (el) hit = [el]; }
+    else if (g.charAt(2) === "A") hit = Array.prototype.filter.call(document.querySelectorAll("tr[data-frdoor]"), function (tr) {
+      return tr.getAttribute("data-frdoor").split("/").indexOf(g.charAt(3)) >= 0;
     });
+    else { el = document.querySelector('.sf-c[data-sfdoor="' + g + '"]'); if (el) hit = [el]; }
     if (!hit.length) return;
     hit[0].scrollIntoView({ behavior: "smooth", block: "center" });
-    hit.forEach(function (el) {
-      el.classList.remove("iv-flash"); void el.offsetWidth; el.classList.add("iv-flash");
-      setTimeout(function () { el.classList.remove("iv-flash"); }, 2600);
+    hit.forEach(function (x) {
+      x.classList.remove("iv-flash"); void x.offsetWidth; x.classList.add("iv-flash");
+      setTimeout(function () { x.classList.remove("iv-flash"); }, 2600);
     });
   });
   function storageHTML() {
@@ -6484,37 +6494,37 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       esc(ui("runsheet")) + "</div><h2>" + esc(ui("storage")) + "</h2></div>" +
       lrHTML() +
       '<div class="panel" id="q-fr1"><h3>' +
-      et({ en: "Polar back bar chiller, mocktail liquids", nl: "Polar back bar chiller, mocktailvloeistoffen" }) + "</h3>" +
+      et({ en: "FRA, mocktail liquids", nl: "FRA, mocktailvloeistoffen" }) + "</h3>" +
       '<p class="legend" style="margin:0 0 8px">' +
-      et({ en: "Three doors, FR1, FR2 and FR3 from left to right, 320 L. Manual GL001 to GL017, GE997 to GE999.",
-           nl: "Drie deuren, FR1, FR2 en FR3 van links naar rechts, 320 L. Handleiding GL001 t/m GL017, GE997 t/m GE999." }) +
+      et({ en: "Polar back bar chiller, doors FRA1, FRA2 and FRA3 from left to right, 320 L. FRB and FRC next to it are Polar too. Manual GL001 to GL017, GE997 to GE999.",
+           nl: "Polar back bar chiller, deuren FRA1, FRA2 en FRA3 van links naar rechts, 320 L. FRB en FRC ernaast zijn ook Polar. Handleiding GL001 t/m GL017, GE997 t/m GE999." }) +
       ' <a href="http://www.polar-refrigerator.com/" target="_blank" rel="noopener">polar-refrigerator.com</a></p>' +
       '<div class="tablewrap"><table class="wide"><thead><tr>' +
       "<th>" + et({ en: "Door", nl: "Deur" }) + "</th>" +
       "<th>" + et({ en: "Shelf", nl: "Plank" }) + "</th>" +
       "<th>" + et({ en: "What lives there", nl: "Wat daar staat" }) + "</th></tr></thead><tbody>" +
       F1.map(function (r) {
-        /* FR, then the door number (01.12.26): looking at the Polar from left
-           to right, FR1, FR2, FR3; the shelf across the last two is FR2/3 */
+        /* FR, the fridge letter, the door number (01.12.26): left to right
+           FRA, FRB, FRC, doors 1 to 3 each. This is FRA */
         var door = String(r[0]).replace(/[ABC]/g, function (x) { return { A: "1", B: "2", C: "3" }[x]; });
-        return '<tr data-frdoor="' + esc(door) + '"><td><b>FR' + door + "</b></td><td>" + et(r[1]) + "</td><td>" + et(r[2]) + "</td></tr>";
+        return '<tr data-frdoor="' + esc(door) + '"><td><b>FRA' + door + "</b></td><td>" + et(r[1]) + "</td><td>" + et(r[2]) + "</td></tr>";
       }).join("") + "</tbody></table></div></div>" +
-      '<div class="panel" id="q-milkfr"><h3>' + et({ en: "Fridge under the coffee machine", nl: "Koeling onder de koffiemachine" }) + "</h3><p>" +
-      et({ en: "A normal fridge, underneath the coffee machine, right after FR3.",
-           nl: "Een gewone koeling, onder de koffiemachine, direct na FR3." }) + "</p>" +
-      milkFrHTML() + "</div>" +
-      '<div class="panel"><h3>' +
-      et({ en: "Soft drinks fridges", nl: "Frisdrankkoelingen" }) + "</h3><p>" +
-      et({ en: "The bottled drinks and the waters live here, each door top to bottom. Not in FR1 to FR3: those are mocktail liquids only.",
-           nl: "De flesjes en het water staan hier, elke deur van boven naar onder. Niet in FR1 t/m FR3: die zijn alleen voor mocktailvloeistoffen." }) +
+      '<div class="panel" id="q-sf"><h3>' +
+      et({ en: "Soft drinks fridges, FRB and FRC", nl: "Frisdrankkoelingen, FRB en FRC" }) + "</h3><p>" +
+      et({ en: "Polar back bar chillers like FRA, right after it. The bottled drinks and the waters live here, each door top to bottom. FRA is mocktail liquids only.",
+           nl: "Polar back bar chillers net als FRA, direct ernaast. De flesjes en het water staan hier, elke deur van boven naar onder. FRA is alleen voor mocktailvloeistoffen." }) +
       "</p>" + softFridgeHTML() + "</div>" +
+      '<div class="panel" id="q-milkfr"><h3>' + et({ en: "Fridge under the coffee machine", nl: "Koeling onder de koffiemachine" }) + "</h3><p>" +
+      et({ en: "A normal fridge, underneath the coffee machine, right after FRC.",
+           nl: "Een gewone koeling, onder de koffiemachine, direct na FRC." }) + "</p>" +
+      milkFrHTML() + "</div>" +
       '<div class="panel"><h3>' + et({ en: "Fruit and herbs, always at least", nl: "Fruit en kruiden, altijd minstens" }) + "</h3>" +
       minHTML() + "</div>" +
       '<div class="panel"><h3>' + et({ en: "Dry compartments under the bar", nl: "Droogvakken onder de bar" }) + "</h3>" +
       dryHTML() + "</div>" +
       '<div class="panel"><h3>' + et({ en: "Kitchen freezer, at the baking station", nl: "Vriezer in de keuken, bij het bakstation" }) + "</h3><p>" +
-      et({ en: "Underneath where Liam stands: the crushed ice, the cubed ice, and all the Boiron purees, the cassis one included. The passion fruit and strawberry purees are thawed from here into FR3, middle shelf.",
-           nl: "Onder de plek waar Liam staat: het crushed ice, de ijsblokjes, en alle Boiron-purees, de cassis ook. De passievruchten- en aardbeienpuree worden hieruit ontdooid naar FR3, middelste plank." }) +
+      et({ en: "Underneath where Liam stands: the crushed ice, the cubed ice, and all the Boiron purees, the cassis one included. The passion fruit and strawberry purees are thawed from here into FRA3, middle shelf.",
+           nl: "Onder de plek waar Liam staat: het crushed ice, de ijsblokjes, en alle Boiron-purees, de cassis ook. De passievruchten- en aardbeienpuree worden hieruit ontdooid naar FRA3, middelste plank." }) +
       "</p></div>" +
       '<div class="panel"><h3>' + et({ en: "Ice", nl: "IJs" }) + "</h3><p>" +
       et({ en: "Crushed bucket then cubed bucket, behind the condiment holders at the station. Filled at open and again at the midpoint.",
@@ -6640,13 +6650,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         /* 27.11.26, the refill round as the bar walks it */
         { title: { en: "Refill the rail", nl: "De speedrail bijvullen" },
           items: {
-            en: ["Take the rail refills out of FR1, middle shelf.",
-                 "Refill from the open cartons and boxes first: FR2, bottom shelf.",
+            en: ["Take the rail refills out of FRA1, middle shelf.",
+                 "Refill from the open cartons and boxes first: FRA2, bottom shelf.",
                  "Then from the right dry compartment, under the glassware, where the new boxes and crates are. Shelf by shelf as below.",
                  "Check the dishwasher crate holder.",
                  "Then the left dry compartment, as below."],
-            nl: ["Haal de bijvulling voor de speedrail uit FR1, middelste plank.",
-                 "Vul eerst bij uit de aangebroken pakken en dozen: FR2, onderste plank.",
+            nl: ["Haal de bijvulling voor de speedrail uit FRA1, middelste plank.",
+                 "Vul eerst bij uit de aangebroken pakken en dozen: FRA2, onderste plank.",
                  "Dan uit het rechter droogvak, onder het glaswerk, waar de nieuwe dozen en kratten staan. Plank voor plank zoals hieronder.",
                  "Controleer de kratrek van de vaatwasser.",
                  "Dan het linker droogvak, zoals hieronder."] },
@@ -6658,13 +6668,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "Slice the jalapenos, seeds out as standard.",
                  "Fill the garnish tubs: mint and strawberries.",
                  "Halve the passion fruit, open the pineapple chunks.",
-                 "Whole fruit, ginger and jalapenos come from the bar box in the big kitchen fridge. The strawberry box is in FR2 and FR3, top and middle shelves; the mint and ginger boxes lie flat at the bottom of the fridge under the coffee machine, above the 2 L orange juices. What each must always hold is below."],
+                 "Whole fruit, ginger and jalapenos come from the bar box in the big kitchen fridge. The strawberry box is in FRA2 and FRA3, top and middle shelves; the mint and ginger boxes lie flat at the bottom of the fridge under the coffee machine, above the 2 L orange juices. What each must always hold is below."],
             nl: ["Controleer de hoeveelheden voor de dag, hieronder.",
                  "Snijd limoenpartjes, citroenpartjes, sinaasappelzestes.",
                  "Snijd de jalapenos, standaard zonder zaadjes.",
                  "Vul de garneringsbakjes: munt en aardbeien.",
                  "Halveer de passievruchten, open de ananasstukjes.",
-                 "Heel fruit, gember en jalapenos komen uit de barbak in de grote koeling in de keuken. De aardbeienbak staat in FR2 en FR3, bovenste en middelste plank; de munt- en gemberbak liggen plat onderin de koeling onder de koffiemachine, boven de sinaasappelsap van 2 L. Wat er altijd minstens in moet, staat hieronder."] },
+                 "Heel fruit, gember en jalapenos komen uit de barbak in de grote koeling in de keuken. De aardbeienbak staat in FRA2 en FRA3, bovenste en middelste plank; de munt- en gemberbak liggen plat onderin de koeling onder de koffiemachine, boven de sinaasappelsap van 2 L. Wat er altijd minstens in moet, staat hieronder."] },
           extra: function () { return minHTML() + fruitHTML(); } },
         /* Made at opening since 27.11.26. The butterfly pea and the hibiscus
            went to Production the same day: they run out during service. */
@@ -6672,10 +6682,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
            the Future tab with the drinks that take them. */
         { title: { en: "Batch the teas and the mint syrup", nl: "Thee en muntsiroop maken" },
           items: {
-            en: ["Check the 3 L pitchers of butterfly pea and hibiscus tea, FR1 bottom shelf. If one needs making, make it now.",
-                 "Pre-batch Jade's mint syrup if needed. There are always 4 x 700 ml squeeze bottles of it in the fridge, FR3 top shelf."],
-            nl: ["Controleer de kannen van 3 L vlindererwt- en hibiscusthee, FR1 onderste plank. Moet er een gemaakt worden, maak hem dan nu.",
-                 "Prebatch muntsiroop van Jade als het nodig is. Er staan altijd 4 knijpflessen van 700 ml van in de koeling, FR3 bovenste plank."] },
+            en: ["Check the 3 L pitchers of butterfly pea and hibiscus tea, FRA1 bottom shelf. If one needs making, make it now.",
+                 "Pre-batch Jade's mint syrup if needed. There are always 4 x 700 ml squeeze bottles of it in the fridge, FRA3 top shelf."],
+            nl: ["Controleer de kannen van 3 L vlindererwt- en hibiscusthee, FRA1 onderste plank. Moet er een gemaakt worden, maak hem dan nu.",
+                 "Prebatch muntsiroop van Jade als het nodig is. Er staan altijd 4 knijpflessen van 700 ml van in de koeling, FRA3 bovenste plank."] },
           go: [[{ id: "prep-butterfly-pea-tea", label: { en: "Butterfly pea tea", nl: "Vlindererwtthee" } }, { id: "prep-hibiscus-tea-strong", label: { en: "Hibiscus tea", nl: "Hibiscusthee" } }], "prep-jade-s-homemade-mint-syrup"] },
         { title: { en: "Ice and glassware", nl: "IJs en glaswerk" },
           items: {
@@ -6699,14 +6709,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "Put the speedrail bottles on the tray. Take the necks off and run them with the squeeze bottle lids.",
                  "Cover the juices that are left with the lid of their own colour. If only a little is left, wash the whole bottle, body and neck.",
                  "Cover the open squeeze bottles with plastic foil, then the washed lid on top, so they stay fresh and do not spill if one falls over in the fridge.",
-                 "Once no more mocktails are going out, the covered squeeze bottles go into FR3, bottom shelf.",
+                 "Once no more mocktails are going out, the covered squeeze bottles go into FRA3, bottom shelf.",
                  "The washed speedrail necks dry overnight in the dishwasher crate holder. If they are already dry, they go into the left dry compartment."],
             nl: ["Zet de knijpflessen op een dienblad. Haal de doppen eraf en laat de doppen door de vaatwasser gaan.",
                  "Dat is rond de tijd dat de bediening het bestek door de glazenwasser haalt om te poleren: maak ruimte in een vak en leg de doppen daarin. Is er geen vak, kijk dan na de cyclus op de bodem van de vaatwasser of er nog knijpflesdoppen liggen.",
                  "Zet de speedrailflessen op het dienblad. Haal de halzen eraf en laat ze meedraaien met de knijpflesdoppen.",
                  "Dek de sappen die over zijn af met de dop in hun eigen kleur. Is er nog maar een beetje over, was dan de hele fles, fles en hals.",
                  "Dek de aangebroken knijpflessen af met plasticfolie en daarop de gewassen dop, zodat ze vers blijven en niet lekken als er een omvalt in de koeling.",
-                 "Zodra er geen mocktails meer de deur uit gaan, gaan de afgedekte knijpflessen in FR3, onderste plank.",
+                 "Zodra er geen mocktails meer de deur uit gaan, gaan de afgedekte knijpflessen in FRA3, onderste plank.",
                  "De gewassen speedrailhalzen drogen een nacht in het kratrek van de vaatwasser. Zijn ze al droog, dan gaan ze in het linker droogvak."] } },
         /* 27.11.26: the official closing starts with the mats and the tools */
         { title: { en: "Official closing: set the station up", nl: "Officiële sluiting: station opruimen en klaarzetten" },
@@ -6714,7 +6724,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             en: ["Bar mats, white mats and jiggers go through the dishwasher once, with the pour sets, bar spoons, muddlers and the cutting board. Then dry everything properly.",
                  "Lay all the instruments on a clean black tray, as below. Then at opening the cobbler tins are ready to go straight onto the station.",
                  "The tray goes in the bag on the left of the phone charging station, which is on the left of the blender.",
-                 "Check the 3 L pitchers of butterfly pea and hibiscus tea, FR1 bottom shelf, and make what is needed for tomorrow.",
+                 "Check the 3 L pitchers of butterfly pea and hibiscus tea, FRA1 bottom shelf, and make what is needed for tomorrow.",
                  "Wash the two white ice buckets and leave them to dry overnight.",
                  "Check there is enough crushed ice in the kitchen freezer at the baking station.",
                  "The mint box and the ginger box go into the fridge under the coffee machine, bottom shelf, above the 2 L orange juices. Lay them flat, not standing, or the door will not close.",
@@ -6728,7 +6738,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             nl: ["Barmats, witte matten en jiggers gaan een keer door de vaatwasser, met de pour sets, barlepels, muddlers en de snijplank. Daarna alles goed drogen.",
                  "Leg alle instrumenten op een schoon zwart dienblad, zoals hieronder. Dan staan de cobbler-tins bij opening klaar om zo op het station te zetten.",
                  "Het dienblad gaat in de tas links van het oplaadstation voor de telefoons, dat links van de blender staat.",
-                 "Controleer de kannen van 3 L vlindererwt- en hibiscusthee, FR1 onderste plank, en maak wat er voor morgen nodig is.",
+                 "Controleer de kannen van 3 L vlindererwt- en hibiscusthee, FRA1 onderste plank, en maak wat er voor morgen nodig is.",
                  "Was de twee witte ijsbakken en laat ze een nacht drogen.",
                  "Controleer of er genoeg crushed ice in de vriezer bij het bakstation in de keuken ligt.",
                  "De muntbak en de gemberbak gaan in de koeling onder de koffiemachine, onderste plank, boven de sinaasappelsap van 2 L. Plat leggen, niet rechtop, anders gaat de deur niet dicht.",
@@ -6763,10 +6773,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         { title: { en: "Butterfly pea and hibiscus tea", nl: "Vlindererwt- en hibiscusthee" },
           lead: true,
           items: {
-            en: ["There is always a 3 L pitcher of each, butterfly pea and hibiscus, on the bottom shelf of FR1. Both often run out during service, so check them between drinks.",
+            en: ["There is always a 3 L pitcher of each, butterfly pea and hibiscus, on the bottom shelf of FRA1. Both often run out during service, so check them between drinks.",
                  "Butterfly pea tea. 2.5 L, boiled water, up to 10 g or a loose handful, steep 20 minutes, then drain into one prebatch bottle and one large squeeze bottle.",
                  "Hibiscus tea. Two 2.5 L pitchers, 10 g each, 5 L in all. WARM water, not hot, left to macerate overnight so it does not draw bitter."],
-            nl: ["Er staat altijd een kan van 3 L van allebei, vlindererwt en hibiscus, op de onderste plank van FR1. Ze raken tijdens de service vaak op, dus controleer ze tussen de drankjes door.",
+            nl: ["Er staat altijd een kan van 3 L van allebei, vlindererwt en hibiscus, op de onderste plank van FRA1. Ze raken tijdens de service vaak op, dus controleer ze tussen de drankjes door.",
                  "Vlindererwtthee. 2,5 L, gekookt water, tot 10 g of een losse handvol, 20 minuten laten trekken, dan afgieten in een prebatchfles en een grote knijpfles.",
                  "Hibiscusthee. Twee kannen van 2,5 L, 10 g per kan, 5 L in totaal. WARM water, niet heet, een nacht laten macereren zodat hij niet bitter trekt."] },
           go: [null, "prep-butterfly-pea-tea", "prep-hibiscus-tea-strong"] },
@@ -6813,7 +6823,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var SHELF_W = { top: { en: "Top", nl: "Boven" }, middle: { en: "Middle", nl: "Midden" }, bottom: { en: "Bottom", nl: "Onder" } };
   function softFridgeHTML() {
     return '<div class="sf">' + SOFTFR.map(function (f) {
-      return '<div class="sf-c"><div class="sf-n">' + esc(f[0]) + "</div>" + f[1].map(function (x) {
+      return '<div class="sf-c" data-sfdoor="' + esc(f[0]) + '"><div class="sf-n">' + esc(f[0]) + "</div>" + f[1].map(function (x) {
         return '<div class="sf-s"><span class="sf-l">' + et(SHELF_W[x[0]]) + "</span>" +
           '<button type="button" class="sf-b" data-sfgo="' + esc(x[2]) + '">' + esc(x[1]) + "</button></div>";
       }).join("") + "</div>";
@@ -6986,9 +6996,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     [{ en: "Glassware", nl: "Glaswerk" },
      { en: "The brutes, for the Lychee Siren and the Amsterdam Sunrise. The martini coupes stay: the Tropical Velvet is served in them",
        nl: "De brutes, voor de Lychee Siren en de Amsterdam Sunrise. De martini coupes blijven: de Tropical Velvet wordt erin geserveerd" }],
-    [{ en: "Polar chiller, FR1 to FR3", nl: "Polar chiller, FR1 t/m FR3" },
-     { en: "FR1 top: lychee juice and coconut water. FR2 and FR3, top and middle: the grape tub and the 200 g basil box. FR3 top: the RT-M, always 2 x 700 ml",
-       nl: "FR1 boven: lycheesap en kokoswater. FR2 en FR3, boven en midden: de druivenbak en de basilicumbak van 200 g. FR3 boven: de RT-M, altijd 2 x 700 ml" }],
+    [{ en: "FRA", nl: "FRA" },
+     { en: "FRA1 top: lychee juice and coconut water. FRA2 and FRA3, top and middle: the grape tub and the 200 g basil box. FRA3 top: the RT-M, always 2 x 700 ml",
+       nl: "FRA1 boven: lycheesap en kokoswater. FRA2 en FRA3, boven en midden: de druivenbak en de basilicumbak van 200 g. FRA3 boven: de RT-M, altijd 2 x 700 ml" }],
     [{ en: "Dry compartments", nl: "Droogvakken" },
      { en: "Left, top shelf: the Monin grenadine. Right, top shelf: Grand Gérard lychees, cranberry in glass bottles, lychee in plastic bottles",
        nl: "Links, bovenste plank: de Monin grenadine. Rechts, bovenste plank: Grand Gérard lychees, cranberry in glazen flessen, lychee in plastic flessen" }],
