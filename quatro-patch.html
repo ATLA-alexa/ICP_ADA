@@ -1091,13 +1091,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "foam drops":          { t:"buy", shop:"EKOPLAZA", pack:"Fee Foam, 250 g, 3.19", home:"Station 3 dry store",
                              note:"Plant foamer. No eggs are stocked, so this is the foam in every drink that calls for one." },
     "orange zest":         { t:"house", from:"Whole oranges, Sligro 676241, 18.30 per 15 kg", yield:"Cut to order", keeps:"Same day", home:"Cut from the whole oranges in the bar box, big kitchen fridge" },
-    "orange juice":        { t:"buy", shop:"Sligro 780074", pack:"Hoogesteger, 2 L fresh, 7.65", home:"Polar back bar cooler, bottom shelf, 3 x 2 L; the open one on the rail" },
+    "orange juice":        { t:"buy", shop:"Sligro 780074", pack:"Hoogesteger, 2 L fresh, 7.65", home:"Fridge under the coffee machine, bottom shelf, 3 x 2 L; the open one on the rail" },
     "vanilla syrup":       { t:"buy", shop:"Sligro 399789", pack:"Monin Vanille, 1 L, 12.69", home:"Squeeze bottle, second tier right of the rail" },
     "jalapeno":            { t:"buy", shop:"Sligro 204506", pack:"200 g tub, 3.03", home:"Bar box, big kitchen fridge, sliced into the garnish tub at open",
                              note:"Seeds out as standard. Ask the guest before leaving them in." },
     "ginger beer":         { t:"buy", shop:"Sligro 155571", pack:"Royal Club, 6 x 1 L, 8.32", home:"F1B bottom tier, laid on their side",
                              note:"A 1 L bottle is 300 mm and will not stand under a 297 mm shelf. Lay it down, it is sealed." },
-    "mint":                { t:"buy", shop:"Sligro 185323", pack:"DeliHerbs, 200 g tub, 5.05", home:"Mint box, Polar back bar cooler, bottom shelf above the 2 L orange juices, laid flat" },
+    "mint":                { t:"buy", shop:"Sligro 185323", pack:"DeliHerbs, 200 g tub, 5.05", home:"Mint box, fridge under the coffee machine, bottom shelf above the 2 L orange juices, laid flat" },
     "cassis syrup":        { t:"buy", shop:"Boiron, via Sligro 148497", pack:"Coulis, 500 g, 7.19", home:"Frozen in the kitchen freezer at the baking station, thawed in FR1C middle; squeeze bottle in FR1C bottom",
                              warn:"STAINS. This squeeze bottle is dedicated for life and never rotated onto another product." },
     "fresh mint syrup":    { t:"house", from:"Jade's recipe, blanched mint and simple syrup", yield:"500 ml", keeps:"1 week", home:"FR1C top shelf, 4 x 700 ml squeeze bottles",
@@ -1229,7 +1229,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "F1A bottom tier, 7 chilled": "F1A onderste plank, 7 gekoeld",
     "F1A rail slot 1": "F1A speedrail slot 1",
     "F1A rail slot 2": "F1A speedrail slot 2",
-    "Polar back bar cooler, bottom shelf, 3 x 2 L; the open one on the rail": "Polar-koeling achter de bar, onderste plank, 3 x 2 L; de open fles in de speedrail",
+    "Fridge under the coffee machine, bottom shelf, 3 x 2 L; the open one on the rail": "Koeling onder de koffiemachine, onderste plank, 3 x 2 L; de open fles in de speedrail",
     "F1A rail slot 5": "F1A speedrail slot 5",
     "F1B bottom tier, laid on their side": "F1B onderste plank, plat gelegd",
     "F1B top tier": "F1B bovenste plank",
@@ -1252,7 +1252,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "Grape tub, FR1 B/C top and middle shelves": "Druivenbak, FR1 B/C bovenste en middelste plank",
     "Basil box, FR1 B/C top and middle shelves": "Basilicumbak, FR1 B/C bovenste en middelste plank",
     "Strawberry box, FR1 B/C top and middle shelves": "Aardbeienbak, FR1 B/C bovenste en middelste plank",
-    "Mint box, Polar back bar cooler, bottom shelf above the 2 L orange juices, laid flat": "Muntbak, Polar-koeling achter de bar, onderste plank boven de sinaasappelsap van 2 L, plat gelegd",
+    "Mint box, fridge under the coffee machine, bottom shelf above the 2 L orange juices, laid flat": "Muntbak, koeling onder de koffiemachine, onderste plank boven de sinaasappelsap van 2 L, plat gelegd",
     "Frozen in the kitchen freezer at the baking station, thawed in FR1C middle; squeeze bottle in FR1C bottom": "Bevroren in de vriezer bij het bakstation in de keuken, ontdooid in FR1C midden; knijpfles in FR1C onder",
     "Open can F1C bottom tier": "Aangebroken blik F1C onderste plank",
     "Open jar, F1C bottom tier": "Aangebroken pot, F1C onderste plank",
@@ -6356,10 +6356,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
          {en:"The squeeze bottles used in production. The covered ones go here at close",
           nl:"De knijpflessen die in de productie gebruikt worden. De afgedekte gaan hier bij sluiting in"}]
   ];
-  /* The Polar back bar cooler, 320 L, number 11.3 on the floor plan (01.12.26):
-     a normal fridge, not part of Fridge 1. The mint and ginger boxes were
-     filed under Fridge 1 as an unnamed door until the bar put it right. */
-  var POLAR = [
+  /* The fridge underneath the coffee machine (01.12.26): a normal fridge,
+     not part of Fridge 1. The mint and ginger boxes were filed under Fridge 1
+     as an unnamed door until the bar put it right. Fridge 1, doors A to C,
+     is the Polar back bar chiller. */
+  var MILKFR = [
     [{ en: "Top, left to right", nl: "Boven, van links naar rechts" },
      [{ en: "whole milk, 3 rows", nl: "volle melk, 3 rijen" }, { en: "oat milk, 1 row", nl: "havermelk, 1 rij" },
       { en: "coconut milk, 1 row", nl: "kokosmelk, 1 rij" }]],
@@ -6369,8 +6370,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      { en: "The two boxes lie flat above the orange juice, or the door will not close.",
        nl: "De twee bakken liggen plat boven de sinaasappelsap, anders gaat de deur niet dicht." }]
   ];
-  function polarHTML() {
-    return '<div class="dry"><div class="dry-c">' + POLAR.map(function (sh) {
+  function milkFrHTML() {
+    return '<div class="dry"><div class="dry-c">' + MILKFR.map(function (sh) {
       return '<div class="dry-s"><span class="dry-l">' + et(sh[0]) + "</span>" +
         '<span class="dry-r">' + sh[1].map(function (x) { return '<span class="dry-i">' + et(x) + "</span>"; })
           .join(/left to right|links naar rechts/.test(tt(sh[0])) ? '<span class="dry-a" aria-hidden="true">&rsaquo;</span>' : " ") +
@@ -6413,7 +6414,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
               { en: "the 200 g jalapenos from Sligro", nl: "de 200 g jalapenos van Sligro" }] },
     { name: { en: "FR1 B and C, top and middle shelves", nl: "FR1 B en C, bovenste en middelste plank" },
       items: [{ en: "at least 1 tub of strawberries, in the strawberry box", nl: "minstens 1 bak aardbeien, in de aardbeienbak" }] },
-    { name: { en: "Polar back bar cooler, bottom, above the 2 L orange juices, laid flat", nl: "Polar-koeling achter de bar, onder, boven de sinaasappelsap van 2 L, plat gelegd" },
+    { name: { en: "Fridge under the coffee machine, bottom, above the 2 L orange juices, laid flat", nl: "Koeling onder de koffiemachine, onder, boven de sinaasappelsap van 2 L, plat gelegd" },
       items: [{ en: "the mint box, with 200 g mint", nl: "de muntbak, met 200 g munt" }, { en: "the ginger box", nl: "de gemberbak" }] }
   ];
   function minHTML() {
@@ -6441,8 +6442,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     F1.forEach(function (r) { (byDoor[r[0]] = byDoor[r[0]] || []).push(r); });
     var h = '<section class="section"><div class="section-head"><div class="smallcaps">' +
       esc(ui("runsheet")) + "</div><h2>" + esc(ui("storage")) + "</h2></div>" +
-      '<div class="panel"><h3>' +
+      '<div class="panel" id="q-fr1"><h3>' +
       et({ en: "Fridge 1, mocktail liquids", nl: "Koeling 1, mocktailvloeistoffen" }) + "</h3>" +
+      '<p class="legend" style="margin:0 0 8px">' +
+      et({ en: "The Polar back bar chiller, doors A, B and C, 320 L. Manual GL001 to GL017, GE997 to GE999.",
+           nl: "De Polar back bar chiller, deuren A, B en C, 320 L. Handleiding GL001 t/m GL017, GE997 t/m GE999." }) +
+      ' <a href="http://www.polar-refrigerator.com/" target="_blank" rel="noopener">polar-refrigerator.com</a></p>' +
       '<div class="tablewrap"><table class="wide"><thead><tr>' +
       "<th>" + et({ en: "Door", nl: "Deur" }) + "</th>" +
       "<th>" + et({ en: "Shelf", nl: "Plank" }) + "</th>" +
@@ -6450,10 +6455,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       F1.map(function (r) {
         return "<tr><td><b>F1" + r[0] + "</b></td><td>" + et(r[1]) + "</td><td>" + et(r[2]) + "</td></tr>";
       }).join("") + "</tbody></table></div></div>" +
-      '<div class="panel" id="q-polar"><h3>' + et({ en: "Polar back bar cooler, 320 L", nl: "Polar-koeling achter de bar, 320 L" }) + "</h3><p>" +
-      et({ en: "A normal fridge, number 11.3 on the floor plan. Not part of Fridge 1.",
-           nl: "Een gewone koeling, nummer 11.3 op de plattegrond. Hoort niet bij Koeling 1." }) + "</p>" +
-      polarHTML() + "</div>" +
+      '<div class="panel" id="q-milkfr"><h3>' + et({ en: "Fridge under the coffee machine", nl: "Koeling onder de koffiemachine" }) + "</h3><p>" +
+      et({ en: "A normal fridge, underneath the coffee machine. Not part of Fridge 1.",
+           nl: "Een gewone koeling, onder de koffiemachine. Hoort niet bij Koeling 1." }) + "</p>" +
+      milkFrHTML() + "</div>" +
       '<div class="panel"><h3>' +
       et({ en: "Soft drinks fridges", nl: "Frisdrankkoelingen" }) + "</h3><p>" +
       et({ en: "The bottled drinks and the waters live here, each door top to bottom. Not in Fridge 1: Fridge 1 is mocktail liquids only.",
@@ -6609,13 +6614,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "Slice the jalapenos, seeds out as standard.",
                  "Fill the garnish tubs: mint and strawberries.",
                  "Halve the passion fruit, open the pineapple chunks.",
-                 "Whole fruit, ginger and jalapenos come from the bar box in the big kitchen fridge. The strawberry box is in FR1 B and C, top and middle shelves; the mint and ginger boxes lie flat at the bottom of the Polar back bar cooler, above the 2 L orange juices. What each must always hold is below."],
+                 "Whole fruit, ginger and jalapenos come from the bar box in the big kitchen fridge. The strawberry box is in FR1 B and C, top and middle shelves; the mint and ginger boxes lie flat at the bottom of the fridge under the coffee machine, above the 2 L orange juices. What each must always hold is below."],
             nl: ["Controleer de hoeveelheden voor de dag, hieronder.",
                  "Snijd limoenpartjes, citroenpartjes, sinaasappelzestes.",
                  "Snijd de jalapenos, standaard zonder zaadjes.",
                  "Vul de garneringsbakjes: munt en aardbeien.",
                  "Halveer de passievruchten, open de ananasstukjes.",
-                 "Heel fruit, gember en jalapenos komen uit de barbak in de grote koeling in de keuken. De aardbeienbak staat in FR1 B en C, bovenste en middelste plank; de munt- en gemberbak liggen plat onderin de Polar-koeling achter de bar, boven de sinaasappelsap van 2 L. Wat er altijd minstens in moet, staat hieronder."] },
+                 "Heel fruit, gember en jalapenos komen uit de barbak in de grote koeling in de keuken. De aardbeienbak staat in FR1 B en C, bovenste en middelste plank; de munt- en gemberbak liggen plat onderin de koeling onder de koffiemachine, boven de sinaasappelsap van 2 L. Wat er altijd minstens in moet, staat hieronder."] },
           extra: function () { return minHTML() + fruitHTML(); } },
         /* Made at opening since 27.11.26. The butterfly pea and the hibiscus
            went to Production the same day: they run out during service. */
@@ -6668,7 +6673,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "Check the 3 L pitchers of butterfly pea and hibiscus tea, FR1A bottom shelf, and make what is needed for tomorrow.",
                  "Wash the two white ice buckets and leave them to dry overnight.",
                  "Check there is enough crushed ice in the kitchen freezer at the baking station.",
-                 "The mint box and the ginger box go into the Polar back bar cooler, bottom shelf, above the 2 L orange juices. Lay them flat, not standing, or the door will not close.",
+                 "The mint box and the ginger box go into the fridge under the coffee machine, bottom shelf, above the 2 L orange juices. Lay them flat, not standing, or the door will not close.",
                  "Dishwasher station: sink cleared of rests and garnish, bin bag renewed.",
                  "Sort the empties: Coca-Cola in its own crate, Appelaere in its own crate, SPA red and blue in theirs.",
                  "Dishwasher: clean the filter under the spinning arm, take the separating surfaces out and clean them.",
@@ -6682,7 +6687,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "Controleer de kannen van 3 L vlindererwt- en hibiscusthee, FR1A onderste plank, en maak wat er voor morgen nodig is.",
                  "Was de twee witte ijsbakken en laat ze een nacht drogen.",
                  "Controleer of er genoeg crushed ice in de vriezer bij het bakstation in de keuken ligt.",
-                 "De muntbak en de gemberbak gaan in de Polar-koeling achter de bar, onderste plank, boven de sinaasappelsap van 2 L. Plat leggen, niet rechtop, anders gaat de deur niet dicht.",
+                 "De muntbak en de gemberbak gaan in de koeling onder de koffiemachine, onderste plank, boven de sinaasappelsap van 2 L. Plat leggen, niet rechtop, anders gaat de deur niet dicht.",
                  "Afwasstation: spoelbak vrij van resten en garnering, vuilniszak vernieuwd.",
                  "Sorteer het leeggoed: Coca-Cola in het eigen krat, Appelaere in het eigen krat, SPA rood en blauw in die van hen.",
                  "Afwasmachine: maak het filter onder de draaiarm schoon, haal de scheidingsvlakken eruit en maak ze schoon.",
