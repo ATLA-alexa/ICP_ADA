@@ -2292,6 +2292,29 @@ button.iv-tag.on { font-weight: 600; }
   background: rgba(168,134,60,.18); color: var(--gold); font-size: 11px; font-weight: 600; }
 .ops-tabs button[aria-pressed="true"] .ops-n { background: rgba(255,255,255,.18); color: #fff; }
 .ops-h { font-family: 'Marcellus', Georgia, serif; font-size: 24px; margin: 0 0 4px; }
+/* Tables 1 to 4 bar-back, from 1 December: above the three parts of the
+   shift, because it runs through all of them. */
+.bb { margin: 0 0 18px; padding: 16px 18px; background: #fff; border: 1px solid var(--gold);
+  border-radius: var(--arch); box-shadow: inset 4px 0 0 var(--gold); }
+.bb-k { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.bb-h { font-family: 'Marcellus', Georgia, serif; font-size: 21px; margin: 2px 0 6px; }
+.bb-p { margin: 0 0 10px; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+.bb-p b { color: var(--ink); }
+.bb-l { margin: 0 0 4px; padding-left: 22px; font-size: 15px; line-height: 1.55; }
+.bb-l li { margin: 0 0 6px; }
+.bb-l li::marker { color: var(--gold); font-weight: 600; }
+.bb-go { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.bb-go button { font: inherit; font-size: 12.5px; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--gold); background: rgba(168,134,60,.08); color: var(--ink); }
+.bb-go button:hover { background: rgba(168,134,60,.18); }
+.bb-m { margin-top: 10px; border-top: 1px solid var(--gold-pale); padding-top: 8px; }
+.bb-m summary { cursor: pointer; font-size: 13px; color: var(--gold); font-weight: 600; }
+.bb-m .bb-t { margin-top: 10px; padding: 12px 14px; background: var(--limestone); border-radius: 10px;
+  font-size: 14px; line-height: 1.6; }
+.bb-m .bb-t p { margin: 0 0 10px; }
+.bb-m .bb-t ul { margin: 0 0 10px; padding-left: 20px; }
+.bb-m .bb-t .bb-sig { font-weight: 600; }
+.bb-m .bb-t .bb-ack { margin: 12px 0 0; padding-top: 10px; border-top: 1px dashed var(--gold-pale); color: var(--ink-soft); }
 .ops-d { margin: 0 0 16px; font-size: 14px; color: var(--ink-soft); }
 /* One column on every screen, top to bottom in the order the steps are
    done. Two columns put a tall card beside a short one and the order was
@@ -8262,11 +8285,66 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   ];
 
   var OPSTEP = 0;
+  /* Tables 1 to 4, from 1 December 2026: the hybrid bar-back role, as
+     management announced it. The duties are in both languages; the message
+     itself is kept word for word, in the English it was sent in. */
+  var BB_MSG = [
+    ["p", "Dear team,"],
+    ["p", "As part of the new lunch roll-out, and to honour management\u2019s wish that our team can work confidently across both bar and floor, we are introducing a structured way to build bar familiarity whilst working on the floor. In short, we are strengthening our agile workforce."],
+    ["p", "From 1 December, the team member assigned to tables 1 to 4 will take on a hybrid bar-back responsibility with three core duties:"],
+    ["ul", ["Removing empty drinks from the counter and placing them in the sink",
+            "Polishing glasses",
+            "Refilling stock and carrying out inventory checks"]],
+    ["p", "This does not mean you will be responsible for every glass. The bar team will continue to manage the bar independently wherever possible. However, this change ensures we maintain the hospitality standards our guests expect, supports us as we become busier and responds directly to feedback from upper management."],
+    ["p", "We want to be clear: this is not optional. From 1 December it is a non-negotiable part of the role for the person on tables 1 to 4. We expect everyone to assume greater responsibility and to see this as a genuine opportunity for growth and development."],
+    ["p", "Thank you for your cooperation and commitment."],
+    ["sig", "Channfair & Katy"],
+    ["ack", "Please react to this/Channs message with an emoji, so that management can see that you have acknowledged this message."]
+  ];
+  function bbHTML() {
+    var msg = BB_MSG.map(function (m) {
+      if (m[0] === "ul") return "<ul>" + m[1].map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+      var cls = m[0] === "sig" ? ' class="bb-sig"' : m[0] === "ack" ? ' class="bb-ack"' : "";
+      return "<p" + cls + ">" + esc(m[1]) + "</p>";
+    }).join("");
+    return '<div class="bb" id="ops-bb">' +
+      '<div class="bb-k">' + et({ en: "From 1 December \u00b7 tables 1 to 4", nl: "Vanaf 1 december \u00b7 tafels 1 t/m 4" }) + "</div>" +
+      '<h3 class="bb-h">' + et({ en: "Hybrid bar-back", nl: "Hybride barback" }) + "</h3>" +
+      '<p class="bb-p">' + tt({
+        en: "Whoever is on <b>tables 1 to 4</b> also does these three. <b>Not optional.</b> Not every glass is yours: the bar team still runs the bar on its own wherever it can.",
+        nl: "Wie op <b>tafels 1 t/m 4</b> staat, doet deze drie erbij. <b>Niet optioneel.</b> Niet elk glas is van jou: het barteam runt de bar waar het kan nog steeds zelf." }) + "</p>" +
+      '<ol class="bb-l">' +
+        "<li>" + et({ en: "Empty glasses off the counter, into the sink.", nl: "Lege glazen van de bar halen en in de spoelbak zetten." }) + "</li>" +
+        "<li>" + et({ en: "Polish glasses.", nl: "Glazen poleren." }) + "</li>" +
+        "<li>" + et({ en: "Refill stock and do the inventory checks.", nl: "Voorraad bijvullen en de voorraad controleren." }) +
+          '<div class="bb-go">' +
+            '<button type="button" data-bbgo="rail">' + et({ en: "Refill the rail \u00b7 Opening", nl: "De speedrail bijvullen \u00b7 Opening" }) + " &rarr;</button>" +
+            '<button type="button" data-bbgo="inv">' + et({ en: "Inventory", nl: "Voorraad" }) + " &rarr;</button>" +
+          "</div></li>" +
+      "</ol>" +
+      '<details class="bb-m"><summary>' +
+        et({ en: "The message from Channfair & Katy, in full", nl: "Het bericht van Channfair & Katy, volledig (in het Engels)" }) +
+        '</summary><div class="bb-t" lang="en">' + msg + "</div></details>" +
+      "</div>";
+  }
+  /* Refill the rail is a card in Opening: go there and light it up. */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-bbgo]");
+    if (!b || CMTMODE) return;
+    if (b.getAttribute("data-bbgo") === "inv") { openTab("inventory"); return; }
+    var ci = -1;
+    OPS[0].cards.forEach(function (c, i) { if (ci < 0 && c.title && c.title.en === "Refill the rail") ci = i; });
+    OPSTEP = 0;
+    if (typeof render === "function") render();
+    setTimeout(function () { flash(document.querySelectorAll("#root .ops-c")[ci]); }, 60);
+  });
+
   function opsHTML() {
     var s = OPS[OPSTEP] || OPS[0];
     return '<section class="section"><div class="section-head"><div class="smallcaps">' +
       esc(ui("runsheet")) + "</div><h2>" +
       et({ en: "Order of operations", nl: "Volgorde van werken" }) + "</h2></div>" +
+      bbHTML() +
       '<div class="ops-tabs">' + OPS.map(function (o, i) {
         return '<button type="button" data-ops="' + i + '" aria-pressed="' + (i === OPSTEP) + '">' +
           '<span class="ops-n">' + (i + 1) + "</span>" + et(o.label) + "</button>";
@@ -8487,7 +8565,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     for (i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
     return "a" + (h >>> 0).toString(36);
   }
-  var CMT_SEL = "tr, .ops-c, .build, .bk-page, .panel, .warn, .flag, .qflag, " +
+  var CMT_SEL = "tr, .ops-c, .bb, .build, .bk-page, .panel, .warn, .flag, .qflag, " +
                 ".section-head, .rcpt, .inv-sum, .src-warn, .card, li";
   function cmtRoot() { return document.getElementById("root"); }
   function cmtBlock(el) {
