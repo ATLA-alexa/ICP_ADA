@@ -2184,7 +2184,7 @@ button.iv-tag.on { font-weight: 600; }
 .iv-opts { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding: 4px 0 2px 76px; }
 @media (max-width: 719px) { .iv-opts { padding-left: 0; } }
 @media print { .iv-hmenu, .th-m, .iv-tag-add { display: none; } }
-@media print { .iv-grip, tr.inv-new, .iv-mgr, .iv-ack, .c-plus, .iv-unpriced { display: none; } }
+@media print { .iv-grip, tr.inv-new, .iv-mgr, .iv-ack, .c-plus, .iv-unpriced, .iv-recount { display: none; } }
 @media (max-width: 719px) {
   .inv-t, .inv-t tbody, .inv-t td { display: block; width: 100%; }
   .inv-t thead { display: none; }
@@ -2604,6 +2604,7 @@ button.isl-stop:hover, button.isl-stop:focus { background: rgba(168,134,60,.14);
 .sl-i { width:56px;padding:4px 6px;margin:0 5px;font:inherit;font-size:14px;text-align:center;
   border:1px solid var(--gold-pale);border-radius:6px;background:#fff; }
 .tablewrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.iv-per-sz { margin-left: 4px; font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
 
 /* ---- comments ------------------------------------------------------------
    A layer over the whole file: turn it on, click anything, leave a note.
@@ -4681,6 +4682,33 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     return h + '<button type="button" class="iv-mgr-x" id="iv-mgr-x">' + et({ en: "Done", nl: "Klaar" }) + "</button></div>";
   }
 
+  /* Until 01.12.26 every opening of the file multiplied the Have number of
+     the lines whose pack differs from how the seed counted them (mint 2
+     became 0.01, cassis 2 became 4). Fixed; the numbers already changed
+     cannot be worked back, so those lines are named once, to be recounted. */
+  var LS_RECOUNT = "quatro-recount-v1";
+  function recountHTML() {
+    var st = load(LS_RECOUNT, null);
+    if (!st || st.done || !st.ids || !st.ids.length) return "";
+    var ids = st.ids.filter(function (id) { return !!rowById(id); });
+    if (!ids.length) return "";
+    return '<div class="src-warn iv-recount" style="margin:0 0 14px"><b>' +
+      (isNl() ? "Tel deze " + (ids.length === 1 ? "regel" : ids.length + " regels") + " opnieuw."
+              : "Recount " + (ids.length === 1 ? "this line" : "these " + ids.length + " lines") + ".") + "</b> " +
+      et({ en: "Until 1 December a fault changed their Have number every time the file was opened: mint typed as 2 became 0.01, cassis typed as 2 became 4. It is fixed, but the numbers it already changed cannot be worked back. Tap a name to go to it.",
+           nl: "Tot 1 december veranderde een fout hun Heb-getal elke keer dat het bestand openging: munt ingevuld als 2 werd 0,01, cassis ingevuld als 2 werd 4. Het is opgelost, maar de getallen die al veranderd waren zijn niet terug te rekenen. Tik op een naam om ernaartoe te gaan." }) +
+      ' <span class="iv-np-list">' + ids.map(function (id) {
+        return '<button type="button" class="iv-np" data-ivjump="' + esc(id) + '">' + esc(rowName(rowById(id))) + "</button>";
+      }).join("") + "</span> " +
+      '<button type="button" class="iv-ack" id="iv-recount-ok">' + et({ en: "Recounted", nl: "Opnieuw geteld" }) + "</button></div>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("#iv-recount-ok");
+    if (!b) return;
+    save(LS_RECOUNT, { ids: [], done: true });
+    invRender();
+  });
+
   function invHTML() {
     var totNeed = 0, totHave = 0, totBuy = 0, unpriced = [];
     if (GROUPBY.indexOf("x:") === 0 && !colById(GROUPBY.slice(2))) GROUPBY = "cat";
@@ -4865,6 +4893,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         et({ en: "Lines cannot be dragged while sorted.", nl: "Regels slepen kan niet zolang er gesorteerd is." }) +
         ' <button type="button" class="iv-clear" id="iv-sortclr">' + et({ en: "Clear sort", nl: "Sortering wissen" }) + "</button>" : "") +
       "</p>" +
+      recountHTML() +
       /* The count is a button: tap it and only those lines show. Each line
          is named underneath, and a tap on a name goes straight to it. */
       (fresh.length ? '<div class="src-warn iv-unpriced" style="margin:0 0 14px">' +
@@ -7389,14 +7418,24 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   function round3(x) { return Math.round(x * 1000) / 1000; }
   function round2(x) { return Math.round(x * 100) / 100; }
+  /* NOHAVE is set while the seed list is matched to its packs: the seed
+     shares its ids with the saved lines, so converting the count in house
+     there as well converted it twice (01.12.26: 24 bottles became 0.04
+     crates instead of 1). */
+  var NOHAVE = false, DRIFT = {};
   function convertRow(row, f) {
+    if (NOHAVE && f !== 1) DRIFT[row.id] = 1;   /* the lines that drifted before the fix */
     if (row.need != null) row.need = round2(Number(row.need) * f);
-    if (HAVE[row.id] != null) HAVE[row.id] = round2(Number(HAVE[row.id]) * f);
+    if (!NOHAVE && HAVE[row.id] != null) HAVE[row.id] = round2(Number(HAVE[row.id]) * f);
   }
   /* 22.4 bottles of 500 ml reads "= 11.2 L", not "= 11200 ml" */
   function eqSpan(r, n) {
     var p = perOf(r);
     if (!p || n == null) return "";
+    if (p.u === "pcs" && p.inner) {
+      var b = round2(n * p.q);
+      return ' <span class="iv-eq">= ' + dec(String(b)) + " " + esc(unitN(p.inner, b)) + "</span>";
+    }
     var v = n * p.q, u = p.u;
     if (u === "ml" && v >= 1000) { v = v / 1000; u = "L"; }
     if (u === "g" && v >= 1000) { v = v / 1000; u = "kg"; }
@@ -7414,8 +7453,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '<input class="iv-pq" type="text" inputmode="decimal" autocomplete="off" data-perq="' + esc(r.id) + '" value="' + esc(q) +
       '" placeholder="?" aria-label="' + et({ en: "How much one " + unitLabel(r.unit) + " holds", nl: "Hoeveel er in een " + unitLabel(r.unit) + " zit" }) + '">' +
       '<select class="iv-pu" data-peru="' + esc(r.id) + '" aria-label="' + et({ en: "In what", nl: "Waarin" }) + '">' +
-      PER_UNITS.map(function (u) { return '<option value="' + u + '"' + (u === pu ? " selected" : "") + ">" + esc(unitLabel(u)) + "</option>"; }).join("") +
-      "</select></span>" +
+      PER_UNITS.map(function (u) { return '<option value="' + u + '"' + (u === pu ? " selected" : "") + ">" +
+        esc(u === "pcs" && p.inner ? unitLabel(p.inner) : unitLabel(u)) + "</option>"; }).join("") +
+      "</select>" + (p.inner && p.size && pu === "pcs" ? '<span class="iv-per-sz">&times; ' + esc(p.size) + "</span>" : "") + "</span>" +
       (r.from ? '<span class="iv-per-hint">' + et({ en: "How much is one? Fill it in and the numbers convert from " + unitLabel(r.from) + ".",
                                                      nl: "Hoeveel zit er in een? Vul het in en de getallen worden omgerekend vanuit " + unitLabel(r.from) + "." }) + "</span>" : "");
   }
@@ -7444,7 +7484,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     repriceRow(row);
   }
   function setPer(row, q, u) {
+    var was = row.per || {};
     row.per = { q: q > 0 ? q : 0, u: u };
+    if (u === "pcs" && was.inner) { row.per.inner = was.inner; row.per.size = was.size; }
     if (q > 0 && row.from && MEAS[row.from] && unitBase(row.from).b === unitBase(u).b) {
       convertRow(row, unitBase(row.from).f / (q * unitBase(u).f));
     }
@@ -7555,6 +7597,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     /* priced per piece */
     if (inner && n > 1 && e.qty === n) {
       if (inner === "stuks") return { unit: "pcs", per: null, info: true };
+      /* A Krat or a Tray is what is ordered, carried and stacked, so it is
+         what gets counted: 1 crate = 24 bottles of 20 cl, priced per crate,
+         with the bottles shown beside the count. */
+      if ((first === "Krat" || first === "Tray") && INNER[inner] !== "pcs") {
+        var sz = size ? nicePer(size.q, size.u) : null;
+        return { unit: OUTER[first], info: false,
+                 per: { q: n, u: "pcs", inner: INNER[inner], size: sz ? tidy(sz.q) + " " + sz.u : "" } };
+      }
       return { unit: INNER[inner], per: size ? nicePer(size.q, size.u) : null, info: true };
     }
     var unit = OUTER[first] || (/\btin\b/i.test(t) ? "cans" : "pcs");
@@ -7585,20 +7635,27 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (r.sync === false && !force) return false;
     var pc = packCount(syncEntry(r));
     if (!pc) return false;
-    if (r.unit === pc.unit && samePer(perOf(r), pc.per)) { r.syncOff = null; r.perInfo = pc.info; return false; }
+    if (r.unit === pc.unit && samePer(perOf(r), pc.per)) {
+      r.syncOff = null; r.perInfo = pc.info;
+      if (pc.per && pc.per.inner && r.per && !r.per.inner) { r.per.inner = pc.per.inner; r.per.size = pc.per.size; return true; }
+      return false;
+    }
     var f = convFactor(r, pc);
     if (f == null) {
       if (!force && (r.need != null || HAVE[r.id] != null)) { r.syncOff = pc.unit; return false; }
       r.need = null; delete HAVE[r.id];
     } else if (f !== 1) convertRow(r, f);
     r.unit = pc.unit; r.per = pc.per ? { q: pc.per.q, u: pc.per.u } : null; r.perInfo = pc.info;
+    if (pc.per && pc.per.inner) { r.per.inner = pc.per.inner; r.per.size = pc.per.size; }
     r.from = null; r.syncOff = null;
     return true;
   }
   function syncHTML(r) {
     var e = syncEntry(r), pc = packCount(e);
     if (!pc) return "";
-    var what = esc(unitLabel(pc.unit)) + (pc.per ? " = " + tidy(pc.per.q) + " " + esc(unitLabel(pc.per.u)) : "");
+    var what = esc(unitLabel(pc.unit)) + (!pc.per ? "" : pc.per.inner
+      ? " = " + tidy(pc.per.q) + " " + esc(unitLabel(pc.per.inner)) + (pc.per.size ? " &times; " + esc(pc.per.size) : "")
+      : " = " + tidy(pc.per.q) + " " + esc(unitLabel(pc.per.u)));
     if (r.sync !== false && !r.syncOff)
       return '<span class="iv-sync on" title="' + et({ en: "Counted the way " + e.sup + " sells it: " + e.pack, nl: "Geteld zoals " + e.sup + " het verkoopt: " + e.pack }) + '">' +
         esc(e.sup) + "</span>";
@@ -7630,8 +7687,31 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     list.forEach(function (r) { if (syncRow(r)) moved = true; });
     return moved;
   }
-  syncAll(SEED);
+  NOHAVE = true; syncAll(SEED); NOHAVE = false;
   if (syncAll(ROWS)) persist();
+  /* Taken once, the first time this version opens: the drifting lines that
+     already held a Have number then. A count typed from now on is sound. */
+  (function () {
+    if (load(LS_RECOUNT, null)) return;
+    /* crates and trays are new today; before, they matched their pack and
+       never drifted, so they are not on the list */
+    save(LS_RECOUNT, { ids: ROWS.filter(function (r) {
+      return DRIFT[r.id] && !(r.per && r.per.inner) && HAVE[r.id] != null && HAVE[r.id] !== "";
+    }).map(function (r) { return r.id; }) });
+  })();
+  (function () {
+    var FLAG = "quatro-crates-v1";
+    try { if (localStorage.getItem(FLAG)) return; } catch (x) { return; }
+    var moved = false;
+    ROWS.forEach(function (r) {
+      if (r.sync !== false || perOf(r)) return;
+      var pc = packCount(syncEntry(r));
+      if (!pc || !pc.per || !pc.per.inner || r.unit !== pc.unit) return;
+      r.sync = true; syncRow(r, true); repriceRow(r); moved = true;
+    });
+    if (moved) persist();
+    try { localStorage.setItem(FLAG, "1"); } catch (x) {}
+  })();
 
   applyPrices();
 
