@@ -559,6 +559,19 @@ button.iv-tag.on { font-weight: 600; }
   border: 1px solid var(--gold); background: rgba(168,134,60,.08); color: var(--ink); }
 .bb-go button:hover { background: rgba(168,134,60,.18); }
 .bb-m { margin-top: 10px; border-top: 1px solid var(--gold-pale); padding-top: 8px; }
+/* the soft drinks fridges: one row per fridge, three doors each */
+.sf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 4px; }
+.sf-c { border: 1px solid var(--gold-pale); border-radius: 10px; padding: 7px 8px; background: #fff; min-width: 0; }
+.sf-n { font-size: 11px; letter-spacing: .12em; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+.sf-s { display: flex; flex-direction: column; gap: 1px; margin: 0 0 5px; }
+.sf-s:last-child { margin-bottom: 0; }
+.sf-l { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.sf-b { font: inherit; font-size: 13.5px; line-height: 1.3; text-align: left; padding: 0; border: 0; background: none;
+  color: var(--ink); cursor: pointer; text-decoration: underline; text-decoration-color: var(--gold-pale); text-underline-offset: 3px;
+  overflow-wrap: anywhere; }
+.sf-b:hover { color: var(--gold); }
+.sf-h { font-size: 12.5px; color: var(--ink-soft); margin: 2px 0 0; }
+@media (max-width: 420px) { .sf { gap: 5px; } .sf-c { padding: 6px; } .sf-b { font-size: 12.5px; } }
 .bb-m summary { cursor: pointer; font-size: 13px; color: var(--gold); font-weight: 600; }
 .bb-m .bb-t { margin-top: 10px; padding: 12px 14px; background: var(--limestone); border-radius: 10px;
   font-size: 14px; line-height: 1.6; }
@@ -6322,10 +6335,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         return "<tr><td><b>F1" + (r[0] === "?" ? "" : r[0]) + "</b></td><td>" + et(r[1]) + "</td><td>" + et(r[2]) + "</td></tr>";
       }).join("") + "</tbody></table></div></div>" +
       '<div class="panel"><h3>' +
-      et({ en: "Bottled soft drinks", nl: "Frisdrank op fles" }) + "</h3><p>" +
-      et({ en: "F2C, and F3 doors A, B and C. The twelve bottled lines live there, not in Fridge 1. Fridge 1 is mocktail liquids only.",
-           nl: "F2C, en F3 deuren A, B en C. De twaalf flessenlijnen staan daar, niet in Koeling 1. Koeling 1 is alleen voor mocktailvloeistoffen." }) +
-      "</p></div>" +
+      et({ en: "Soft drinks fridges", nl: "Frisdrankkoelingen" }) + "</h3><p>" +
+      et({ en: "The bottled drinks and the waters live here, each door top to bottom. Not in Fridge 1: Fridge 1 is mocktail liquids only.",
+           nl: "De flesjes en het water staan hier, elke deur van boven naar onder. Niet in Koeling 1: Koeling 1 is alleen voor mocktailvloeistoffen." }) +
+      "</p>" + softFridgeHTML() + "</div>" +
       '<div class="panel"><h3>' + et({ en: "Fruit and herbs, always at least", nl: "Fruit en kruiden, altijd minstens" }) + "</h3>" +
       minHTML() + "</div>" +
       '<div class="panel"><h3>' + et({ en: "Dry compartments under the bar", nl: "Droogvakken onder de bar" }) + "</h3>" +
@@ -6618,6 +6631,46 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   ];
 
   var OPSTEP = 0;
+  /* The soft drinks fridges, as the bar set them out on 01.12.26: each
+     door top to bottom, each drink a tap away from its Inventory line. */
+  var SOFTFR = [
+    ["FRB1", [["top", "San Pellegrino 75 cl", "san-pellegrino-75-cl"], ["bottom", "Acqua Panna", "acqua-panna-25-cl"]]],
+    ["FRB2", [["top", "Sprite", "sprite-or-red-bull"], ["middle", "Appelaere", "de-appelaere-200-ml"], ["bottom", "Red Bull", "red-bull"]]],
+    ["FRB3", [["top", "Spa Blauw", "spa-blauw-still"], ["middle", "Spa Rood", "spa-rood-sparkling"], ["bottom", "Tonic", "tonic-water"]]],
+    ["FRC1", [["top", "Coca-Cola", "coca-cola"], ["middle", "Iced tea peach", "lipton-iced-tea-peach-still"], ["bottom", "Ginger ale", "royal-bliss-ginger-ale"]]],
+    ["FRC2", [["top", "Coke Zero", "cola-zero"], ["middle", "Iced tea sparkling", "lipton-iced-tea-lemon-sparkling"], ["bottom", "Fanta Cassis", "fanta-cassis"]]],
+    ["FRC3", [["top", "Bitter lemon", "royal-club-bitter-lemon"], ["middle", "Ginger beer", "ginger-beer-royal-bliss-20-cl"], ["bottom", "Fanta Orange", "fanta"]]]
+  ];
+  var SHELF_W = { top: { en: "Top", nl: "Boven" }, middle: { en: "Middle", nl: "Midden" }, bottom: { en: "Bottom", nl: "Onder" } };
+  function softFridgeHTML() {
+    return '<div class="sf">' + SOFTFR.map(function (f) {
+      return '<div class="sf-c"><div class="sf-n">' + esc(f[0]) + "</div>" + f[1].map(function (x) {
+        return '<div class="sf-s"><span class="sf-l">' + et(SHELF_W[x[0]]) + "</span>" +
+          '<button type="button" class="sf-b" data-sfgo="' + esc(x[2]) + '">' + esc(x[1]) + "</button></div>";
+      }).join("") + "</div>";
+    }).join("") + "</div>" +
+    '<p class="sf-h">' + et({ en: "Tap a drink to go to its line in Inventory.", nl: "Tik op een drankje om naar de regel in Voorraad te gaan." }) + "</p>";
+  }
+  /* Straight to a heading in Inventory, laid out by category, open. */
+  function goInvCat(key) {
+    FILTER = "all"; GROUPBY = "cat";
+    if (IVFOLD[key]) delete IVFOLD[key];
+    if (!openTab("inventory")) return;
+    setTimeout(function () {
+      var band = document.querySelector('#root tr.inv-cat[data-fold="' + CSS.escape(key) + '"]');
+      if (!band) return;
+      var bar = document.querySelector(".topbar"), off = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+      window.scrollTo({ top: band.getBoundingClientRect().top + window.scrollY - off - 6 });
+      band.classList.add("iv-flash");
+      setTimeout(function () { band.classList.remove("iv-flash"); }, 2600);
+    }, 80);
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-sfgo]");
+    if (!b || CMTMODE) return;
+    goInventory(b.getAttribute("data-sfgo"));
+  });
+
   /* Tables 1 to 4, from 1 December 2026: the hybrid bar-back role, as
      management announced it. The duties are in both languages; the message
      itself is kept word for word, in the English it was sent in. */
@@ -6649,10 +6702,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '<ol class="bb-l">' +
         "<li>" + et({ en: "Empty glasses off the counter, into the sink.", nl: "Lege glazen van de bar halen en in de spoelbak zetten." }) + "</li>" +
         "<li>" + et({ en: "Polish glasses.", nl: "Glazen poleren." }) + "</li>" +
-        "<li>" + et({ en: "Refill stock and do the inventory checks.", nl: "Voorraad bijvullen en de voorraad controleren." }) +
+        /* 01.12.26: stock is the soft drinks fridges, not the rail; the rail
+           is the bar's own job */
+        "<li>" + et({ en: "Refill the soft drinks fridges and do the inventory checks.", nl: "De frisdrankkoelingen bijvullen en de voorraad controleren." }) +
+          softFridgeHTML() +
           '<div class="bb-go">' +
-            '<button type="button" data-bbgo="rail">' + et({ en: "Refill the rail \u00b7 Opening", nl: "De speedrail bijvullen \u00b7 Opening" }) + " &rarr;</button>" +
-            '<button type="button" data-bbgo="inv">' + et({ en: "Inventory", nl: "Voorraad" }) + " &rarr;</button>" +
+            '<button type="button" data-bbgo="soft">' + et({ en: "Inventory \u00b7 Soft drinks, 12 lines", nl: "Voorraad \u00b7 Frisdranken, 12 regels" }) + " &rarr;</button>" +
+            '<button type="button" data-bbgo="water">' + et({ en: "Inventory \u00b7 Water", nl: "Voorraad \u00b7 Water" }) + " &rarr;</button>" +
           "</div></li>" +
       "</ol>" +
       '<details class="bb-m"><summary>' +
@@ -6660,16 +6716,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         '</summary><div class="bb-t" lang="en">' + msg + "</div></details>" +
       "</div>";
   }
-  /* Refill the rail is a card in Opening: go there and light it up. */
+  /* The two Inventory headings the fridges are stocked from. */
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-bbgo]");
     if (!b || CMTMODE) return;
-    if (b.getAttribute("data-bbgo") === "inv") { openTab("inventory"); return; }
-    var ci = -1;
-    OPS[0].cards.forEach(function (c, i) { if (ci < 0 && c.title && c.title.en === "Refill the rail") ci = i; });
-    OPSTEP = 0;
-    if (typeof render === "function") render();
-    setTimeout(function () { flash(document.querySelectorAll("#root .ops-c")[ci]); }, 60);
+    goInvCat(b.getAttribute("data-bbgo") === "water" ? "Dranken / Bron- en mineraalwater" : "Dranken / Frisdranken");
   });
 
   function opsHTML() {
