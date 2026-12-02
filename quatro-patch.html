@@ -739,6 +739,10 @@ button.iv-tag.on { font-weight: 600; }
 .mk-now { font-size: 12px; border: 1px solid var(--gold-pale); background: #fff; border-radius: 999px;
   padding: 2px 9px; color: var(--gold); white-space: nowrap; }
 .mk-out.none { color: var(--ink-soft); }
+.mk-na { color: var(--ink-soft); }
+.ol-p summary { cursor: pointer; }
+.ol-t td:nth-child(2) { white-space: nowrap; }
+table.wide.ol-t { min-width: 0; }
 @media print { .mk-now { display: none; } }
 .mk-out { font-size: 11.5px; font-weight: 600; min-height: 16px; line-height: 1.35; }
 .mk-out.ok   { color: #2F6B3A; }
@@ -1575,7 +1579,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
        opens from every ingredient list, so the dot lives here too. A house
        item carries its own keep window, so the use-by works itself out; a
        bought-in one has none on file and says so. */
-    body += dateCell("src-" + key, v.t === "house" ? sv(v.keeps) : "",
+    body += dateCell("src-" + key, v.t === "house" ? v.keeps : srcKeeps(key),
       { en: "Day dot on the one in use", nl: "Dagsticker op degene in gebruik" });
     body += '<p class="src-hint">' +
       et({ en: "Supplier, pack and where it lives are editable. Click one and type, it saves in this browser.",
@@ -2893,7 +2897,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         return '<td class="c-note"' + lab + '><div class="iv-note' + (nt ? "" : " empty") + '" contenteditable="true" data-f="note" ' +
           'data-ph="' + et({ en: "Add a note, dated", nl: "Voeg een notitie toe, met datum" }) + '">' + esc(nt) + "</div></td>";
       case "dot":
-        return '<td class="c-dot"' + lab + '>' + dateCell("inv-" + r.id, "", null) + "</td>";
+        var ol = olOf(r);
+        if (ol === 0) return '<td class="c-dot"' + lab + '><span class="mk-na" title="' +
+          et({ en: "No day dot needed: single-serve, wrapped or not food", nl: "Geen dagsticker nodig: los verpakt, per stuk of geen eten" }) + '">&ndash;</span></td>';
+        return '<td class="c-dot"' + lab + '>' + dateCell("inv-" + r.id, ol ? ol[0] : "", null) + "</td>";
     }
     return customCell(c, r, lab);
   }
@@ -4356,7 +4363,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             (tt(r[5]) ? '<p class="rw">' + et(r[5]) + "</p>"
                       : '<p class="rw qdash">' + et({ en: "No reason written down for this slot yet.",
                                                       nl: "Voor dit slot is nog geen reden opgeschreven." }) + "</p>") +
-            dateCell("rail-slot-" + i, "", { en: "Day dot on this bottle", nl: "Dagsticker op deze fles" }) +
+            /* Speedrail juices 72 hours, hibiscus 48: the settled house rules */
+            dateCell("rail-slot-" + i, /BPT/.test(r[3].en) ? "" : /Hibiscus/.test(r[3].en) ? "48 hours" : "72 hours",
+              { en: "Day dot on this bottle", nl: "Dagsticker op deze fles" }) +
             noteBox("rail-why-" + i, { en: "Why this slot sits here.", nl: "Waarom dit slot hier staat." }) +
             "</td></tr>";
         }
@@ -4508,9 +4517,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!m) return null;
     var n = parseInt(m[0], 10);
     if (isNaN(n)) return null;
-    if (/hour|hr\b|uur/.test(s))  return n / 24;
-    if (/month|maand/.test(s))     return n * 30;
-    if (/week|weken/.test(s))      return n * 7;
+    if (/hour|hr\b|uur|час|stunde|ساع/.test(s))  return n / 24;
+    if (/month|maand|месяц|monat|شهر|أشهر/.test(s)) return n * 30;
+    if (/week|weken|недел|woche|أسبوع|أسابيع/.test(s)) return n * 7;
     return n;
   }
 
@@ -4538,6 +4547,107 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     return ddOf((d.getDay() + 6) % 7) + " " +
       p2(d.getDate()) + "." + p2(d.getMonth() + 1) + "." + String(d.getFullYear()).slice(-2);
   }
+  /* How long a bought-in line keeps once it is opened (02.12.26), so the day
+     dot says when it has to go, not only when it was opened. From the maker
+     where the maker gives a figure (Oatly, Alpro, Kara, Boiron, Monin), the
+     house rule where the bar set one (speedrail juices 72 hours, every Boiron
+     puree 8 days), and the safe end of general guidance where the pack only
+     says "limited" (fresh milk, egg white, canned fruit). 0 is a line that
+     needs no day dot: single-serve bottles, wrapped goods, ice, non-food. */
+  var OL = null;
+  function olBuild() {
+    var B = function (en, nl) { return { en: en, nl: nl }; };
+    var JUICE = B("House rule for the speedrail juices: 72 hours. The carton only says a few days, refrigerated.",
+                  "Huisregel voor de speedrail-sappen: 72 uur. Op het pak staat alleen enkele dagen, gekoeld.");
+    var BOIRON = B("House rule for every Boiron puree, as on Boiron's own sheet: 8 days refrigerated.",
+                   "Huisregel voor elke Boiron-puree, zoals op Boirons eigen blad: 8 dagen gekoeld.");
+    var CAN = B("Canned fruit: out of the can into a covered box, refrigerated. 3 days, the safe end of the guidance.",
+                "Fruit uit blik: uit het blik in een afgedekte bak, gekoeld. 3 dagen, de veilige kant van de richtlijn.");
+    var CITRUS = B("Whole, in the bar box in the big kitchen fridge.", "Heel, in de barbak in de grote koeling in de keuken.");
+    var MONIN = B("Monin: 30 to 60 days once opened with a pour spout, at room temperature. 30 to be safe.",
+                  "Monin: 30 tot 60 dagen na openen met een schenktuit, op kamertemperatuur. 30 om veilig te zijn.");
+    var DRIED = B("Dried, in its closed box, dry and dark.", "Gedroogd, in de gesloten doos, droog en donker.");
+    var o = {
+      "ginger": ["3 weeks", B("Whole root, unpeeled, in the ginger box in the fridge.", "Hele wortel, ongeschild, in de gemberbak in de koeling.")],
+      "jalapenos": ["7 days", B("Fresh peppers, refrigerated.", "Verse pepers, gekoeld.")],
+      "strawberries": ["2 days", B("Fresh berries, refrigerated in the strawberry box.", "Verse aardbeien, gekoeld in de aardbeienbak.")],
+      "lemons": ["14 days", CITRUS], "limes": ["14 days", CITRUS], "oranges": ["14 days", CITRUS],
+      "passion-fruit-fresh": ["7 days", B("Whole and ripe, refrigerated.", "Heel en rijp, gekoeld.")],
+      "mint": ["5 days", B("In the mint box, under tissue and ice cubes.", "In de muntbak, onder keukenpapier en ijsblokjes.")],
+      "coconut-milk-alpro-barista": ["5 days", B("Alpro: once opened, keep refrigerated and use within 5 days.", "Alpro: na openen gekoeld bewaren en binnen 5 dagen gebruiken.")],
+      "whole-milk-campina": ["3 days", B("Campina only says limited once opened, max 7 °C. 3 days to be safe.", "Campina zegt alleen beperkt houdbaar na openen, max. 7 °C. 3 dagen om veilig te zijn.")],
+      "alpro-barista-oat-milk": ["5 days", B("Oatly: once opened, keep refrigerated and use within 5 days.", "Oatly: na openen gekoeld bewaren en binnen 5 dagen gebruiken.")],
+      "egg-white-danaeg": ["3 days", B("No figure from Danaeg on file. Pasteurised egg white, 3 days to be safe: check the pack.", "Geen termijn van Danaeg bekend. Gepasteuriseerd eiwit, 3 dagen om veilig te zijn: kijk op het pak.")],
+      "ice-crushed": 0, "ice-cubes": 0,
+      "coconut-cream": ["3 days", B("Kara: once opened, decant, refrigerate and use within 3 days.", "Kara: na openen overgieten, gekoeld bewaren en binnen 3 dagen gebruiken.")],
+      "strawberry-puree": ["8 days", BOIRON], "passion-fruit-puree": ["8 days", BOIRON],
+      "pineapple-tidbits-grand-g-rard": ["3 days", CAN],
+      "honey-sticks": 0, "peppermints-wilhelmina": 0, "sugar-bags": 0,
+      "cassis-puree": ["15 days", B("Boiron coulis: 15 days refrigerated once opened.", "Boiron coulis: 15 dagen gekoeld na openen.")],
+      "ginger-beer-royal-club": ["2 days", B("1 L bottle, recapped and refrigerated. After 2 days the fizz is gone.", "Fles van 1 L, dicht en gekoeld. Na 2 dagen is de prik eruit.")],
+      "soda-water-spa-rood": ["1 day", B("An open bottle loses its fizz. Use it the same day.", "Een open fles verliest zijn prik. Dezelfde dag gebruiken.")],
+      "pineapple-juice-carton": ["72 hours", JUICE], "passion-fruit-juice": ["72 hours", JUICE],
+      "apple-pear-juice-jumbo-duo-smaak": ["72 hours", JUICE],
+      "orange-juice-fresh-with-pulp": ["72 hours", B("Fresh, not pasteurised. House rule for the speedrail juices: 72 hours.", "Vers, niet gepasteuriseerd. Huisregel voor de speedrail-sappen: 72 uur.")],
+      "boiron-lemon-puree-pasteurised": ["8 days", BOIRON], "boiron-lime-puree-pasteurised": ["8 days", BOIRON],
+      "monin-sugar-syrup": ["30 days", MONIN], "monin-vanilla-syrup": ["30 days", MONIN],
+      "pineapple-chunks-canned": ["3 days", CAN],
+      "butterfly-pea-dried": ["6 months", DRIED], "hibiscus-dried": ["6 months", DRIED],
+      "fee-foam-or-aquafaba": ["", B("No once-open time found for Fee Foam. Check the bottle.", "Geen termijn na openen gevonden voor Fee Foam. Kijk op de fles.")],
+      "coco-lopez-cream-of-coconut": ["5 days", B("Coco López: refrigerate after opening, no day count on the can. 5 days to be safe.", "Coco López: na openen gekoeld bewaren, geen termijn op het blik. 5 dagen om veilig te zijn.")],
+      "tea-lipton-feel-good-selection": 0, "crystal-sugar": 0, "de-appelaere-200-ml": 0, "red-bull": 0
+    };
+    /* Single-serve bottles: opened is poured. */
+    ["coca-cola", "cola-zero", "royal-bliss-ginger-ale", "fanta-cassis", "fanta", "lipton-iced-tea-peach-still",
+     "lipton-iced-tea-lemon-sparkling", "ginger-beer-royal-bliss-20-cl", "tonic-water", "royal-club-bitter-lemon",
+     "sprite-or-red-bull", "acqua-panna-25-cl", "san-pellegrino-75-cl", "spa-rood-sparkling", "spa-blauw-still"].forEach(function (k) { o[k] = 0; });
+    return o;
+  }
+  /* A line not listed: food keeps the open date as before; non-food needs none. */
+  function olOf(r) {
+    if (!OL) OL = olBuild();
+    if (OL[r.id] !== undefined) return OL[r.id];
+    return /^(Non-food|Was, reiniging)/.test(String(r.cat || "")) ? 0 : null;
+  }
+  /* The bought-in ingredient cards point at the same windows. */
+  var SRC_OL = { "pineapple juice": "pineapple-juice-carton", "passionfruit juice": "passion-fruit-juice",
+    "apple and pear juice": "apple-pear-juice-jumbo-duo-smaak", "apple-pear": "apple-pear-juice-jumbo-duo-smaak",
+    "orange juice": "orange-juice-fresh-with-pulp", "coconut cream": "coconut-cream", "strawberry puree": "strawberry-puree",
+    "passionfruit puree": "passion-fruit-puree", "cassis syrup": "cassis-puree", "vanilla syrup": "monin-vanilla-syrup",
+    "simple syrup": "monin-sugar-syrup", "mint": "mint", "strawberries": "strawberries", "jalapeno": "jalapenos",
+    "fresh passion fruit": "passion-fruit-fresh", "ginger beer": "ginger-beer-royal-club", "sparkling water": "soda-water-spa-rood",
+    "lime juice": "boiron-lime-puree-pasteurised", "lemon juice": "boiron-lemon-puree-pasteurised",
+    "coco lopez": "coco-lopez-cream-of-coconut", "foam drops": "fee-foam-or-aquafaba" };
+  function srcKeeps(key) {
+    var id = SRC_OL[key], w = id ? olOf({ id: id }) : null;
+    return w ? w[0] : "";
+  }
+  /* "3 days" in the language on screen. */
+  var KU = {
+    en: { hour: ["hour", "hours"], day: ["day", "days"], week: ["week", "weeks"], month: ["month", "months"] },
+    nl: { hour: ["uur", "uur"], day: ["dag", "dagen"], week: ["week", "weken"], month: ["maand", "maanden"] },
+    de: { hour: ["Stunde", "Stunden"], day: ["Tag", "Tage"], week: ["Woche", "Wochen"], month: ["Monat", "Monate"] }
+  };
+  function keepsLabel(en) {
+    var m = /(\d+)\s*(hour|day|week|month)/i.exec(String(en || ""));
+    if (!m) return tt(en);
+    var n = +m[1], u = m[2].toLowerCase();
+    if (LANG === "ru") {
+      var f = { hour: ["час", "часа", "часов"], day: ["день", "дня", "дней"], week: ["неделя", "недели", "недель"], month: ["месяц", "месяца", "месяцев"] }[u];
+      var k = n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2;
+      return n + " " + f[k];
+    }
+    if (LANG === "ar") {
+      var a = { hour: ["ساعة", "ساعتان", "ساعات", "ساعة"], day: ["يوم واحد", "يومان", "أيام", "يومًا"],
+                week: ["أسبوع واحد", "أسبوعان", "أسابيع", "أسبوعًا"], month: ["شهر واحد", "شهران", "أشهر", "شهرًا"] }[u];
+      if (n === 1) return u === "hour" ? "ساعة واحدة" : a[0];
+      if (n === 2) return a[1];
+      return n + " " + (n <= 10 ? a[2] : a[3]);
+    }
+    var t = (KU[LANG] || KU.en)[u];
+    return n + " " + (n === 1 ? t[0] : t[1]);
+  }
+
   /* The readout for one dated container. Shared by the Prep table, the Rail
      slots, the Inventory rows and the ingredient cards, so every place that
      shows a day dot shows the same thing and reads from the same store.
@@ -4550,7 +4660,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       var left = (r.exp - new Date()) / 86400000;
       cls += left < 0 ? " due" : left < 1 ? " warn" : " ok";
       txt = (left < 0 ? tt({ en: "PAST DATE, bin it. Was due ", nl: "OVER DATUM, weggooien. Was THT " })
-                      : tt({ en: "Use by ", nl: "THT " })) + dotOf(r.exp);
+                      : tt({ en: "Use by ", nl: "THT " })) + dotOf(r.exp) +
+        (verb === "made" ? "" : tt({ en: " · good for {n} once open", nl: " · {n} goed na openen" }).replace("{n}", keepsLabel(keeps)));
     } else if (r) {
       /* No keep window on file, and for a rail bottle or a bought-in line
          there never will be. Saying so on every one of them told you nothing
@@ -4574,11 +4685,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
 
   function dateCell(id, keeps, label, verb) {
+    /* The window rides in English, so the maths never depends on the
+       language on screen ("2 недели" must not read as 2 days). */
+    keeps = keeps && typeof keeps === "object" ? (keeps.en || "") : (keeps || "");
     var v = MADE[id] || "", r = mkText(v, keeps, verb);
     return '<div class="mk">' +
       (label ? '<span class="mk-lbl">' + et(label) + "</span>" : "") +
       '<input class="mk-in" type="text" inputmode="numeric" maxlength="10" autocomplete="off" ' +
-      'data-made="' + esc(id) + '" data-keeps="' + esc(tt(keeps) || "") + '" value="' + esc(v) + '" ' +
+      'data-made="' + esc(id) + '" data-keeps="' + esc(keeps) + '" value="' + esc(v) + '" ' +
       'data-verb="' + esc(verb || "opened") + '" ' +
       'placeholder="DDMMYY" aria-label="' + et({ en: "Date opened or made", nl: "Datum geopend of gemaakt" }) + '">' +
       '<button class="mk-now" type="button" data-today="' + esc(id) + '">' +
@@ -4630,6 +4744,25 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   ];
 
   function prepId(r) { return "prep-" + slug(r[0].en); }
+
+  /* Once open, every bought-in line: the windows behind the Inventory day
+     dots, and where each comes from. */
+  function olPanelHTML() {
+    if (!OL) OL = olBuild();
+    var rows = Object.keys(OL).filter(function (id) { return OL[id] && rowById(id); }).map(function (id) {
+      var w = OL[id];
+      return "<tr><td><b>" + esc(rowName(rowById(id))) + "</b></td><td>" +
+        (w[0] ? esc(keepsLabel(w[0])) : '<span class="qdash">?</span>') + "</td><td>" + et(w[1]) + "</td></tr>";
+    }).join("");
+    return '<details class="panel ol-p"><summary><b>' +
+      et({ en: "Once open: how long each bought-in line keeps", nl: "Na openen: hoe lang elke ingekochte regel goed blijft" }) + "</b></summary>" +
+      '<p class="legend" style="margin:8px 0">' +
+      et({ en: "The day dot on an Inventory line says when it has to go, from these windows: the maker's own where the maker gives one, the house rule where the bar set one, the safe end of general guidance where the pack only says limited. Refrigerated once open, unless the line says otherwise.",
+           nl: "De dagsticker op een Voorraad-regel zegt wanneer het weg moet, op basis van deze termijnen: die van de maker als de maker er een geeft, de huisregel als de bar er een heeft, de veilige kant van de richtlijn als op het pak alleen beperkt houdbaar staat. Gekoeld na openen, tenzij de regel iets anders zegt." }) + "</p>" +
+      '<div class="tablewrap"><table class="wide ol-t"><thead><tr><th>' + et({ en: "Line", nl: "Regel" }) + "</th><th>" +
+      et({ en: "Once open", nl: "Na openen" }) + "</th><th>" + et({ en: "Why", nl: "Waarom" }) + "</th></tr></thead><tbody>" + rows +
+      "</tbody></table></div></details>";
+  }
 
   /* Notes used to be keyed by row position. Move them onto the row's own id
      once, so the strong-infusion line can come out without shifting the rest. */
@@ -4913,7 +5046,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                 et({ en: "Back to Order of operations", nl: "Terug naar Volgorde van werken" }) + "</button>" : "") +
           "</td><td>" + esc(pf(r, 1)) + "</td>" +
           "<td>" + esc(pf(r, 2)) + "</td><td>" + esc(pf(r, 3)) + "</td>" +
-          "<td>" + madeCell(id, pf(r, 2)) + "</td>" +
+          "<td>" + madeCell(id, (PREPED[prepId(r)] && PREPED[prepId(r)]["keeps_" + LANG] != null) ? PREPED[prepId(r)]["keeps_" + LANG] : r[2]) + "</td>" +
           '<td class="qmethod">' + (pf(r, 4) ? esc(pf(r, 4))
             : '<span class="qdash">' + et({ en: "Nothing to batch", nl: "Niets voor te bereiden" }) + "</span>") +
           (pf(r, 5) ? '<div class="qflag">' + esc(pf(r, 5)) + "</div>" : "") +
@@ -4926,7 +5059,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '</h3><ul class="qgar" style="columns:1">' +
       SHELF.map(function (s) {
         return "<li><b>" + et(s[0]) + "</b> " + et(s[1]) + "</li>";
-      }).join("") + "</ul></div>" +
+      }).join("") + "</ul></div>" + olPanelHTML() +
       noteBox("prep-general", { en: "Anything that needs changing in prep, type it here. It saves and can be read back at revision.",
                                 nl: "Alles wat in de prep moet veranderen, typ je hier. Het wordt bewaard en is bij de evaluatie terug te lezen." }) +
       "</section>";
