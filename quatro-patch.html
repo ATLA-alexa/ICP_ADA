@@ -614,6 +614,10 @@ button.iv-tag.on { font-weight: 600; }
 @media (max-width: 760px) { .lr-x { display: none; } }
 @media (max-width: 560px) { .lr { grid-template-columns: 1fr; } .lr-n { flex-direction: row; gap: 6px; min-height: 40px; } .lr-us { gap: 4px; } .lr-unit { padding: 3px; } }
 #q-milkfr.iv-flash, .sf-c.iv-flash { animation: ivflash 2.4s ease-out; }
+/* Arabic reads right to left, but the bar does not move: the fridge doors,
+   the soft drinks doors and every shelf written left to right keep their
+   physical order on screen (02.12.26). */
+[dir="rtl"] .lr, [dir="rtl"] .sf, [dir="rtl"] .dry-r { direction: ltr; }
 .dry { display: grid; gap: 10px; margin-top: 6px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .dry-c { border: 1px solid var(--limestone-deep); border-radius: 10px; padding: 10px 12px; background: var(--limestone); }
 .dry-n { font-family: 'Marcellus', Georgia, serif; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
@@ -1196,6 +1200,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var nlOrder = Object.keys(NL_ING).sort(function (a, b) { return b.length - a.length; });
 
   function lookup(name) {
+    if (LANG !== "en" && LANG !== "nl") name = untr(String(name || "").trim());
     var n = String(name || "").toLowerCase(), i;
     if (LANG === "nl") {
       for (i = 0; i < nlOrder.length; i++) {
@@ -1332,7 +1337,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "Add this line to the patch block": "Voeg deze regel toe aan het patchblok",
     "No source recorded for this ingredient yet.": "Voor dit ingredient is nog geen herkomst vastgelegd."
   };
-  function sv(x) { return (LANG === "nl" && SRCV[x]) ? SRCV[x] : x; }
+  function sv(x) { return (LANG === "nl" && SRCV[x]) ? SRCV[x] : trx(x); }
 
   /* The source cards used to be fixed text. A shop changes, a pack size
      changes, something moves shelf, and the card stayed wrong until the file
@@ -1347,7 +1352,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (e) {
       var mine = e[field + "_" + LANG];
       if (mine) return mine;
-      var other = e[field + "_" + (LANG === "nl" ? "en" : "nl")];
+      var other = e[field + "_" + (LANG === "en" ? "nl" : "en")];
       if (other) return other;
     }
     return sv(fallback) || "";
@@ -1920,12 +1925,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                "packs", "sets", "boxes", "cartons", "crates", "trays", "cases", "rolls", "tubs", "bags"];
   var SETPAR = { en: "set par", nl: "stel par in" };
   function isNl() { return LANG === "nl"; }
-  function catLabel(c)  { return isNl() ? (CAT_NL[c] || c) : c; }
-  function unitLabel(u) { return isNl() ? (UNIT_NL[u] || u) : u; }
-  function rowName(r)   { return isNl() ? (r.nameNl || r.name) : r.name; }
-  function rowNote(r)   { return isNl() ? (r.noteNl || r.note || "") : (r.note || ""); }
+  /* Russian, German and Arabic (02.12.26): a name or note edited with one of
+     them on screen saves under name_ru, note_de and so on; until then the
+     English one shows, through the catalog when it has it. */
+  function isX() { return LANG !== "en" && LANG !== "nl"; }
+  function catLabel(c)  { return tln(c, CAT_NL[c] || c); }
+  function unitLabel(u) { return tln(u, UNIT_NL[u] || u); }
+  function rowName(r)   { return isNl() ? (r.nameNl || r.name) : isX() ? (r["name_" + LANG] || trx(r.name)) : r.name; }
+  function rowNote(r)   { return isNl() ? (r.noteNl || r.note || "") : isX() ? (r["note_" + LANG] || trx(r.note || "")) : (r.note || ""); }
   function hasNote(r)   { return !!(r.note || r.noteNl); }
-  function isSetPar(v)  { return v === "" || v === SETPAR.en || v === SETPAR.nl; }
+  function isSetPar(v)  { return v === "" || v === SETPAR.en || v === SETPAR.nl || v === tt(SETPAR); }
 
   /* One definition of the column labels, used by the header on a wide screen
      and by the per-cell labels when the table stacks on a phone. */
@@ -1933,6 +1942,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      the weekday then the date, so this saves counting on a calendar mid-count. */
   var DD_EN = ["MO","TU","WED","THU","FR","SAT","SUN"];
   var DD_NL = ["MA","DI","WO","DO","VR","ZA","ZO"];
+  var DD_X = { ru: ["ПН","ВТ","СР","ЧТ","ПТ","СБ","ВС"], de: ["MO","DI","MI","DO","FR","SA","SO"],
+               ar: ["الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"] };
+  function ddOf(wd) { return (isNl() ? DD_NL : DD_X[LANG] || DD_EN)[wd]; }
 /* null means nobody has typed in it yet, which is not the same as an empty
    string: an empty string is someone having cleared it on purpose. While it
    is null the box shows today, worked out at render rather than at load, so
@@ -1950,7 +1962,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (x.getDate() !== day || x.getMonth() !== mon - 1) return false;   /* 31.02 and friends */
     var wd = (x.getDay() + 6) % 7;                                       /* JS counts from Sunday */
     var p2 = function (n) { return ("0" + n).slice(-2); };
-    return (isNl() ? DD_NL : DD_EN)[wd] + " " + p2(day) + "." + p2(mon) + "." + String(yr).slice(-2);
+    return ddOf(wd) + " " + p2(day) + "." + p2(mon) + "." + String(yr).slice(-2);
   }
   function dayDotHTML() {
     var val = DDVAL == null ? todayDot() : DDVAL;
@@ -2187,7 +2199,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function persist() { save(LS_ROWS, ROWS); save(LS_HAVE, HAVE); }
   /* Dutch writes 1,4 where English writes 1.4. Input already accepts either,
      so the display should match the language the reader is in. */
-  function dec(s) { return (typeof LANG !== "undefined" && LANG === "nl") ? String(s).replace(".", ",") : String(s); }
+  function dec(s) { return (typeof LANG !== "undefined" && /^(nl|ru|de)$/.test(LANG)) ? String(s).replace(".", ",") : String(s); }
   function n2(v) { return dec((Math.round(v * 100) / 100).toFixed(2)); }
   /* Per-gram prices live in the third and fourth decimal, where two decimals
      round two different numbers to the same thing and the comparison stops
@@ -2395,7 +2407,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var SORT = load(LS_SORT, null);
   var TAGEDIT = null, HMENU = null;
   function typeLabel(t) { var x = COL_TYPES.filter(function (k) { return k[0] === t; })[0]; return x ? tt(x[1]) : t; }
-  function optLabel(v) { return isNl() ? (OPT_NL[v] || v) : v; }
+  function optLabel(v) { return tln(v, OPT_NL[v] || v); }
   function optColour(c, v) {
     var o = (c.opts || []).filter(function (x) { return x.v === v; })[0];
     return o ? PAL[o.c % PAL.length] : null;
@@ -2984,8 +2996,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var ids = st.ids.filter(function (id) { return !!rowById(id); });
     if (!ids.length) return "";
     return '<div class="src-warn iv-recount" style="margin:0 0 14px"><b>' +
-      (isNl() ? "Tel deze " + (ids.length === 1 ? "regel" : ids.length + " regels") + " opnieuw."
-              : "Recount " + (ids.length === 1 ? "this line" : "these " + ids.length + " lines") + ".") + "</b> " +
+      (ids.length === 1 ? tln("Recount this line.", "Tel deze regel opnieuw.")
+                        : tln("Recount these {n} lines.", "Tel deze {n} regels opnieuw.").replace("{n}", ids.length)) + "</b> " +
       et({ en: "Until 1 December a fault changed their Have number every time the file was opened: mint typed as 2 became 0.01, cassis typed as 2 became 4. It is fixed, but the numbers it already changed cannot be worked back. Tap a name to go to it.",
            nl: "Tot 1 december veranderde een fout hun Heb-getal elke keer dat het bestand openging: munt ingevuld als 2 werd 0,01, cassis ingevuld als 2 werd 4. Het is opgelost, maar de getallen die al veranderd waren zijn niet terug te rekenen. Tik op een naam om ernaartoe te gaan." }) +
       ' <span class="iv-np-list">' + ids.map(function (id) {
@@ -3158,7 +3170,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       var nameCell = GROUPBY === "cat" && !narrow
         ? '<span class="cat-nm" contenteditable="true" data-ren="' + esc(g.key) + '">' + pa + esc(sub) + "</span>"
         : '<span class="cat-nm plain">' + (narrow ? "" : pa) + esc(sub) + "</span>";
-      var gl = GROUPBY === "cat" && !isNl() && SL_EN ? SL_EN[g.key] : "";
+      var gl = GROUPBY === "cat" && !isNl() && SL_EN && SL_EN[g.key] ? trx(SL_EN[g.key]) : "";
       if (gl && gl.toLowerCase() !== sub.toLowerCase()) nameCell += '<span class="cat-gl">' + esc(gl) + "</span>";
       return '<tr class="inv-cat' + (shut ? " shut" : "") + '" data-fold="' + esc(g.key) + '" data-gval="' + esc(g.val) + '">' +
         '<td colspan="' + span + '"><span class="cat-in">' + (narrow ? pa : "") + '<span class="cat-tw"></span>' + nameCell +
@@ -3279,8 +3291,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
          is named underneath, and a tap on a name goes straight to it. */
       (fresh.length ? '<div class="src-warn iv-unpriced" style="margin:0 0 14px">' +
         '<button type="button" class="iv-nopri" id="iv-nopri" aria-pressed="' + (FILTER === "nopri") + '">' +
-        (isNl() ? (unpriced.length === 1 ? "1 regel heeft nog geen prijs." : unpriced.length + " regels hebben nog geen prijs.")
-                : (unpriced.length === 1 ? "1 line has no price yet." : unpriced.length + " lines have no price yet.")) + "</button> " +
+        (unpriced.length === 1 ? tln("1 line has no price yet.", "1 regel heeft nog geen prijs.")
+                               : tln("{n} lines have no price yet.", "{n} regels hebben nog geen prijs.").replace("{n}", unpriced.length)) + "</button> " +
         '<span class="iv-np-list">' + unpriced.map(function (id) {
           var r = rowById(id);
           return r ? '<button type="button" class="iv-np" data-ivjump="' + esc(id) + '">' + esc(rowName(r)) + "</button>" : "";
@@ -3506,9 +3518,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
          languages until someone edits it with the other one on screen. */
       if (row.fresh) { row.name = val; row.nameNl = val; row.key = val; delete row.fresh; }
       else if (isNl()) { if (val === row.nameNl) return; row.nameNl = val; }
+      else if (isX()) { if (val === rowName(row)) return; row["name_" + LANG] = val; }
       else { if (val === row.name) return; row.name = val; }
     } else if (el.dataset.f === "note") {
       if (isNl()) { if (val === (row.noteNl || "")) return; row.noteNl = val; }
+      else if (isX()) { if (val === rowNote(row)) return; row["note_" + LANG] = val; }
       else { if (val === (row.note || "")) return; row.note = val; }
     }
     persist(); invRender();
@@ -3972,6 +3986,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      comes back unchanged, or an {en, nl} pair, which follows the language
      toggle in the top bar. Everything below writes its copy as a pair. */
   function tt(v) {
+    /* Russian, German and Arabic go through the catalog in the base page */
+    if (LANG !== "en" && LANG !== "nl") return t(v);
     if (v && typeof v === "object") return v[LANG] != null ? v[LANG] : (v.en != null ? v.en : "");
     return v == null ? "" : v;
   }
@@ -4508,7 +4524,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      tape, so the screen and the label read identically. */
   function dotOf(d) {
     var p2 = function (n) { return ("0" + n).slice(-2); };
-    return (isNl() ? DD_NL : DD_EN)[(d.getDay() + 6) % 7] + " " +
+    return ddOf((d.getDay() + 6) % 7) + " " +
       p2(d.getDate()) + "." + p2(d.getMonth() + 1) + "." + String(d.getFullYear()).slice(-2);
   }
   /* The readout for one dated container. Shared by the Prep table, the Rail
@@ -4669,7 +4685,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var name = function (x) { return pf(x.r, 0).toLowerCase(); };
     if (PVIEW.s === "az" || PVIEW.s === "za") {
       var d = PVIEW.s === "za" ? -1 : 1;
-      rows.sort(function (a, b) { return d * name(a).localeCompare(name(b), isNl() ? "nl" : "en"); });
+      rows.sort(function (a, b) { return d * name(a).localeCompare(name(b), LANG); });
     } else if (PVIEW.s === "kind") {
       var ord = PREP_KINDS.map(function (x) { return x[0]; });
       rows.sort(function (a, b) {
@@ -4827,14 +4843,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       var row = rowById(iid);
       if (!row) return;
       var nm = val("name");
-      if (nm) { if (isNl()) row.nameNl = nm; else row.name = nm; }
+      if (nm) { if (isNl()) row.nameNl = nm; else if (isX()) { if (nm !== rowName(row)) row["name_" + LANG] = nm; } else row.name = nm; }
       var nt = val("note");
-      if (isNl()) row.noteNl = nt; else row.note = nt;
+      if (isNl()) row.noteNl = nt; else if (isX()) { if (nt !== rowNote(row)) row["note_" + LANG] = nt; } else row.note = nt;
       var c = val("cat");
       if (c) {
         /* typed in Dutch, filed under the stored English name */
         var hit = null;
-        for (var k in CAT_NL) if (CAT_NL[k] === c) hit = k;
+        for (var k in CAT_NL) if (CAT_NL[k] === c || catLabel(k) === c) hit = k;
         row.cat = hit || c;
       }
       var need = val("need");
@@ -5038,11 +5054,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
              '<span class="bk-v">' + esc(t(r[1])) + "</span></div>";
     }).join("") + "</div>";
     if (d.tbl) h += '<div class="bk-tbl"><span class="bk-k">' +
-      (LANG === "nl" ? "Aan tafel" : "At the table") + "</span><ol>" +
+      (tln("At the table", "Aan tafel")) + "</span><ol>" +
       t(d.tbl).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ol></div>";
-    if (d.say) h += '<p class="bk-say"><b>' + (LANG === "nl" ? "Zeg dit." : "Say.") + "</b> " + esc(t(d.say)) + "</p>";
+    if (d.say) h += '<p class="bk-say"><b>' + (tln("Say.", "Zeg dit.")) + "</b> " + esc(t(d.say)) + "</p>";
     if (d.flag) h += '<p class="bk-flag">' + esc(t(d.flag)) + "</p>";
-    h += '<div class="bk-notes"><span class="bk-k">' + (LANG === "nl" ? "Mijn aantekeningen" : "My notes") + "</span>" +
+    h += '<div class="bk-notes"><span class="bk-k">' + (tln("My notes", "Mijn aantekeningen")) + "</span>" +
       '<div class="bk-rule"></div><div class="bk-rule"></div><div class="bk-rule"></div><div class="bk-rule"></div></div>';
     return h + "</div>";
   }
@@ -5446,7 +5462,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function priceNow(e) { return offerOn(e) ? e.sl.pr[0] : e.price; }
   var MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var MON_NL = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
-  function dayText(iso) { var p = iso.split("-"); return +p[2] + " " + (isNl() ? MON_NL : MON_EN)[+p[1] - 1]; }
+  var MON_X = { ru: ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"],
+                de: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+                ar: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"] };
+  function dayText(iso) { var p = iso.split("-"); return +p[2] + (LANG === "de" ? ". " : " ") + (isNl() ? MON_NL : MON_X[LANG] || MON_EN)[+p[1] - 1]; }
   /* The price as the shop shows it today: an offer with the regular price
      struck through beside it. */
   function priceHTML(e) {
@@ -5525,7 +5544,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function glossOf(r, e) {
     if (isNl() || !e || !e.sl || r.name !== e.sl.t) return "";
     var g = GLOSS[r.key];
-    return g && g !== r.name ? g : "";
+    return g && g !== r.name ? trx(g) : "";
   }
 
   /* Inventory line -> price book match key. A line with no entry here has no
@@ -5828,7 +5847,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   /* "1 box", not "1 boxes" */
   var ONE = { bottles: "bottle", cans: "can", cartons: "carton", packs: "pack", boxes: "box", tubs: "tub", bags: "bag",
               rolls: "roll", crates: "crate", trays: "tray", jars: "jar", sets: "set", cases: "case", jerrycans: "jerrycan" };
-  function unitN(u, n) { return (!isNl() && Number(n) === 1 && ONE[u]) ? ONE[u] : unitLabel(u); }
+  function unitN(u, n) { return (LANG === "en" && Number(n) === 1 && ONE[u]) ? ONE[u] : unitLabel(u); }
   function perHTML(r) {
     if (MEAS[r.unit]) return "";
     var p = r.per || {}, q = p.q > 0 ? dec(p.q) : "", pu = p.u || (r.from && MEAS[r.from] ? r.from : "L");
@@ -6311,7 +6330,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           if (e.sl.g !== g) {
             g = e.sl.g;
             h += '<tr class="pb-g"><td colspan="6"><span class="pb-gn">' + esc(g) + "</span>" +
-              (!isNl() && SL_EN[g] ? '<span class="cat-gl">' + esc(SL_EN[g]) + "</span>" : "") + "</td></tr>";
+              (!isNl() && SL_EN[g] ? '<span class="cat-gl">' + esc(trx(SL_EN[g])) + "</span>" : "") + "</td></tr>";
           }
           h += line(e);
         });
@@ -7827,10 +7846,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      anyone having to remember this list exists. */
   function kitFor(d) {
     var named = KIT[d.id];
-    if (named) return named[LANG] || named.en;
+    if (named) return named[LANG] || named.en.map(trx);
     var m = (tt(d.method) || "").toLowerCase() + " " + (tt(d.ice) || "").toLowerCase();
     var out = [];
-    function add(en, nl) { out.push(LANG === "nl" ? nl : en); }
+    function add(en, nl) { out.push(tln(en, nl)); }
     if (m.indexOf("whisk") > -1) add("Matcha bowl and whisk", "Matchakom en garde");
     if (m.indexOf("shake") > -1) add("Boston tins", "Boston tins");
     if (m.indexOf("blend") > -1) add("Blender", "Blender");

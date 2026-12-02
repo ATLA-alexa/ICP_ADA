@@ -1303,20 +1303,76 @@ var esc = function (s) {
 };
 var money = function (n) { return n.toFixed(2); };
 
+/* Working languages (02.12.26). English and Dutch are written into the data
+   as {en, nl} pairs. Russian, German and Arabic come from the catalogs in
+   QUATRO_I18N, keyed by the English text: anything not in a catalog yet
+   shows in English. Arabic reads right to left. */
+var LANGS = ["en", "nl", "ru", "de", "ar"];
+var I18N = (typeof window !== "undefined" && window.QUATRO_I18N) || {};
 var LANG = "en", MODE = "menu", TAB = "builds";
 try {
   LANG = localStorage.getItem("quatro-lang") || "en";
   MODE = localStorage.getItem("quatro-mode") || "menu";
   TAB  = localStorage.getItem("quatro-tab") || "builds";
 } catch (e) {}
-if (["en", "nl"].indexOf(LANG) === -1) LANG = "en";
+if (LANGS.indexOf(LANG) === -1) LANG = "en";
 if (["menu", "runsheet"].indexOf(MODE) === -1) MODE = "menu";
 
-/* t() takes either a plain string or an {en, nl} pair, so DATA can mix both. */
+/* trx() looks English up in the catalog of the language on screen; tln() takes
+   the English and the Dutch of one line; t() takes either a plain string or an
+   {en, nl} pair, so DATA can mix both. */
+/* Lines built around a live value (a unit, a shop, a count) sit in the
+   catalog as templates, "How much one {1} holds"; the value is looked up too. */
+var TPL = {};
+function tplOf(l) {
+  if (TPL[l]) return TPL[l];
+  var d = I18N[l] || {}, out = [];
+  for (var key in d) if (/\{\d\}/.test(key)) {
+    var re = new RegExp("^" + key.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\\?\{(\d)\\?\}/g, "([\\s\\S]+?)") + "$");
+    var ord = (key.match(/\{\d\}/g) || []).map(function (x) { return +x.charAt(1); });
+    out.push({ re: re, ord: ord, to: d[key] });
+  }
+  return (TPL[l] = out);
+}
+function trx(s) {
+  if (LANG === "en" || LANG === "nl" || typeof s !== "string") return s;
+  var d = I18N[LANG], k = d && d[s];
+  if (k != null) return k;
+  if (!d) return s;
+  var m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s);
+  if (m[2] !== s && d[m[2]] != null) return m[1] + d[m[2]] + m[3];
+  var ts = tplOf(LANG);
+  for (var i = 0; i < ts.length; i++) {
+    var g = ts[i].re.exec(s);
+    if (!g) continue;
+    var v = {};
+    ts[i].ord.forEach(function (n, j) { v[n] = trx(g[j + 1]); });
+    return ts[i].to.replace(/\{(\d)\}/g, function (x, n) { return v[n] != null ? v[n] : x; });
+  }
+  return s;
+}
+function tln(en, nl) { return LANG === "nl" ? (nl == null ? en : nl) : trx(en); }
+/* The English for a line on screen in another language, for the few places
+   that look things up by the text shown (the ingredient cards). */
+var UNTR = {};
+function untr(s) {
+  if (LANG === "en" || LANG === "nl") return s;
+  var r = UNTR[LANG], d = I18N[LANG] || {};
+  if (!r) { r = UNTR[LANG] = {}; for (var k in d) if (r[d[k]] == null) r[d[k]] = k; }
+  return r[s] != null ? r[s] : s;
+}
 function t(v) {
   if (v == null) return "";
-  if (typeof v === "string") return v;
-  return v[LANG] != null ? v[LANG] : (v.en != null ? v.en : "");
+  if (typeof v === "string") return trx(v);
+  if (v[LANG] != null) return v[LANG];
+  if (LANG !== "en" && LANG !== "nl" && v.en != null) {
+    /* One English word, two meanings: "Top" is the top shelf (Boven) and
+       also top up (Aanvullen). The catalog can hold "Top|Boven" for that. */
+    var dd = I18N[LANG];
+    if (dd && typeof v.en === "string" && typeof v.nl === "string" && dd[v.en + "|" + v.nl] != null) return dd[v.en + "|" + v.nl];
+    return Array.isArray(v.en) ? v.en.map(trx) : trx(v.en);
+  }
+  return v.en != null ? v.en : "";
 }
 function ui(k) { return t(UI[k]); }
 
@@ -1337,8 +1393,8 @@ function renderChrome() {
       return '<button type="button" data-mode="' + m + '" aria-pressed="' + (MODE === m) + '">' + ui(m === 'menu' ? 'menu' : 'runsheet') + "</button>";
     }).join("");
   $("#langs").innerHTML =
-    ['en', 'nl'].map(function (l) {
-      return '<button type="button" data-lang="' + l + '" aria-pressed="' + (LANG === l) + '">' + l.toUpperCase() + "</button>";
+    LANGS.map(function (l) {
+      return '<button type="button" data-lang="' + l + '" lang="' + l + '" aria-pressed="' + (LANG === l) + '">' + l.toUpperCase() + "</button>";
     }).join("");
 
   var st = $("#subtabs");
@@ -1350,6 +1406,7 @@ function renderChrome() {
   } else { st.hidden = true; st.innerHTML = ""; }
 
   document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
   document.body.className = "mode-" + MODE;
 }
 
@@ -1358,13 +1415,13 @@ function renderChrome() {
 function guideHTML() {
   var nl = LANG === "nl";
   var rows = [
-    [ui("menu"),      nl ? "De kaart zoals de gast hem ziet, met per drankje een smaakregel om op te kiezen. Tik op een drankje voor het verhaal, het glas, het gereedschap en hoe het is opgebouwd, op schaal getekend. Onder de koffie staat wat er in elke kop zit." : "The menu as the guest sees it, each drink with a flavour line to choose on. Tap a drink for its story, its glass, the kit it takes and how it is built, drawn to scale. Under the coffee is what goes in each cup."],
-    [ui("builds"),    nl ? "Het volledige recept van elk drankje, plus de knop om het oefenboekje te printen, een drankje per pagina." : "The full recipe for every drink, plus the button that prints the practice booklet, one drink per page."],
-    [ui("rail"),      nl ? "De speedrail-indeling, slot voor slot, op kleur." : "The speedrail layout, slot by slot, by colour."],
-    [ui("prep"),      nl ? "Wat vooraf gemaakt wordt, hoeveel, hoe lang het houdbaar is en waar het staat, met de bereidingswijze." : "What gets made ahead, how much, how long it keeps and where it lives, with the how-to."],
-    [ui("inventory"), nl ? "Twee blokken. Personeel: voorraad en prep, geen geld. Eigenaar: kostprijs per drankje, wat al in huis is, de bestelling van deze week en alle eenheidsprijzen." : "Two blocks. Staff: stock and prep, no money. Owner: cost per drink, what is already in house, this week's order and every unit price."],
-    [ui("storage"),   nl ? "De kaart van koelkasten, stations en zones." : "The map of fridges, stations and zones."],
-    [ui("future"),    nl ? "Geparkeerd, niet geschrapt: de vijf mocktails die voor de lunchkaart van de kaart gingen, met alles wat ze nodig hebben, en daarachter matcha en limonades." : "Parked, not cut: the five mocktails taken off for the lunch menu, with everything they need, and behind them matcha and lemonades."]
+    [ui("menu"),      tln("The menu as the guest sees it, each drink with a flavour line to choose on. Tap a drink for its story, its glass, the kit it takes and how it is built, drawn to scale. Under the coffee is what goes in each cup.", "De kaart zoals de gast hem ziet, met per drankje een smaakregel om op te kiezen. Tik op een drankje voor het verhaal, het glas, het gereedschap en hoe het is opgebouwd, op schaal getekend. Onder de koffie staat wat er in elke kop zit.")],
+    [ui("builds"),    tln("The full recipe for every drink, plus the button that prints the practice booklet, one drink per page.", "Het volledige recept van elk drankje, plus de knop om het oefenboekje te printen, een drankje per pagina.")],
+    [ui("rail"),      tln("The speedrail layout, slot by slot, by colour.", "De speedrail-indeling, slot voor slot, op kleur.")],
+    [ui("prep"),      tln("What gets made ahead, how much, how long it keeps and where it lives, with the how-to.", "Wat vooraf gemaakt wordt, hoeveel, hoe lang het houdbaar is en waar het staat, met de bereidingswijze.")],
+    [ui("inventory"), tln("Two blocks. Staff: stock and prep, no money. Owner: cost per drink, what is already in house, this week's order and every unit price.", "Twee blokken. Personeel: voorraad en prep, geen geld. Eigenaar: kostprijs per drankje, wat al in huis is, de bestelling van deze week en alle eenheidsprijzen.")],
+    [ui("storage"),   tln("The map of fridges, stations and zones.", "De kaart van koelkasten, stations en zones.")],
+    [ui("future"),    tln("Parked, not cut: the five mocktails taken off for the lunch menu, with everything they need, and behind them matcha and lemonades.", "Geparkeerd, niet geschrapt: de vijf mocktails die voor de lunchkaart van de kaart gingen, met alles wat ze nodig hebben, en daarachter matcha en limonades.")]
   ];
   return '<details class="guide"><summary>' + esc(ui("guideTitle")) + "</summary>" +
     '<p class="guide-open">' + esc(ui("guideOpen")) + "</p>" +
@@ -1392,10 +1449,10 @@ function cardHTML(d) {
 
 var UPSELL = function () {
   return '<div class="panel panel--upsell"><span class="smallcaps">' +
-    (LANG === "nl" ? "Maak het je eigen" : "Make it yours") + "</span><h3>" +
-    (LANG === "nl" ? "Vanille" : "Vanilla") + "</h3><p>" +
-    (LANG === "nl" ? "In elke koffie of matcha." : "In any coffee or matcha.") +
-    '<span class="sub">' + (LANG === "nl" ? "Ook zonder suiker." : "Sugar free available.") + "</span></p></div>";
+    (tln("Make it yours", "Maak het je eigen")) + "</span><h3>" +
+    (tln("Vanilla", "Vanille")) + "</h3><p>" +
+    (tln("In any coffee or matcha.", "In elke koffie of matcha.")) +
+    '<span class="sub">' + (tln("Sugar free available.", "Ook zonder suiker.")) + "</span></p></div>";
 };
 
 function sectionHTML(sec) {
@@ -1503,7 +1560,7 @@ function renderPrep() {
     "</tr></thead><tbody>" +
     PREP.map(function (p) {
       var row = "<tr><td>" + esc(t(p.item)) + "</td><td>" + esc(t(p.yield)) + "</td><td>" + esc(t(p.keeps)) + "</td><td>" + esc(t(p.home)) + "</td></tr>";
-      if (p.prep) row += '<tr class="prep-method"><td colspan="4"><b>' + (LANG === "nl" ? "Methode" : "Method") + ".</b> " + esc(t(p.prep)) + "</td></tr>";
+      if (p.prep) row += '<tr class="prep-method"><td colspan="4"><b>' + (tln("Method", "Methode")) + ".</b> " + esc(t(p.prep)) + "</td></tr>";
       return row;
     }).join("") + "</tbody></table></div></section>";
 }
@@ -1531,7 +1588,7 @@ function renderInventory() {
   }
   var costTable = '<h4 class="owner-h">' + esc(ui("costPerDrink")) + '</h4>' +
     '<div class="tablewrap"><table class="wide"><thead><tr>' +
-    "<th>" + (LANG === "nl" ? "Drankje" : "Drink") + "</th><th>" + esc(ui("pourCost")) + "</th>" +
+    "<th>" + (tln("Drink", "Drankje")) + "</th><th>" + esc(ui("pourCost")) + "</th>" +
     COSTS.sellAt.map(function (p) { return "<th>" + esc(ui("gpEur")) + " @ " + p + "</th>"; }).join("") +
     "</tr></thead><tbody>" +
     COSTS.perDrink.map(function (c) {
@@ -1539,13 +1596,11 @@ function renderInventory() {
       return "<tr><td>" + esc(d ? d.name : c.id) + '</td><td class="num">' + money(c.cost) + "</td>" +
         COSTS.sellAt.map(function (p) { return gpCell(p, c.cost); }).join("") + "</tr>";
     }).join("") + "</tbody></table></div>" +
-    '<p class="legend">' + (LANG === "nl"
-      ? "Richtprijs op de kaart: 10 tot 15. Brutowinst per glas is verkoopprijs exclusief 9 procent btw, minus kostprijs."
-      : "Target menu price: 10 to 15. Gross profit per glass is the sell price net of 9 percent VAT, minus the pour cost.") + "</p>";
+    '<p class="legend">' + (tln("Target menu price: 10 to 15. Gross profit per glass is the sell price net of 9 percent VAT, minus the pour cost.", "Richtprijs op de kaart: 10 tot 15. Brutowinst per glas is verkoopprijs exclusief 9 procent btw, minus kostprijs.")) + "</p>";
 
   var stockTable = '<h4 class="owner-h">' + esc(ui("haveStock")) + '</h4>' +
     '<div class="tablewrap"><table class="wide"><thead><tr>' +
-    "<th>" + esc(ui("item")) + "</th><th>" + (LANG === "nl" ? "Hoeveelheid" : "Quantity") + "</th><th>" + (LANG === "nl" ? "Waarde" : "Value") + "</th>" +
+    "<th>" + esc(ui("item")) + "</th><th>" + (tln("Quantity", "Hoeveelheid")) + "</th><th>" + (tln("Value", "Waarde")) + "</th>" +
     "</tr></thead><tbody>" +
     COSTS.inStock.map(function (r) {
       return "<tr><td>" + esc(t(r.name)) + "</td><td>" + esc(r.qty) + '</td><td class="num">' + esc(r.value) + "</td></tr>";
@@ -1554,18 +1609,18 @@ function renderInventory() {
   var orderTotal = COSTS.order.reduce(function (a, r) { return a + r.amt; }, 0);
   var orderTable = '<h4 class="owner-h">' + esc(ui("weekOrder")) + '</h4>' +
     '<div class="tablewrap"><table class="wide"><thead><tr>' +
-    "<th>" + (LANG === "nl" ? "Categorie" : "Category") + "</th><th>" + (LANG === "nl" ? "Bedrag" : "Amount") + "</th>" +
+    "<th>" + (tln("Category", "Categorie")) + "</th><th>" + (tln("Amount", "Bedrag")) + "</th>" +
     "</tr></thead><tbody>" +
     COSTS.order.map(function (r) {
       return "<tr><td>" + esc(t(r.cat)) + '</td><td class="num">' + money(r.amt) + "</td></tr>";
     }).join("") +
-    "<tr><td><b>" + (LANG === "nl" ? "Totaal" : "Total") + '</b></td><td class="num"><b>' + money(orderTotal) + "</b></td></tr>" +
+    "<tr><td><b>" + (tln("Total", "Totaal")) + '</b></td><td class="num"><b>' + money(orderTotal) + "</b></td></tr>" +
     "</tbody></table></div>" +
     '<p class="legend">' + esc(t(COSTS.orderNote)) + "</p>";
 
   var unitTable = '<h4 class="owner-h">' + esc(ui("unitCosts")) + '</h4>' +
     '<div class="tablewrap"><table class="wide"><thead><tr>' +
-    "<th>" + esc(ui("ingredient")) + "</th><th>" + (LANG === "nl" ? "Verpakking en prijs" : "Pack and price") + "</th><th>" + (LANG === "nl" ? "Eenheidsprijs" : "Unit cost") + "</th>" +
+    "<th>" + esc(ui("ingredient")) + "</th><th>" + (tln("Pack and price", "Verpakking en prijs")) + "</th><th>" + (tln("Unit cost", "Eenheidsprijs")) + "</th>" +
     "</tr></thead><tbody>" +
     COSTS.units.map(function (r) {
       return "<tr><td>" + esc(t(r.name)) + "</td><td>" + esc(r.pack) + '</td><td class="num">' + esc(r.unit) + "</td></tr>";
@@ -1577,7 +1632,7 @@ function renderInventory() {
   return '<section class="section"><div class="section-head"><div class="smallcaps">' + esc(ui("runsheet")) +
     '</div><h2>' + esc(ui("inventory")) + "</h2></div>" +
     '<h3 style="font-size:20px;margin-top:8px">' + esc(ui("staffBlock")) + "</h3>" +
-    '<p class="legend">' + (LANG === "nl" ? "Wat er is, waar het staat, wat vandaag gemaakt moet worden. Geen geld." : "What is in stock, where it lives, what needs prepping today. Nothing about money.") + "</p>" +
+    '<p class="legend">' + (tln("What is in stock, where it lives, what needs prepping today. Nothing about money.", "Wat er is, waar het staat, wat vandaag gemaakt moet worden. Geen geld.")) + "</p>" +
     staff +
     '<h3 style="font-size:20px;margin-top:32px">' + esc(ui("ownerBlock")) + "</h3>" +
     '<p class="legend">' + esc(ui("moneyTbd")) + "</p>" +
@@ -1598,7 +1653,7 @@ function renderStorage() {
       f.doors.map(function (d) { return "<li><b>" + esc(d.d) + "</b> " + esc(t(d.t)) + "</li>"; }).join("") + "</ul></div>";
   });
   STORAGE.warnings.forEach(function (w) {
-    h += '<div class="warn"><strong>' + (LANG === "nl" ? "Let op" : "Warning") + "</strong>" + esc(t(w)) + "</div>";
+    h += '<div class="warn"><strong>' + (tln("Warning", "Let op")) + "</strong>" + esc(t(w)) + "</div>";
   });
   return h + "</section>";
 }
@@ -1608,15 +1663,11 @@ function renderStorage() {
 function renderFuture() {
   var h = '<section class="section"><div class="section-head"><div class="smallcaps">' + esc(ui("runsheet")) +
     '</div><h2>' + esc(ui("future")) + "</h2>" +
-    '<p class="section-note">' + (LANG === "nl"
-      ? "Geparkeerd, niet geschrapt. Deze drankjes staan vandaag niet op de kaart. De recepten blijven hier klaarstaan."
-      : "Parked, not cancelled. These drinks are off today's menu. Their recipes stay ready here.") + "</p></div>";
+    '<p class="section-note">' + (tln("Parked, not cancelled. These drinks are off today's menu. Their recipes stay ready here.", "Geparkeerd, niet geschrapt. Deze drankjes staan vandaag niet op de kaart. De recepten blijven hier klaarstaan.")) + "</p></div>";
   /* Moved off the Rail tab on 19 November: the point of the note is what the
      Eminence Matcha Mojito will need when it arrives, and it lives here. */
-  h += '<div class="flag"><strong>' + esc(LANG === "nl" ? "Let op" : "Note") + "</strong>" +
-    esc(LANG === "nl"
-      ? "De Eminence Matcha Mojito gaat op hetzelfde appel-perensap als de Tropical Velvet, die het groene railslot al bezet houdt, dus er is geen nieuw slot nodig als deze erbij komt."
-      : "The Eminence Matcha Mojito will take the same apple-pear juice as the Tropical Velvet, which already holds the green rail slot, so no new slot is needed when this one arrives.") + "</div>";
+  h += '<div class="flag"><strong>' + esc(tln("Note", "Let op")) + "</strong>" +
+    esc(tln("The Eminence Matcha Mojito will take the same apple-pear juice as the Tropical Velvet, which already holds the green rail slot, so no new slot is needed when this one arrives.", "De Eminence Matcha Mojito gaat op hetzelfde appel-perensap als de Tropical Velvet, die het groene railslot al bezet houdt, dus er is geen nieuw slot nodig als deze erbij komt.")) + "</div>";
   SECTIONS.forEach(function (sec) {
     if (!sec.future) return;
     h += sectionHTML(sec);
