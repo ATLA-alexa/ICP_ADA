@@ -7596,20 +7596,23 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                 nl: "Zwarte kan van 350 ml: 80 ml koude melk. Zoveel houdt de stoompijp onder tijdens het stomen." },
               { en: "Pour 60 to 70 ml onto the espresso, 1 to 1, with a very thin foam on top, about 0.3 cm. The little that is left goes.",
                 nl: "Schenk 60 tot 70 ml op de espresso, 1 op 1, met een heel dun schuimlaagje, ongeveer 0,3 cm. Het beetje dat overblijft gaat weg." }] },
-    { id: "flat-white", name: "Flat white", cup: "medium", shot: { en: "1 single", nl: "1 enkele" },
-      milk: { en: "Black 350 ml pitcher: 100 to 110 ml. Two: silver 500 ml, 200 to 220 ml", nl: "Zwarte kan van 350 ml: 100 tot 110 ml. Twee: zilveren kan van 500 ml, 200 tot 220 ml" },
-      layers: [["esp", 20, { en: "the single", nl: "de enkele" }],
-               ["micro", 75, { en: "glossy, worked in", nl: "glanzend, erdoorheen" }],
+    /* A double, half coffee and half milk, as the bar set it on 02.12.26.
+       Same cup and same 1 to 1 as the cortado, so the same milk; the flat
+       white's is glossy microfoam worked in, with a thin glossy top. */
+    { id: "flat-white", name: "Flat white", cup: "medium", shot: { en: "1 double", nl: "1 dubbele" },
+      milk: { en: "Black 350 ml pitcher: 80 ml in, 60 to 70 ml poured. Two: silver 500 ml, 160 ml", nl: "Zwarte kan van 350 ml: 80 ml erin, 60 tot 70 ml geschonken. Twee: zilveren kan van 500 ml, 160 ml" },
+      layers: [["esp", 50, { en: "the double, 50 to 60 ml", nl: "de dubbele, 50 tot 60 ml" }],
+               ["micro", 45, { en: "glossy, worked in", nl: "glanzend, erdoorheen" }],
                ["foam", 5, { en: "thin and glossy, about 0.5 cm", nl: "dun en glanzend, ongeveer 0,5 cm" }]],
       steps: [{ en: "A medium cup, 140 ml.", nl: "Een middelgrote kop, 140 ml." },
-              { en: "Left grinder button 1 (3.40 s) into the single-spout, button 1: 17 to 18 g out in 25 to 28 s.",
-                nl: "Linker molen knop 1 (3,40 s) in de portafilter met een uitloop, knop 1: 17 tot 18 g eruit in 25 tot 28 s." },
-              { en: "Black 350 ml pitcher: 100 to 110 ml cold milk. Steam it glossy, with very little air.",
-                nl: "Zwarte kan van 350 ml: 100 tot 110 ml koude melk. Glanzend stomen, met heel weinig lucht." },
-              { en: "Pour it through the espresso so it stays glossy, finishing with a thin layer, about 0.5 cm.",
-                nl: "Schenk het door de espresso zodat het glanzend blijft, en eindig met een dun laagje, ongeveer 0,5 cm." }],
-      two: { en: "A double-spout, one cup under each spout, as two singles. The silver 500 ml pitcher with 200 to 220 ml.",
-             nl: "Een portafilter met twee uitlopen, onder elke uitloop een kop, als twee enkele. De zilveren kan van 500 ml met 200 tot 220 ml." } },
+              { en: "Left grinder button 2 (6.70 s) into a double-spout, cup centred, button 2: 34 to 36 g out in 26 to 30 s.",
+                nl: "Linker molen knop 2 (6,70 s) in een portafilter met twee uitlopen, kop in het midden, knop 2: 34 tot 36 g eruit in 26 tot 30 s." },
+              { en: "Black 350 ml pitcher: 80 ml cold milk. Steam it glossy, with very little air.",
+                nl: "Zwarte kan van 350 ml: 80 ml koude melk. Glanzend stomen, met heel weinig lucht." },
+              { en: "Pour 60 to 70 ml through the espresso, 1 to 1, so it stays glossy, finishing with a thin layer, about 0.5 cm.",
+                nl: "Schenk 60 tot 70 ml door de espresso, 1 op 1, zodat het glanzend blijft, en eindig met een dun laagje, ongeveer 0,5 cm." }],
+      two: { en: "Two doubles, each in its own double-spout portafilter with the cup centred. The silver 500 ml pitcher with 160 ml.",
+             nl: "Twee dubbele, elk in een eigen portafilter met twee uitlopen, kop in het midden. De zilveren kan van 500 ml met 160 ml." } },
     { id: "cappuccino", name: "Cappuccino", cup: "large", shot: { en: "1 single", nl: "1 enkele" },
       milk: { en: "Black 350 ml pitcher: 130 to 140 ml. Two: silver 500 ml, 260 to 280 ml", nl: "Zwarte kan van 350 ml: 130 tot 140 ml. Twee: zilveren kan van 500 ml, 260 tot 280 ml" },
       layers: [["esp", 15, { en: "the single, 25 to 30 ml", nl: "de enkele, 25 tot 30 ml" }],
@@ -7740,8 +7743,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       et({ en: "Black 350 ml: any one drink, a cappuccino, flat white or cortado.", nl: "Zwart 350 ml: elk los drankje, een cappuccino, flat white of cortado." }) + "</li><li>" +
       et({ en: "Silver 500 ml: a latte macchiato, or two drinks at once.", nl: "Zilver 500 ml: een latte macchiato, of twee drankjes tegelijk." }) + "</li><li>" +
       et({ en: "Fill only a third to half, just below the spout indent.", nl: "Vul maar een derde tot de helft, net onder de inkeping van de tuit." }) + "</li><li>" +
-      et({ en: "Two cappuccinos, flat whites or latte macchiatos: a double-spout, two cups, pulled as two singles.",
-           nl: "Twee cappuccino's, flat whites of latte macchiato's: twee uitlopen, twee koppen, als twee enkele." }) + "</li></ul></div></details>";
+      et({ en: "Two cappuccinos or latte macchiatos: a double-spout, two cups, pulled as two singles.",
+           nl: "Twee cappuccino's of latte macchiato's: twee uitlopen, twee koppen, als twee enkele." }) + "</li></ul></div></details>";
   }
 
   /* The card, like the mocktails': cup, shot, pitcher, the layers, the steps. */
