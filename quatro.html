@@ -1376,12 +1376,13 @@ function tln(en, nl) { return LANG === "nl" ? (nl == null ? en : nl) : trx(en); 
 /* The English for a line on screen in another language, for the few places
    that look things up by the text shown (the ingredient cards). */
 var UNTR = {};
-function untr(s) {
-  if (LANG === "en" || LANG === "nl") return s;
+function untrAll(s) {
+  if (LANG === "en" || LANG === "nl") return [s];
   var r = UNTR[LANG], d = I18N[LANG] || {};
-  if (!r) { r = UNTR[LANG] = {}; for (var k in d) if (r[d[k]] == null) r[d[k]] = k; }
-  return r[s] != null ? r[s] : s;
+  if (!r) { r = UNTR[LANG] = {}; for (var k in d) (r[d[k]] = r[d[k]] || []).push(k); }
+  return r[s] ? r[s].slice() : [s];
 }
+function untr(s) { return untrAll(s)[0]; }
 function t(v) {
   if (v == null) return "";
   if (typeof v === "string") return trx(v);

@@ -1067,7 +1067,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      house = we make it, shows yield, keep window and where it lives
      Keys are matched loosely against the ingredient name shown in Builds. */
   var SRC = {
-    "lychee juice":        { t:"buy", shop:"Sligro 149110", pack:"Maaza, 12 x 50 cl, 20.95", home:"Rail slot 3, spare carton FRA1 bottom" },
+    "lychee juice":        { t:"buy", shop:"Sligro 149110", pack:"Maaza, 12 x 50 cl, 20.95", home:"Open cartons: FRA2, bottom shelf" },
     "lychee cordial":      { t:"house", from:"Amazing Oriental canned lychees, 2.59 a can", yield:"700 ml", keeps:"NOT SET IN THE FILE", home:"FRA2 top tier, 700 ml bottle",
                              warn:"This has no keep window written anywhere. Write yield, keep time and method before anyone batches it. A day dot with no keep time is a guess with a date on it." },
     "lychee-lime cordial": { t:"house", from:"25 ml lychee cordial squeeze plus 15 ml Boiron lime puree", yield:"40 ml per drink, made to order", keeps:"Made to order, not stored", home:"Built at the station",
@@ -1082,7 +1082,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                              note:"Two are muddled in the shaker for each Lychee Siren. The syrup from the same can is what the lychee cordial is pressed from." },
     "golden glitter lychee": { t:"house", from:"Canned lychees and edible gold glitter spray", yield:"Cut to order", keeps:"Same day", home:"FRA3, garnish tub",
                              note:"One per Lychee Siren." },
-    "coconut water":       { t:"buy", shop:"Sligro 57133", pack:"Healthy People, 1 L carton, 2.37", home:"FRA1 bottom tier",
+    "coconut water":       { t:"buy", shop:"Sligro 57133", pack:"Healthy People, 1 L carton, 2.37", home:"Open cartons: FRA2, bottom shelf",
                              warn:"NOT ON THE BUY LIST. Until it is bought, Lychee Siren cannot be made." },
     "butterfly pea tea":   { t:"house", from:"Amazing Oriental dried butterfly pea flower, 3.15 per 50 g", yield:"2.5 L, and the squeeze bottle is drawn off the same batch", keeps:"5 days", home:"FRA1 bottom shelf, 3 L pitcher",
                              note:"Two bottles in the fridge at all times: it is re-batched before the old one runs out. Steep 20 minutes, then drain into one prebatch bottle and one large squeeze bottle, and that squeeze bottle is what the Ocean Mojito floats." },
@@ -1093,14 +1093,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "rosemary-lemon sea salt": { t:"house", from:"Sea salt, rosemary, lemon zest", yield:"Small bowl, enough for service", keeps:"1 week airtight", home:"Station 3 dry store",
                              note:"Microwave the rosemary between paper towel, 4 x 30 seconds, until it crumbles but is still green. Grind coarse, mix 3 tsp with the salt and a whole lemon zest." },
     "rosemary-thyme maple cordial": { t:"house", from:"Sprague's maple syrup, Sligro 66308, 10.60 per 237 ml, plus fresh rosemary and thyme", yield:"1 L", keeps:"2 weeks", home:"FRA3 top shelf, 2 x 700 ml squeeze bottles" },
-    "sparkling water":     { t:"buy", shop:"Sligro 164317", pack:"Spa Intense, 28 x 25 cl, 9.27", home:"FRA1 bottom tier, 7 chilled" },
+    "sparkling water":     { t:"buy", shop:"Sligro 164317", pack:"Spa Intense, 28 x 25 cl, 9.27", home:"Spa Rood in FRB3, middle shelf; an open bottle in FRA2, bottom shelf" },
     "rosemary":            { t:"buy", shop:"Sligro 517366", pack:"DeliHerbs, 70 g bag, 2.09", home:"Bar box, big kitchen fridge" },
     "thyme":               { t:"buy", shop:"Sligro 514627", pack:"DeliHerbs, 70 g bag, 2.09", home:"Bar box, big kitchen fridge" },
     "green grapes":        { t:"buy", shop:"Sligro 137373", pack:"500 g tub, 2.68", home:"Grape tub, FRA2/3 top and middle shelves" },
     "basil":               { t:"buy", shop:"Sligro 38351", pack:"DeliHerbs, 200 g tub, price TBD", home:"Basil box, FRA2/3 top and middle shelves",
                              note:"Press once only. A second press turns it bitter." },
-    "apple and pear juice":{ t:"buy", shop:"Albert Heijn", pack:"Van de Boom Peer met appel, 1 L, 2 for 3.99", home:"FRA1 rail slot 5" },
-    "apple-pear":          { t:"buy", shop:"Albert Heijn", pack:"Van de Boom Peer met appel, 1 L, 2 for 3.99", home:"FRA1 rail slot 5" },
+    "apple and pear juice":{ t:"buy", shop:"Albert Heijn", pack:"Van de Boom Peer met appel, 1 L, 2 for 3.99", home:"Speedrail, right station; open cartons in FRA2, bottom shelf; new ones in the right dry compartment, bottom shelf" },
+    "apple-pear":          { t:"buy", shop:"Albert Heijn", pack:"Van de Boom Peer met appel, 1 L, 2 for 3.99", home:"Speedrail, right station; open cartons in FRA2, bottom shelf; new ones in the right dry compartment, bottom shelf" },
     "simple syrup":        { t:"buy", shop:"Sligro 399836", pack:"Monin Rietsuiker, 1 L, 11.06", home:"Squeeze bottle, second tier right of the rail",
                              note:"Bought in. Do not batch this by hand." },
     "caramelised pear":    { t:"house", from:"Conference pears, Sligro 173559, 4.32 per 2 kg", yield:"Cut to order", keeps:"Same day", home:"F2A top tier, garnish tub",
@@ -1125,13 +1125,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                              warn:"STAINS. This squeeze bottle is dedicated for life and never rotated onto another product." },
     "fresh mint syrup":    { t:"house", from:"Jade's recipe, blanched mint and simple syrup", yield:"500 ml", keeps:"1 week", home:"FRA3 top shelf, 4 x 700 ml squeeze bottles",
                              note:"Blanch 100 g mint 30 seconds, shock in ice water, pat dry, blend with 500 ml 1:1 syrup, strain fine." },
-    "cranberry juice":     { t:"buy", shop:"Sligro 203732", pack:"Prominent, 6 x 1 L, 19.84", home:"FRA1 bottom tier" },
+    "cranberry juice":     { t:"buy", shop:"Sligro 203732", pack:"Prominent, 6 x 1 L, 19.84", home:"Open cartons: FRA2, bottom shelf" },
     "grenadine":           { t:"buy", shop:"Sligro 508396", pack:"Monin Grenadine, 70 cl, price TBD", home:"DRY shelf 4, squeeze bottle in FRA3 top",
                              warn:"Now the 70 cl bottle. The 1 L one was 320 mm and fit no shelf in the cabinet, so check this one stands before moving it out of dry store. STAINS, dedicated squeeze bottle." },
-    "passionfruit juice":  { t:"buy", shop:"Sligro 144652", pack:"Maaza Passievrucht, 6 x 1 L, price TBD", home:"FRA1 bottom tier" },
+    "passionfruit juice":  { t:"buy", shop:"Sligro 144652", pack:"Maaza Passievrucht, 6 x 1 L, price TBD", home:"Speedrail, right station; open cartons in FRA2, bottom shelf; new ones in the right dry compartment, bottom shelf" },
     "passionfruit puree":  { t:"buy", shop:"Boiron, via Sligro 98831", pack:"1 kg, 12.50", home:"Frozen in the kitchen freezer at the baking station, thawed in FRA3 middle; squeeze bottle in FRA3 bottom" },
     "fresh passion fruit": { t:"buy", shop:"Sligro 515194", pack:"2 kg box, 15.39", home:"Bar box, big kitchen fridge", note:"Garnish only. Never juiced." },
-    "pineapple juice":     { t:"buy", shop:"Sligro 223812", pack:"Appelsientje, 8 x 1 L, 20.39", home:"FRA1 bottom tier" },
+    "pineapple juice":     { t:"buy", shop:"Sligro 223812", pack:"Appelsientje, 8 x 1 L, 20.39", home:"Speedrail, left station; open cartons in FRA2, bottom shelf; new ones in the right dry compartment, bottom shelf" },
     "coconut cream":       { t:"buy", shop:"Sligro 416507", pack:"Kara, 1 L, 6.06", home:"Open can FRA3 bottom tier",
                              note:"Stir before every use, it separates in the can." },
     "condensed milk":      { t:"buy", shop:"Sligro 32347", pack:"Melkan, 12 x 30.5 cl, 16.05", home:"Wide-bore squeeze bottle, FRA3 top",
@@ -1200,7 +1200,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var nlOrder = Object.keys(NL_ING).sort(function (a, b) { return b.length - a.length; });
 
   function lookup(name) {
-    if (LANG !== "en" && LANG !== "nl") name = untr(String(name || "").trim());
+    if (LANG !== "en" && LANG !== "nl") {
+      /* One translation can stand for two English spellings ("Passion fruit
+         juice", "Passionfruit juice"): take the one that names a card. */
+      var cands = untrAll(String(name || "").trim());
+      for (var c = 0; c < cands.length; c++) if (SRC[cands[c].toLowerCase()]) return { key: cands[c].toLowerCase(), v: SRC[cands[c].toLowerCase()] };
+      name = cands[0];
+    }
     var n = String(name || "").toLowerCase(), i;
     if (LANG === "nl") {
       for (i = 0; i < nlOrder.length; i++) {
@@ -1281,6 +1287,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "Open can FRA3 bottom tier": "Aangebroken blik FRA3 onderste plank",
     "Open jar, FRA3 bottom tier": "Aangebroken pot, FRA3 onderste plank",
     "Rail slot 3, spare carton FRA1 bottom": "Speedrail slot 3, reservepak FRA1 onderin",
+    /* 27.11.26: every open carton and bottle goes to FRA2, bottom shelf */
+    "Open cartons: FRA2, bottom shelf": "Aangebroken pakken: FRA2, onderste plank",
+    "Speedrail, left station; open cartons in FRA2, bottom shelf; new ones in the right dry compartment, bottom shelf": "Speedrail, linkerstation; aangebroken pakken in FRA2, onderste plank; nieuwe in het rechter droogvak, onderste plank",
+    "Speedrail, right station; open cartons in FRA2, bottom shelf; new ones in the right dry compartment, bottom shelf": "Speedrail, rechterstation; aangebroken pakken in FRA2, onderste plank; nieuwe in het rechter droogvak, onderste plank",
+    "Spa Rood in FRB3, middle shelf; an open bottle in FRA2, bottom shelf": "Spa Rood in FRB3, middelste plank; een aangebroken fles in FRA2, onderste plank",
     "Squeeze bottle, second tier right of the rail": "Knijpfles, tweede rij rechts van de speedrail",
     "Station 3 dry store": "Station 3 droogvoorraad",
     "Tub in FRA3 bottom, squeeze bottle in FRA3 top": "Emmer in FRA3 onderin, knijpfles in FRA3 boven",
@@ -4456,8 +4467,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     [{en:"All speedrail juices, juiced or decanted at open",nl:"Alle speedrailsappen, geperst of afgetapt bij opening"},
      {en:"Rail bottles",nl:"Speedrailflessen"},
      {en:"72 hours maximum",nl:"Maximaal 72 uur"},
-     {en:"FRA1 middle shelf. Spares in FRA and on the dry storage bottom shelves.",
-      nl:"FRA1 middelste plank. Reserves in FRA en op de onderste planken van de droogvoorraad."},
+     {en:"FRA1 middle shelf. Open cartons and bottles in FRA2, bottom shelf; new ones on the dry storage bottom shelves.",
+      nl:"FRA1 middelste plank. Aangebroken pakken en flessen in FRA2, onderste plank; nieuwe op de onderste planken van de droogvoorraad."},
      {en:"The five: pineapple juice, hibiscus tea, orange juice, passionfruit juice, apple and pear juice. The butterfly pea is not on the rail: it is the blue squeeze bottle.",
       nl:"De vijf: ananassap, hibiscusthee, sinaasappelsap, passievruchtensap, appel-perensap. De vlindererwt staat niet in de speedrail: dat is de blauwe knijpfles."},
      ""],
@@ -6382,7 +6393,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ["B/C",{en:"Top and middle",nl:"Boven en midden"},
          {en:"The strawberry box",nl:"De aardbeienbak"}],
     ["B",{en:"Bottom",nl:"Onder"},
-         {en:"All the open cartons and boxes, used first when the rail is refilled",nl:"Alle aangebroken pakken en dozen, die als eerste gebruikt worden bij het bijvullen van de speedrail"}],
+         {en:"All open cartons, bottles and boxes, used first when the rail is refilled",nl:"Alle aangebroken pakken, flessen en dozen, die als eerste gebruikt worden bij het bijvullen van de speedrail"}],
     /* FRA3 is a hybrid, as the bar described it on 27.11.26 */
     ["C",{en:"Top",nl:"Boven"},
          {en:"Experimental squeeze bottles for new drinks, plus Jade's mint syrup (4 x 700 ml). A backup when the bottom shelf runs out; otherwise leave it alone",
@@ -6670,12 +6681,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         { title: { en: "Refill the rail", nl: "De speedrail bijvullen" },
           items: {
             en: ["Take the rail refills out of FRA1, middle shelf.",
-                 "Refill from the open cartons and boxes first: FRA2, bottom shelf.",
+                 "Refill from the open cartons, bottles and boxes first: FRA2, bottom shelf.",
                  "Then from the right dry compartment, under the glassware, where the new boxes and crates are. Shelf by shelf as below.",
                  "Check the dishwasher crate holder.",
                  "Then the left dry compartment, as below."],
             nl: ["Haal de bijvulling voor de speedrail uit FRA1, middelste plank.",
-                 "Vul eerst bij uit de aangebroken pakken en dozen: FRA2, onderste plank.",
+                 "Vul eerst bij uit de aangebroken pakken, flessen en dozen: FRA2, onderste plank.",
                  "Dan uit het rechter droogvak, onder het glaswerk, waar de nieuwe dozen en kratten staan. Plank voor plank zoals hieronder.",
                  "Controleer de kratrek van de vaatwasser.",
                  "Dan het linker droogvak, zoals hieronder."] },
