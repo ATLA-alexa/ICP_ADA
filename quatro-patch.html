@@ -2869,7 +2869,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       case "have":
         return '<td class="c-have"' + lab + '><input class="inv-qty" type="text" inputmode="decimal" autocomplete="off" data-id="' + id +
           '" value="' + (HAVE[r.id] != null ? esc(dec(HAVE[r.id])) : "") + '" aria-label="' + esc(rowName(r)) +
-          '"><span class="inv-unit">' + u + "</span></td>";
+          '"><span class="inv-unit">' + u + "</span>" + haveEq(r) + "</td>";
       case "need":
         return '<td class="c-need num"' + lab + '><span class="iv-need" contenteditable="true" data-f="need">' +
           (k.need == null ? et(SETPAR) : tidy(k.need)) + "</span> " + esc(unitN(r.unit, k.need)) + eqSpan(r, k.need) + "</td>";
@@ -3417,6 +3417,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     HAVE[q.dataset.id] = parseQty(q.value);
     persist();
     refreshRow(q.dataset.id);
+    /* 0.5 boxes = 3 cartons, as it is typed */
+    var hr = rowById(q.dataset.id), old = q.parentNode && q.parentNode.querySelector(".iv-eq");
+    if (hr && old) { var tmp = document.createElement("span"); tmp.innerHTML = haveEq(hr); if (tmp.firstElementChild) old.parentNode.replaceChild(tmp.firstElementChild, old); }
   });
   document.addEventListener("change", function (e) {
     var sel = e.target.closest && e.target.closest("[data-sup]");
@@ -5951,6 +5954,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function rowCost(e, r) {
     var p = perOf(r);
     if (p) { var c = costIn(e, p.u); if (c != null) return c * p.q; }
+    /* a box of 6 cartons of 1 L, priced by the litre */
+    if (p && p.inner && p.sq > 0 && p.su) { var c2 = costIn(e, p.su); if (c2 != null) return c2 * p.sq * p.q; }
     return costIn(e, r.unit);
   }
   /* every entry that can price this line as it is counted, cheapest first */
@@ -5979,7 +5984,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var p = perOf(r);
     if (!p || n == null) return "";
     if (p.u === "pcs" && p.inner) {
-      var b = round2(n * p.q);
+      /* 1.67 boxes of 6 is 10 cartons, not 10.02 */
+      var b0 = n * p.q, b = Math.abs(b0 - Math.round(b0)) < 0.15 ? Math.round(b0) : Math.round(b0 * 10) / 10;
       return ' <span class="iv-eq">= ' + dec(String(b)) + " " + esc(unitN(p.inner, b)) + "</span>";
     }
     var v = n * p.q, u = p.u;
@@ -5987,6 +5993,15 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (u === "g" && v >= 1000) { v = v / 1000; u = "kg"; }
     v = v >= 100 ? Math.round(v) : round2(v);
     return ' <span class="iv-eq">= ' + dec(String(v)) + " " + esc(unitLabel(u)) + "</span>";
+  }
+  /* A box or crate count says what it is in the unit inside (02.12.26):
+     0.5 boxes = 3 cartons, and before anything is typed, 1 = 6 cartons. */
+  function haveEq(r) {
+    var p = perOf(r);
+    if (!p || !p.inner) return "";
+    var h = HAVE[r.id];
+    if (h != null && h !== "" && !isNaN(Number(String(h).replace(",", ".")))) return eqSpan(r, Number(String(h).replace(",", ".")));
+    return ' <span class="iv-eq">1 = ' + tidy(p.q) + " " + esc(unitLabel(p.inner)) + "</span>";
   }
   /* "1 box", not "1 boxes" */
   var ONE = { bottles: "bottle", cans: "can", cartons: "carton", packs: "pack", boxes: "box", tubs: "tub", bags: "bag",
@@ -6032,7 +6047,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function setPer(row, q, u) {
     var was = row.per || {};
     row.per = { q: q > 0 ? q : 0, u: u };
-    if (u === "pcs" && was.inner) { row.per.inner = was.inner; row.per.size = was.size; }
+    if (u === "pcs" && was.inner) { row.per.inner = was.inner; row.per.size = was.size; row.per.sq = was.sq; row.per.su = was.su; }
     if (q > 0 && row.from && MEAS[row.from] && unitBase(row.from).b === unitBase(u).b) {
       convertRow(row, unitBase(row.from).f / (q * unitBase(u).f));
     }
@@ -6135,13 +6150,26 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var tail = t.indexOf(" x ") !== -1 ? t.slice(t.lastIndexOf(" x ") + 3) : t;
     var size = sizeOf(tail);
     if (e.u === "ml" || e.u === "g") {
+      /* 02.12.26: a Doos is counted in boxes, as a Krat is in crates: what
+         is ordered is what is counted, with the cartons shown beside it. */
+      if (first === "Doos" && inner && inner !== "stuks" && n > 1) {
+        var bs = nicePer(e.qty / n, e.u);
+        return { unit: "boxes", info: false,
+                 per: { q: n, u: "pcs", inner: INNER[inner], size: tidy(bs.q) + " " + bs.u, sq: e.qty / n, su: e.u } };
+      }
       if (inner && inner !== "stuks" && n > 1) return { unit: INNER[inner], per: nicePer(e.qty / n, e.u), info: false };
-      if ((first === "Doos" || first === "Krat") && e.u === "g") return { unit: "kg", per: null, info: false };
+      if (first === "Doos" && e.u === "g") return { unit: "boxes", per: nicePer(e.qty, "g"), info: false };
+      if (first === "Krat" && e.u === "g") return { unit: "kg", per: null, info: false };
       var un = first === "Pak" && e.u === "ml" ? "cartons" : first === "Per" ? "packs" : OUTER[first] || (e.u === "g" ? "bags" : "bottles");
       return { unit: un, per: nicePer(e.qty, e.u), info: false };
     }
     /* priced per piece */
     if (inner && n > 1 && e.qty === n) {
+      if (first === "Doos") {
+        var ds = size ? nicePer(size.q, size.u) : null;
+        return { unit: "boxes", info: false,
+                 per: { q: n, u: "pcs", inner: INNER[inner], size: ds ? tidy(ds.q) + " " + ds.u : "" } };
+      }
       if (inner === "stuks") return { unit: "pcs", per: null, info: true };
       /* A Krat or a Tray is what is ordered, carried and stacked, so it is
          what gets counted: 1 crate = 24 bottles of 20 cl, priced per crate,
@@ -6164,17 +6192,23 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var all = PRICEBOOK.filter(function (e) { return e.m === key; });
     return all.filter(function (e) { return e.sup === r.supplier; })[0] || rowEntry(r) || all[0] || null;
   }
-  function baseQ(u, p, info) {
-    if (MEAS[u]) return unitBase(u);
-    if (!info && p && MEAS[p.u]) return { b: unitBase(p.u).b, f: p.q * unitBase(p.u).f };
-    if (p && p.u === "pcs") return { b: "pcs", f: p.q };
-    return { b: "pcs", f: 1 };
+  function baseQs(u, p, info) {
+    if (MEAS[u]) return [unitBase(u)];
+    if (p && p.inner) {
+      var out = [{ b: "pcs", f: p.q }];
+      if (p.sq > 0 && p.su) out.push({ b: unitBase(p.su).b, f: p.q * p.sq * unitBase(p.su).f });
+      return out;
+    }
+    if (!info && p && MEAS[p.u]) return [{ b: unitBase(p.u).b, f: p.q * unitBase(p.u).f }];
+    if (p && p.u === "pcs") return [{ b: "pcs", f: p.q }];
+    return [{ b: "pcs", f: 1 }];
   }
   function convFactor(r, pc) {
     var op = perOf(r);
     if (r.unit === pc.unit) return 1;
-    var A = baseQ(r.unit, op, !!r.perInfo), B = baseQ(pc.unit, pc.per, pc.info);
-    return A.b === B.b ? A.f / B.f : null;
+    var A = baseQs(r.unit, op, !!r.perInfo), B = baseQs(pc.unit, pc.per, pc.info);
+    for (var i = 0; i < A.length; i++) for (var j = 0; j < B.length; j++) if (A[i].b === B[j].b) return A[i].f / B[j].f;
+    return null;
   }
   function samePer(a, b) { return (!a && !b) || (!!a && !!b && a.q === b.q && a.u === b.u); }
   function syncRow(r, force) {
@@ -6183,7 +6217,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!pc) return false;
     if (r.unit === pc.unit && samePer(perOf(r), pc.per)) {
       r.syncOff = null; r.perInfo = pc.info;
-      if (pc.per && pc.per.inner && r.per && !r.per.inner) { r.per.inner = pc.per.inner; r.per.size = pc.per.size; return true; }
+      if (pc.per && pc.per.inner && r.per && (!r.per.inner || (pc.per.sq && !r.per.sq))) {
+        r.per.inner = pc.per.inner; r.per.size = pc.per.size; r.per.sq = pc.per.sq; r.per.su = pc.per.su; return true; }
       return false;
     }
     var f = convFactor(r, pc);
@@ -6192,7 +6227,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       r.need = null; delete HAVE[r.id];
     } else if (f !== 1) convertRow(r, f);
     r.unit = pc.unit; r.per = pc.per ? { q: pc.per.q, u: pc.per.u } : null; r.perInfo = pc.info;
-    if (pc.per && pc.per.inner) { r.per.inner = pc.per.inner; r.per.size = pc.per.size; }
+    if (pc.per && pc.per.inner) { r.per.inner = pc.per.inner; r.per.size = pc.per.size; r.per.sq = pc.per.sq; r.per.su = pc.per.su; }
     r.from = null; r.syncOff = null;
     return true;
   }
