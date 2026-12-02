@@ -353,6 +353,7 @@
 "Clear all": "امسح الكل",
 "Clear sort": "إلغاء الترتيب",
 "Click anything on the page to leave a note on it.": "اضغط على أي شيء في الصفحة لتترك ملاحظة عليه.",
+"Close": "إغلاق",
 "Closing": "الإغلاق",
 "Cloths, microfibre, blue": "قطع قماش، مايكروفايبر، زرقاء",
 "Cloths, viscose, green": "قطع قماش، فسكوز، خضراء",
@@ -1060,6 +1061,7 @@
 "Poured at your table. Stir it down for first light": "يُسكب على طاولتك. قلّبه لتحصل على أول الضوء",
 "Poured at your table. Watch it turn from indigo to purple": "يُسكب على طاولتك. شاهده يتحول من النيلي إلى البنفسجي",
 "Poured over the top": "تُسكب من الأعلى",
+"Practice booklet": "كتيّب التدريب",
 "Pre-batch Jade's mint syrup if needed. There are always 4 x 700 ml squeeze bottles of it in the fridge, FRA3 top shelf.": "حضّر شراب النعناع من Jade إذا لزم. هناك دائمًا 4 زجاجات ضغط 700 مل منه في الثلاجة، FRA3 الرف العلوي.",
 "Pre-batch instructions": "تعليمات التحضير المسبق",
 "Pre-batch the RT-M, decant the lychee cordial from the can, make the salt rim mix when it runs low": "حضّر الـ RT-M مسبقًا، عبّئ كورديال الليتشي من العلبة، وحضّر خليط حافة الملح عندما يقل",
@@ -1075,6 +1077,7 @@
 "Priced per ml, taking 1 kg of puree as about 1 L.": "السعر لكل مل، على اعتبار أن 1 كغ هريس يساوي نحو لتر.",
 "Priced per ml, taking 500 g of coulis as about 500 ml.": "السعر لكل مل، على اعتبار أن 500 غ كولي تساوي نحو 500 مل.",
 "Prices": "الأسعار",
+"Print": "طباعة",
 "Print booklet": "طباعة الكتيّب",
 "Product": "المنتج",
 "Production": "الإنتاج",
@@ -1627,6 +1630,7 @@
 "{1} lines are on offer: the offer price shows beside the regular one, struck through, with the last day it runs. After that day the regular price counts again by itself. ": "أسطر عليها عروض: {1}. سعر العرض يظهر بجانب السعر العادي المشطوب، مع آخر يوم له. بعد ذلك اليوم يعود السعر العادي من تلقاء نفسه. ",
 "{1}, as set up": "{1}، كما هو مرتب",
 "{n} lines have no price yet.": "أسطر بلا سعر بعد: {n}.",
+"{n} pages, one drink on each A4 sheet.": "{n} صفحات، مشروب واحد على كل ورقة A4.",
 "~17–18 g a cup": "~17–18 غ للفنجان",
 "✎ Start commenting": "✎ ابدأ التعليق"
 }

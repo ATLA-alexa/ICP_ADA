@@ -217,11 +217,32 @@ body.has-picks .pick[aria-pressed="false"] { opacity: 0.38; }
 /* ---- print booklet -------------------------------------------------------- */
 
 #booklet { display: none; }
+/* The booklet opens on screen first (02.12.26) and stays until Close: a phone
+   does not wait for its print dialog, so a booklet that vanished after half a
+   second printed the app instead. Print and Close sit in a bar that never
+   prints. */
+body.booklet #app, body.booklet .scrim, body.booklet .sheet { display: none !important; }
+body.booklet #booklet { display: block; max-width: 820px; margin: 0 auto; padding: 0 12px 40px; }
+.bk-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  padding: 12px 0; margin-bottom: 12px; background: var(--limestone); border-bottom: 1px solid var(--gold-pale); }
+.bk-bar .bk-bt { flex: 1 1 200px; min-width: 0; }
+.bk-bar .bk-bt b { display: block; font-family: var(--display); font-weight: 400; font-size: 20px; }
+.bk-bar .bk-bt span { font-size: 13px; color: var(--ink-soft); }
+.bk-bar button { min-height: 44px; padding: 0 18px; border-radius: 999px; font: inherit; font-size: 15px; cursor: pointer;
+  border: 1px solid var(--gold); background: #fff; color: var(--ink); }
+.bk-bar #bk-print { background: var(--ink); color: #fff; border-color: var(--ink); }
+@media screen {
+  body.booklet #booklet .bk-page { background: #fff; border: 1px solid var(--gold-pale); border-radius: 10px; margin: 0 0 14px; }
+}
+@media screen and (max-width: 600px) {
+  body.booklet #booklet .bk-page { padding: 18px 14px 14px; }
+  .bk-bar .bk-bt { flex-basis: 100%; }
+}
 
 @media print {
   @page { margin: 12mm; }
   body { background: #fff; }
-  .topbar, .subtabs, .scrim, .sheet, .print-hide { display: none !important; }
+  .topbar, .subtabs, .scrim, .sheet, .print-hide, .bk-bar { display: none !important; }
 
   /* Booklet mode: one drink per page, everything else gone. */
   body.booklet #app { display: none !important; }
@@ -1764,14 +1785,9 @@ document.addEventListener("click", function (e) {
   var tb = e.target.closest("[data-tab]");
   if (tb) { TAB = tb.dataset.tab; render(); return; }
 
-  if (e.target.closest("#print-booklet")) {
-    $("#booklet").innerHTML = bookletHTML();
-    document.body.classList.add("booklet");
-    window.print();
-    /* Leave booklet mode once the dialog is done with. */
-    setTimeout(function () { document.body.classList.remove("booklet"); }, 500);
-    return;
-  }
+  if (e.target.closest("#print-booklet")) { openBooklet(true); return; }
+  if (e.target.closest("#bk-print")) { window.print(); return; }
+  if (e.target.closest("#bk-close")) { closeBooklet(); return; }
 
   var card = e.target.closest("[data-drink]");
   if (card) { lastFocus = card; openSheet(card.dataset.drink); return; }
@@ -1781,9 +1797,47 @@ document.addEventListener("click", function (e) {
 
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && sheet.classList.contains("open")) closeSheet();
+  else if (e.key === "Escape" && document.body.classList.contains("booklet")) closeBooklet();
 });
 
-window.addEventListener("afterprint", function () { document.body.classList.remove("booklet"); });
+/* One drink per A4 sheet, always (02.12.26). Each page is measured at the
+   printable width of A4 (210 mm less two 12 mm margins) and, only if it would
+   run past the printable height (297 mm less two margins), scaled down just
+   enough to fit, with a little room for the print-only borders. A page that
+   fits keeps its full size. */
+var BK_W = 186, BK_H = 273;
+function fitBooklet() {
+  var host = $("#booklet"), probe = document.createElement("div");
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.cssText = "position:absolute;left:-20000px;top:0;visibility:hidden;width:" + BK_W + "mm";
+  var pages = host.querySelectorAll(".bk-page");
+  probe.innerHTML = Array.prototype.map.call(pages, function (pg) { return pg.outerHTML; }).join("");
+  document.body.appendChild(probe);
+  var mm = probe.getBoundingClientRect().width / BK_W, room = BK_H * mm * 0.94;
+  Array.prototype.forEach.call(probe.querySelectorAll(".bk-page"), function (pg, i) {
+    pg.style.zoom = "";
+    var h = pg.getBoundingClientRect().height;
+    pages[i].style.zoom = h > room ? String(Math.max(0.55, Math.floor(room / h * 100) / 100)) : "";
+  });
+  probe.parentNode.removeChild(probe);
+}
+function openBooklet(andPrint) {
+  var body = bookletHTML(), n = (body.match(/class="bk-page"/g) || []).length;
+  $("#booklet").innerHTML = '<div class="bk-bar"><div class="bk-bt"><b>' +
+    esc(tln("Practice booklet", "Oefenboekje")) + "</b><span>" +
+    esc(tln("{n} pages, one drink on each A4 sheet.", "{n} pagina's, een drankje per A4-vel.").replace("{n}", n)) + "</span></div>" +
+    '<button type="button" id="bk-print">' + esc(tln("Print", "Afdrukken")) + "</button>" +
+    '<button type="button" id="bk-close">' + esc(tln("Close", "Sluiten")) + "</button></div>" + body;
+  document.body.classList.add("booklet");
+  fitBooklet();
+  window.scrollTo(0, 0);
+  if (andPrint) setTimeout(function () { window.print(); }, 350);
+}
+function closeBooklet() {
+  document.body.classList.remove("booklet");
+  $("#booklet").innerHTML = "";
+  render();
+}
 
 render();
 </script>

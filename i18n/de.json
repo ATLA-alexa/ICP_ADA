@@ -353,6 +353,7 @@
 "Clear all": "Alles löschen",
 "Clear sort": "Sortierung aufheben",
 "Click anything on the page to leave a note on it.": "Auf etwas auf der Seite klicken, um eine Notiz dazu zu hinterlassen.",
+"Close": "Schließen",
 "Closing": "Schließen",
 "Cloths, microfibre, blue": "Tücher, Mikrofaser, blau",
 "Cloths, viscose, green": "Tücher, Viskose, grün",
@@ -1060,6 +1061,7 @@
 "Poured at your table. Stir it down for first light": "Am Tisch eingegossen. Umrühren für das erste Licht",
 "Poured at your table. Watch it turn from indigo to purple": "Am Tisch eingegossen. Sieh zu, wie Indigo zu Violett wird",
 "Poured over the top": "Obendrauf gegossen",
+"Practice booklet": "Übungsheft",
 "Pre-batch Jade's mint syrup if needed. There are always 4 x 700 ml squeeze bottles of it in the fridge, FRA3 top shelf.": "Bei Bedarf Jades Minzsirup ansetzen. Es sind immer 4 x 700-ml-Quetschflaschen davon im Kühlschrank, FRA3 oberes Fach.",
 "Pre-batch instructions": "Anleitung zum Ansetzen",
 "Pre-batch the RT-M, decant the lychee cordial from the can, make the salt rim mix when it runs low": "Den RT-M ansetzen, den Litschi-Cordial aus der Dose umfüllen, die Salzrandmischung machen, wenn sie knapp wird",
@@ -1075,6 +1077,7 @@
 "Priced per ml, taking 1 kg of puree as about 1 L.": "Preis pro ml, 1 kg Püree als etwa 1 L gerechnet.",
 "Priced per ml, taking 500 g of coulis as about 500 ml.": "Preis pro ml, 500 g Coulis als etwa 500 ml gerechnet.",
 "Prices": "Preise",
+"Print": "Drucken",
 "Print booklet": "Heft drucken",
 "Product": "Produkt",
 "Production": "Produktion",
@@ -1627,6 +1630,7 @@
 "{1} lines are on offer: the offer price shows beside the regular one, struck through, with the last day it runs. After that day the regular price counts again by itself. ": "{1} Zeilen sind im Angebot: Der Angebotspreis steht neben dem regulären, durchgestrichen, mit dem letzten Tag. Danach zählt von selbst wieder der reguläre Preis. ",
 "{1}, as set up": "{1}, wie aufgebaut",
 "{n} lines have no price yet.": "{n} Zeilen haben noch keinen Preis.",
+"{n} pages, one drink on each A4 sheet.": "{n} Seiten, ein Drink pro A4-Blatt.",
 "~17–18 g a cup": "~17–18 g pro Tasse",
 "✎ Start commenting": "✎ Kommentieren starten"
 }

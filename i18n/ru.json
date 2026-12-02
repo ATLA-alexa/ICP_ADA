@@ -353,6 +353,7 @@
 "Clear all": "Очистить всё",
 "Clear sort": "Сбросить сортировку",
 "Click anything on the page to leave a note on it.": "Нажмите на что угодно на странице, чтобы оставить заметку.",
+"Close": "Закрыть",
 "Closing": "Закрытие",
 "Cloths, microfibre, blue": "Тряпки, микрофибра, синие",
 "Cloths, viscose, green": "Тряпки, вискоза, зелёные",
@@ -1060,6 +1061,7 @@
 "Poured at your table. Stir it down for first light": "Наливается у вашего стола. Размешайте, чтобы наступил рассвет",
 "Poured at your table. Watch it turn from indigo to purple": "Наливается у вашего стола. Смотрите, как индиго становится фиолетовым",
 "Poured over the top": "Налить сверху",
+"Practice booklet": "Учебный буклет",
 "Pre-batch Jade's mint syrup if needed. There are always 4 x 700 ml squeeze bottles of it in the fridge, FRA3 top shelf.": "При необходимости заготовьте мятный сироп Jade. В холодильнике всегда 4 бутылки-дозатора по 700 мл, FRA3 верхняя полка.",
 "Pre-batch instructions": "Инструкции к заготовке",
 "Pre-batch the RT-M, decant the lychee cordial from the can, make the salt rim mix when it runs low": "Заготовить RT-M, перелить кордиал личи из банки, сделать смесь для солевого ободка, когда заканчивается",
@@ -1075,6 +1077,7 @@
 "Priced per ml, taking 1 kg of puree as about 1 L.": "Цена за мл, если считать 1 кг пюре примерно за 1 л.",
 "Priced per ml, taking 500 g of coulis as about 500 ml.": "Цена за мл, если считать 500 г кули примерно за 500 мл.",
 "Prices": "Цены",
+"Print": "Печать",
 "Print booklet": "Печать буклета",
 "Product": "Товар",
 "Production": "Производство",
@@ -1627,6 +1630,7 @@
 "{1} lines are on offer: the offer price shows beside the regular one, struck through, with the last day it runs. After that day the regular price counts again by itself. ": "Строк по акции: {1}. Цена по акции показана рядом с обычной, зачёркнутой, с последним днём акции. После этого дня снова сама собой считается обычная цена. ",
 "{1}, as set up": "{1}, как расставлено",
 "{n} lines have no price yet.": "Строк без цены: {n}.",
+"{n} pages, one drink on each A4 sheet.": "Страниц: {n}, по одному напитку на листе A4.",
 "~17–18 g a cup": "~17–18 г на чашку",
 "✎ Start commenting": "✎ Начать комментировать"
 }
