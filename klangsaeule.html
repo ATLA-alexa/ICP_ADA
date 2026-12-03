@@ -116,7 +116,7 @@
     border: 1px solid rgba(140, 115, 70, 0.22); border-radius: 28px;
     box-shadow: 0 18px 50px rgba(107, 85, 48, 0.18), 0 2px 6px rgba(107, 85, 48, 0.1);
   }
-  #intro { left: 1100px; top: 640px; width: 1268px; padding: 48px 56px; }
+  #intro { left: 1100px; top: 700px; width: 1268px; padding: 48px 56px; }
   #intro h2 { font-weight: 300; font-size: 54px; margin: 0 0 12px; }
   #intro p, #intro li { font-size: 26px; line-height: 1.5; color: var(--muted); }
   #intro ul { padding-left: 28px; margin: 18px 0 0; }
@@ -164,6 +164,23 @@
   .blk.ivdim { opacity: .2; }
   .arcs { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
   .track { display: block; margin-top: 6px; overflow: visible; }
+  .scales { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 0; }
+  .scales > span { font-size: 16px; color: var(--muted); min-width: 150px; }
+  .scales button { font-size: 16px; padding: 8px 14px; }
+  #modes { left: 1100px; top: 40px; width: 1268px; padding: 30px 40px 26px; }
+  #modes h3 { margin: 0; font-size: 34px; font-weight: 300; }
+  #modes h3 b { font-weight: 600; }
+  #modes .sub { margin: 6px 0 14px; font-size: 18px; color: var(--muted); }
+  #modes table { width: 100%; border-collapse: collapse; font-size: 22px; }
+  #modes th { text-align: left; font-size: 16px; font-weight: 600; color: var(--muted); padding: 6px 12px; border-bottom: 1px solid var(--line); }
+  #modes td { padding: 9px 12px; border-bottom: 1px solid rgba(120,100,60,.12); }
+  #modes tbody tr { cursor: pointer; transition: background .15s; }
+  #modes tbody tr:hover { background: rgba(255, 236, 190, .55); }
+  #modes tbody tr.active { background: rgba(43, 38, 32, .9); color: #fffaf0; }
+  #modes tbody tr.active .pat .h { color: #ffb3c4; }
+  #modes .sw { display: inline-block; width: 22px; height: 22px; border-radius: 6px; vertical-align: -4px; margin-right: 10px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+  #modes .pat { font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
+  #modes .pat .h { color: var(--ht); }
   .legend { margin-top: 10px; font-size: 16px; color: var(--muted); display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
   .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
 
@@ -239,6 +256,7 @@
   <div id="paper"></div>
   <div id="world">
     <svg id="column" width="2400" height="1840" viewBox="0 0 2400 1840" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div id="modes" class="card"></div>
     <div id="intro" class="card"></div>
     <div id="panel" class="card"></div>
   </div>
@@ -285,8 +303,20 @@
           letters: ["C","D","E","F","G","A","B"] }
   };
   const IS_ACC = [0,1,0,1,0,0,1,0,1,0,1,0];
-  const DUR = [0,2,4,5,7,9,11,12];
-  const DUR_SET = new Set(DUR);
+  const STEPS = {
+    ionian:     [0,2,4,5,7,9,11,12],
+    dorian:     [0,2,3,5,7,9,10,12],
+    phrygian:   [0,1,3,5,7,8,10,12],
+    lydian:     [0,2,4,6,7,9,11,12],
+    mixolydian: [0,2,4,5,7,9,10,12],
+    aeolian:    [0,2,3,5,7,8,10,12],
+    locrian:    [0,1,3,5,6,8,10,12],
+    harmonic:   [0,2,3,5,7,8,11,12],
+    melodic:    [0,2,3,5,7,9,11,12]
+  };
+  const MODES = ["ionian","dorian","phrygian","lydian","mixolydian","aeolian","locrian"];
+  const MODE_OFF = { ionian: 0, dorian: 2, phrygian: 4, lydian: 5, mixolydian: 7, aeolian: 9, locrian: 11 };
+  const ROMAN = ["I","II","III","IV","V","VI","VII"];
   const LETTER_PC = [0,2,4,5,7,9,11];
 
   const PRESETS = {
@@ -316,13 +346,27 @@
                "<b>Farben bearbeiten</b>: jede der 12 Farben anpassen und speichern.",
                "Tasten: <b>← →</b> Grundton · <b>Leertaste</b> abspielen · <b>Esc</b> Übersicht."],
       kicker: "Tonleiter",
-      chromTitle: n => `Chromatische Tonleiter ab ${n}`, durTitle: k => `${k} im chromatischen Kontext`,
+      chromTitle: n => `Chromatische Tonleiter ab ${n}`, scaleTitle: k => `${k} im chromatischen Kontext`,
       chromSub: up => `12 Halbtonschritte ${up ? "aufwärts (mit #, Silbe -is)" : "abwärts (mit b, Silbe -es)"} bis zur Oktave – alle 12 Farben der Klangsäule.`,
-      durSub: h => `7 der 12 Töne · Muster: Ganzton – Ganzton – ${h("Halbton")} – Ganzton – Ganzton – Ganzton – ${h("Halbton")}`,
+      scaleSub: p => `7 der 12 Töne · Intervallmuster: ${p}`,
+      melDown: " · abwärts wie natürliches Moll", harmNote: " · 1½ = übermäßige Sekunde",
+      keyName: (k, sc) => {
+        const K = k.charAt(0).toUpperCase() + k.slice(1), lo = k.toLowerCase();
+        return ({ ionian: `${K}-Dur (Ionisch)`, aeolian: `${lo}-Moll natürlich (Äolisch)`, harmonic: `${lo}-Moll harmonisch`, melodic: `${lo}-Moll melodisch`,
+                  dorian: `${K}-Dorisch`, phrygian: `${K}-Phrygisch`, lydian: `${K}-Lydisch`, mixolydian: `${K}-Mixolydisch`, locrian: `${K}-Lokrisch` })[sc];
+      },
       major: k => k + "-Dur",
-      up: "Aufwärts ↑ # (-is)", down: "Abwärts ↓ b (-es)", durBtn: "Dur-Tonleiter markieren", play: "▶ Abspielen",
-      root: "Grundton", octave: "Oktave", H: "HT", W: "GT",
-      legH: "HT = Halbtonschritt", legW: "GT = Ganzton (2 Halbtöne)",
+      up: "Aufwärts ↑ # (-is)", down: "Abwärts ↓ b (-es)", play: "▶ Abspielen",
+      grpScale: "Tonleiter", grpModes: "Kirchentonarten",
+      sc: { chrom: "Chromatisch", ionian: "Dur", aeolian: "Moll natürlich", harmonic: "Moll harmonisch", melodic: "Moll melodisch" },
+      md: { ionian: "Ionisch", dorian: "Dorisch", phrygian: "Phrygisch", lydian: "Lydisch", mixolydian: "Mixolydisch", aeolian: "Äolisch", locrian: "Lokrisch" },
+      mdLong: { ionian: "Ionisch (unsere Durtonleiter)", aeolian: "Äolisch (unser natürliches Moll)" },
+      degree: (n, r) => `${n} – ${r}. Stufe`,
+      modesTitle: k => `Kirchentonarten von ${k}`,
+      modesSub: "Gleiche Töne, anderer Grundton: Jede Stufe der Durtonleiter ergibt eine eigene Skala. Zeile anklicken, um sie anzuzeigen.",
+      thDeg: "Grundlegender Skalenton / Stufe", thName: "Bezeichnung", thPat: "Intervallmuster",
+      root: "Grundton", octave: "Oktave", H: "H", W: "G", A2: "1½",
+      legH: "H = Halbtonschritt", legW: "G = Ganzton (2 Halbtöne)", legA2: "1½ = übermäßige Sekunde (3 Halbtöne)",
       legNum: d => d ? "Zahl im Kreis = Tonleiterstufe" : "Zahl im Kreis = Halbtöne über dem Grundton",
       blkTip: v => `${v} Halbtonschritt${v === 1 ? "" : "e"} über dem Grundton`,
       half: "Halbton", whole: "Ganzton",
@@ -359,13 +403,24 @@
                "<b>Edit colours</b>: adjust any of the 12 colours and save them.",
                "Keys: <b>← →</b> root note · <b>Space</b> play · <b>Esc</b> overview."],
       kicker: "Scale",
-      chromTitle: n => `Chromatic scale from ${n}`, durTitle: k => `${k} in chromatic context`,
+      chromTitle: n => `Chromatic scale from ${n}`, scaleTitle: k => `${k} in chromatic context`,
       chromSub: up => `12 half steps ${up ? "ascending (with sharps ♯)" : "descending (with flats ♭)"} to the octave – all 12 colours of the column.`,
-      durSub: h => `7 of the 12 notes · pattern: whole – whole – ${h("half")} – whole – whole – whole – ${h("half")}`,
+      scaleSub: p => `7 of the 12 notes · step pattern: ${p}`,
+      melDown: " · descending like natural minor", harmNote: " · 1½ = augmented second",
+      keyName: (k, sc) => ({ ionian: `${k} major (Ionian)`, aeolian: `${k} natural minor (Aeolian)`, harmonic: `${k} harmonic minor`, melodic: `${k} melodic minor`,
+                  dorian: `${k} Dorian`, phrygian: `${k} Phrygian`, lydian: `${k} Lydian`, mixolydian: `${k} Mixolydian`, locrian: `${k} Locrian` })[sc],
       major: k => k + " major",
-      up: "Ascending ↑ ♯", down: "Descending ↓ ♭", durBtn: "Highlight major scale", play: "▶ Play",
-      root: "Root", octave: "Octave", H: "H", W: "W",
-      legH: "H = half step", legW: "W = whole step (2 half steps)",
+      up: "Ascending ↑ ♯", down: "Descending ↓ ♭", play: "▶ Play",
+      grpScale: "Scale", grpModes: "Church modes",
+      sc: { chrom: "Chromatic", ionian: "Major", aeolian: "Natural minor", harmonic: "Harmonic minor", melodic: "Melodic minor" },
+      md: { ionian: "Ionian", dorian: "Dorian", phrygian: "Phrygian", lydian: "Lydian", mixolydian: "Mixolydian", aeolian: "Aeolian", locrian: "Locrian" },
+      mdLong: { ionian: "Ionian (our major scale)", aeolian: "Aeolian (our natural minor)" },
+      degree: (n, r) => `${n} – degree ${r}`,
+      modesTitle: k => `Church modes of ${k}`,
+      modesSub: "Same notes, different starting note: each degree of the major scale gives its own scale. Click a row to show it.",
+      thDeg: "Starting note / degree", thName: "Name", thPat: "Step pattern",
+      root: "Root", octave: "Octave", H: "H", W: "W", A2: "1½",
+      legH: "H = half step", legW: "W = whole step (2 half steps)", legA2: "1½ = augmented second (3 half steps)",
       legNum: d => d ? "Number in circle = scale degree" : "Number in circle = half steps above the root",
       blkTip: v => `${v} half step${v === 1 ? "" : "s"} above the root`,
       half: "Half step", whole: "Whole step",
@@ -409,7 +464,7 @@
   let saved = readSaved();
   const state = {
     colors: saved.colors.slice(), lang: saved.lang,
-    root: null, follow: true, dir: "up", dur: false, mode: null, hover: null, sound: true
+    root: null, follow: true, dir: "up", scale: "chrom", mode: null, hover: null, sound: true
   };
   try { const l = localStorage.getItem("klangsaeule-lang"); if (l === "de" || l === "en") state.lang = l; } catch (e) {}
 
@@ -462,20 +517,39 @@
     if (alter === -2) return ({ e: "eses", a: "asas", h: "heses" })[b] || b + "eses";
     return b;
   }
-  /* Correct spelling of the major scale (usual keys: Des/D♭, Es/E♭, Fis or Ges, As/A♭, B/B♭) */
-  function durSpelling(root, up) {
-    let l0, a0;
-    if (!IS_ACC[root]) { l0 = LETTER_PC.indexOf(root); a0 = 0; }
-    else if (root === 6 && up) { l0 = LETTER_PC.indexOf(5); a0 = 1; }
-    else { l0 = LETTER_PC.indexOf((root + 1) % 12); a0 = -1; }
-    const map = {};
-    DUR.forEach((semi, d) => {
-      const li = l0 + d, letter = li % 7;
-      const natural = LETTER_PC[letter] + 12 * Math.floor(li / 7);
-      map[semi] = spell(letter, LETTER_PC[l0] + a0 + semi - natural) + primes(Math.floor((root + semi) / 12));
+  /* Correct letter spelling of any 7-note scale: one letter per degree, the root spelled
+     with sharps or flats, whichever needs fewer accidentals (ties follow the direction). */
+  function scaleSpelling(root, steps, up) {
+    const opts = IS_ACC[root] ? [[LETTER_PC.indexOf(root - 1), 1], [LETTER_PC.indexOf((root + 1) % 12), -1]] : [[LETTER_PC.indexOf(root), 0]];
+    let best = null;
+    opts.forEach(([l0, a0]) => {
+      let cost = (a0 === 1 && !up) || (a0 === -1 && up) ? 0.5 : 0;
+      const map = {};
+      steps.forEach((semi, d) => {
+        const li = l0 + d, letter = li % 7, natural = LETTER_PC[letter] + 12 * Math.floor(li / 7);
+        const alt = LETTER_PC[l0] + a0 + semi - natural;
+        cost += Math.abs(alt) + (Math.abs(alt) > 1 ? 4 : 0);
+        map[semi] = spell(letter, alt) + primes(Math.floor((root + semi) / 12));
+      });
+      if (!best || cost < best.cost) best = { cost, map, key: spell(l0, a0) };
     });
-    const k = spell(l0, a0);
-    return { map, key: L().major(k.charAt(0).toUpperCase() + k.slice(1)) };
+    return best;
+  }
+  const cap = k => k.charAt(0).toUpperCase() + k.slice(1);
+  /* Steps actually shown: melodic minor descends like natural minor */
+  function curSteps() {
+    if (state.scale === "chrom") return null;
+    if (state.scale === "melodic" && state.dir === "down") return STEPS.aeolian;
+    return STEPS[state.scale];
+  }
+  const parentPc = () => state.root == null ? 0 : (state.scale in MODE_OFF ? (state.root - MODE_OFF[state.scale] + 12) % 12 : state.root);
+  function patternOf(steps, html) {
+    const t = L(), out = [];
+    for (let k = 1; k < steps.length; k++) {
+      const d = steps[k] - steps[k - 1], lab = d === 1 ? t.H : d === 2 ? t.W : t.A2;
+      out.push(html && d !== 2 ? `<span class="h">${lab}</span>` : lab);
+    }
+    return out.join("-");
   }
 
   /* =========================================================
@@ -619,32 +693,57 @@
     return `M${x0},${y0}A${r1},${r1} 0 0 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 0 0 ${x3},${y3}Z`;
   }
 
+  function renderModes() {
+    const t = L(), par = parentPc(), sp = scaleSpelling(par, STEPS.ionian, true);
+    const strip = x => x.replace(/'/g, "");
+    const rows = MODES.map((m, d) => {
+      const pc = (par + STEPS.ionian[d]) % 12, active = state.root != null && state.scale === m;
+      const st = STEPS[m];
+      return `<tr data-mode="${m}" data-pc="${pc}" class="${active ? "active" : ""}">
+        <td><i class="sw" style="background:${col(pc)}"></i><b>${cap(strip(sp.map[STEPS.ionian[d]]))}</b> – ${state.lang === "de" ? ROMAN[d] + ". Stufe" : "degree " + ROMAN[d]}</td>
+        <td>${(t.mdLong[m]) || t.md[m]}</td>
+        <td class="pat">${patternOf(st, true)}</td></tr>`;
+    }).join("");
+    $("#modes").innerHTML = `<h3>${t.modesTitle(`<b style="color:${mix(col(par), "#000000", .25)}">${t.major(cap(sp.key))}</b>`)}</h3>
+      <p class="sub">${t.modesSub}</p>
+      <table><thead><tr><th>${t.thDeg}</th><th>${t.thName}</th><th>${t.thPat}</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
   function renderPanel() {
+    renderModes();
     const r = state.root, t = L(), n = N();
     if (r == null) { intro.style.display = ""; return; }
     intro.style.display = "none";
     const up = state.dir === "up", ord = order();
-    const durInfo = state.dur ? durSpelling(r, up) : null;
+    const steps = curSteps(), set = steps ? new Set(steps) : null;
+    const spl = steps ? scaleSpelling(r, steps, up) : null;
     const rootName = IS_ACC[r] ? `${n.sharp[r]} / ${n.flat[r]}` : n.sharp[r];
     const dark = mix(col(r), "#000000", .25);
 
     let donut = `<svg width="150" height="150" viewBox="0 0 150 150">`;
     for (let k = 0; k < 12; k++) {
       const a0 = (-105 + k * 30) * Math.PI / 180, a1 = a0 + Math.PI / 6, m = (a0 + a1) / 2, push = k === 0 ? 7 : 0;
-      const dim = state.dur && !DUR_SET.has(k) ? ` opacity=".28"` : "";
+      const dim = set && !set.has(k) ? ` opacity=".28"` : "";
       donut += `<path d="${arcSeg(75 + Math.cos(m) * push, 75 + Math.sin(m) * push, 36, 66, a0 + .02, a1 - .02)}" fill="${col(r + k)}"${dim} stroke="${k === 0 ? "#2b2620" : "none"}" stroke-width="2"><title>${chromaName(r + k, up)}</title></path>`;
     }
-    donut += `<text x="75" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2620">${up || !IS_ACC[r] ? n.sharp[r] : n.flat[r]}</text></svg>`;
+    donut += `<text x="75" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2620">${spl ? cap(spl.key) : (up || !IS_ACC[r] ? n.sharp[r] : n.flat[r])}</text></svg>`;
 
-    const hl = w => `<span style="color:var(--ht);font-weight:600">${w}</span>`;
-    const title = state.dur ? t.durTitle(`<b style="color:${dark}">${durInfo.key}</b>`) : t.chromTitle(`<b style="color:${dark}">${rootName}</b>`);
-    const sub = state.dur ? t.durSub(hl) : t.chromSub(up);
+    let title, sub;
+    if (steps) {
+      title = t.scaleTitle(`<b style="color:${dark}">${t.keyName(cap(spl.key), state.scale)}</b>`);
+      const shownSteps = up ? steps : steps.slice().reverse().map(v => 12 - v);
+      const pat = patternOf(shownSteps, false).split("-").map(x => x === t.W ? x : `<span style="color:${x === t.A2 ? "#C77A1E" : "var(--ht)"};font-weight:700">${x}</span>`).join(" – ");
+      sub = t.scaleSub(pat) + (state.scale === "melodic" && !up ? t.melDown : "") + (state.scale === "harmonic" ? t.harmNote : "");
+    } else {
+      title = t.chromTitle(`<b style="color:${dark}">${rootName}</b>`);
+      sub = t.chromSub(up);
+    }
 
     let blocks = "";
-    ord.forEach((v, j) => {
-      const abs = r + v, c = col(abs), inScale = !state.dur || DUR_SET.has(v);
-      const name = state.dur && DUR_SET.has(v) ? durInfo.map[v] : chromaName(abs, up);
-      const badge = state.dur ? (DUR_SET.has(v) ? DUR.indexOf(v) + 1 : "·") : v;
+    ord.forEach(v => {
+      const abs = r + v, c = col(abs), inScale = !set || set.has(v);
+      const name = set && set.has(v) ? spl.map[v] : chromaName(abs, up);
+      const badge = set ? (set.has(v) ? steps.indexOf(v) + 1 : "·") : v;
       const tag = v === 0 ? `<span class="tag">${t.root}</span>` : v === 12 ? `<span class="tag">${t.octave}</span>` : "";
       const tip = chromaName(abs, true) + (IS_ACC[abs % 12] ? " / " + chromaName(abs, false) : "") + " · " + t.blkTip(v);
       blocks += `<div class="blk${inScale ? "" : " off"}${v === 0 || v === 12 ? " rootblk" : ""}" data-v="${v}" title="${tip}"
@@ -652,26 +751,30 @@
         ${tag}<span class="nm">${name}</span><span class="st">${badge}</span></div>`;
     });
 
-    const shown = ord.map((v, j) => ({ v, j })).filter(o => !state.dur || DUR_SET.has(o.v));
+    const shown = ord.map((v, j) => ({ v, j })).filter(o => !set || set.has(o.v));
+    let hasA2 = false;
     let track = `<svg class="track" width="${STAIRS_W}" height="64" viewBox="0 0 ${STAIRS_W} 64">`;
     for (let k = 0; k < shown.length - 1; k++) {
       const A = shown[k], B = shown[k + 1], st = Math.abs(B.v - A.v);
-      const x1 = blkCenter(A.j) + 6, x2 = blkCenter(B.j) - 6, color = st === 1 ? "#932C4A" : "#616FB8";
-      track += `<path d="M${x1},4 V14 H${x2} V4" fill="none" stroke="${color}" stroke-width="${state.dur ? 3 : 2}" stroke-opacity="${state.dur ? 1 : .7}"/>`;
-      track += `<text x="${(x1 + x2) / 2}" y="${state.dur ? 40 : 36}" text-anchor="middle" font-size="${state.dur ? 20 : 15}" font-weight="700" fill="${color}">${st === 1 ? t.H : t.W}</text>`;
+      if (st === 3) hasA2 = true;
+      const x1 = blkCenter(A.j) + 6, x2 = blkCenter(B.j) - 6, color = st === 1 ? "#932C4A" : st === 2 ? "#616FB8" : "#C77A1E";
+      track += `<path d="M${x1},4 V14 H${x2} V4" fill="none" stroke="${color}" stroke-width="${set ? 3 : 2}" stroke-opacity="${set ? 1 : .7}"/>`;
+      track += `<text x="${(x1 + x2) / 2}" y="${set ? 40 : 36}" text-anchor="middle" font-size="${set ? 20 : 15}" font-weight="700" fill="${color}">${st === 1 ? t.H : st === 2 ? t.W : t.A2}</text>`;
     }
     track += `</svg>`;
 
+    const chip = (key, label) => `<button data-scale="${key}" class="${state.scale === key ? "on" : ""}">${label}</button>`;
     panel.innerHTML = `
       <div class="ph">${donut}<div><div class="kicker">${t.kicker}</div><h2>${title}</h2><p>${sub}</p></div></div>
       <div class="pctl">
         <span class="seg"><button data-dir="up" class="${up ? "on" : ""}">${t.up}</button><button data-dir="down" class="${up ? "" : "on"}">${t.down}</button></span>
-        <button data-act="dur" class="${state.dur ? "on" : ""}">${t.durBtn}</button>
         <button data-act="play">${t.play}</button>
       </div>
+      <div class="scales"><span>${t.grpScale}</span>${["chrom", "ionian", "aeolian", "harmonic", "melodic"].map(k => chip(k, t.sc[k])).join("")}</div>
+      <div class="scales"><span>${t.grpModes}</span>${MODES.map(k => chip(k, t.md[k])).join("")}</div>
       <div class="stairs" style="width:${STAIRS_W}px">${blocks}<svg class="arcs" width="${STAIRS_W}" height="420"></svg></div>
       ${track}
-      <div class="legend"><span><i style="background:var(--ht)"></i>${t.legH}</span><span><i style="background:var(--gt)"></i>${t.legW}</span><span>${t.legNum(state.dur)}</span></div>`;
+      <div class="legend"><span><i style="background:var(--ht)"></i>${t.legH}</span><span><i style="background:var(--gt)"></i>${t.legW}</span>${hasA2 ? `<span><i style="background:#C77A1E"></i>${t.legA2}</span>` : ""}<span>${t.legNum(!!set)}</span></div>`;
   }
 
   function panelInterval(v) {
@@ -750,7 +853,8 @@
     const cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2, ns = clamp(cam.s * k, MIN_S, MAX_S), kk = ns / cam.s;
     animateTo({ s: ns, x: cx - (cx - cam.x) * kk, y: cy - (cy - cam.y) * kk }, 350);
   }
-  const overview = () => animateTo(fit({ x: 0, y: 0, w: WORLD.w, h: WORLD.h }, 30), 900);
+  const worldH = () => Math.max(WORLD.h, panel.classList.contains("show") ? panel.offsetTop + panel.offsetHeight + 30 : 0);
+  const overview = () => animateTo(fit({ x: 0, y: 0, w: WORLD.w, h: worldH() }, 30), 900);
 
   viewport.addEventListener("wheel", e => {
     e.preventDefault(); animId++;
@@ -826,7 +930,7 @@
   function playScale() {
     if (state.root == null) return;
     stopPlay();
-    const seq = order().filter(v => !state.dur || DUR_SET.has(v));
+    const st0 = curSteps(), seq = order().filter(v => !st0 || st0.includes(v));
     seq.forEach((v, j) => {
       tone(state.root + v, 0.8, j * 0.32);
       playTimers.push(setTimeout(() => {
@@ -843,7 +947,8 @@
      ========================================================= */
   function placePanel() {
     const ph = panel.offsetHeight;
-    panel.style.top = clamp((LV(0) + LV(12)) / 2 - ph / 2, 30, WORLD.h - ph - 30) + "px";
+    const m = $("#modes"), minTop = m.offsetTop + m.offsetHeight + 30;
+    panel.style.top = Math.max(minTop, (LV(0) + LV(12)) / 2 - ph / 2) + "px";
   }
   function selectRoot(pc) {
     stopPlay();
@@ -876,7 +981,7 @@
     const b0 = e.target.closest("button");
     if (b0) {
       if (b0.dataset.dir) { state.dir = b0.dataset.dir; stopPlay(); renderPanel(); placePanel(); }
-      else if (b0.dataset.act === "dur") { state.dur = !state.dur; stopPlay(); renderPanel(); placePanel(); }
+      else if (b0.dataset.scale) { state.scale = b0.dataset.scale; stopPlay(); renderPanel(); placePanel(); }
       else if (b0.dataset.act === "play") playScale();
       return;
     }
@@ -889,6 +994,13 @@
       setTimeout(() => b.classList.remove("playing"), 260);
       if (state.mode === "ht" || state.mode === "gt") panelInterval(v);
     }
+  });
+  $("#modes").addEventListener("click", e => {
+    const tr = e.target.closest("tr[data-mode]");
+    if (!tr) return;
+    state.scale = tr.dataset.mode;
+    selectRoot(+tr.dataset.pc);
+    renderPanel(); placePanel();
   });
   panel.addEventListener("pointerover", e => { const b = e.target.closest(".blk"); panelInterval(b ? +b.dataset.v : null); });
   panel.addEventListener("pointerleave", () => panelInterval(null));
@@ -1038,13 +1150,15 @@
       case "h": case "H": setMode("ht"); break;
       case "g": case "G": setMode("gt"); break;
       case "n": case "N": setMode("nat"); break;
-      case "d": case "D": if (state.root != null) { state.dur = !state.dur; renderPanel(); } break;
+      case "d": case "D": if (state.root != null) { state.scale = state.scale === "ionian" ? "chrom" : "ionian"; renderPanel(); placePanel(); } break;
+      case "m": case "M": if (state.root != null) { state.scale = state.scale === "aeolian" ? "chrom" : "aeolian"; renderPanel(); placePanel(); } break;
     }
   });
 
   /* Start */
   applyTexts();
   renderColumn();
+  renderPanel();
   updateInfo();
   Object.assign(cam, fit({ x: 0, y: 0, w: WORLD.w, h: WORLD.h }, 30));
   apply();
