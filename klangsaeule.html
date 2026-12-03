@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Die Klangsäule – chromatische Tonleiter</title>
+<title>Klangsäule</title>
 <style>
+  /*
+    VOICE: calm music-classroom wall chart, warm and precise.
+    IDEA: a printed "Klangsäule" teaching poster pinned on sheet-music paper, explorable like a Prezi canvas.
+    PICTURE: the vertical glass column of 12 coloured discs; the chromatic staircase appears beside the chosen root.
+    COLOUR and TYPE: parchment ground, the 12 note colours (editable) carry all colour; one sans family, light titles.
+    LAYOUT: fixed toolbar, infinite canvas, colour editor slides in from the right.
+  */
   :root {
+    color-scheme: light;
     --ink: #2b2620;
     --muted: #6d6458;
-    --ui: rgba(255, 251, 241, 0.94);
+    --ui: rgba(255, 251, 241, 0.95);
     --line: rgba(120, 100, 60, 0.25);
-    --ht: #932C4A;   /* Halbton-Farbe */
-    --gt: #616FB8;   /* Ganzton-Farbe */
+    --ht: #932C4A;
+    --gt: #616FB8;
     --bar-h: 60px;
   }
   * { box-sizing: border-box; }
@@ -23,7 +31,7 @@
 
   /* ---------- Toolbar ---------- */
   #toolbar {
-    position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 10;
+    position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 20;
     display: flex; align-items: center; gap: 14px; padding: 0 16px;
     background: var(--ui); border-bottom: 1px solid var(--line);
     box-shadow: 0 2px 14px rgba(80, 60, 20, 0.08);
@@ -32,20 +40,27 @@
   #toolbar .brand { font-weight: 600; letter-spacing: .02em; margin-right: 4px; }
   #toolbar .brand span { color: var(--muted); font-weight: 400; }
   .grp { display: flex; align-items: center; gap: 6px; }
-  .grp > label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 2px; }
+  .grp > label { font-size: 13px; color: var(--muted); margin-right: 2px; }
   .sep { width: 1px; height: 28px; background: var(--line); flex: none; }
   button {
     font: inherit; font-size: 14px; color: var(--ink); cursor: pointer;
-    padding: 7px 12px; border-radius: 999px;
+    min-height: 36px; padding: 7px 12px; border-radius: 999px;
     border: 1px solid rgba(90, 70, 40, 0.25); background: #fffdf7;
-    transition: background .15s, border-color .15s, box-shadow .15s, color .15s;
+    transition: background .15s, border-color .15s, color .15s;
   }
   button:hover { background: #fff6e2; border-color: rgba(90, 70, 40, 0.45); }
-  button:focus-visible { outline: 2px solid var(--gt); outline-offset: 2px; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--gt); outline-offset: 2px; }
   button.on { background: var(--ink); color: #fffaf0; border-color: var(--ink); }
   button.on.ht { background: var(--ht); border-color: var(--ht); }
   button.on.gt { background: var(--gt); border-color: var(--gt); }
   button.icon { width: 36px; padding: 7px 0; text-align: center; }
+  button.primary { background: var(--ink); color: #fffaf0; border-color: var(--ink); }
+  button.primary:hover { background: #4a4036; }
+  button:disabled { opacity: .45; cursor: default; }
+  .seg { display: inline-flex; }
+  .seg button { border-radius: 0; }
+  .seg button:first-child { border-radius: 999px 0 0 999px; }
+  .seg button:last-child { border-radius: 0 999px 999px 0; margin-left: -1px; }
 
   /* ---------- Viewport / Parchment ---------- */
   #viewport {
@@ -59,7 +74,6 @@
       #efe3c8;
   }
   #viewport.dragging { cursor: grabbing; }
-  /* weiche Notenlinien + Papierrauschen (offline, nur CSS/SVG) */
   #paper {
     position: absolute; inset: -300px; pointer-events: none; will-change: transform;
     opacity: .32; filter: blur(1.4px);
@@ -73,14 +87,11 @@
         rgba(90, 70, 40, .55) 79px 80.5px, transparent 80.5px 92px,
         rgba(90, 70, 40, .55) 92px 93.5px, transparent 93.5px 140px);
   }
-  #vignette {
-    position: absolute; inset: 0; pointer-events: none;
-    box-shadow: inset 0 0 160px rgba(120, 90, 40, 0.28);
-  }
+  #vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 160px rgba(120, 90, 40, 0.28); }
   #world { position: absolute; left: 0; top: 0; width: 2400px; height: 1840px; transform-origin: 0 0; }
   #column { position: absolute; left: 0; top: 0; overflow: visible; }
 
-  /* ---------- Säule ---------- */
+  /* ---------- Column ---------- */
   .hit { cursor: pointer; }
   .disc { cursor: pointer; transition: opacity .25s, filter .25s; }
   .disc .halo { opacity: 0; stroke-width: 6; stroke-dasharray: 18 10; transition: opacity .25s; }
@@ -97,7 +108,7 @@
   @keyframes pulse { 0% { filter: brightness(1.6) drop-shadow(0 0 26px var(--c)); } 100% { filter: none; } }
   #ivl { pointer-events: none; }
 
-  /* ---------- Karten in der Welt ---------- */
+  /* ---------- Cards in the world ---------- */
   .card {
     position: absolute; background: rgba(255, 253, 246, 0.9);
     border: 1px solid rgba(140, 115, 70, 0.22); border-radius: 28px;
@@ -118,17 +129,12 @@
   }
   #panel.show { opacity: 1; transform: none; pointer-events: auto; }
   .ph { display: flex; align-items: center; gap: 28px; }
-  .ph .kicker { font-size: 15px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+  .ph .kicker { font-size: 16px; color: var(--muted); }
   .ph h2 { margin: 4px 0 6px; font-size: 40px; font-weight: 300; }
   .ph h2 b { font-weight: 600; }
   .ph p { margin: 0; font-size: 19px; color: var(--muted); }
   .pctl { display: flex; align-items: center; gap: 10px; margin: 24px 0 8px; flex-wrap: wrap; }
   .pctl button { font-size: 17px; padding: 9px 16px; }
-  .seg { display: inline-flex; }
-  .seg button { border-radius: 0; }
-  .seg button:first-child { border-radius: 999px 0 0 999px; }
-  .seg button:last-child { border-radius: 0 999px 999px 0; margin-left: -1px; }
-
   .stairs { position: relative; height: 420px; display: flex; align-items: flex-end; gap: 8px; margin-top: 10px; }
   .blk {
     position: relative; width: 84px; flex: none; border-radius: 14px 14px 6px 6px;
@@ -156,10 +162,10 @@
   .blk.ivdim { opacity: .2; }
   .arcs { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
   .track { display: block; margin-top: 6px; overflow: visible; }
-  .legend { margin-top: 10px; font-size: 16px; color: var(--muted); display: flex; gap: 24px; align-items: center; }
+  .legend { margin-top: 10px; font-size: 16px; color: var(--muted); display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
   .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
 
-  /* ---------- Info-Leiste ---------- */
+  /* ---------- Info bar ---------- */
   #info {
     position: fixed; left: 16px; bottom: 16px; z-index: 10; max-width: min(860px, calc(100% - 32px));
     padding: 10px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4;
@@ -168,52 +174,69 @@
   #info b { color: var(--ink); }
   #info .ht { color: var(--ht); font-weight: 700; }
   #info .gt { color: var(--gt); font-weight: 700; }
+
+  /* ---------- Colour editor ---------- */
+  #editor {
+    position: fixed; top: var(--bar-h); right: 0; bottom: 0; z-index: 15; width: min(360px, 100%);
+    background: var(--ui); border-left: 1px solid var(--line); box-shadow: -10px 0 30px rgba(80,60,20,.14);
+    display: flex; flex-direction: column; transform: translateX(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  #editor.open { transform: none; }
+  #editor header { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 6px; }
+  #editor h3 { margin: 0; font-size: 20px; font-weight: 600; }
+  #editor .hint { margin: 0 18px 10px; font-size: 13px; color: var(--muted); line-height: 1.45; }
+  #crows { flex: 1; overflow-y: auto; padding: 0 12px; }
+  .crow { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; padding: 5px 6px; border-radius: 12px; }
+  .crow:hover { background: rgba(255, 240, 205, .6); }
+  .crow input[type=color] { width: 48px; height: 38px; padding: 0; border: 1px solid rgba(90,70,40,.3); border-radius: 10px; background: none; cursor: pointer; }
+  .crow input[type=color]::-webkit-color-swatch-wrapper { padding: 3px; }
+  .crow input[type=color]::-webkit-color-swatch { border: none; border-radius: 7px; }
+  .crow .cn { font-size: 16px; font-weight: 600; }
+  .crow .hex {
+    width: 92px; font: 14px ui-monospace, Menlo, Consolas, monospace; padding: 7px 8px; min-height: 36px;
+    border: 1px solid rgba(90,70,40,.25); border-radius: 8px; background: #fffdf7; color: var(--ink); text-transform: uppercase;
+  }
+  .crow .hex.bad { border-color: #c0392b; }
+  #editor .presets, #editor .actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 18px; }
+  #editor .presets { border-top: 1px solid var(--line); }
+  #editor .presets > span { width: 100%; font-size: 13px; color: var(--muted); }
+  #editor .actions { border-top: 1px solid var(--line); padding-bottom: 6px; }
+  #saveStatus { padding: 0 18px 16px; font-size: 13px; color: var(--muted); min-height: 22px; }
+  #saveStatus.dirty { color: #a0521d; font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 
 <div id="toolbar">
-  <div class="brand">Klangsäule <span>· chromatische Tonleiter</span></div>
+  <div class="brand"><span data-t="brand"></span> <span data-t="brandSub"></span></div>
   <div class="sep"></div>
   <div class="grp">
-    <button id="btnOverview" title="Gesamtansicht (Esc)">⤢ Übersicht</button>
-    <button id="btnOut" class="icon" title="Herauszoomen (−)">−</button>
-    <button id="btnIn" class="icon" title="Hineinzoomen (+)">+</button>
+    <button id="btnOverview" data-t="overview" data-tt="overviewTip"></button>
+    <button id="btnOut" class="icon" aria-label="−">−</button>
+    <button id="btnIn" class="icon" aria-label="+">+</button>
   </div>
   <div class="sep"></div>
   <div class="grp">
-    <label>Intervall</label>
-    <button id="btnHT" class="ht" title="Halbtonschritt zeigen (H) – mit der Maus über einen Ton fahren">½ Halbtonschritt</button>
-    <button id="btnGT" class="gt" title="Ganzton zeigen (G) – mit der Maus über einen Ton fahren">1 Ganzton</button>
-    <button id="btnNat" title="Natürliche Halbtöne zwischen Stammtönen (N)">e–f · h–c</button>
+    <label data-t="interval"></label>
+    <button id="btnHT" class="ht" data-t="htBtn" data-tt="htTip"></button>
+    <button id="btnGT" class="gt" data-t="gtBtn" data-tt="gtTip"></button>
+    <button id="btnNat" data-t="natBtn" data-tt="natTip"></button>
   </div>
   <div class="sep"></div>
-  <div class="grp">
-    <label>Farben</label>
-    <button id="btnPal" class="on" title="Farben der Klangsäule (Bild-Palette)">Klangsäule</button>
-    <button id="btnHsl" title="HSL-Farbkreis: c = 0°, jeder Halbton +30°">HSL-Farbkreis</button>
-  </div>
+  <button id="btnColours" data-t="coloursBtn"></button>
+  <button id="btnSound" class="on" data-t="soundOn"></button>
   <div class="sep"></div>
-  <button id="btnSound" class="on" title="Ton an/aus">🔊 Ton</button>
+  <span class="seg" role="group" aria-label="Language">
+    <button id="btnDE">DE</button><button id="btnEN">EN</button>
+  </span>
 </div>
 
 <div id="viewport">
   <div id="paper"></div>
   <div id="world">
     <svg id="column" width="2400" height="1840" viewBox="0 0 2400 1840" xmlns="http://www.w3.org/2000/svg"></svg>
-
-    <div id="intro" class="card">
-      <h2>Wähle einen Grundton</h2>
-      <p>Klicke links auf eine Scheibe der Klangsäule. Die Ansicht fährt zu diesem Ton, und hier erscheint seine
-        <b>chromatische Tonleiter</b>: alle 12 Halbtonschritte bis zur Oktave, jeder Ton in seiner eigenen Farbe.</p>
-      <ul>
-        <li><b>Ziehen</b> verschiebt die Leinwand, <b>Mausrad</b> oder <b>Pinch</b> zoomt.</li>
-        <li><b>Halbtonschritt</b> / <b>Ganzton</b> oben einschalten und über einen Ton fahren.</li>
-        <li>Tasten: <b>← →</b> Grundton wechseln · <b>Leertaste</b> abspielen · <b>Esc</b> Übersicht.</li>
-      </ul>
-      <div class="chips" id="introChips"></div>
-    </div>
-
+    <div id="intro" class="card"></div>
     <div id="panel" class="card"></div>
   </div>
   <div id="vignette"></div>
@@ -221,64 +244,184 @@
 
 <div id="info"></div>
 
-<script>
-(() => {
+<aside id="editor" aria-label="Colours">
+  <header><h3 data-t="edTitle"></h3><button id="edClose" class="icon" aria-label="Close">×</button></header>
+  <p class="hint" data-t="edHint"></p>
+  <div id="crows"></div>
+  <div class="presets">
+    <span data-t="edPresets"></span>
+    <button id="preSaeule" data-t="preSaeule"></button>
+    <button id="preHsl" data-t="preHsl"></button>
+  </div>
+  <div class="actions">
+    <button id="edSave" class="primary" data-t="edSave"></button>
+    <button id="edRevert" data-t="edRevert"></button>
+    <button id="edCopy" data-t="edCopy"></button>
+  </div>
+  <div id="saveStatus" aria-live="polite"></div>
+</aside>
+
+<!-- Saved settings: the colour editor rewrites this block when you press Save. -->
+<script type="application/json" id="saved" data-k>{"colors":["#932C4A","#D07584","#F9B296","#F3B06A","#FEE789","#B9EA8C","#8DBE62","#63C377","#4CA5AB","#7AA1D8","#616FB8","#A175CE"],"lang":"de"}</script>
+
+<script data-k>
+{
   "use strict";
+  /* Pristine copy of the document, taken before anything renders: the base for "Save". */
+  const TEMPLATE = document.documentElement.cloneNode(true);
 
   /* =========================================================
-     Musikdaten
+     Music data
      ========================================================= */
-  const SHARP  = ["c", "cis", "d", "dis", "e", "f", "fis", "g", "gis", "a", "ais", "h"];
-  const FLAT   = ["c", "des", "d", "es", "e", "f", "ges", "g", "as", "a", "b", "h"];
-  const IS_ACC = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0];
-  const DUR    = [0, 2, 4, 5, 7, 9, 11, 12];          // Dur: GT GT HT GT GT GT HT
+  const NAMES = {
+    de: { sharp: ["c","cis","d","dis","e","f","fis","g","gis","a","ais","h"],
+          flat:  ["c","des","d","es","e","f","ges","g","as","a","b","h"],
+          letters: ["c","d","e","f","g","a","h"] },
+    en: { sharp: ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],
+          flat:  ["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"],
+          letters: ["C","D","E","F","G","A","B"] }
+  };
+  const IS_ACC = [0,1,0,1,0,0,1,0,1,0,1,0];
+  const DUR = [0,2,4,5,7,9,11,12];
   const DUR_SET = new Set(DUR);
-  const LETTERS = ["c", "d", "e", "f", "g", "a", "h"];
-  const LETTER_PC = [0, 2, 4, 5, 7, 9, 11];
+  const LETTER_PC = [0,2,4,5,7,9,11];
 
-  /* Farben: Palette aus dem Bild (c … h) und alternativ HSL-Farbkreis */
-  const PALETTES = {
-    saeule: ["#932C4A", "#D07584", "#F9B296", "#F3B06A", "#FEE789", "#B9EA8C",
-             "#8DBE62", "#63C377", "#4CA5AB", "#7AA1D8", "#616FB8", "#A175CE"],
+  const PRESETS = {
+    saeule: ["#932C4A","#D07584","#F9B296","#F3B06A","#FEE789","#B9EA8C","#8DBE62","#63C377","#4CA5AB","#7AA1D8","#616FB8","#A175CE"],
     hsl: Array.from({ length: 12 }, (_, i) => hslToHex(i * 30, 80, 60))
   };
 
   /* =========================================================
-     Geometrie der Welt (Weltkoordinaten in px)
+     Texts (DE / EN)
+     ========================================================= */
+  const T = {
+    de: {
+      brand: "Klangsäule", brandSub: "· chromatische Tonleiter",
+      overview: "⤢ Übersicht", overviewTip: "Gesamtansicht (Esc)",
+      interval: "Intervall", htBtn: "½ Halbtonschritt", gtBtn: "1 Ganzton", natBtn: "e–f · h–c",
+      htTip: "Halbtonschritt zeigen (H) – über einen Ton fahren", gtTip: "Ganzton zeigen (G) – über einen Ton fahren",
+      natTip: "Natürliche Halbtöne zwischen Stammtönen (N)",
+      coloursBtn: "Farben bearbeiten", soundOn: "♪ Ton an", soundOff: "♪ Ton aus",
+      title: "Die Klangsäule", subtitle: "für die chromatische Tonleiter",
+      rowHT: "Halbtonschritt", rowAcc: "Versetzungszeichen", rowSyl: "Angehängte Silbe",
+      symSharp: "#", symFlat: "b", sylSharp: "-is", sylFlat: "-es",
+      introH: "Wähle einen Grundton",
+      introP: "Klicke links auf eine Scheibe der Klangsäule. Die Ansicht fährt zu diesem Ton, und hier erscheint seine <b>chromatische Tonleiter</b>: alle 12 Halbtonschritte bis zur Oktave, jeder Ton in seiner eigenen Farbe.",
+      introL: ["<b>Ziehen</b> verschiebt die Leinwand, <b>Mausrad</b> oder <b>Pinch</b> zoomt.",
+               "<b>Halbtonschritt</b> / <b>Ganzton</b> oben einschalten und über einen Ton fahren.",
+               "<b>Farben bearbeiten</b>: jede der 12 Farben anpassen und speichern.",
+               "Tasten: <b>← →</b> Grundton · <b>Leertaste</b> abspielen · <b>Esc</b> Übersicht."],
+      kicker: "Tonleiter",
+      chromTitle: n => `Chromatische Tonleiter ab ${n}`, durTitle: k => `${k} im chromatischen Kontext`,
+      chromSub: up => `12 Halbtonschritte ${up ? "aufwärts (mit #, Silbe -is)" : "abwärts (mit b, Silbe -es)"} bis zur Oktave – alle 12 Farben der Klangsäule.`,
+      durSub: h => `7 der 12 Töne · Muster: Ganzton – Ganzton – ${h("Halbton")} – Ganzton – Ganzton – Ganzton – ${h("Halbton")}`,
+      major: k => k + "-Dur",
+      up: "Aufwärts ↑ # (-is)", down: "Abwärts ↓ b (-es)", durBtn: "Dur-Tonleiter markieren", play: "▶ Abspielen",
+      root: "Grundton", octave: "Oktave", H: "HT", W: "GT",
+      legH: "HT = Halbtonschritt", legW: "GT = Ganzton (2 Halbtöne)",
+      legNum: d => d ? "Zahl im Kreis = Tonleiterstufe" : "Zahl im Kreis = Halbtöne über dem Grundton",
+      blkTip: v => `${v} Halbtonschritt${v === 1 ? "" : "e"} über dem Grundton`,
+      half: "Halbton", whole: "Ganzton",
+      infoNat: "<span class=\"ht\">Natürliche Halbtonschritte:</span> Zwischen den Stammtönen <b>e–f</b> und <b>h–c</b> liegt nur ein Halbton – dazwischen gibt es kein Versetzungszeichen.",
+      infoHT: (a, b) => `<b>${a} → ${b}</b>: <span class="ht">Halbtonschritt</span> – direkt benachbarte Scheiben der Klangsäule (½ Ton).`,
+      infoGT: (a, m, b) => `<b>${a} → ${b}</b>: <span class="gt">Ganzton</span> = 2 Halbtonschritte (${a} – ${m} – ${b}).`,
+      infoHover: m => `Fahre über einen Ton der Säule oder der Tonleiter, um den <span class="${m}">${m === "ht" ? "Halbtonschritt" : "Ganzton"}</span> zu sehen.`,
+      infoRoot: n => `Grundton <b>${n}</b> · <b>← →</b> Grundton wechseln · <b>Leertaste</b> abspielen · <b>Esc</b> Übersicht`,
+      infoIdle: "<b>Klick</b> auf einen Ton = Tonleiter · <b>Ziehen</b> = verschieben · <b>Mausrad / Pinch</b> = zoomen · <b>Esc</b> = Übersicht",
+      edTitle: "Farben bearbeiten",
+      edHint: "Klicke auf ein Farbfeld oder tippe einen Hex-Code. Die Säule ändert sich sofort; „Speichern“ behält die Farben für alle, die diese Seite öffnen.",
+      edPresets: "Vorlagen", preSaeule: "Klangsäule-Palette", preHsl: "HSL-Farbkreis",
+      edSave: "Speichern", edRevert: "Zurücksetzen", edCopy: "Codes kopieren",
+      stDirty: "Nicht gespeicherte Änderungen", stSaving: "Speichere …", stSaved: "Gespeichert.",
+      stSavedLocal: "In diesem Browser gespeichert (Datei offline geöffnet).", stCopied: "Hex-Codes kopiert.",
+      stConflict: "Jemand anderes hat gerade gespeichert – die Seite lädt neu.", stReadOnly: "Nur Ansicht: Du darfst diese Seite nicht speichern.",
+      stError: "Speichern fehlgeschlagen.", stCopyFail: "Kopieren nicht möglich."
+    },
+    en: {
+      brand: "Sound Column", brandSub: "· chromatic scale",
+      overview: "⤢ Overview", overviewTip: "Show everything (Esc)",
+      interval: "Interval", htBtn: "½ Half step", gtBtn: "1 Whole step", natBtn: "E–F · B–C",
+      htTip: "Show a half step (H) – hover over a note", gtTip: "Show a whole step (G) – hover over a note",
+      natTip: "Natural half steps between white-key notes (N)",
+      coloursBtn: "Edit colours", soundOn: "♪ Sound on", soundOff: "♪ Sound off",
+      title: "The Sound Column", subtitle: "Klangsäule · for the chromatic scale",
+      rowHT: "Half step", rowAcc: "Accidental", rowSyl: "Spoken as",
+      symSharp: "♯", symFlat: "♭", sylSharp: "… sharp", sylFlat: "… flat",
+      introH: "Choose a root note",
+      introP: "Click a disc of the Sound Column on the left. The view moves to that note and its <b>chromatic scale</b> appears here: all 12 half steps up to the octave, each note in its own colour.",
+      introL: ["<b>Drag</b> to pan the canvas, <b>scroll</b> or <b>pinch</b> to zoom.",
+               "Switch on <b>Half step</b> / <b>Whole step</b> at the top and hover over a note.",
+               "<b>Edit colours</b>: adjust any of the 12 colours and save them.",
+               "Keys: <b>← →</b> root note · <b>Space</b> play · <b>Esc</b> overview."],
+      kicker: "Scale",
+      chromTitle: n => `Chromatic scale from ${n}`, durTitle: k => `${k} in chromatic context`,
+      chromSub: up => `12 half steps ${up ? "ascending (with sharps ♯)" : "descending (with flats ♭)"} to the octave – all 12 colours of the column.`,
+      durSub: h => `7 of the 12 notes · pattern: whole – whole – ${h("half")} – whole – whole – whole – ${h("half")}`,
+      major: k => k + " major",
+      up: "Ascending ↑ ♯", down: "Descending ↓ ♭", durBtn: "Highlight major scale", play: "▶ Play",
+      root: "Root", octave: "Octave", H: "H", W: "W",
+      legH: "H = half step", legW: "W = whole step (2 half steps)",
+      legNum: d => d ? "Number in circle = scale degree" : "Number in circle = half steps above the root",
+      blkTip: v => `${v} half step${v === 1 ? "" : "s"} above the root`,
+      half: "Half step", whole: "Whole step",
+      infoNat: "<span class=\"ht\">Natural half steps:</span> between <b>E–F</b> and <b>B–C</b> there is only a half step – no sharp or flat note sits in between.",
+      infoHT: (a, b) => `<b>${a} → ${b}</b>: <span class="ht">half step</span> – neighbouring discs of the column (one semitone).`,
+      infoGT: (a, m, b) => `<b>${a} → ${b}</b>: <span class="gt">whole step</span> = 2 half steps (${a} – ${m} – ${b}).`,
+      infoHover: m => `Hover over a note on the column or the scale to see the <span class="${m}">${m === "ht" ? "half step" : "whole step"}</span>.`,
+      infoRoot: n => `Root <b>${n}</b> · <b>← →</b> change root · <b>Space</b> play · <b>Esc</b> overview`,
+      infoIdle: "<b>Click</b> a note = scale · <b>Drag</b> = pan · <b>Scroll / pinch</b> = zoom · <b>Esc</b> = overview",
+      edTitle: "Edit colours",
+      edHint: "Click a swatch or type a hex code. The column changes straight away; Save keeps the colours for everyone who opens this page.",
+      edPresets: "Presets", preSaeule: "Klangsäule palette", preHsl: "HSL colour wheel",
+      edSave: "Save", edRevert: "Revert", edCopy: "Copy codes",
+      stDirty: "Unsaved changes", stSaving: "Saving …", stSaved: "Saved.",
+      stSavedLocal: "Saved in this browser (file opened offline).", stCopied: "Hex codes copied.",
+      stConflict: "Someone else just saved – the page is reloading.", stReadOnly: "View only: you can't save this page.",
+      stError: "Saving failed.", stCopyFail: "Couldn't copy."
+    }
+  };
+
+  /* =========================================================
+     World geometry (world px)
      ========================================================= */
   const WORLD = { w: 2400, h: 1840 };
-  const CX = 420, RX = 150, RY = 40;         // Zylinder
-  const LV = i => 1740 - i * 100;            // y-Position von Stufe i (0 = c … 12 = c')
+  const CX = 420, RX = 150, RY = 40;
+  const LV = i => 1740 - i * 100;
   const X_SHARP = 800, X_FLAT = 950, X_NAT = 170;
   const PANEL_X = 1100, BLK_W = 84, BLK_GAP = 8;
 
   /* =========================================================
-     Zustand
+     State
      ========================================================= */
+  const HEX = /^#[0-9a-f]{6}$/i;
+  function readSaved() {
+    try {
+      const d = JSON.parse(document.getElementById("saved").textContent);
+      const colors = Array.isArray(d.colors) && d.colors.length === 12 && d.colors.every(c => HEX.test(c)) ? d.colors.map(c => c.toUpperCase()) : PRESETS.saeule.slice();
+      return { colors, lang: d.lang === "en" ? "en" : "de" };
+    } catch (e) { return { colors: PRESETS.saeule.slice(), lang: "de" }; }
+  }
+  let saved = readSaved();
   const state = {
-    scheme: "saeule",
-    root: null,        // Tonklasse 0..11
-    level: null,       // angeklickte Stufe 0..12
-    dir: "up",         // up = aufwärts (#), down = abwärts (b)
-    dur: false,        // Dur-Tonleiter markieren
-    mode: null,        // null | "ht" | "gt" | "nat"
-    hover: null,       // gehoverte Stufe
-    sound: true
+    colors: saved.colors.slice(), lang: saved.lang,
+    root: null, level: null, dir: "up", dur: false, mode: null, hover: null, sound: true
   };
+  try { const l = localStorage.getItem("klangsaeule-lang"); if (l === "de" || l === "en") state.lang = l; } catch (e) {}
 
   const $ = s => document.querySelector(s);
   const viewport = $("#viewport"), world = $("#world"), svg = $("#column");
   const panel = $("#panel"), intro = $("#intro"), paper = $("#paper"), info = $("#info");
+  const L = () => T[state.lang];
+  const N = () => NAMES[state.lang];
 
   /* =========================================================
-     Farb-Helfer
+     Colour helpers
      ========================================================= */
   function hslToHex(h, s, l) {
     s /= 100; l /= 100;
-    const k = n => (n + h / 30) % 12;
-    const a = s * Math.min(l, 1 - l);
+    const k = n => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
     const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
-    return "#" + [f(0), f(8), f(4)].map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
+    return ("#" + [f(0), f(8), f(4)].map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("")).toUpperCase();
   }
   const hexToRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   function mix(a, b, t) {
@@ -290,145 +433,130 @@
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
   }
   const textOn = hex => luminance(hex) > 0.36 ? "#2b2620" : "#ffffff";
-  const col = pc => PALETTES[state.scheme][((pc % 12) + 12) % 12];
+  const col = pc => state.colors[((pc % 12) + 12) % 12];
 
-  /* Namen */
+  /* Names */
   const primes = n => "'".repeat(n);
-  function levelName(i) {                       // Stufe der Säule, z. B. "cis/des" oder "c'"
-    const pc = i % 12, o = Math.floor(i / 12);
-    return (IS_ACC[pc] ? SHARP[pc] + primes(o) + "/" + FLAT[pc] + primes(o) : SHARP[pc] + primes(o));
+  function levelName(i) {
+    const pc = i % 12, o = Math.floor(i / 12), n = N();
+    return IS_ACC[pc] ? n.sharp[pc] + primes(o) + "/" + n.flat[pc] + primes(o) : n.sharp[pc] + primes(o);
   }
-  function chromaName(abs, up) {                // Name eines Tons in der chromatischen Leiter
-    return (up ? SHARP : FLAT)[abs % 12] + primes(Math.floor(abs / 12));
-  }
+  const chromaName = (abs, up) => (up ? N().sharp : N().flat)[abs % 12] + primes(Math.floor(abs / 12));
   function spell(letter, alter) {
-    const b = LETTERS[letter];
+    const b = N().letters[letter];
+    if (state.lang === "en") return b + ({ 0: "", 1: "♯", 2: "𝄪", "-1": "♭", "-2": "𝄫" })[alter];
     if (alter === 0) return b;
     if (alter === 1) return b + "is";
     if (alter === 2) return b + "isis";
     if (alter === -1) return ({ e: "es", a: "as", h: "b" })[b] || b + "es";
     if (alter === -2) return ({ e: "eses", a: "asas", h: "heses" })[b] || b + "eses";
-    return b + "?";
+    return b;
   }
-  /* Richtige Schreibweise der Dur-Tonleiter (übliche Tonart: Des, Es, Fis/Ges, As, B) */
+  /* Correct spelling of the major scale (usual keys: Des/D♭, Es/E♭, Fis or Ges, As/A♭, B/B♭) */
   function durSpelling(root, up) {
     let l0, a0;
     if (!IS_ACC[root]) { l0 = LETTER_PC.indexOf(root); a0 = 0; }
-    else if (root === 6 && up) { l0 = LETTER_PC.indexOf(5); a0 = 1; }       // Fis
-    else { l0 = LETTER_PC.indexOf((root + 1) % 12); a0 = -1; }              // Des, Es, Ges, As, B
+    else if (root === 6 && up) { l0 = LETTER_PC.indexOf(5); a0 = 1; }
+    else { l0 = LETTER_PC.indexOf((root + 1) % 12); a0 = -1; }
     const map = {};
     DUR.forEach((semi, d) => {
       const li = l0 + d, letter = li % 7;
       const natural = LETTER_PC[letter] + 12 * Math.floor(li / 7);
-      const target = LETTER_PC[l0] + a0 + semi;
-      map[semi] = spell(letter, target - natural) + primes(Math.floor((root + semi) / 12));
+      map[semi] = spell(letter, LETTER_PC[l0] + a0 + semi - natural) + primes(Math.floor((root + semi) / 12));
     });
-    const key = spell(l0, a0);
-    return { map, key: key.charAt(0).toUpperCase() + key.slice(1) + "-Dur" };
+    const k = spell(l0, a0);
+    return { map, key: L().major(k.charAt(0).toUpperCase() + k.slice(1)) };
   }
 
   /* =========================================================
-     Säule zeichnen (SVG)
+     Static texts
+     ========================================================= */
+  function applyTexts() {
+    const t = L();
+    document.documentElement.lang = state.lang;
+    document.querySelectorAll("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+    document.querySelectorAll("[data-tt]").forEach(el => { el.title = t[el.dataset.tt]; });
+    $("#btnSound").textContent = state.sound ? t.soundOn : t.soundOff;
+    $("#btnDE").classList.toggle("on", state.lang === "de");
+    $("#btnEN").classList.toggle("on", state.lang === "en");
+    intro.innerHTML = `<h2>${t.introH}</h2><p>${t.introP}</p><ul>${t.introL.map(x => `<li>${x}</li>`).join("")}</ul>
+      <div class="chips">${state.colors.map((c, i) => `<i style="background:${c}" title="${levelName(i)}"></i>`).join("")}</div>`;
+  }
+
+  /* =========================================================
+     Column (SVG)
      ========================================================= */
   function renderColumn() {
+    const t = L(), n = N();
     let s = "<defs>";
-    s += `<filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#6b5530" flood-opacity=".2"/></filter>`;
-    s += `<linearGradient id="glass" x1="0" x2="1">
-            <stop offset="0" stop-color="#c98aa2" stop-opacity=".55"/>
-            <stop offset=".15" stop-color="#ffffff" stop-opacity=".45"/>
-            <stop offset=".5" stop-color="#f6dfe7" stop-opacity=".16"/>
-            <stop offset=".85" stop-color="#ffffff" stop-opacity=".35"/>
-            <stop offset="1" stop-color="#c98aa2" stop-opacity=".6"/></linearGradient>`;
-    s += `<linearGradient id="ag" x1="0" x2="1">
-            <stop offset="0" stop-color="#f6f6f6"/><stop offset=".55" stop-color="#7e7e7e"/><stop offset="1" stop-color="#e2e2e2"/></linearGradient>`;
+    s += `<filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#6b5530" flood-opacity=".2"/></filter>`;
+    s += `<linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#c98aa2" stop-opacity=".55"/><stop offset=".15" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".5" stop-color="#f6dfe7" stop-opacity=".16"/><stop offset=".85" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#c98aa2" stop-opacity=".6"/></linearGradient>`;
+    s += `<linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#f6f6f6"/><stop offset=".55" stop-color="#7e7e7e"/><stop offset="1" stop-color="#e2e2e2"/></linearGradient>`;
     for (let i = 0; i <= 12; i++) {
       const c = col(i);
-      s += `<radialGradient id="rg${i}" cx="42%" cy="38%" r="68%">
-              <stop offset="0" stop-color="${mix(c, "#ffffff", .55)}"/>
-              <stop offset=".55" stop-color="${c}"/>
-              <stop offset="1" stop-color="${mix(c, "#000000", .2)}"/></radialGradient>`;
+      s += `<radialGradient id="rg${i}" cx="42%" cy="38%" r="68%"><stop offset="0" stop-color="${mix(c, "#ffffff", .55)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${mix(c, "#000000", .2)}"/></radialGradient>`;
     }
-    s += `<symbol id="arUp" viewBox="0 0 60 60">
-            <polygon points="30,3 57,27 41,27 41,50 19,50 19,27 3,27" fill="url(#ag)" stroke="#5c5c5c" stroke-width="2" stroke-linejoin="round"/>
-            <ellipse cx="30" cy="50" rx="11" ry="4" fill="#fafafa" stroke="#5c5c5c" stroke-width="2"/></symbol>`;
-    s += `<symbol id="arDn" viewBox="0 0 60 60">
-            <polygon points="30,57 57,33 41,33 41,10 19,10 19,33 3,33" fill="url(#ag)" stroke="#5c5c5c" stroke-width="2" stroke-linejoin="round"/>
-            <ellipse cx="30" cy="10" rx="11" ry="4" fill="#fafafa" stroke="#5c5c5c" stroke-width="2"/></symbol>`;
+    s += `<symbol id="arUp" viewBox="0 0 60 60"><polygon points="30,3 57,27 41,27 41,50 19,50 19,27 3,27" fill="url(#ag)" stroke="#5c5c5c" stroke-width="2" stroke-linejoin="round"/><ellipse cx="30" cy="50" rx="11" ry="4" fill="#fafafa" stroke="#5c5c5c" stroke-width="2"/></symbol>`;
+    s += `<symbol id="arDn" viewBox="0 0 60 60"><polygon points="30,57 57,33 41,33 41,10 19,10 19,33 3,33" fill="url(#ag)" stroke="#5c5c5c" stroke-width="2" stroke-linejoin="round"/><ellipse cx="30" cy="10" rx="11" ry="4" fill="#fafafa" stroke="#5c5c5c" stroke-width="2"/></symbol>`;
     s += "</defs>";
 
-    /* Karte, Titel, Kopfzeilen */
     s += `<rect x="10" y="10" width="1050" height="1810" rx="30" fill="#fffdf6" fill-opacity=".86" filter="url(#cardShadow)"/>`;
-    s += `<text x="535" y="108" text-anchor="middle" font-size="84" font-weight="300" fill="#2b2620">Die Klangsäule</text>`;
-    s += `<text x="535" y="166" text-anchor="middle" font-size="40" fill="#6d6458">für die chromatische Tonleiter</text>`;
+    s += `<text x="535" y="108" text-anchor="middle" font-size="84" font-weight="300" fill="#2b2620">${t.title}</text>`;
+    s += `<text x="535" y="166" text-anchor="middle" font-size="40" fill="#6d6458">${t.subtitle}</text>`;
     s += `<rect x="10" y="200" width="1050" height="56" fill="#bdb495" fill-opacity=".85"/>`;
     const hy = [322, 398, 474];
-    s += `<text x="40" y="${hy[0]}" font-size="40" fill="#2b2620">Halbtonschritt</text>`;
-    s += `<use href="#arUp" x="${X_SHARP - 26}" y="${hy[0] - 44}" width="52" height="52"/>`;
-    s += `<use href="#arDn" x="${X_FLAT - 26}" y="${hy[0] - 44}" width="52" height="52"/>`;
-    s += `<text x="40" y="${hy[1]}" font-size="40" fill="#2b2620">Versetzungszeichen</text>`;
-    s += `<text x="${X_SHARP}" y="${hy[1]}" text-anchor="middle" font-size="48" font-weight="700" fill="#2b2620">#</text>`;
-    s += `<text x="${X_FLAT}" y="${hy[1]}" text-anchor="middle" font-size="52" font-weight="700" font-style="italic" fill="#2b2620">b</text>`;
-    s += `<text x="40" y="${hy[2]}" font-size="40" fill="#2b2620">Angehängte Silbe</text>`;
-    s += `<text x="${X_SHARP}" y="${hy[2]}" text-anchor="middle" font-size="44" fill="#2b2620">-is</text>`;
-    s += `<text x="${X_FLAT}" y="${hy[2]}" text-anchor="middle" font-size="44" fill="#2b2620">-es</text>`;
+    s += `<text x="40" y="${hy[0]}" font-size="40" fill="#2b2620">${t.rowHT}</text>`;
+    s += `<use href="#arUp" x="${X_SHARP - 26}" y="${hy[0] - 44}" width="52" height="52"/><use href="#arDn" x="${X_FLAT - 26}" y="${hy[0] - 44}" width="52" height="52"/>`;
+    s += `<text x="40" y="${hy[1]}" font-size="40" fill="#2b2620">${t.rowAcc}</text>`;
+    s += `<text x="${X_SHARP}" y="${hy[1]}" text-anchor="middle" font-size="48" font-weight="700" fill="#2b2620">${t.symSharp}</text>`;
+    s += `<text x="${X_FLAT}" y="${hy[1]}" text-anchor="middle" font-size="52" font-weight="700" font-style="${state.lang === "de" ? "italic" : "normal"}" fill="#2b2620">${t.symFlat}</text>`;
+    s += `<text x="40" y="${hy[2]}" font-size="40" fill="#2b2620">${t.rowSyl}</text>`;
+    s += `<text x="${X_SHARP}" y="${hy[2]}" text-anchor="middle" font-size="${state.lang === "de" ? 44 : 32}" fill="#2b2620">${t.sylSharp}</text>`;
+    s += `<text x="${X_FLAT}" y="${hy[2]}" text-anchor="middle" font-size="${state.lang === "de" ? 44 : 32}" fill="#2b2620">${t.sylFlat}</text>`;
 
-    /* Zeilen: Klickflächen + gelbe Bänder für Versetzungszeichen */
     for (let i = 0; i <= 12; i++) {
       const y = LV(i);
       s += `<rect class="hit" data-i="${i}" x="10" y="${y - 50}" width="1050" height="100" fill="transparent"/>`;
       if (IS_ACC[i % 12]) s += `<rect class="hit" data-i="${i}" x="10" y="${y - 46}" width="1050" height="92" fill="#FBEFB0" fill-opacity=".85"/>`;
     }
 
-    /* Glaskörper */
     const top = LV(12), bot = LV(0);
-    s += `<path d="M${CX - RX},${top} V${bot} A${RX},${RY} 0 0 0 ${CX + RX},${bot} V${top} A${RX},${RY} 0 0 0 ${CX - RX},${top} Z"
-            fill="url(#glass)" stroke="#b77d93" stroke-opacity=".5" stroke-width="2" pointer-events="none"/>`;
+    s += `<path d="M${CX - RX},${top} V${bot} A${RX},${RY} 0 0 0 ${CX + RX},${bot} V${top} A${RX},${RY} 0 0 0 ${CX - RX},${top} Z" fill="url(#glass)" stroke="#b77d93" stroke-opacity=".5" stroke-width="2" pointer-events="none"/>`;
 
-    /* Scheiben */
     for (let i = 0; i <= 12; i++) {
       const y = LV(i), c = col(i), acc = IS_ACC[i % 12];
       s += `<g class="disc" data-i="${i}" style="--c:${c}">`;
       s += `<ellipse class="halo" cx="${CX}" cy="${y}" rx="${RX + 18}" ry="${RY + 11}" fill="none" stroke="${c}"/>`;
-      s += `<ellipse cx="${CX}" cy="${y}" rx="${RX}" ry="${RY}" fill="url(#rg${i})" fill-opacity="${acc ? .8 : .95}"
-              stroke="${mix(c, "#000000", .3)}" stroke-opacity=".45" stroke-width="2"/>`;
+      s += `<ellipse cx="${CX}" cy="${y}" rx="${RX}" ry="${RY}" fill="url(#rg${i})" fill-opacity="${acc ? .8 : .95}" stroke="${mix(c, "#000000", .3)}" stroke-opacity=".45" stroke-width="2"/>`;
       if (acc) {
-        // Ringe in der Farbe des tieferen Nachbarn, Kern in der Farbe des höheren Nachbarn – „zwischen“ zwei Stammtönen
         const lower = mix(col(i - 1), "#000000", .15), upper = mix(col(i + 1), "#000000", .1);
         [130, 110, 90].forEach((rx, k) => {
-          s += `<ellipse cx="${CX}" cy="${y}" rx="${rx}" ry="${(rx * RY / RX).toFixed(1)}" fill="none"
-                  stroke="${lower}" stroke-width="${3 - k * .5}" stroke-opacity=".75"/>`;
+          s += `<ellipse cx="${CX}" cy="${y}" rx="${rx}" ry="${(rx * RY / RX).toFixed(1)}" fill="none" stroke="${lower}" stroke-width="${3 - k * .5}" stroke-opacity=".75"/>`;
         });
         s += `<ellipse cx="${CX}" cy="${y}" rx="72" ry="9" fill="${upper}" fill-opacity=".9"/>`;
       }
       s += `</g>`;
     }
 
-    /* Beschriftungen + Pfeile */
     for (let i = 0; i <= 12; i++) {
       const y = LV(i), pc = i % 12;
       if (!IS_ACC[pc]) {
-        s += `<text class="lbl" data-i="${i}" x="${X_NAT}" y="${y + 19}" text-anchor="middle" font-size="58" fill="#2b2620">${SHARP[pc]}${i === 12 ? "'" : ""}</text>`;
-        if (i < 12 && IS_ACC[(i + 1) % 12])
-          s += `<use class="lbl" data-i="${i}" href="#arUp" x="${X_SHARP - 24}" y="${y - 40}" width="48" height="48"/>`;
-        if (i > 0 && IS_ACC[(i - 1) % 12])
-          s += `<use class="lbl" data-i="${i}" href="#arDn" x="${X_FLAT - 24}" y="${y - 6}" width="48" height="48"/>`;
+        s += `<text class="lbl" data-i="${i}" x="${X_NAT}" y="${y + 19}" text-anchor="middle" font-size="58" fill="#2b2620">${n.sharp[pc]}${i === 12 ? "'" : ""}</text>`;
+        if (i < 12 && IS_ACC[(i + 1) % 12]) s += `<use class="lbl" data-i="${i}" href="#arUp" x="${X_SHARP - 24}" y="${y - 40}" width="48" height="48"/>`;
+        if (i > 0 && IS_ACC[(i - 1) % 12]) s += `<use class="lbl" data-i="${i}" href="#arDn" x="${X_FLAT - 24}" y="${y - 6}" width="48" height="48"/>`;
       } else {
-        s += `<text class="lbl" data-i="${i}" x="${X_SHARP}" y="${y + 17}" text-anchor="middle" font-size="52" fill="#2b2620">${SHARP[pc]}</text>`;
-        s += `<text class="lbl" data-i="${i}" x="${X_FLAT}" y="${y + 17}" text-anchor="middle" font-size="52" fill="#2b2620">${FLAT[pc]}</text>`;
+        s += `<text class="lbl" data-i="${i}" x="${X_SHARP}" y="${y + 17}" text-anchor="middle" font-size="52" fill="#2b2620">${n.sharp[pc]}</text>`;
+        s += `<text class="lbl" data-i="${i}" x="${X_FLAT}" y="${y + 17}" text-anchor="middle" font-size="52" fill="#2b2620">${n.flat[pc]}</text>`;
       }
     }
 
-    /* Glanzlichter vorne */
     s += `<rect x="${CX - RX + 20}" y="${top}" width="14" height="${bot - top}" rx="7" fill="#fff" opacity=".38" pointer-events="none"/>`;
     s += `<rect x="${CX + RX - 30}" y="${top}" width="6" height="${bot - top}" rx="3" fill="#fff" opacity=".3" pointer-events="none"/>`;
-
     s += `<g id="ivl"></g>`;
     svg.innerHTML = s;
     refreshColumn();
   }
 
-  /* Intervall-Paare, die gerade angezeigt werden: [[von, bis], …] in Stufen */
   function intervalPairs() {
     if (state.mode === "nat") return [[4, 5], [11, 12]];
     if (!state.mode || state.hover == null) return [];
@@ -443,35 +571,34 @@
     pairs.forEach(([a, b]) => { ends.add(a); ends.add(b); for (let k = a + 1; k < b; k++) mids.add(k); });
     const any = pairs.length > 0;
     svg.querySelectorAll(".disc, .lbl").forEach(el => {
-      const i = +el.dataset.i;
+      const i = +el.dataset.i, disc = el.classList.contains("disc");
       el.classList.toggle("dim", any && !ends.has(i) && !mids.has(i));
-      el.classList.toggle("mid", el.classList.contains("disc") && mids.has(i));
-      el.classList.toggle("hl", el.classList.contains("disc") && ends.has(i));
-      el.classList.toggle("hover", el.classList.contains("disc") && !any && state.hover === i);
-      el.classList.toggle("root", el.classList.contains("disc") && state.root != null && i % 12 === state.root);
+      el.classList.toggle("mid", disc && mids.has(i));
+      el.classList.toggle("hl", disc && ends.has(i));
+      el.classList.toggle("hover", disc && !any && state.hover === i);
+      el.classList.toggle("root", disc && state.root != null && i % 12 === state.root);
     });
-
     let o = "";
-    const x = 598;
+    const x = 598, t = L();
     pairs.forEach(([a, b]) => {
       const y1 = LV(a), y2 = LV(b), st = b - a, color = st === 1 ? "#932C4A" : "#616FB8";
       o += `<path d="M${x - 16},${y1} H${x} V${y2} H${x - 16}" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
       for (let k = a + 1; k < b; k++) o += `<path d="M${x - 9},${LV(k)} H${x + 9}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>`;
       const ym = (y1 + y2) / 2;
       o += `<rect x="${x + 12}" y="${ym - 24}" width="148" height="48" rx="24" fill="${color}"/>`;
-      o += `<text x="${x + 86}" y="${ym + 8}" text-anchor="middle" font-size="24" font-weight="600" fill="#fff">${st === 1 ? "Halbton" : "Ganzton"}</text>`;
+      o += `<text x="${x + 86}" y="${ym + 8}" text-anchor="middle" font-size="24" font-weight="600" fill="#fff">${st === 1 ? t.half : t.whole}</text>`;
     });
-    svg.querySelector("#ivl").innerHTML = o;
+    const g = svg.querySelector("#ivl");
+    if (g) g.innerHTML = o;
   }
 
   /* =========================================================
-     Tonleiter-Panel
+     Scale panel
      ========================================================= */
   const order = () => state.dir === "up" ? [...Array(13).keys()] : [...Array(13).keys()].reverse();
   const blkH = v => 110 + v * 20;
   const blkCenter = j => j * (BLK_W + BLK_GAP) + BLK_W / 2;
   const STAIRS_W = 13 * BLK_W + 12 * BLK_GAP;
-
   function arcSeg(cx, cy, r0, r1, a0, a1) {
     const p = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
     const [x0, y0] = p(r1, a0), [x1, y1] = p(r1, a1), [x2, y2] = p(r0, a1), [x3, y3] = p(r0, a0);
@@ -479,87 +606,62 @@
   }
 
   function renderPanel() {
-    const r = state.root;
+    const r = state.root, t = L(), n = N();
     if (r == null) { intro.style.display = ""; return; }
     intro.style.display = "none";
-    const up = state.dir === "up";
-    const ord = order();
+    const up = state.dir === "up", ord = order();
     const durInfo = state.dur ? durSpelling(r, up) : null;
-    const rootName = IS_ACC[r] ? `${SHARP[r]} / ${FLAT[r]}` : SHARP[r];
+    const rootName = IS_ACC[r] ? `${n.sharp[r]} / ${n.flat[r]}` : n.sharp[r];
+    const dark = mix(col(r), "#000000", .25);
 
-    /* Farbkreis: 12 Farben ab dem Grundton */
     let donut = `<svg width="150" height="150" viewBox="0 0 150 150">`;
     for (let k = 0; k < 12; k++) {
-      const a0 = (-90 - 15 + k * 30) * Math.PI / 180, a1 = a0 + 30 * Math.PI / 180;
-      const push = k === 0 ? 7 : 0, mid = (a0 + a1) / 2;
-      const dx = Math.cos(mid) * push, dy = Math.sin(mid) * push;
+      const a0 = (-105 + k * 30) * Math.PI / 180, a1 = a0 + Math.PI / 6, m = (a0 + a1) / 2, push = k === 0 ? 7 : 0;
       const dim = state.dur && !DUR_SET.has(k) ? ` opacity=".28"` : "";
-      donut += `<path d="${arcSeg(75 + dx, 75 + dy, 36, 66, a0 + .02, a1 - .02)}" fill="${col(r + k)}"${dim}
-                  stroke="${k === 0 ? "#2b2620" : "none"}" stroke-width="2"><title>${chromaName(r + k, up)}</title></path>`;
+      donut += `<path d="${arcSeg(75 + Math.cos(m) * push, 75 + Math.sin(m) * push, 36, 66, a0 + .02, a1 - .02)}" fill="${col(r + k)}"${dim} stroke="${k === 0 ? "#2b2620" : "none"}" stroke-width="2"><title>${chromaName(r + k, up)}</title></path>`;
     }
-    donut += `<text x="75" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2620">${up || !IS_ACC[r] ? SHARP[r] : FLAT[r]}</text></svg>`;
+    donut += `<text x="75" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2620">${up || !IS_ACC[r] ? n.sharp[r] : n.flat[r]}</text></svg>`;
 
-    const title = state.dur
-      ? `<b style="color:${mix(col(r), "#000000", .25)}">${durInfo.key}</b> im chromatischen Kontext`
-      : `Chromatische Tonleiter ab <b style="color:${mix(col(r), "#000000", .25)}">${rootName}</b>`;
-    const sub = state.dur
-      ? `7 der 12 Töne · Muster: Ganzton – Ganzton – <span style="color:var(--ht);font-weight:600">Halbton</span> – Ganzton – Ganzton – Ganzton – <span style="color:var(--ht);font-weight:600">Halbton</span>`
-      : `12 Halbtonschritte ${up ? "aufwärts (mit #, Silbe -is)" : "abwärts (mit b, Silbe -es)"} bis zur Oktave – alle 12 Farben der Klangsäule.`;
+    const hl = w => `<span style="color:var(--ht);font-weight:600">${w}</span>`;
+    const title = state.dur ? t.durTitle(`<b style="color:${dark}">${durInfo.key}</b>`) : t.chromTitle(`<b style="color:${dark}">${rootName}</b>`);
+    const sub = state.dur ? t.durSub(hl) : t.chromSub(up);
 
-    /* Blöcke */
     let blocks = "";
     ord.forEach((v, j) => {
       const abs = r + v, c = col(abs), inScale = !state.dur || DUR_SET.has(v);
       const name = state.dur && DUR_SET.has(v) ? durInfo.map[v] : chromaName(abs, up);
       const badge = state.dur ? (DUR_SET.has(v) ? DUR.indexOf(v) + 1 : "·") : v;
-      const tag = v === 0 ? `<span class="tag">Grundton</span>` : v === 12 ? `<span class="tag">Oktave</span>` : "";
-      blocks += `<div class="blk${inScale ? "" : " off"}${v === 0 || v === 12 ? " rootblk" : ""}" data-v="${v}" data-j="${j}"
-                   style="height:${blkH(v)}px;background:linear-gradient(180deg,${mix(c, "#ffffff", .25)},${c} 45%,${mix(c, "#000000", .12)});color:${textOn(c)}"
-                   title="${chromaName(abs, true)}${IS_ACC[abs % 12] ? " / " + chromaName(abs, false) : ""} · ${v} Halbtonschritt${v === 1 ? "" : "e"} über dem Grundton">
-                   ${tag}<span class="nm">${name}</span><span class="st">${badge}</span></div>`;
+      const tag = v === 0 ? `<span class="tag">${t.root}</span>` : v === 12 ? `<span class="tag">${t.octave}</span>` : "";
+      const tip = chromaName(abs, true) + (IS_ACC[abs % 12] ? " / " + chromaName(abs, false) : "") + " · " + t.blkTip(v);
+      blocks += `<div class="blk${inScale ? "" : " off"}${v === 0 || v === 12 ? " rootblk" : ""}" data-v="${v}" title="${tip}"
+        style="height:${blkH(v)}px;background:linear-gradient(180deg,${mix(c, "#ffffff", .25)},${c} 45%,${mix(c, "#000000", .12)});color:${textOn(c)}">
+        ${tag}<span class="nm">${name}</span><span class="st">${badge}</span></div>`;
     });
 
-    /* Intervall-Spur unter den Blöcken */
     const shown = ord.map((v, j) => ({ v, j })).filter(o => !state.dur || DUR_SET.has(o.v));
     let track = `<svg class="track" width="${STAIRS_W}" height="64" viewBox="0 0 ${STAIRS_W} 64">`;
     for (let k = 0; k < shown.length - 1; k++) {
       const A = shown[k], B = shown[k + 1], st = Math.abs(B.v - A.v);
       const x1 = blkCenter(A.j) + 6, x2 = blkCenter(B.j) - 6, color = st === 1 ? "#932C4A" : "#616FB8";
       track += `<path d="M${x1},4 V14 H${x2} V4" fill="none" stroke="${color}" stroke-width="${state.dur ? 3 : 2}" stroke-opacity="${state.dur ? 1 : .7}"/>`;
-      track += `<text x="${(x1 + x2) / 2}" y="${state.dur ? 40 : 36}" text-anchor="middle" font-size="${state.dur ? 20 : 15}" font-weight="700" fill="${color}">${st === 1 ? "HT" : "GT"}</text>`;
+      track += `<text x="${(x1 + x2) / 2}" y="${state.dur ? 40 : 36}" text-anchor="middle" font-size="${state.dur ? 20 : 15}" font-weight="700" fill="${color}">${st === 1 ? t.H : t.W}</text>`;
     }
     track += `</svg>`;
 
     panel.innerHTML = `
-      <div class="ph">
-        ${donut}
-        <div>
-          <div class="kicker">Tonleiter</div>
-          <h2>${title}</h2>
-          <p>${sub}</p>
-        </div>
-      </div>
+      <div class="ph">${donut}<div><div class="kicker">${t.kicker}</div><h2>${title}</h2><p>${sub}</p></div></div>
       <div class="pctl">
-        <span class="seg">
-          <button data-dir="up" class="${up ? "on" : ""}">Aufwärts ↑ # (-is)</button>
-          <button data-dir="down" class="${up ? "" : "on"}">Abwärts ↓ b (-es)</button>
-        </span>
-        <button data-act="dur" class="${state.dur ? "on" : ""}">Dur-Tonleiter markieren</button>
-        <button data-act="play">▶ Abspielen</button>
+        <span class="seg"><button data-dir="up" class="${up ? "on" : ""}">${t.up}</button><button data-dir="down" class="${up ? "" : "on"}">${t.down}</button></span>
+        <button data-act="dur" class="${state.dur ? "on" : ""}">${t.durBtn}</button>
+        <button data-act="play">${t.play}</button>
       </div>
       <div class="stairs" style="width:${STAIRS_W}px">${blocks}<svg class="arcs" width="${STAIRS_W}" height="420"></svg></div>
       ${track}
-      <div class="legend">
-        <span><i style="background:var(--ht)"></i>HT = Halbtonschritt</span>
-        <span><i style="background:var(--gt)"></i>GT = Ganzton (2 Halbtöne)</span>
-        <span>Zahl im Kreis = ${state.dur ? "Tonleiterstufe" : "Halbtöne über dem Grundton"}</span>
-      </div>`;
+      <div class="legend"><span><i style="background:var(--ht)"></i>${t.legH}</span><span><i style="background:var(--gt)"></i>${t.legW}</span><span>${t.legNum(state.dur)}</span></div>`;
   }
 
-  /* Intervall-Bogen im Panel (bei aktivem Halbton/Ganzton-Modus) */
   function panelInterval(v) {
-    const arcs = panel.querySelector(".arcs");
-    const blks = [...panel.querySelectorAll(".blk")];
+    const arcs = panel.querySelector(".arcs"), blks = [...panel.querySelectorAll(".blk")];
     blks.forEach(b => b.classList.remove("ivhl", "ivmid", "ivdim"));
     if (!arcs) return;
     arcs.innerHTML = "";
@@ -568,57 +670,44 @@
     let a = v, b = v + st * sign;
     if (b < 0 || b > 12) { b = v; a = v - st * sign; }
     const lo = Math.min(a, b), hi = Math.max(a, b);
-    blks.forEach(el => {
-      const bv = +el.dataset.v;
-      el.classList.add(bv === a || bv === b ? "ivhl" : bv > lo && bv < hi ? "ivmid" : "ivdim");
-    });
-    const ord = order(), ja = ord.indexOf(a), jb = ord.indexOf(b);
-    const xa = blkCenter(ja), xb = blkCenter(jb), ya = 420 - blkH(a) - 8, yb = 420 - blkH(b) - 8;
-    const peak = Math.min(ya, yb) - 46, color = st === 1 ? "#932C4A" : "#616FB8";
-    arcs.innerHTML = `
-      <path d="M${xa},${ya} Q${(xa + xb) / 2},${peak - 20} ${xb},${yb}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+    blks.forEach(el => { const bv = +el.dataset.v; el.classList.add(bv === a || bv === b ? "ivhl" : bv > lo && bv < hi ? "ivmid" : "ivdim"); });
+    const ord = order(), xa = blkCenter(ord.indexOf(a)), xb = blkCenter(ord.indexOf(b));
+    const ya = 420 - blkH(a) - 8, yb = 420 - blkH(b) - 8, peak = Math.min(ya, yb) - 46, color = st === 1 ? "#932C4A" : "#616FB8";
+    arcs.innerHTML = `<path d="M${xa},${ya} Q${(xa + xb) / 2},${peak - 20} ${xb},${yb}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
       <circle cx="${xb}" cy="${yb}" r="6" fill="${color}"/>
-      <rect x="${(xa + xb) / 2 - 58}" y="${peak - 48}" width="116" height="34" rx="17" fill="${color}"/>
-      <text x="${(xa + xb) / 2}" y="${peak - 25}" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">${st === 1 ? "Halbton" : "Ganzton"}</text>`;
+      <rect x="${(xa + xb) / 2 - 64}" y="${peak - 48}" width="128" height="34" rx="17" fill="${color}"/>
+      <text x="${(xa + xb) / 2}" y="${peak - 25}" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">${st === 1 ? L().half : L().whole}</text>`;
   }
 
   /* =========================================================
-     Info-Leiste
+     Info bar
      ========================================================= */
   function updateInfo() {
-    const pairs = intervalPairs();
-    if (state.mode === "nat") {
-      info.innerHTML = `<span class="ht">Natürliche Halbtonschritte:</span> Zwischen den Stammtönen <b>e–f</b> und <b>h–c</b> liegt nur ein Halbton – dort gibt es kein Versetzungszeichen dazwischen.`;
-    } else if (pairs.length) {
+    const t = L(), pairs = intervalPairs();
+    if (state.mode === "nat") info.innerHTML = t.infoNat;
+    else if (pairs.length) {
       const [a, b] = pairs[0];
-      info.innerHTML = state.mode === "ht"
-        ? `<b>${levelName(a)} → ${levelName(b)}</b>: <span class="ht">Halbtonschritt</span> – direkt benachbarte Scheiben der Klangsäule (½ Ton).`
-        : `<b>${levelName(a)} → ${levelName(b)}</b>: <span class="gt">Ganzton</span> = 2 Halbtonschritte (${levelName(a)} – ${levelName(a + 1)} – ${levelName(b)}).`;
-    } else if (state.mode) {
-      info.innerHTML = `Fahre mit der Maus über einen Ton der Säule oder der Tonleiter, um den <span class="${state.mode}">${state.mode === "ht" ? "Halbtonschritt" : "Ganzton"}</span> zu sehen.`;
-    } else if (state.root != null) {
-      info.innerHTML = `Grundton <b>${levelName(state.root)}</b> · <b>← →</b> Grundton wechseln · <b>Leertaste</b> abspielen · <b>Esc</b> Übersicht · Ziehen = verschieben, Mausrad = zoomen`;
-    } else {
-      info.innerHTML = `<b>Klick</b> auf einen Ton = Tonleiter · <b>Ziehen</b> = verschieben · <b>Mausrad / Pinch</b> = zoomen · <b>Esc</b> = Übersicht`;
-    }
+      info.innerHTML = state.mode === "ht" ? t.infoHT(levelName(a), levelName(b)) : t.infoGT(levelName(a), levelName(a + 1), levelName(b));
+    } else if (state.mode) info.innerHTML = t.infoHover(state.mode);
+    else if (state.root != null) info.innerHTML = t.infoRoot(levelName(state.root));
+    else info.innerHTML = t.infoIdle;
   }
 
   /* =========================================================
-     Kamera: Pan & Zoom (Prezi-Gefühl)
+     Camera: pan & zoom
      ========================================================= */
   const cam = { x: 0, y: 0, s: 1 };
   const MIN_S = 0.08, MAX_S = 5, INFO_H = 64;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   let animId = 0;
-
   function apply() {
     world.style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.s})`;
-    // leichte Parallaxe für das Notenpapier
     const px = ((cam.x * 0.06) % 280 + 280) % 280, py = ((cam.y * 0.06) % 280 + 280) % 280;
     paper.style.transform = `translate(${px - 140}px, ${py - 140}px)`;
   }
   function fit(r, pad = 40) {
-    const vw = viewport.clientWidth, vh = viewport.clientHeight - INFO_H;   // Platz für die Info-Leiste
+    const vw = viewport.clientWidth - ($("#editor").classList.contains("open") ? $("#editor").offsetWidth : 0);
+    const vh = viewport.clientHeight - INFO_H;
     const s = clamp(Math.min((vw - 2 * pad) / r.w, (vh - 2 * pad) / r.h), MIN_S, MAX_S);
     return { s, x: vw / 2 - (r.x + r.w / 2) * s, y: vh / 2 - (r.y + r.h / 2) * s };
   }
@@ -630,12 +719,9 @@
     return new Promise(res => {
       function step(now) {
         if (id !== animId) return res(false);
-        const p = Math.min(1, (now - t0) / dur);
-        const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        const p = Math.min(1, (now - t0) / dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         const s = f.s * Math.pow(t.s / f.s, e);
-        cam.s = s;
-        cam.x = cx - (wf.x + (wt.x - wf.x) * e) * s;
-        cam.y = cy - (wf.y + (wt.y - wf.y) * e) * s;
+        cam.s = s; cam.x = cx - (wf.x + (wt.x - wf.x) * e) * s; cam.y = cy - (wf.y + (wt.y - wf.y) * e) * s;
         apply();
         p < 1 ? requestAnimationFrame(step) : res(true);
       }
@@ -644,54 +730,42 @@
   }
   function zoomAt(px, py, k) {
     const ns = clamp(cam.s * k, MIN_S, MAX_S), kk = ns / cam.s;
-    cam.x = px - (px - cam.x) * kk; cam.y = py - (py - cam.y) * kk; cam.s = ns;
-    apply();
+    cam.x = px - (px - cam.x) * kk; cam.y = py - (py - cam.y) * kk; cam.s = ns; apply();
   }
   function zoomCenter(k) {
-    const cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2;
-    const ns = clamp(cam.s * k, MIN_S, MAX_S), kk = ns / cam.s;
+    const cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2, ns = clamp(cam.s * k, MIN_S, MAX_S), kk = ns / cam.s;
     animateTo({ s: ns, x: cx - (cx - cam.x) * kk, y: cy - (cy - cam.y) * kk }, 350);
   }
   const overview = () => animateTo(fit({ x: 0, y: 0, w: WORLD.w, h: WORLD.h }, 30), 900);
 
-  /* Mausrad */
   viewport.addEventListener("wheel", e => {
     e.preventDefault(); animId++;
     const r = viewport.getBoundingClientRect();
     let dx = e.deltaX, dy = e.deltaY;
     if (e.deltaMode === 1) { dx *= 16; dy *= 16; }
-    if (!e.ctrlKey && Math.abs(dx) > 0.5) { cam.x -= dx; cam.y -= dy; apply(); return; } // Trackpad: verschieben
+    if (!e.ctrlKey && Math.abs(dx) > 0.5) { cam.x -= dx; cam.y -= dy; apply(); return; }
     zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)));
   }, { passive: false });
 
-  /* Ziehen + Pinch */
   const ptrs = new Map();
   let drag = null, pinch = null, moved = false;
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-
   viewport.addEventListener("pointerdown", e => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     animId++;
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (ptrs.size === 1) { drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; moved = false; }
-    else if (ptrs.size === 2) {
-      const [a, b] = [...ptrs.values()];
-      pinch = { d: dist(a, b) || 1, m: mid(a, b), s: cam.s, cx: cam.x, cy: cam.y };
-      moved = true;
-    }
+    else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: dist(a, b) || 1, m: mid(a, b), s: cam.s, cx: cam.x, cy: cam.y }; moved = true; }
   });
   window.addEventListener("pointermove", e => {
     if (!ptrs.has(e.pointerId)) return;
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const r = viewport.getBoundingClientRect();
     if (pinch && ptrs.size >= 2) {
-      const [a, b] = [...ptrs.values()];
-      const ns = clamp(pinch.s * dist(a, b) / pinch.d, MIN_S, MAX_S);
-      const wx = (pinch.m.x - r.left - pinch.cx) / pinch.s, wy = (pinch.m.y - r.top - pinch.cy) / pinch.s;
-      const m = mid(a, b);
-      cam.s = ns; cam.x = m.x - r.left - wx * ns; cam.y = m.y - r.top - wy * ns;
-      apply();
+      const [a, b] = [...ptrs.values()], ns = clamp(pinch.s * dist(a, b) / pinch.d, MIN_S, MAX_S);
+      const wx = (pinch.m.x - r.left - pinch.cx) / pinch.s, wy = (pinch.m.y - r.top - pinch.cy) / pinch.s, m = mid(a, b);
+      cam.s = ns; cam.x = m.x - r.left - wx * ns; cam.y = m.y - r.top - wy * ns; apply();
     } else if (drag) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!moved && Math.hypot(dx, dy) > 5) { moved = true; viewport.classList.add("dragging"); }
@@ -707,11 +781,10 @@
   }
   window.addEventListener("pointerup", endPtr);
   window.addEventListener("pointercancel", endPtr);
-  // Nach dem Ziehen keinen Klick auslösen
   viewport.addEventListener("click", e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 
   /* =========================================================
-     Audio (Web Audio, offline)
+     Audio
      ========================================================= */
   let actx = null;
   function tone(semi, dur = 0.9, when = 0) {
@@ -719,30 +792,23 @@
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === "suspended") actx.resume();
-      const t = actx.currentTime + when, f = 261.63 * Math.pow(2, semi / 12);
-      const g = actx.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.2, t + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      const t = actx.currentTime + when, f = 261.63 * Math.pow(2, semi / 12), g = actx.createGain();
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.2, t + 0.015); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
       g.connect(actx.destination);
       [[1, "triangle", 1], [2, "sine", 0.25], [3, "sine", 0.08]].forEach(([m, type, amp]) => {
         const o = actx.createOscillator(), og = actx.createGain();
         o.type = type; o.frequency.value = f * m; og.gain.value = amp;
         o.connect(og).connect(g); o.start(t); o.stop(t + dur + 0.05);
       });
-    } catch (err) { /* Audio nicht verfügbar */ }
+    } catch (err) { /* no audio */ }
   }
   function pulseDisc(level) {
     const el = svg.querySelector(`.disc[data-i="${level}"]`);
     if (!el) return;
     el.classList.remove("pulse"); void el.getBBox(); el.classList.add("pulse");
   }
-
   let playTimers = [];
-  function stopPlay() {
-    playTimers.forEach(clearTimeout); playTimers = [];
-    panel.querySelectorAll(".blk.playing").forEach(b => b.classList.remove("playing"));
-  }
+  function stopPlay() { playTimers.forEach(clearTimeout); playTimers = []; panel.querySelectorAll(".blk.playing").forEach(b => b.classList.remove("playing")); }
   function playScale() {
     if (state.root == null) return;
     stopPlay();
@@ -751,46 +817,36 @@
       tone(state.root + v, 0.8, j * 0.32);
       playTimers.push(setTimeout(() => {
         panel.querySelectorAll(".blk.playing").forEach(b => b.classList.remove("playing"));
-        const b = panel.querySelector(`.blk[data-v="${v}"]`);
-        if (b) b.classList.add("playing");
-        let L = state.root + v; if (L > 12) L -= 12;
-        pulseDisc(L);
+        const b = panel.querySelector(`.blk[data-v="${v}"]`); if (b) b.classList.add("playing");
+        let lv = state.root + v; if (lv > 12) lv -= 12; pulseDisc(lv);
       }, j * 320));
     });
     playTimers.push(setTimeout(() => panel.querySelectorAll(".blk.playing").forEach(b => b.classList.remove("playing")), seq.length * 320 + 200));
   }
 
   /* =========================================================
-     Grundton wählen → hineinzoomen → Tonleiter erscheint
+     Choose root → zoom in → scale appears
      ========================================================= */
   async function selectLevel(i, quick = false) {
     stopPlay();
     state.root = i % 12; state.level = i;
-    tone(i, 1.0);
-    pulseDisc(i);
+    tone(i, 1.0); pulseDisc(i);
     renderPanel(); refreshColumn(); updateInfo();
-
-    const ph = panel.offsetHeight;
-    const top = clamp(LV(i) - ph / 2, 30, WORLD.h - ph - 30);
+    const ph = panel.offsetHeight, top = clamp(LV(i) - ph / 2, 30, WORLD.h - ph - 30);
     panel.style.top = top + "px";
     panel.classList.remove("show");
-
     if (!quick) {
-      // Phase 1: auf die Scheibe zoomen
       const ok = await animateTo(fit({ x: 120, y: LV(i) - 140, w: 900, h: 280 }, 50), 750);
       if (!ok) { panel.classList.add("show"); return; }
     }
-    // Phase 2: Tonleiter einblenden und Scheibe + Tonleiter rahmen
     void panel.offsetWidth;
     panel.classList.add("show");
     const y0 = Math.min(LV(i) - 90, top), y1 = Math.max(LV(i) + 90, top + ph);
     animateTo(fit({ x: 40, y: y0, w: PANEL_X + 1268 - 40, h: y1 - y0 }, 36), quick ? 550 : 950);
   }
 
-  /* Ereignisse an der Säule */
   svg.addEventListener("pointerover", e => {
-    const t = e.target.closest("[data-i]");
-    const i = t ? +t.dataset.i : null;
+    const t = e.target.closest("[data-i]"), i = t ? +t.dataset.i : null;
     if (i !== state.hover) { state.hover = i; refreshColumn(); updateInfo(); }
   });
   svg.addEventListener("pointerleave", () => { state.hover = null; refreshColumn(); updateInfo(); });
@@ -802,71 +858,158 @@
     selectLevel(i);
   });
 
-  /* Ereignisse im Panel */
   panel.addEventListener("click", e => {
-    const btn = e.target.closest("button");
-    if (btn) {
-      if (btn.dataset.dir) { state.dir = btn.dataset.dir; stopPlay(); renderPanel(); }
-      else if (btn.dataset.act === "dur") { state.dur = !state.dur; stopPlay(); renderPanel(); }
-      else if (btn.dataset.act === "play") playScale();
+    const b0 = e.target.closest("button");
+    if (b0) {
+      if (b0.dataset.dir) { state.dir = b0.dataset.dir; stopPlay(); renderPanel(); }
+      else if (b0.dataset.act === "dur") { state.dur = !state.dur; stopPlay(); renderPanel(); }
+      else if (b0.dataset.act === "play") playScale();
       return;
     }
     const b = e.target.closest(".blk");
     if (b) {
       const v = +b.dataset.v;
       tone(state.root + v, 0.9);
-      let L = state.root + v; if (L > 12) L -= 12;
-      pulseDisc(L);
+      let lv = state.root + v; if (lv > 12) lv -= 12; pulseDisc(lv);
       b.classList.remove("playing"); void b.offsetWidth; b.classList.add("playing");
       setTimeout(() => b.classList.remove("playing"), 260);
       if (state.mode === "ht" || state.mode === "gt") panelInterval(v);
     }
   });
-  panel.addEventListener("pointerover", e => {
-    const b = e.target.closest(".blk");
-    panelInterval(b ? +b.dataset.v : null);
-  });
+  panel.addEventListener("pointerover", e => { const b = e.target.closest(".blk"); panelInterval(b ? +b.dataset.v : null); });
   panel.addEventListener("pointerleave", () => panelInterval(null));
 
   /* =========================================================
-     Toolbar & Tastatur
+     Colour editor + saving
      ========================================================= */
-  const btn = id => document.getElementById(id);
+  const editor = $("#editor"), crows = $("#crows"), status = $("#saveStatus");
+  let artifactApi = null, dirty = false, redrawQueued = false;
+
+  function setStatus(key, cls) { status.textContent = key ? L()[key] : ""; status.className = cls || ""; status.dataset.k = key || ""; }
+  function renderEditorRows() {
+    crows.innerHTML = state.colors.map((c, i) => `
+      <div class="crow">
+        <input type="color" id="cc${i}" data-pc="${i}" value="${c.toLowerCase()}" aria-label="${levelName(i)}">
+        <label class="cn" for="cc${i}">${levelName(i)}</label>
+        <input class="hex" data-pc="${i}" value="${c}" maxlength="7" spellcheck="false" aria-label="${levelName(i)} hex">
+      </div>`).join("");
+  }
+  function redrawAll() {
+    if (redrawQueued) return;
+    redrawQueued = true;
+    requestAnimationFrame(() => { redrawQueued = false; renderColumn(); renderPanel(); applyTexts(); if (state.root != null) panel.classList.add("show"); });
+  }
+  function setColor(pc, hex, from) {
+    state.colors[pc] = hex.toUpperCase();
+    const row = crows.children[pc];
+    if (row) {
+      if (from !== "picker") row.querySelector("input[type=color]").value = hex.toLowerCase();
+      if (from !== "hex") { const h = row.querySelector(".hex"); h.value = hex.toUpperCase(); h.classList.remove("bad"); }
+    }
+    markDirty(); redrawAll();
+  }
+  function markDirty() {
+    dirty = state.colors.some((c, i) => c !== saved.colors[i]);
+    setStatus(dirty ? "stDirty" : "", dirty ? "dirty" : "");
+  }
+  crows.addEventListener("input", e => {
+    const el = e.target, pc = +el.dataset.pc;
+    if (el.type === "color") setColor(pc, el.value, "picker");
+    else if (el.classList.contains("hex")) {
+      let v = el.value.trim(); if (v && v[0] !== "#") v = "#" + v;
+      if (HEX.test(v)) setColor(pc, v, "hex"); else el.classList.add("bad");
+    }
+  });
+  function applyPreset(arr) { state.colors = arr.slice(); renderEditorRows(); markDirty(); redrawAll(); }
+  $("#preSaeule").onclick = () => applyPreset(PRESETS.saeule);
+  $("#preHsl").onclick = () => applyPreset(PRESETS.hsl);
+  $("#edRevert").onclick = () => applyPreset(saved.colors);
+  $("#edCopy").onclick = async () => {
+    const text = state.colors.map((c, i) => `${levelName(i)}: ${c}`).join("\n");
+    try { await navigator.clipboard.writeText(text); setStatus("stCopied"); } catch (e) { setStatus("stCopyFail"); }
+  };
+  function buildDoc(data) {
+    const root = TEMPLATE.cloneNode(true);
+    root.querySelectorAll("script:not([data-k])").forEach(s => s.remove());
+    root.querySelector("#saved").textContent = JSON.stringify(data).replace(/</g, "\\u003c");
+    return "<!DOCTYPE html>\n" + root.outerHTML;
+  }
+  $("#edSave").onclick = async () => {
+    const data = { colors: state.colors.slice(), lang: state.lang };
+    if (artifactApi) {
+      setStatus("stSaving");
+      try {
+        await artifactApi.publish(buildDoc(data));
+        saved = data; dirty = false; setStatus("stSaved");
+      } catch (e) {
+        const code = String((e && (e.code || e.message)) || e);
+        if (/conflict/i.test(code)) setStatus("stConflict");
+        else if (/not_granted|not_writer/i.test(code)) setStatus("stReadOnly", "dirty");
+        else setStatus("stError", "dirty");
+      }
+    } else {
+      try { localStorage.setItem("klangsaeule-colors", JSON.stringify(data.colors)); saved = data; dirty = false; setStatus("stSavedLocal"); }
+      catch (e) { setStatus("stError", "dirty"); }
+    }
+  };
+  function toggleEditor(open) {
+    const o = open == null ? !editor.classList.contains("open") : open;
+    editor.classList.toggle("open", o);
+    $("#btnColours").classList.toggle("on", o);
+    if (o) renderEditorRows();
+  }
+  $("#btnColours").onclick = () => toggleEditor();
+  $("#edClose").onclick = () => toggleEditor(false);
+
+  /* Saving back into the artifact (when opened on claude.ai) or into this browser (file opened offline) */
+  (async () => {
+    try { artifactApi = window.claude && typeof window.claude.use === "function" ? await window.claude.use("artifact") : null; }
+    catch (e) { artifactApi = null; }
+    if (!artifactApi) {
+      try {
+        const c = JSON.parse(localStorage.getItem("klangsaeule-colors") || "null");
+        if (Array.isArray(c) && c.length === 12 && c.every(x => HEX.test(x)) && !dirty) {
+          saved = { colors: c.map(x => x.toUpperCase()), lang: saved.lang };
+          state.colors = saved.colors.slice(); renderEditorRows(); redrawAll();
+        }
+      } catch (e) {}
+    }
+  })();
+
+  /* =========================================================
+     Toolbar, language, keyboard
+     ========================================================= */
   function setMode(m) {
     state.mode = state.mode === m ? null : m;
-    btn("btnHT").classList.toggle("on", state.mode === "ht");
-    btn("btnGT").classList.toggle("on", state.mode === "gt");
-    btn("btnNat").classList.toggle("on", state.mode === "nat");
+    $("#btnHT").classList.toggle("on", state.mode === "ht");
+    $("#btnGT").classList.toggle("on", state.mode === "gt");
+    $("#btnNat").classList.toggle("on", state.mode === "nat");
     refreshColumn(); updateInfo(); panelInterval(null);
   }
-  function setScheme(s) {
-    state.scheme = s;
-    btn("btnPal").classList.toggle("on", s === "saeule");
-    btn("btnHsl").classList.toggle("on", s === "hsl");
-    renderColumn(); renderPanel(); renderIntroChips();
+  function setLang(l) {
+    state.lang = l;
+    try { localStorage.setItem("klangsaeule-lang", l); } catch (e) {}
+    applyTexts(); renderColumn(); renderPanel(); updateInfo();
+    if (editor.classList.contains("open")) renderEditorRows();
+    if (status.dataset.k) setStatus(status.dataset.k, status.className);
   }
-  btn("btnOverview").onclick = overview;
-  btn("btnIn").onclick = () => zoomCenter(1.35);
-  btn("btnOut").onclick = () => zoomCenter(1 / 1.35);
-  btn("btnHT").onclick = () => setMode("ht");
-  btn("btnGT").onclick = () => setMode("gt");
-  btn("btnNat").onclick = () => setMode("nat");
-  btn("btnPal").onclick = () => setScheme("saeule");
-  btn("btnHsl").onclick = () => setScheme("hsl");
-  btn("btnSound").onclick = () => {
-    state.sound = !state.sound;
-    btn("btnSound").classList.toggle("on", state.sound);
-    btn("btnSound").textContent = state.sound ? "🔊 Ton" : "🔇 Ton";
-  };
+  $("#btnOverview").onclick = overview;
+  $("#btnIn").onclick = () => zoomCenter(1.35);
+  $("#btnOut").onclick = () => zoomCenter(1 / 1.35);
+  $("#btnHT").onclick = () => setMode("ht");
+  $("#btnGT").onclick = () => setMode("gt");
+  $("#btnNat").onclick = () => setMode("nat");
+  $("#btnDE").onclick = () => setLang("de");
+  $("#btnEN").onclick = () => setLang("en");
+  $("#btnSound").onclick = () => { state.sound = !state.sound; $("#btnSound").classList.toggle("on", state.sound); applyTexts(); };
 
   window.addEventListener("keydown", e => {
+    if (e.target.closest && (e.target.closest("input") || e.target.closest("#editor"))) return;
     if (e.target.closest && e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
     switch (e.key) {
       case "Escape": overview(); break;
-      case "ArrowRight": case "ArrowUp":
-        e.preventDefault(); selectLevel(Math.min(12, state.level == null ? 0 : state.level + 1), true); break;
-      case "ArrowLeft": case "ArrowDown":
-        e.preventDefault(); selectLevel(Math.max(0, state.level == null ? 0 : state.level - 1), true); break;
+      case "ArrowRight": case "ArrowUp": e.preventDefault(); selectLevel(Math.min(12, state.level == null ? 0 : state.level + 1), true); break;
+      case "ArrowLeft": case "ArrowDown": e.preventDefault(); selectLevel(Math.max(0, state.level == null ? 0 : state.level - 1), true); break;
       case " ": e.preventDefault(); playScale(); break;
       case "+": case "=": zoomCenter(1.35); break;
       case "-": case "_": zoomCenter(1 / 1.35); break;
@@ -877,20 +1020,13 @@
     }
   });
 
-  function renderIntroChips() {
-    $("#introChips").innerHTML = PALETTES[state.scheme].map((c, i) =>
-      `<i style="background:${c}" title="${levelName(i)}"></i>`).join("");
-  }
-
-  window.addEventListener("resize", () => { if (animId === 0) overview(); });
-
   /* Start */
+  applyTexts();
   renderColumn();
-  renderIntroChips();
   updateInfo();
   Object.assign(cam, fit({ x: 0, y: 0, w: WORLD.w, h: WORLD.h }, 30));
   apply();
-})();
+}
 </script>
 </body>
 </html>
