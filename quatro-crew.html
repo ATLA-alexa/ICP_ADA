@@ -10015,9 +10015,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      When both phones changed things, each line, count or date keeps the
      change that was made to it, so two phones counting different shelves do
      not overwrite each other. The first time a phone meets the online copy,
-     the online copy leads; counts, dates, notes and comments only this phone
-     had are added to it, and what the phone held before is kept aside in the
-     browser. Views (sorting, open panels, language) stay per phone. */
+     whichever side holds more of the bar's own work (counts, dates, edits,
+     notes, comments) leads, so a phone that has only ever looked cannot
+     replace one that was used; counts, dates, notes and comments only the
+     other side had are added, and what the phone held before is kept aside
+     in the browser. Views (sorting, open panels, language) stay per phone. */
   var SY = {
     "quatro-inv-have-v1":      ["map", function (v) { HAVE = v || {}; }, 1],
     "quatro-prep-made-v1":     ["map", function (v) { MADE = v || {}; }, 1],
@@ -10047,6 +10049,15 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     return !!(a && a !== document.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable));
   }
   function syIsMap(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
+  var SY_WORK = ["quatro-inv-have-v1", "quatro-prep-made-v1", "quatro-prep-edits-v1", "quatro-notes-v1", "quatro-src-v1",
+                 "quatro-comments-v1", "quatro-inv-ack-v1", "quatro-sales-v1"];
+  function syWork() {
+    var n = 0;
+    SY_WORK.forEach(function (k) {
+      try { var v = JSON.parse(syLocal(k) || "null"); n += Array.isArray(v) ? v.length : syIsMap(v) ? Object.keys(v).length : 0; } catch (e) {}
+    });
+    return n;
+  }
   /* first meeting: the online copy, plus what only this phone had */
   function syUnion(R, L, kind) {
     if (kind === "map" && syIsMap(R) && syIsMap(L)) {
@@ -10091,7 +10102,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function syPush(k, s) {
     if (!SYDB || SYBADK[k] || SYFLY[k] === s) return;
     SYFLY[k] = s;
-    var at = new Date().toISOString(), run = function () { return SYDB.collection("state").doc(k).set({ j: s, at: at }); };
+    var at = new Date().toISOString(), run = function () { return SYDB.collection("state").doc(k).set({ j: s, at: at, w: syWork() }); };
     SYQ[k] = (SYQ[k] || Promise.resolve()).then(run).catch(function (err) {
       if (err && err.code === "unavailable") return new Promise(function (r) { setTimeout(r, 700 + Math.random() * 900); }).then(run);
       throw err;
@@ -10119,7 +10130,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var R; try { R = JSON.parse(r.j); } catch (e) { return; }
     try { L = Ls == null ? undefined : JSON.parse(Ls); } catch (e) { L = undefined; }
     if (SYB[k] === undefined) {
-      out = cfg[2] && L !== undefined ? syUnion(R, L, cfg[0]) : R;
+      if (L !== undefined && syWork() > r.w) out = cfg[2] ? syUnion(L, R, cfg[0]) : L;
+      else out = cfg[2] && L !== undefined ? syUnion(R, L, cfg[0]) : R;
       if (Ls != null && Ls !== syJ(out)) { var bk = load("quatro-sync-backup-v1", {}); bk[k] = { at: new Date().toISOString(), j: Ls }; save("quatro-sync-backup-v1", bk); }
     } else {
       var B; try { B = JSON.parse(SYB[k]); } catch (e) { B = undefined; }
@@ -10151,7 +10163,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         var R = {};
         snap.docs.forEach(function (d) {
           var b = d.data && d.data();
-          if (SY[d.id] && b && typeof b.j === "string" && typeof b.at === "string") R[d.id] = { j: b.j, at: b.at };
+          if (SY[d.id] && b && typeof b.j === "string" && typeof b.at === "string") R[d.id] = { j: b.j, at: b.at, w: typeof b.w === "number" ? b.w : 0 };
         });
         SYR = R; SYSNAP = true;
         Object.keys(SY).forEach(syRec); syDone();
