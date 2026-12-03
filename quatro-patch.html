@@ -964,6 +964,9 @@ body.log-open #log-sheet { display: block; position: fixed; inset: 0; z-index: 8
 .lg-undo { font-size: 13px; margin-bottom: 6px; }
 .lg-undo button { font: inherit; border: 0; background: none; color: var(--gold); text-decoration: underline; cursor: pointer; padding: 0 4px; }
 .lg-oth { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.lg-wk { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
+.lg-wn { font-size: 12px; font-weight: 700; letter-spacing: .04em; min-width: 64px; color: var(--ink-soft); }
+.lg-allw { font: inherit; font-size: 12.5px; border: 0; background: none; color: var(--gold); text-decoration: underline; cursor: pointer; padding: 4px 0; }
 .lg-oth button { min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; font: inherit; font-size: 12.5px; cursor: pointer; }
 .lg-ex { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--gold-pale); }
 .lg-ex select { min-height: 40px; padding: 0 8px; border: 1px solid var(--gold-pale); border-radius: 10px; font: inherit; background: #fff; }
@@ -1108,6 +1111,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
 <script>
 (function () {
   "use strict";
+  /* Which saved keys this browser held when the page opened, before any
+     code below writes defaults. A key that was gone (a cleared browser)
+     meets the online copy afresh rather than sending its emptiness. */
+  var SY_HAD = {};
+  try { for (var syi = 0; syi < localStorage.length; syi++) SY_HAD[localStorage.key(syi)] = 1; } catch (e) {}
 
   /* ---- 0. THE LUNCH MENU (30.11.26) -----------------------------------
      Five mocktails stay on, in this order. The other five are parked, not
@@ -2177,7 +2185,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
 
   function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
-  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function save(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    if (typeof SY !== "undefined" && SY && SY[k]) syTouch(k);
+  }
   var ROWS = load(LS_ROWS, null) || SEED.slice();
   var HAVE = load(LS_HAVE, {});
   /* Stock only the parked drinks use (30.11.26). Coconut water joined on
@@ -7935,9 +7946,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var btn = function (g) { return function (n) {
       return '<button type="button" class="lg-d" data-lgadd="' + esc(n) + '" data-lgg="' + g + '">' + esc(n) +
         (cnt[n] ? '<b class="lg-c">' + cnt[n] + "</b>" : "") + "</button>"; }; };
+    /* every other day with a line, newest first, a row per week, so no
+       date drops out of sight */
     var others = {};
     list.forEach(function (e) { if (e.day !== day) others[e.day] = (others[e.day] || 0) + 1; });
-    var od = Object.keys(others).sort().reverse().slice(0, 8);
+    var od = Object.keys(others).sort().reverse(), wks = [], wk = {};
+    od.forEach(function (d) { var x = lgDate(d), k = x.getFullYear() + "-" + lgWeek(x); if (!wk[k]) { wk[k] = { w: lgWeek(x), d: [] }; wks.push(wk[k]); } wk[k].d.push(d); });
+    var wmore = wks.length > 6 && !LOGV.allw;
+    if (wmore) wks = wks.slice(0, 6);
     return '<div class="lg-box" role="dialog" aria-modal="true" aria-label="' + et({ en: "Waste list and closing drinks", nl: "Wastelijst en sluitingsdrankjes" }) + '">' +
       '<div class="lg-head"><b>' + et({ en: "Waste and closing drinks", nl: "Waste en sluitingsdrankjes" }) + "</b>" +
       '<button type="button" id="lg-close" aria-label="' + et({ en: "Close", nl: "Sluiten" }) + '">&times;</button></div>' +
@@ -7964,11 +7980,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       (LOGV.undo ? '<div class="lg-undo">' + et({ en: "Removed: ", nl: "Verwijderd: " }) + esc(LOGV.undo.e.drink) +
         ' <button type="button" data-lgundo="1">' + et({ en: "Undo", nl: "Ongedaan maken" }) + "</button></div>" : "") +
       (rows.length ? rows.map(lgEntry).join("") : '<p class="lg-none">' + et({ en: "Nothing written down for this day yet.", nl: "Voor deze dag is nog niets opgeschreven." }) + "</p>") + "</div>" +
-      (od.length ? '<div class="lg-oth"><span class="lg-lb">' + et({ en: "Other days", nl: "Andere dagen" }) + "</span>" + od.map(function (d) {
-        return '<button type="button" data-lgjump="' + d + '">' + esc(lgStamp(d)) + " <b>" + others[d] + "</b></button>"; }).join("") + "</div>" : "") +
+      (od.length ? '<div class="lg-oth"><span class="lg-lb">' + et({ en: "Other days", nl: "Andere dagen" }) + " · " + od.length + "</span>" + wks.map(function (w) {
+        return '<div class="lg-wk"><span class="lg-wn">' + tt({ en: "Week ", nl: "Week " }) + w.w + "</span>" + w.d.map(function (d) {
+          return '<button type="button" data-lgjump="' + d + '">' + esc(dotOf(lgDate(d)).replace(/\.\d\d$/, "")) + " <b>" + others[d] + "</b></button>"; }).join("") + "</div>";
+      }).join("") + (wmore ? '<button type="button" class="lg-allw" data-lgallw="1">' + et({ en: "Show older weeks", nl: "Oudere weken tonen" }) + "</button>" : "") + "</div>" : "") +
       '<div class="lg-ex"><span class="lg-lb">' + et({ en: "Print or save as PDF", nl: "Afdrukken of als pdf bewaren" }) + "</span>" +
       '<select id="lg-range" aria-label="' + et({ en: "Which days", nl: "Welke dagen" }) + '">' + [["week", { en: "This week", nl: "Deze week" }],
-        ["month", { en: "This month", nl: "Deze maand" }], ["all", { en: "Everything", nl: "Alles" }]].map(function (o) {
+        ["month", { en: "This month", nl: "Deze maand" }], ["last", { en: "Last month", nl: "Vorige maand" }], ["all", { en: "Everything", nl: "Alles" }]].map(function (o) {
         return '<option value="' + o[0] + '"' + (LOGV.range === o[0] ? " selected" : "") + ">" + et(o[1]) + "</option>"; }).join("") + "</select>" +
       '<button type="button" id="lg-pdf">' + et({ en: "Export", nl: "Exporteren" }) + "</button></div>" +
       lgStatus() +
@@ -7980,6 +7998,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var d = lgDate(lgDay()), from, to;
     if (LOGV.range === "week") { var wd = (d.getDay() + 6) % 7; from = new Date(d); from.setDate(d.getDate() - wd); to = new Date(from); to.setDate(from.getDate() + 6); }
     else if (LOGV.range === "month") { from = new Date(d.getFullYear(), d.getMonth(), 1); to = new Date(d.getFullYear(), d.getMonth() + 1, 0); }
+    else if (LOGV.range === "last") { from = new Date(d.getFullYear(), d.getMonth() - 1, 1); to = new Date(d.getFullYear(), d.getMonth(), 0); }
     else return null;
     return { from: lgISO(from), to: lgISO(to) };
   }
@@ -8057,6 +8076,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       else { var d = lgDate(lgDay()); d.setDate(d.getDate() + n); var iso = lgISO(d); LOGV.day = iso >= lgToday() ? null : iso; }
       LOGV.undo = null; lgRender(); return;
     }
+    if (t.closest("[data-lgallw]")) { LOGV.allw = true; lgRender(); return; }
     if ((b = t.closest("[data-lgjump]"))) { LOGV.day = b.getAttribute("data-lgjump"); LOGV.undo = null; lgRender(); return; }
     if ((b = t.closest("[data-lgwhy]"))) { LOGV.reason = b.getAttribute("data-lgwhy"); lgRender(); return; }
     if ((b = t.closest("[data-lgadd]"))) {
@@ -8129,6 +8149,160 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (LOGV.print) { LOGV.print = false; lgRender(); return; }
     if (LOGV.open) { LOGV.open = false; lgRender(); }
   });
+
+  /* ---- everything else the bar writes down, kept online (03.12.26) ---------
+     Stock counts, day dots, prep edits, notes, ingredient and supplier edits,
+     the inventory lines and columns, and the app's own comments. Each is one
+     document, state/<key>, holding the whole of it; this browser keeps its
+     copy as before. A change made here goes online a moment later. A change
+     from another phone arrives by itself, and waits while someone is typing.
+     When both phones changed things, each line, count or date keeps the
+     change that was made to it, so two phones counting different shelves do
+     not overwrite each other. The first time a phone meets the online copy,
+     the online copy leads; counts, dates, notes and comments only this phone
+     had are added to it, and what the phone held before is kept aside in the
+     browser. Views (sorting, open panels, language) stay per phone. */
+  var SY = {
+    "quatro-inv-have-v1":      ["map", function (v) { HAVE = v || {}; }, 1],
+    "quatro-prep-made-v1":     ["map", function (v) { MADE = v || {}; }, 1],
+    "quatro-prep-edits-v1":    ["map", function (v) { PREPED = v || {}; }, 1],
+    "quatro-notes-v1":         ["map", function (v) { NOTES = v || {}; }, 1],
+    "quatro-src-v1":           ["map", function (v) { SRCEDIT = v || {}; }, 1],
+    "quatro-inv-ack-v1":       ["map", function (v) { ACK = v || {}; }, 1],
+    "quatro-offers-off-v1":    ["map", function (v) { OFFOFF = v || {}; }, 1],
+    "quatro-sales-v1":         ["map", function (v) { SALES = v || {}; }, 1],
+    "quatro-comments-v1":      ["list:k", function (v) { CMT = v || []; }, 1],
+    "quatro-inv-rows-v1":      ["list:id", function (v) { if (v && v.length) ROWS = v; }, 0],
+    "quatro-inv-parked-v1":    ["list:key", function (v) { PARKROWS = v || []; }, 0],
+    "quatro-suppliers-v1":     ["val", function (v) { SUPS = v; }, 0],
+    "quatro-inv-cols-v1":      ["val", function (v) { COLS = v; }, 0],
+    "quatro-inv-cols-gone-v1": ["val", function (v) { COLS_GONE = v || []; }, 0],
+    "quatro-units-v1":         ["val", function (v) { UNITLIST = v; }, 0],
+    "quatro-recount-v1":       ["val", null, 0]
+  };
+  var SYDB = null, SYSNAP = false, SYR = {}, SYQ = {}, SYFLY = {}, SYT = {}, SYWAIT = {}, SYWT = null, SYBADK = {}, SYCHG = false;
+  var SYM = load("quatro-sync-v1", {}), SYB = load("quatro-sync-base-v1", {});
+  function syMeta() { save("quatro-sync-v1", SYM); save("quatro-sync-base-v1", SYB); }
+  Object.keys(SY).forEach(function (k) { if (!SY_HAD[k]) { delete SYB[k]; delete SYM[k]; } });
+  function syJ(x) { return x === undefined ? "" : JSON.stringify(x); }
+  function syLocal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function syEditing() {
+    var a = document.activeElement;
+    return !!(a && a !== document.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable));
+  }
+  function syIsMap(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
+  /* first meeting: the online copy, plus what only this phone had */
+  function syUnion(R, L, kind) {
+    if (kind === "map" && syIsMap(R) && syIsMap(L)) {
+      var o = {}; Object.keys(R).forEach(function (k) { o[k] = R[k]; });
+      Object.keys(L).forEach(function (k) { if (!(k in o)) o[k] = L[k]; });
+      return o;
+    }
+    var f = kind.split(":")[1];
+    if (f && Array.isArray(R) && Array.isArray(L)) {
+      var seen = {}; R.forEach(function (x) { if (x && x[f] != null) seen[x[f]] = 1; });
+      return R.concat(L.filter(function (x) { return x && x[f] != null && !seen[x[f]]; }));
+    }
+    return R;
+  }
+  /* both moved: per entry, a change made on this phone wins, else online */
+  function syMerge(B, L, R, kind) {
+    if (L === undefined) return R;
+    if (kind === "map" && syIsMap(B) && syIsMap(L) && syIsMap(R)) {
+      var o = {}, keys = {};
+      [B, L, R].forEach(function (x) { Object.keys(x).forEach(function (k) { keys[k] = 1; }); });
+      Object.keys(keys).forEach(function (k) {
+        var v = syJ(L[k]) !== syJ(B[k]) ? L[k] : R[k];
+        if (v !== undefined) o[k] = v;
+      });
+      return o;
+    }
+    var f = kind.split(":")[1];
+    if (f && Array.isArray(B) && Array.isArray(L) && Array.isArray(R)) {
+      var ix = function (a) { var m = {}; a.forEach(function (x) { if (x && x[f] != null) m[x[f]] = x; }); return m; };
+      var bm = ix(B), lm = ix(L), rm = ix(R), ord = function (a) { return a.map(function (x) { return x && x[f]; }).join("\u0001"); };
+      var lead = ord(L) !== ord(B) ? L : R, rest = lead === L ? R : L, ids = [], had = {};
+      lead.concat(rest).forEach(function (x) { if (x && x[f] != null && !had[x[f]]) { had[x[f]] = 1; ids.push(x[f]); } });
+      var out = [];
+      ids.forEach(function (id) {
+        var v = syJ(lm[id]) !== syJ(bm[id]) ? lm[id] : rm[id];
+        if (v !== undefined) out.push(v);
+      });
+      return out;
+    }
+    return syJ(L) !== syJ(B) ? L : R;
+  }
+  function syPush(k, s) {
+    if (!SYDB || SYBADK[k] || SYFLY[k] === s) return;
+    SYFLY[k] = s;
+    var at = new Date().toISOString(), run = function () { return SYDB.collection("state").doc(k).set({ j: s, at: at }); };
+    SYQ[k] = (SYQ[k] || Promise.resolve()).then(run).catch(function (err) {
+      if (err && err.code === "unavailable") return new Promise(function (r) { setTimeout(r, 700 + Math.random() * 900); }).then(run);
+      throw err;
+    }).then(function () {
+      if (SYFLY[k] === s) delete SYFLY[k];
+      SYB[k] = s; (SYM[k] = SYM[k] || {}).seen = at; syMeta();
+    }, function (err) { if (SYFLY[k] === s) delete SYFLY[k]; if (err && err.code !== "unavailable") SYBADK[k] = 1; });
+  }
+  function syLater(k) {
+    SYWAIT[k] = 1;
+    if (SYWT) return;
+    SYWT = setInterval(function () {
+      if (syEditing()) return;
+      clearInterval(SYWT); SYWT = null;
+      var ks = Object.keys(SYWAIT); SYWAIT = {};
+      ks.forEach(syRec); syDone();
+    }, 800);
+  }
+  function syRec(k) {
+    if (!SYDB || !SYSNAP || !SY[k]) return;
+    var cfg = SY[k], r = SYR[k], Ls = syLocal(k), M = SYM[k] = SYM[k] || {}, out, L;
+    if (!r) { if (Ls != null) syPush(k, Ls); return; }
+    if (r.at === M.seen) { if (Ls != null && Ls !== SYB[k]) syPush(k, Ls); return; }
+    if (syEditing() && Ls !== r.j) return syLater(k);
+    var R; try { R = JSON.parse(r.j); } catch (e) { return; }
+    try { L = Ls == null ? undefined : JSON.parse(Ls); } catch (e) { L = undefined; }
+    if (SYB[k] === undefined) {
+      out = cfg[2] && L !== undefined ? syUnion(R, L, cfg[0]) : R;
+      if (Ls != null && Ls !== syJ(out)) { var bk = load("quatro-sync-backup-v1", {}); bk[k] = { at: new Date().toISOString(), j: Ls }; save("quatro-sync-backup-v1", bk); }
+    } else {
+      var B; try { B = JSON.parse(SYB[k]); } catch (e) { B = undefined; }
+      out = B === undefined ? R : syMerge(B, L, R, cfg[0]);
+    }
+    SYB[k] = r.j; M.seen = r.at; syMeta();
+    var os = syJ(out);
+    if (os !== Ls) {
+      try { localStorage.setItem(k, os); } catch (e) {}
+      if (cfg[1]) cfg[1](JSON.parse(os));
+      SYCHG = true;
+    }
+    if (os !== r.j) syPush(k, os);
+  }
+  function syDone() { if (SYCHG) { SYCHG = false; try { window.render(); } catch (e) {} } }
+  /* a save here goes online a moment later, one write per pause */
+  function syTouch(k) {
+    if (!SYDB) return;
+    clearTimeout(SYT[k]);
+    SYT[k] = setTimeout(function () { delete SYT[k]; syRec(k); syDone(); }, 900);
+  }
+  function syConnect() {
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    window.claude.use("db").then(function (db) {
+      if (!db) return;
+      SYDB = db;
+      db.collection("state").onSnapshot(function (snap) {
+        if (snap.metadata.fromCache) return;
+        var R = {};
+        snap.docs.forEach(function (d) {
+          var b = d.data && d.data();
+          if (SY[d.id] && b && typeof b.j === "string" && typeof b.at === "string") R[d.id] = { j: b.j, at: b.at };
+        });
+        SYR = R; SYSNAP = true;
+        Object.keys(SY).forEach(syRec); syDone();
+      }, function () {});
+    }, function () {});
+  }
+  syConnect();
 
   /* Keep the marks, the count and the panel right across every re-render and
      every language switch, without touching the app's own render code. */
