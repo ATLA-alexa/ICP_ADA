@@ -146,7 +146,9 @@
     transition: opacity .25s, filter .25s, transform .18s, box-shadow .2s;
   }
   .blk:hover { transform: translateY(-4px); }
-  .blk .nm { font-size: 23px; font-weight: 700; }
+  .blk .nm { font-size: 23px; font-weight: 700; text-align: center; line-height: 1.1; }
+  .blk .nm small { display: block; font-size: 14px; font-weight: 600; opacity: .8; margin-top: 2px; }
+  .ph h2 .alt { font-size: 28px; color: var(--muted); }
   .blk .st {
     width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
     font-size: 16px; font-weight: 600; background: rgba(255,255,255,.55); color: var(--ink);
@@ -357,7 +359,7 @@
       },
       major: k => k + "-Dur",
       up: "Aufwärts ↑ # (-is)", down: "Abwärts ↓ b (-es)", play: "▶ Abspielen",
-      grpScale: "Tonleiter", grpModes: "Kirchentonarten",
+      grpScale: "Tonleiter", grpModes: "Kirchentonarten", spellLbl: "Schreibweise",
       sc: { chrom: "Chromatisch", ionian: "Dur", aeolian: "Moll natürlich", harmonic: "Moll harmonisch", melodic: "Moll melodisch" },
       md: { ionian: "Ionisch", dorian: "Dorisch", phrygian: "Phrygisch", lydian: "Lydisch", mixolydian: "Mixolydisch", aeolian: "Äolisch", locrian: "Lokrisch" },
       mdLong: { ionian: "Ionisch (unsere Durtonleiter)", aeolian: "Äolisch (unser natürliches Moll)" },
@@ -411,7 +413,7 @@
                   dorian: `${k} Dorian`, phrygian: `${k} Phrygian`, lydian: `${k} Lydian`, mixolydian: `${k} Mixolydian`, locrian: `${k} Locrian` })[sc],
       major: k => k + " major",
       up: "Ascending ↑ ♯", down: "Descending ↓ ♭", play: "▶ Play",
-      grpScale: "Scale", grpModes: "Church modes",
+      grpScale: "Scale", grpModes: "Church modes", spellLbl: "Spelling",
       sc: { chrom: "Chromatic", ionian: "Major", aeolian: "Natural minor", harmonic: "Harmonic minor", melodic: "Melodic minor" },
       md: { ionian: "Ionian", dorian: "Dorian", phrygian: "Phrygian", lydian: "Lydian", mixolydian: "Mixolydian", aeolian: "Aeolian", locrian: "Locrian" },
       mdLong: { ionian: "Ionian (our major scale)", aeolian: "Aeolian (our natural minor)" },
@@ -464,7 +466,7 @@
   let saved = readSaved();
   const state = {
     colors: saved.colors.slice(), lang: saved.lang,
-    root: null, follow: true, dir: "up", scale: "chrom", mode: null, hover: null, sound: true
+    root: null, follow: true, dir: "up", scale: "chrom", spell: 0, mode: null, hover: null, sound: true
   };
   try { const l = localStorage.getItem("klangsaeule-lang"); if (l === "de" || l === "en") state.lang = l; } catch (e) {}
 
@@ -519,8 +521,9 @@
   }
   /* Correct letter spelling of any 7-note scale: one letter per degree, the root spelled
      with sharps or flats, whichever needs fewer accidentals (ties follow the direction). */
-  function scaleSpelling(root, steps, up) {
-    const opts = IS_ACC[root] ? [[LETTER_PC.indexOf(root - 1), 1], [LETTER_PC.indexOf((root + 1) % 12), -1]] : [[LETTER_PC.indexOf(root), 0]];
+  function scaleSpelling(root, steps, up, force) {
+    let opts = IS_ACC[root] ? [[LETTER_PC.indexOf(root - 1), 1], [LETTER_PC.indexOf((root + 1) % 12), -1]] : [[LETTER_PC.indexOf(root), 0]];
+    if (force && IS_ACC[root]) opts = opts.filter(o => o[1] === force);
     let best = null;
     opts.forEach(([l0, a0]) => {
       let cost = (a0 === 1 && !up) || (a0 === -1 && up) ? 0.5 : 0;
@@ -529,9 +532,9 @@
         const li = l0 + d, letter = li % 7, natural = LETTER_PC[letter] + 12 * Math.floor(li / 7);
         const alt = LETTER_PC[l0] + a0 + semi - natural;
         cost += Math.abs(alt) + (Math.abs(alt) > 1 ? 4 : 0);
-        map[semi] = spell(letter, alt) + primes(Math.floor((root + semi) / 12));
+        map[semi] = spell(letter, alt) + primes(Math.floor(li / 7));   // octave follows the letter (his, not his')
       });
-      if (!best || cost < best.cost) best = { cost, map, key: spell(l0, a0) };
+      if (!best || cost < best.cost) best = { cost, map, key: spell(l0, a0), a0 };
     });
     return best;
   }
@@ -716,7 +719,10 @@
     intro.style.display = "none";
     const up = state.dir === "up", ord = order();
     const steps = curSteps(), set = steps ? new Set(steps) : null;
-    const spl = steps ? scaleSpelling(r, steps, up) : null;
+    const auto = steps ? scaleSpelling(r, steps, up) : null;
+    const twin = steps && IS_ACC[r];                       // e.g. Gis-Dur and As-Dur
+    const spl = twin && state.spell ? scaleSpelling(r, steps, up, state.spell) : auto;
+    const alt = twin ? scaleSpelling(r, steps, up, -spl.a0) : null;
     const rootName = IS_ACC[r] ? `${n.sharp[r]} / ${n.flat[r]}` : n.sharp[r];
     const dark = mix(col(r), "#000000", .25);
 
@@ -730,7 +736,7 @@
 
     let title, sub;
     if (steps) {
-      title = t.scaleTitle(`<b style="color:${dark}">${t.keyName(cap(spl.key), state.scale)}</b>`);
+      title = t.scaleTitle(`<b style="color:${dark}">${t.keyName(cap(spl.key), state.scale)}</b>${alt ? ` <span class="alt">= ${t.keyName(cap(alt.key), state.scale)}</span>` : ""}`);
       const shownSteps = up ? steps : steps.slice().reverse().map(v => 12 - v);
       const pat = patternOf(shownSteps, false).split("-").map(x => x === t.W ? x : `<span style="color:${x === t.A2 ? "#C77A1E" : "var(--ht)"};font-weight:700">${x}</span>`).join(" – ");
       sub = t.scaleSub(pat) + (state.scale === "melodic" && !up ? t.melDown : "") + (state.scale === "harmonic" ? t.harmNote : "");
@@ -742,7 +748,7 @@
     let blocks = "";
     ord.forEach(v => {
       const abs = r + v, c = col(abs), inScale = !set || set.has(v);
-      const name = set && set.has(v) ? spl.map[v] : chromaName(abs, up);
+      const name = set && set.has(v) ? spl.map[v] + (alt ? `<small>${alt.map[v]}</small>` : "") : chromaName(abs, up);
       const badge = set ? (set.has(v) ? steps.indexOf(v) + 1 : "·") : v;
       const tag = v === 0 ? `<span class="tag">${t.root}</span>` : v === 12 ? `<span class="tag">${t.octave}</span>` : "";
       const tip = chromaName(abs, true) + (IS_ACC[abs % 12] ? " / " + chromaName(abs, false) : "") + " · " + t.blkTip(v);
@@ -769,6 +775,7 @@
       <div class="pctl">
         <span class="seg"><button data-dir="up" class="${up ? "on" : ""}">${t.up}</button><button data-dir="down" class="${up ? "" : "on"}">${t.down}</button></span>
         <button data-act="play">${t.play}</button>
+        ${twin ? `<span>${t.spellLbl}:</span><span class="seg">${[1, -1].map(f => { const k = scaleSpelling(r, steps, up, f); return `<button data-spell="${f}" class="${spl.a0 === f ? "on" : ""}">${cap(k.key)} ${f === 1 ? "♯" : "♭"}</button>`; }).join("")}</span>` : ""}
       </div>
       <div class="scales"><span>${t.grpScale}</span>${["chrom", "ionian", "aeolian", "harmonic", "melodic"].map(k => chip(k, t.sc[k])).join("")}</div>
       <div class="scales"><span>${t.grpModes}</span>${MODES.map(k => chip(k, t.md[k])).join("")}</div>
@@ -981,6 +988,7 @@
     const b0 = e.target.closest("button");
     if (b0) {
       if (b0.dataset.dir) { state.dir = b0.dataset.dir; stopPlay(); renderPanel(); placePanel(); }
+      else if (b0.dataset.spell) { state.spell = +b0.dataset.spell; renderPanel(); placePanel(); }
       else if (b0.dataset.scale) { state.scale = b0.dataset.scale; stopPlay(); renderPanel(); placePanel(); }
       else if (b0.dataset.act === "play") playScale();
       return;
