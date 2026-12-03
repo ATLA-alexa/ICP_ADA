@@ -946,11 +946,19 @@ body.log-open #log-sheet { display: block; position: fixed; inset: 0; z-index: 8
 .lg-list { margin-top: 6px; border-top: 1px solid var(--gold-pale); padding-top: 10px; }
 .lg-lt { font-weight: 700; font-size: 13px; letter-spacing: .03em; margin-bottom: 6px; }
 .lg-e { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px dotted var(--gold-pale); }
-.lg-en { flex: 1 1 140px; font-size: 14.5px; min-width: 0; }
+.lg-en { flex: 1 1 110px; font-size: 14.5px; min-width: 0; }
 .lg-rs { display: inline-flex; gap: 4px; }
 .lg-r { min-height: 34px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--gold-pale); background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
 .lg-r[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #fff; }
-.lg-nm { flex: 1 1 120px; min-width: 0; padding: 7px 8px; border: 1px solid var(--gold-pale); border-radius: 8px; font: inherit; font-size: 14px; background: #fff; }
+.lg-nm { flex: 1 1 96px; min-width: 0; padding: 7px 8px; border: 1px solid var(--gold-pale); border-radius: 8px; font: inherit; font-size: 14px; background: #fff; }
+.lg-p { min-height: 34px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--gold-pale); background: #fff; font: inherit; font-size: 12px; cursor: pointer; }
+.lg-p[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.lg-st { font-size: 12.5px; margin: 10px 0 4px; padding: 8px 10px; border-radius: 10px; background: rgba(168,134,60,.1); }
+.lg-st.ok { background: rgba(64,128,80,.12); }
+.lg-st.warn { background: rgba(180,60,40,.1); }
+.lg-go { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; margin: 4px 0 12px; }
+.lg-old { font-size: 13.5px; padding: 6px 0; border-bottom: 1px dotted var(--gold-pale); }
+.lg-rs + .lg-nm { flex-basis: 160px; }
 .lg-x { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; font-size: 18px; cursor: pointer; }
 .lg-none { font-size: 13.5px; color: var(--ink-soft); }
 .lg-undo { font-size: 13px; margin-bottom: 6px; }
@@ -7751,14 +7759,126 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      keeps every day. Tap a drink and it is written down, dated the house
      way (week, then weekday and date), with whose mistake it was (waste) or
      who it was for (closing drinks). Any day can be picked, so an earlier day
-     can be filled in afterwards. Saved in this browser; prints, or saves as
-     a PDF, week by week. */
+     can be filled in afterwards. Prints, or saves as a PDF, week by week.
+
+     03.12.26: the lists live online, in this app's own database, so a new
+     version, another phone or a cleared browser cannot lose them. This
+     browser keeps a copy for when the page is opened offline or before the
+     database answers; a line written meanwhile goes online at the next
+     chance. Each line is its own document, log/<id>, so two phones writing
+     at once never overwrite each other. The crew app points here rather
+     than keep a second list. */
   var LS_LOG = "quatro-log-v1";
   var LOG = load(LS_LOG, null) || { waste: [], closing: [] };
   if (!LOG.waste) LOG.waste = [];
   if (!LOG.closing) LOG.closing = [];
   var LOGV = { open: false, print: false, list: "waste", day: null, reason: "staff", name: "", undo: null, range: "week" };
   function lgSave() { save(LS_LOG, LOG); }
+  /* online: e.s = this line is known to be in the database; e.d = changed
+     here and not confirmed yet */
+  var LGDB = null, LGRO = false, LGLIVE = false, LGSLOW = false, LGERR = false, LGQ = {}, LGFL = {}, LGNT = {};
+  function lgBody(L, e) {
+    var b = { list: L, day: e.day, drink: e.drink, grp: e.grp || "", name: e.name || "", at: e.at || "", paid: !!e.paid };
+    if (L === "waste") b.reason = e.reason || "";
+    return b;
+  }
+  /* one write at a time per line, a retry when the store is briefly away */
+  function lgQueue(id, fn, done) {
+    LGFL[id] = (LGFL[id] || 0) + 1;
+    var settle = function () { LGFL[id]--; if (!LGFL[id]) delete LGFL[id]; };
+    LGQ[id] = (LGQ[id] || Promise.resolve()).then(fn).catch(function (err) {
+      if (err && err.code === "unavailable") return new Promise(function (r) { setTimeout(r, 600 + Math.random() * 900); }).then(fn);
+      throw err;
+    }).then(function () { settle(); LGERR = false; if (done) done(); }, function (err) {
+      settle();
+      if (err && (err.code === "invalid_argument" || err.code === "not_granted" || err.code === "revoked")) LGRO = true; else LGERR = true;
+      lgRenderKeep();
+    });
+  }
+  function lgPut(L, e) {
+    e.d = 1; lgSave();
+    if (!LGDB || LGRO) return;
+    var body = lgBody(L, e);
+    lgQueue(e.id, function () { return LGDB.collection("log").doc(e.id).set(body); },
+      function () { if (!LGFL[e.id]) delete e.d; e.s = 1; lgSave(); });
+  }
+  function lgGone(e) {
+    lgSave();
+    if (!LGDB || LGRO || !e) return;
+    lgQueue(e.id, function () { return LGDB.collection("log").doc(e.id).delete(); });
+  }
+  function lgOrd(a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : (a.at < b.at ? -1 : a.at > b.at ? 1 : 0); }
+  /* The database's lines, plus what this phone wrote that is not online yet.
+     A line that was online and is gone was removed on another phone. */
+  function lgFromDb(snap) {
+    var sure = !snap.metadata.fromCache, next = { waste: [], closing: [] }, have = {}, up = [], mine = {};
+    ["waste", "closing"].forEach(function (L) { LOG[L].forEach(function (e) { mine[e.id] = [L, e]; }); });
+    snap.docs.forEach(function (d) {
+      var b = d.data && d.data();
+      if (!b || (b.list !== "waste" && b.list !== "closing")) return;
+      var day = String(b.day || ""), drink = String(b.drink || "");
+      if (!/^\d{4}-\d\d-\d\d$/.test(day) || !drink) return;
+      have[d.id] = 1;
+      var m = mine[d.id];
+      if (m && m[0] === b.list && (m[1].d || LGNT[d.id])) {
+        next[m[0]].push(m[1]);
+        if (sure && m[1].d && !LGNT[d.id] && !LGFL[d.id]) up.push(m);
+        return;
+      }
+      var e = { id: d.id, day: day, drink: drink, grp: String(b.grp || ""), name: String(b.name || ""), at: String(b.at || ""), s: 1 };
+      if (b.list === "waste") e.reason = b.reason === "staff" || b.reason === "guest" ? b.reason : "";
+      if (b.paid === true) e.paid = true;
+      next[b.list].push(e);
+    });
+    Object.keys(mine).forEach(function (id) {
+      if (have[id]) return;
+      var m = mine[id];
+      if (m[1].s && sure) return;
+      next[m[0]].push(m[1]);
+      if (!m[1].s && sure && !LGFL[id]) up.push(m);
+    });
+    next.waste.sort(lgOrd); next.closing.sort(lgOrd);
+    LOG = next; lgSave();
+    if (sure && !LGRO) up.forEach(function (m) { lgPut(m[0], m[1]); });
+    lgRenderKeep();
+  }
+  function lgConnect() {
+    if (window.QUATRO_CREW || !window.claude || typeof window.claude.use !== "function") return;
+    window.claude.use("db").then(function (db) {
+      if (!db) return;
+      LGDB = db; lgRenderKeep();
+      window.claude.use("user").then(function (u) {
+        if (u && typeof u.can === "function") u.can("data.write").then(function (w) { if (w === false) { LGRO = true; lgRenderKeep(); } }, function () {});
+      }, function () {});
+      var slow = setTimeout(function () { LGSLOW = true; lgRenderKeep(); }, 10000);
+      db.collection("log").onSnapshot(function (snap) {
+        if (!snap.metadata.fromCache) { clearTimeout(slow); LGLIVE = true; LGSLOW = false; }
+        lgFromDb(snap);
+      }, function () { clearTimeout(slow); LGLIVE = false; LGSLOW = true; lgRenderKeep(); });
+    }, function () {});
+  }
+  function lgStatus() {
+    var n = 0, m, c = "warn";
+    LOG.waste.concat(LOG.closing).forEach(function (e) { if (!e.s) n++; });
+    if (!LGDB) m = { en: "Saved on this phone only.", nl: "Alleen op deze telefoon bewaard." };
+    else if (LGRO) m = { en: "Only the owner and editors can add to the shared list. What you add stays on this phone.",
+                         nl: "Alleen de eigenaar en bewerkers kunnen iets aan de gedeelde lijst toevoegen. Wat je toevoegt, blijft op deze telefoon." };
+    else if (LGSLOW || LGERR) m = { en: "Can't reach the online list right now. What you add is kept on this phone and goes online when the connection is back.",
+                                    nl: "De online lijst is nu niet bereikbaar. Wat je toevoegt, blijft op deze telefoon en gaat online zodra de verbinding terug is." };
+    else if (LGLIVE) { c = "ok"; m = { en: "Saved online: it stays through new versions and shows on every phone signed in to this app.",
+                                       nl: "Online bewaard: het blijft bij nieuwe versies en staat op elke telefoon die in deze app is ingelogd." }; }
+    else { c = ""; m = { en: "Connecting to the online list…", nl: "Verbinden met de online lijst…" }; }
+    return '<p class="lg-st ' + c + '">' + et(m) + (LGDB && !LGRO && n ? " " + et({ en: "Not online yet: ", nl: "Nog niet online: " }) + n : "") + "</p>";
+  }
+  /* keep the cursor where it was when a line arrives from another phone */
+  function lgRenderKeep() {
+    var a = document.activeElement, k = null;
+    if (a && a.tagName === "INPUT" && a.closest && a.closest("#log-sheet"))
+      k = { q: a.getAttribute("data-lgnm") ? '[data-lgnm="' + a.getAttribute("data-lgnm") + '"]' : a.id ? "#" + a.id : ".lg-in", v: a.value, s: a.selectionStart, e: a.selectionEnd };
+    lgRender();
+    if (k) { var n = document.querySelector("#log-sheet " + k.q); if (n) { n.value = k.v; n.focus(); try { n.setSelectionRange(k.s, k.e); } catch (_) {} } }
+  }
+  var LG_MAIN = "https://claude.ai/artifact/As1BvbAPZKQeuNcoXXPbWh";
   function lgISO(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function lgDate(iso) { var p = String(iso).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function lgToday() { return lgISO(new Date()); }
@@ -7788,9 +7908,26 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       }).join("") + "</span>" : "") +
       '<input class="lg-nm" type="text" list="lg-names" autocomplete="off" data-lgnm="' + esc(e.id) + '" value="' + esc(e.name || "") + '" placeholder="' +
       et(LOGV.list === "closing" ? { en: "Name", nl: "Naam" } : { en: "Name, if any", nl: "Naam, als die er is" }) + '" aria-label="' + et({ en: "Name", nl: "Naam" }) + '">' +
+      (LOGV.list === "closing" ? '<button type="button" class="lg-p" data-lgpaid="' + esc(e.id) + '" aria-pressed="' + !!e.paid + '">' + et({ en: "Paid", nl: "Betaald" }) + "</button>" : "") +
       '<button type="button" class="lg-x" data-lgdel="' + esc(e.id) + '" aria-label="' + et({ en: "Remove", nl: "Verwijderen" }) + '">&times;</button></div>';
   }
+  function lgCrewHTML() {
+    var old = LOG.waste.map(function (e) { return ["waste", e]; }).concat(LOG.closing.map(function (e) { return ["closing", e]; }))
+      .sort(function (a, b) { return lgOrd(a[1], b[1]); });
+    return '<div class="lg-box" role="dialog" aria-modal="true" aria-label="' + et({ en: "Waste list and closing drinks", nl: "Wastelijst en sluitingsdrankjes" }) + '">' +
+      '<div class="lg-head"><b>' + et({ en: "Waste and closing drinks", nl: "Waste en sluitingsdrankjes" }) + "</b>" +
+      '<button type="button" id="lg-close" aria-label="' + et({ en: "Close", nl: "Sluiten" }) + '">&times;</button></div>' +
+      '<p class="lg-hint">' + et({ en: "The waste list and closing drinks are kept in one place, the main Quatro app, so they are never split between two apps and stay through every new version.",
+        nl: "De wastelijst en de sluitingsdrankjes staan op één plek, in de hoofdapp van Quatro, zodat ze nooit over twee apps verdeeld raken en bij elke nieuwe versie blijven." }) + "</p>" +
+      '<a class="lg-go" href="' + LG_MAIN + '" target="_blank" rel="noopener">' + et({ en: "Open the lists in the main app", nl: "Open de lijsten in de hoofdapp" }) + "</a>" +
+      (old.length ? '<div class="lg-list"><div class="lg-lt">' + et({ en: "Still on this phone, from this app: ", nl: "Nog op deze telefoon, uit deze app: " }) + old.length + "</div>" +
+        old.map(function (x) { var e = x[1];
+          return '<div class="lg-old">' + esc(lgStamp(e.day)) + " · " + et(LG_LIST[x[0]]) + " · " + esc(e.drink) +
+            (x[0] === "waste" && e.reason ? " · " + et(LG_WHY[e.reason]) : "") + (e.name ? " · " + esc(e.name) : "") + "</div>"; }).join("") + "</div>" : "") +
+      "</div>";
+  }
   function lgHTML() {
+    if (window.QUATRO_CREW) return lgCrewHTML();
     var L = LOGV.list, day = lgDay(), list = LOG[L], rows = list.filter(function (e) { return e.day === day; });
     var cnt = {};
     rows.forEach(function (e) { cnt[e.drink] = (cnt[e.drink] || 0) + 1; });
@@ -7834,7 +7971,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         ["month", { en: "This month", nl: "Deze maand" }], ["all", { en: "Everything", nl: "Alles" }]].map(function (o) {
         return '<option value="' + o[0] + '"' + (LOGV.range === o[0] ? " selected" : "") + ">" + et(o[1]) + "</option>"; }).join("") + "</select>" +
       '<button type="button" id="lg-pdf">' + et({ en: "Export", nl: "Exporteren" }) + "</button></div>" +
-      '<p class="lg-hint">' + et({ en: "Saved in this browser. Export picks the week or month of the day shown.", nl: "Bewaard in deze browser. Exporteren neemt de week of maand van de getoonde dag." }) + "</p></div>";
+      lgStatus() +
+      '<p class="lg-hint">' + et({ en: "Export picks the week or month of the day shown.", nl: "Exporteren neemt de week of maand van de getoonde dag." }) + "</p></div>";
   }
   /* The print view: the list for the chosen days, week by week, with the
      totals underneath. On screen first, with Print and Close, as the booklet. */
@@ -7851,10 +7989,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       .sort(function (a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : (a.at < b.at ? -1 : 1); });
     var wk = {}, order = [];
     rows.forEach(function (e) { var w = lgDate(e.day).getFullYear() + "-" + lgWeek(lgDate(e.day)); if (!wk[w]) { wk[w] = []; order.push(w); } wk[w].push(e); });
-    var tot = {}, why = { staff: 0, guest: 0 };
-    rows.forEach(function (e) { tot[e.drink] = (tot[e.drink] || 0) + 1; if (e.reason) why[e.reason]++; });
+    var tot = {}, why = { staff: 0, guest: 0, none: 0 }, paid = 0;
+    rows.forEach(function (e) { tot[e.drink] = (tot[e.drink] || 0) + 1; why[e.reason === "staff" || e.reason === "guest" ? e.reason : "none"]++; if (e.paid) paid++; });
+    var PAID = { en: "Paid", nl: "Betaald" }, NONE = { en: "Not noted", nl: "Niet genoteerd" };
     var head = "<th>" + et({ en: "Date", nl: "Datum" }) + "</th><th>" + et({ en: "Drink", nl: "Drankje" }) + "</th>" +
-      (L === "waste" ? "<th>" + et({ en: "Whose mistake", nl: "Wiens fout" }) + "</th>" : "") + "<th>" + et({ en: "Name", nl: "Naam" }) + "</th>";
+      (L === "waste" ? "<th>" + et({ en: "Whose mistake", nl: "Wiens fout" }) + "</th>" : "") + "<th>" + et({ en: "Name", nl: "Naam" }) + "</th>" +
+      (L === "closing" ? "<th>" + et(PAID) + "</th>" : "");
     return '<div class="bk-bar"><div class="bk-bt"><b>' + et(LG_LIST[L]) + "</b><span>" + rows.length + " · " +
       et({ en: "In the print screen, pick Save as PDF to keep a file.", nl: "Kies in het afdrukscherm Opslaan als pdf om een bestand te bewaren." }) + "</span></div>" +
       '<button type="button" id="bk-print">' + et({ en: "Print", nl: "Afdrukken" }) + "</button>" +
@@ -7865,13 +8005,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         var es = wk[w];
         return '<h2>' + tt({ en: "Week ", nl: "Week " }) + w.split("-")[1] + "</h2><table><thead><tr>" + head + "</tr></thead><tbody>" + es.map(function (e) {
           return "<tr><td>" + esc(dotOf(lgDate(e.day))) + "</td><td>" + esc(e.drink) + "</td>" +
-            (L === "waste" ? "<td>" + (e.reason ? et(LG_WHY[e.reason]) : "") + "</td>" : "") + "<td>" + esc(e.name || "") + "</td></tr>";
+            (L === "waste" ? "<td>" + (LG_WHY[e.reason] ? et(LG_WHY[e.reason]) : "") + "</td>" : "") + "<td>" + esc(e.name || "") + "</td>" +
+            (L === "closing" ? "<td>" + (e.paid ? et(PAID) : "") + "</td>" : "") + "</tr>";
         }).join("") + "</tbody></table>";
       }).join("") +
       "<h2>" + et({ en: "Totals", nl: "Totalen" }) + "</h2><table><tbody>" + Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; }).map(function (k) {
         return "<tr><td>" + esc(k) + '</td><td class="num">' + tot[k] + "</td></tr>"; }).join("") +
       (L === "waste" ? "<tr><td><b>" + et(LG_WHY.staff) + '</b></td><td class="num"><b>' + why.staff + "</b></td></tr><tr><td><b>" + et(LG_WHY.guest) +
-        '</b></td><td class="num"><b>' + why.guest + "</b></td></tr>" : "") +
+        '</b></td><td class="num"><b>' + why.guest + "</b></td></tr>" +
+        (why.none ? "<tr><td><b>" + et(NONE) + '</b></td><td class="num"><b>' + why.none + "</b></td></tr>" : "") : "") +
+      (L === "closing" && paid ? "<tr><td><b>" + et(PAID) + '</b></td><td class="num"><b>' + paid + "</b></td></tr>" : "") +
       "<tr><td><b>" + et({ en: "All", nl: "Alles" }) + '</b></td><td class="num"><b>' + rows.length + "</b></td></tr></tbody></table>"
       : '<p class="lg-none">' + et({ en: "Nothing written down for these days.", nl: "Voor deze dagen is niets opgeschreven." }) + "</p>") + "</div>";
   }
@@ -7896,6 +8039,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!document.getElementById("log-sheet")) { var s2 = document.createElement("div"); s2.id = "log-sheet"; document.body.appendChild(s2); }
     if (!document.getElementById("log-print")) { var p2 = document.createElement("div"); p2.id = "log-print"; document.body.appendChild(p2); }
     lgRender();
+    if (!lgConnect.done) { lgConnect.done = 1; lgConnect(); }
   }
   function lgFind(id) { var L = LOG[LOGV.list]; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
   document.addEventListener("click", function (e) {
@@ -7919,7 +8063,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       var en = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), day: lgDay(), drink: b.getAttribute("data-lgadd"),
                  grp: b.getAttribute("data-lgg"), name: LOGV.name || "", at: new Date().toISOString() };
       if (LOGV.list === "waste") en.reason = LOGV.reason;
-      LOG[LOGV.list].push(en); lgSave(); LOGV.undo = null; lgRender();
+      LOG[LOGV.list].push(en); lgPut(LOGV.list, en); LOGV.undo = null; lgRender();
       /* closing drinks are for someone: if the name is not set yet, the
          cursor waits in the new line's name field */
       if (LOGV.list === "closing" && !en.name) { var nm = document.querySelector('#log-sheet [data-lgnm="' + en.id + '"]'); if (nm) nm.focus(); }
@@ -7927,16 +8071,22 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }
     if ((b = t.closest("[data-lgr]"))) {
       var row = b.closest("[data-lge]"), x = row && lgFind(row.getAttribute("data-lge"));
-      if (x) { x.reason = b.getAttribute("data-lgr"); lgSave(); lgRender(); }
+      if (x) { x.reason = b.getAttribute("data-lgr"); lgPut(LOGV.list, x); lgRender(); }
+      return;
+    }
+    if ((b = t.closest("[data-lgpaid]"))) {
+      var px = lgFind(b.getAttribute("data-lgpaid"));
+      if (px) { px.paid = !px.paid; lgPut(LOGV.list, px); lgRender(); }
       return;
     }
     if ((b = t.closest("[data-lgdel]"))) {
       var L = LOG[LOGV.list], id = b.getAttribute("data-lgdel");
       for (var i = 0; i < L.length; i++) if (L[i].id === id) { LOGV.undo = { e: L[i], i: i, list: LOGV.list }; L.splice(i, 1); break; }
-      lgSave(); lgRender(); return;
+      lgGone(LOGV.undo && LOGV.undo.e); lgRender(); return;
     }
     if (t.closest("[data-lgundo]") && LOGV.undo) {
-      LOG[LOGV.undo.list].splice(LOGV.undo.i, 0, LOGV.undo.e); LOGV.undo = null; lgSave(); lgRender(); return;
+      var ue = LOGV.undo.e, ul = LOGV.undo.list; delete ue.s;
+      LOG[ul].splice(LOGV.undo.i, 0, ue); LOGV.undo = null; lgPut(ul, ue); lgRender(); return;
     }
     if (t.closest("#lg-pdf")) {
       var rg = document.getElementById("lg-range"); if (rg) LOGV.range = rg.value;
@@ -7950,12 +8100,22 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!t || !t.closest || !t.closest("#log-sheet")) return;
     if (t.id === "lg-name") { LOGV.name = t.value; return; }
     var id = t.getAttribute && t.getAttribute("data-lgnm");
-    if (id) { var x = lgFind(id); if (x) { x.name = t.value; lgSave(); } }
+    if (id) {
+      var x = lgFind(id), xl = LOGV.list;
+      if (x) {
+        x.name = t.value; x.d = 1; lgSave();
+        /* one write per pause in the typing, not one per letter */
+        clearTimeout(LGNT[id]);
+        LGNT[id] = setTimeout(function () { delete LGNT[id]; lgPut(xl, x); }, 700);
+      }
+    }
   });
   document.addEventListener("change", function (e) {
     var t = e.target;
     if (!t || !t.closest || !t.closest("#log-sheet")) return;
     if (t.id === "lg-range") { LOGV.range = t.value; return; }
+    var nid = t.getAttribute && t.getAttribute("data-lgnm");
+    if (nid && LGNT[nid]) { clearTimeout(LGNT[nid]); delete LGNT[nid]; var nx = lgFind(nid); if (nx) lgPut(LOGV.list, nx); return; }
     if (t.classList.contains("lg-in")) {
       var d = String(t.value).replace(/\D/g, "");
       if (d.length === 6 || d.length === 8) {
