@@ -7872,8 +7872,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var n = 0, m, c = "warn";
     LOG.waste.concat(LOG.closing).forEach(function (e) { if (!e.s) n++; });
     if (!LGDB) m = { en: "Saved on this phone only.", nl: "Alleen op deze telefoon bewaard." };
-    else if (LGRO) m = { en: "Only the owner and editors can add to the shared list. What you add stays on this phone.",
-                         nl: "Alleen de eigenaar en bewerkers kunnen iets aan de gedeelde lijst toevoegen. Wat je toevoegt, blijft op deze telefoon." };
+    else if (LGRO) m = { en: "Only the owner and editors can add to the shared list, so what you add stays on this phone. Ask the owner to invite you as an editor.",
+                         nl: "Alleen de eigenaar en bewerkers kunnen iets aan de gedeelde lijst toevoegen, dus wat je toevoegt blijft op deze telefoon. Vraag de eigenaar je als bewerker uit te nodigen." };
     else if (LGSLOW || LGERR) m = { en: "Can't reach the online list right now. What you add is kept on this phone and goes online when the connection is back.",
                                     nl: "De online lijst is nu niet bereikbaar. Wat je toevoegt, blijft op deze telefoon en gaat online zodra de verbinding terug is." };
     else if (LGLIVE) { c = "ok"; m = { en: "Saved online: it stays through new versions and shows on every phone signed in to this app.",
@@ -8159,11 +8159,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      When both phones changed things, each line, count or date keeps the
      change that was made to it, so two phones counting different shelves do
      not overwrite each other. The first time a phone meets the online copy,
-     whichever side holds more of the bar's own work (counts, dates, edits,
-     notes, comments) leads, so a phone that has only ever looked cannot
-     replace one that was used; counts, dates, notes and comments only the
-     other side had are added, and what the phone held before is kept aside
-     in the browser. Views (sorting, open panels, language) stay per phone. */
+     the online copy leads, unless it was saved by a phone that had only
+     ever looked (no counts, dates, edits, notes or comments), so a look-only
+     phone cannot replace one that was used. Counts, dates, notes and
+     comments only the other side had are added, and what the phone held
+     before is kept aside in the browser. Views (sorting, open panels,
+     language) stay per phone. */
   var SY = {
     "quatro-inv-have-v1":      ["map", function (v) { HAVE = v || {}; }, 1],
     "quatro-prep-made-v1":     ["map", function (v) { MADE = v || {}; }, 1],
@@ -8274,7 +8275,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var R; try { R = JSON.parse(r.j); } catch (e) { return; }
     try { L = Ls == null ? undefined : JSON.parse(Ls); } catch (e) { L = undefined; }
     if (SYB[k] === undefined) {
-      if (L !== undefined && syWork() > r.w) out = cfg[2] ? syUnion(L, R, cfg[0]) : L;
+      if (L !== undefined && !r.w && syWork() > 0) out = cfg[2] ? syUnion(L, R, cfg[0]) : L;
       else out = cfg[2] && L !== undefined ? syUnion(R, L, cfg[0]) : R;
       if (Ls != null && Ls !== syJ(out)) { var bk = load("quatro-sync-backup-v1", {}); bk[k] = { at: new Date().toISOString(), j: Ls }; save("quatro-sync-backup-v1", bk); }
     } else {
