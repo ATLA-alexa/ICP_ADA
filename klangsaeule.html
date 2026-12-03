@@ -577,7 +577,7 @@
     s += `<linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#c98aa2" stop-opacity=".55"/><stop offset=".15" stop-color="#ffffff" stop-opacity=".45"/><stop offset=".5" stop-color="#f6dfe7" stop-opacity=".16"/><stop offset=".85" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="#c98aa2" stop-opacity=".6"/></linearGradient>`;
     s += `<linearGradient id="ag" x1="0" x2="1"><stop offset="0" stop-color="#f6f6f6"/><stop offset=".55" stop-color="#7e7e7e"/><stop offset="1" stop-color="#e2e2e2"/></linearGradient>`;
     for (let i = 0; i <= 12; i++) {
-      const c = col(i);
+      const c = col(absOf(i));
       s += `<radialGradient id="rg${i}" cx="42%" cy="38%" r="68%"><stop offset="0" stop-color="${mix(c, "#ffffff", .55)}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${mix(c, "#000000", .2)}"/></radialGradient>`;
     }
     s += `<symbol id="arUp" viewBox="0 0 60 60"><polygon points="30,3 57,27 41,27 41,50 19,50 19,27 3,27" fill="url(#ag)" stroke="#5c5c5c" stroke-width="2" stroke-linejoin="round"/><ellipse cx="30" cy="50" rx="11" ry="4" fill="#fafafa" stroke="#5c5c5c" stroke-width="2"/></symbol>`;
