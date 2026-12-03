@@ -107,6 +107,8 @@
   @keyframes dash { to { stroke-dashoffset: -56; } }
   @keyframes pulse { 0% { filter: brightness(1.6) drop-shadow(0 0 26px var(--c)); } 100% { filter: none; } }
   #ivl { pointer-events: none; }
+  #column.rise .disc, #column.rise .lbl { animation: rise .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--k) * 35ms); transform-box: fill-box; }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
 
   /* ---------- Cards in the world ---------- */
   .card {
@@ -125,7 +127,7 @@
   #panel {
     left: 1100px; width: 1268px; padding: 36px 40px 30px;
     opacity: 0; transform: translateX(-60px) scale(.96); transform-origin: left center;
-    pointer-events: none; transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1), top .6s ease;
+    pointer-events: none; transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1);
   }
   #panel.show { opacity: 1; transform: none; pointer-events: auto; }
   .ph { display: flex; align-items: center; gap: 28px; }
@@ -224,6 +226,7 @@
     <button id="btnNat" data-t="natBtn" data-tt="natTip"></button>
   </div>
   <div class="sep"></div>
+  <button id="btnFollow" class="on" data-t="followBtn" data-tt="followTip"></button>
   <button id="btnColours" data-t="coloursBtn"></button>
   <button id="btnSound" class="on" data-t="soundOn"></button>
   <div class="sep"></div>
@@ -301,12 +304,13 @@
       interval: "Intervall", htBtn: "½ Halbtonschritt", gtBtn: "1 Ganzton", natBtn: "e–f · h–c",
       htTip: "Halbtonschritt zeigen (H) – über einen Ton fahren", gtTip: "Ganzton zeigen (G) – über einen Ton fahren",
       natTip: "Natürliche Halbtöne zwischen Stammtönen (N)",
+      followBtn: "Säule ab Grundton", followTip: "Säule baut sich vom gewählten Grundton aus von unten nach oben auf (an/aus)",
       coloursBtn: "Farben bearbeiten", soundOn: "♪ Ton an", soundOff: "♪ Ton aus",
       title: "Die Klangsäule", subtitle: "für die chromatische Tonleiter",
       rowHT: "Halbtonschritt", rowAcc: "Versetzungszeichen", rowSyl: "Angehängte Silbe",
       symSharp: "#", symFlat: "b", sylSharp: "-is", sylFlat: "-es",
       introH: "Wähle einen Grundton",
-      introP: "Klicke links auf eine Scheibe der Klangsäule. Die Ansicht fährt zu diesem Ton, und hier erscheint seine <b>chromatische Tonleiter</b>: alle 12 Halbtonschritte bis zur Oktave, jeder Ton in seiner eigenen Farbe.",
+      introP: "Klicke links auf eine Scheibe der Klangsäule. Die Säule baut sich dann von diesem Ton aus von unten nach oben auf, und hier erscheint seine <b>chromatische Tonleiter</b>: alle 12 Halbtonschritte bis zur Oktave, jeder Ton in seiner eigenen Farbe.",
       introL: ["<b>Ziehen</b> verschiebt die Leinwand, <b>Mausrad</b> oder <b>Pinch</b> zoomt.",
                "<b>Halbtonschritt</b> / <b>Ganzton</b> oben einschalten und über einen Ton fahren.",
                "<b>Farben bearbeiten</b>: jede der 12 Farben anpassen und speichern.",
@@ -343,12 +347,13 @@
       interval: "Interval", htBtn: "½ Half step", gtBtn: "1 Whole step", natBtn: "E–F · B–C",
       htTip: "Show a half step (H) – hover over a note", gtTip: "Show a whole step (G) – hover over a note",
       natTip: "Natural half steps between white-key notes (N)",
+      followBtn: "Column from root", followTip: "Rebuild the column from the chosen root, bottom to top (on/off)",
       coloursBtn: "Edit colours", soundOn: "♪ Sound on", soundOff: "♪ Sound off",
       title: "The Sound Column", subtitle: "Klangsäule · for the chromatic scale",
       rowHT: "Half step", rowAcc: "Accidental", rowSyl: "Spoken as",
       symSharp: "♯", symFlat: "♭", sylSharp: "… sharp", sylFlat: "… flat",
       introH: "Choose a root note",
-      introP: "Click a disc of the Sound Column on the left. The view moves to that note and its <b>chromatic scale</b> appears here: all 12 half steps up to the octave, each note in its own colour.",
+      introP: "Click a disc of the Sound Column on the left. The column rebuilds itself from that note, bottom to top, and its <b>chromatic scale</b> appears here: all 12 half steps up to the octave, each note in its own colour.",
       introL: ["<b>Drag</b> to pan the canvas, <b>scroll</b> or <b>pinch</b> to zoom.",
                "Switch on <b>Half step</b> / <b>Whole step</b> at the top and hover over a note.",
                "<b>Edit colours</b>: adjust any of the 12 colours and save them.",
@@ -404,7 +409,7 @@
   let saved = readSaved();
   const state = {
     colors: saved.colors.slice(), lang: saved.lang,
-    root: null, level: null, dir: "up", dur: false, mode: null, hover: null, sound: true
+    root: null, follow: true, dir: "up", dur: false, mode: null, hover: null, sound: true
   };
   try { const l = localStorage.getItem("klangsaeule-lang"); if (l === "de" || l === "en") state.lang = l; } catch (e) {}
 
@@ -437,8 +442,13 @@
 
   /* Names */
   const primes = n => "'".repeat(n);
-  function levelName(i) {
-    const pc = i % 12, o = Math.floor(i / 12), n = N();
+  /* Column levels 0..12 start at "base": the chosen root when the column follows the root, else c */
+  const base = () => (state.follow && state.root != null) ? state.root : 0;
+  const absOf = i => base() + i;
+  function levelOfAbs(abs) { let i = abs - base(); while (i > 12) i -= 12; while (i < 0) i += 12; return i; }
+  const levelName = i => nameAbs(absOf(i));
+  function nameAbs(abs) {
+    const pc = abs % 12, o = Math.floor(abs / 12), n = N();
     return IS_ACC[pc] ? n.sharp[pc] + primes(o) + "/" + n.flat[pc] + primes(o) : n.sharp[pc] + primes(o);
   }
   const chromaName = (abs, up) => (up ? N().sharp : N().flat)[abs % 12] + primes(Math.floor(abs / 12));
@@ -480,7 +490,7 @@
     $("#btnDE").classList.toggle("on", state.lang === "de");
     $("#btnEN").classList.toggle("on", state.lang === "en");
     intro.innerHTML = `<h2>${t.introH}</h2><p>${t.introP}</p><ul>${t.introL.map(x => `<li>${x}</li>`).join("")}</ul>
-      <div class="chips">${state.colors.map((c, i) => `<i style="background:${c}" title="${levelName(i)}"></i>`).join("")}</div>`;
+      <div class="chips">${state.colors.map((c, i) => `<i style="background:${c}" title="${nameAbs(i)}"></i>`).join("")}</div>`;
   }
 
   /* =========================================================
@@ -517,19 +527,19 @@
     for (let i = 0; i <= 12; i++) {
       const y = LV(i);
       s += `<rect class="hit" data-i="${i}" x="10" y="${y - 50}" width="1050" height="100" fill="transparent"/>`;
-      if (IS_ACC[i % 12]) s += `<rect class="hit" data-i="${i}" x="10" y="${y - 46}" width="1050" height="92" fill="#FBEFB0" fill-opacity=".85"/>`;
+      if (IS_ACC[absOf(i) % 12]) s += `<rect class="hit" data-i="${i}" x="10" y="${y - 46}" width="1050" height="92" fill="#FBEFB0" fill-opacity=".85"/>`;
     }
 
     const top = LV(12), bot = LV(0);
     s += `<path d="M${CX - RX},${top} V${bot} A${RX},${RY} 0 0 0 ${CX + RX},${bot} V${top} A${RX},${RY} 0 0 0 ${CX - RX},${top} Z" fill="url(#glass)" stroke="#b77d93" stroke-opacity=".5" stroke-width="2" pointer-events="none"/>`;
 
     for (let i = 0; i <= 12; i++) {
-      const y = LV(i), c = col(i), acc = IS_ACC[i % 12];
-      s += `<g class="disc" data-i="${i}" style="--c:${c}">`;
+      const abs = absOf(i), y = LV(i), c = col(abs), acc = IS_ACC[abs % 12];
+      s += `<g class="disc" data-i="${i}" style="--c:${c};--k:${i}">`;
       s += `<ellipse class="halo" cx="${CX}" cy="${y}" rx="${RX + 18}" ry="${RY + 11}" fill="none" stroke="${c}"/>`;
       s += `<ellipse cx="${CX}" cy="${y}" rx="${RX}" ry="${RY}" fill="url(#rg${i})" fill-opacity="${acc ? .8 : .95}" stroke="${mix(c, "#000000", .3)}" stroke-opacity=".45" stroke-width="2"/>`;
       if (acc) {
-        const lower = mix(col(i - 1), "#000000", .15), upper = mix(col(i + 1), "#000000", .1);
+        const lower = mix(col(abs - 1), "#000000", .15), upper = mix(col(abs + 1), "#000000", .1);
         [130, 110, 90].forEach((rx, k) => {
           s += `<ellipse cx="${CX}" cy="${y}" rx="${rx}" ry="${(rx * RY / RX).toFixed(1)}" fill="none" stroke="${lower}" stroke-width="${3 - k * .5}" stroke-opacity=".75"/>`;
         });
@@ -539,14 +549,14 @@
     }
 
     for (let i = 0; i <= 12; i++) {
-      const y = LV(i), pc = i % 12;
+      const abs = absOf(i), y = LV(i), pc = abs % 12, pr = abs >= 12 ? "'" : "", k = `style="--k:${i}"`;
       if (!IS_ACC[pc]) {
-        s += `<text class="lbl" data-i="${i}" x="${X_NAT}" y="${y + 19}" text-anchor="middle" font-size="58" fill="#2b2620">${n.sharp[pc]}${i === 12 ? "'" : ""}</text>`;
-        if (i < 12 && IS_ACC[(i + 1) % 12]) s += `<use class="lbl" data-i="${i}" href="#arUp" x="${X_SHARP - 24}" y="${y - 40}" width="48" height="48"/>`;
-        if (i > 0 && IS_ACC[(i - 1) % 12]) s += `<use class="lbl" data-i="${i}" href="#arDn" x="${X_FLAT - 24}" y="${y - 6}" width="48" height="48"/>`;
+        s += `<text class="lbl" data-i="${i}" ${k} x="${X_NAT}" y="${y + 19}" text-anchor="middle" font-size="58" fill="#2b2620">${n.sharp[pc]}${pr}</text>`;
+        if (i < 12 && IS_ACC[(pc + 1) % 12]) s += `<use class="lbl" data-i="${i}" ${k} href="#arUp" x="${X_SHARP - 24}" y="${y - 40}" width="48" height="48"/>`;
+        if (i > 0 && IS_ACC[(pc + 11) % 12]) s += `<use class="lbl" data-i="${i}" ${k} href="#arDn" x="${X_FLAT - 24}" y="${y - 6}" width="48" height="48"/>`;
       } else {
-        s += `<text class="lbl" data-i="${i}" x="${X_SHARP}" y="${y + 17}" text-anchor="middle" font-size="52" fill="#2b2620">${n.sharp[pc]}</text>`;
-        s += `<text class="lbl" data-i="${i}" x="${X_FLAT}" y="${y + 17}" text-anchor="middle" font-size="52" fill="#2b2620">${n.flat[pc]}</text>`;
+        s += `<text class="lbl" data-i="${i}" ${k} x="${X_SHARP}" y="${y + 17}" text-anchor="middle" font-size="52" fill="#2b2620">${n.sharp[pc]}${pr}</text>`;
+        s += `<text class="lbl" data-i="${i}" ${k} x="${X_FLAT}" y="${y + 17}" text-anchor="middle" font-size="52" fill="#2b2620">${n.flat[pc]}${pr}</text>`;
       }
     }
 
@@ -558,7 +568,11 @@
   }
 
   function intervalPairs() {
-    if (state.mode === "nat") return [[4, 5], [11, 12]];
+    if (state.mode === "nat") {
+      const out = [];
+      for (let i = 0; i < 12; i++) { const pc = absOf(i) % 12; if (pc === 4 || pc === 11) out.push([i, i + 1]); }
+      return out;
+    }
     if (!state.mode || state.hover == null) return [];
     const st = state.mode === "ht" ? 1 : 2;
     let a = state.hover, b = a + st;
@@ -576,7 +590,7 @@
       el.classList.toggle("mid", disc && mids.has(i));
       el.classList.toggle("hl", disc && ends.has(i));
       el.classList.toggle("hover", disc && !any && state.hover === i);
-      el.classList.toggle("root", disc && state.root != null && i % 12 === state.root);
+      el.classList.toggle("root", disc && state.root != null && absOf(i) % 12 === state.root);
     });
     let o = "";
     const x = 598, t = L();
@@ -689,7 +703,7 @@
       const [a, b] = pairs[0];
       info.innerHTML = state.mode === "ht" ? t.infoHT(levelName(a), levelName(b)) : t.infoGT(levelName(a), levelName(a + 1), levelName(b));
     } else if (state.mode) info.innerHTML = t.infoHover(state.mode);
-    else if (state.root != null) info.innerHTML = t.infoRoot(levelName(state.root));
+    else if (state.root != null) info.innerHTML = t.infoRoot(nameAbs(state.root));
     else info.innerHTML = t.infoIdle;
   }
 
@@ -818,7 +832,7 @@
       playTimers.push(setTimeout(() => {
         panel.querySelectorAll(".blk.playing").forEach(b => b.classList.remove("playing"));
         const b = panel.querySelector(`.blk[data-v="${v}"]`); if (b) b.classList.add("playing");
-        let lv = state.root + v; if (lv > 12) lv -= 12; pulseDisc(lv);
+        pulseDisc(levelOfAbs(state.root + v));
       }, j * 320));
     });
     playTimers.push(setTimeout(() => panel.querySelectorAll(".blk.playing").forEach(b => b.classList.remove("playing")), seq.length * 320 + 200));
@@ -827,22 +841,21 @@
   /* =========================================================
      Choose root → zoom in → scale appears
      ========================================================= */
-  async function selectLevel(i, quick = false) {
+  function placePanel() {
+    const ph = panel.offsetHeight;
+    panel.style.top = clamp((LV(0) + LV(12)) / 2 - ph / 2, 30, WORLD.h - ph - 30) + "px";
+  }
+  function selectRoot(pc) {
     stopPlay();
-    state.root = i % 12; state.level = i;
-    tone(i, 1.0); pulseDisc(i);
-    renderPanel(); refreshColumn(); updateInfo();
-    const ph = panel.offsetHeight, top = clamp(LV(i) - ph / 2, 30, WORLD.h - ph - 30);
-    panel.style.top = top + "px";
-    panel.classList.remove("show");
-    if (!quick) {
-      const ok = await animateTo(fit({ x: 120, y: LV(i) - 140, w: 900, h: 280 }, 50), 750);
-      if (!ok) { panel.classList.add("show"); return; }
-    }
-    void panel.offsetWidth;
+    const changed = state.root !== pc;
+    state.root = ((pc % 12) + 12) % 12;
+    tone(state.root, 1.0);
+    renderColumn();
+    if (state.follow && changed) { svg.classList.remove("rise"); void svg.getBBox(); svg.classList.add("rise"); clearTimeout(selectRoot.t); selectRoot.t = setTimeout(() => svg.classList.remove("rise"), 1100); }
+    pulseDisc(levelOfAbs(state.root));
+    renderPanel(); updateInfo();
+    placePanel();
     panel.classList.add("show");
-    const y0 = Math.min(LV(i) - 90, top), y1 = Math.max(LV(i) + 90, top + ph);
-    animateTo(fit({ x: 40, y: y0, w: PANEL_X + 1268 - 40, h: y1 - y0 }, 36), quick ? 550 : 950);
   }
 
   svg.addEventListener("pointerover", e => {
@@ -854,15 +867,16 @@
     const t = e.target.closest("[data-i]");
     if (!t) return;
     const i = +t.dataset.i;
-    if (state.mode === "ht" || state.mode === "gt") { state.hover = i; refreshColumn(); updateInfo(); }
-    selectLevel(i);
+    const pc = absOf(i) % 12;
+    selectRoot(pc);
+    if (state.mode === "ht" || state.mode === "gt") { state.hover = levelOfAbs(pc); refreshColumn(); updateInfo(); }
   });
 
   panel.addEventListener("click", e => {
     const b0 = e.target.closest("button");
     if (b0) {
-      if (b0.dataset.dir) { state.dir = b0.dataset.dir; stopPlay(); renderPanel(); }
-      else if (b0.dataset.act === "dur") { state.dur = !state.dur; stopPlay(); renderPanel(); }
+      if (b0.dataset.dir) { state.dir = b0.dataset.dir; stopPlay(); renderPanel(); placePanel(); }
+      else if (b0.dataset.act === "dur") { state.dur = !state.dur; stopPlay(); renderPanel(); placePanel(); }
       else if (b0.dataset.act === "play") playScale();
       return;
     }
@@ -870,7 +884,7 @@
     if (b) {
       const v = +b.dataset.v;
       tone(state.root + v, 0.9);
-      let lv = state.root + v; if (lv > 12) lv -= 12; pulseDisc(lv);
+      pulseDisc(levelOfAbs(state.root + v));
       b.classList.remove("playing"); void b.offsetWidth; b.classList.add("playing");
       setTimeout(() => b.classList.remove("playing"), 260);
       if (state.mode === "ht" || state.mode === "gt") panelInterval(v);
@@ -887,6 +901,7 @@
 
   function setStatus(key, cls) { status.textContent = key ? L()[key] : ""; status.className = cls || ""; status.dataset.k = key || ""; }
   function renderEditorRows() {
+    const levelName = nameAbs;
     crows.innerHTML = state.colors.map((c, i) => `
       <div class="crow">
         <input type="color" id="cc${i}" data-pc="${i}" value="${c.toLowerCase()}" aria-label="${levelName(i)}">
@@ -897,7 +912,7 @@
   function redrawAll() {
     if (redrawQueued) return;
     redrawQueued = true;
-    requestAnimationFrame(() => { redrawQueued = false; renderColumn(); renderPanel(); applyTexts(); if (state.root != null) panel.classList.add("show"); });
+    requestAnimationFrame(() => { redrawQueued = false; renderColumn(); renderPanel(); applyTexts(); if (state.root != null) { placePanel(); panel.classList.add("show"); } });
   }
   function setColor(pc, hex, from) {
     state.colors[pc] = hex.toUpperCase();
@@ -925,7 +940,7 @@
   $("#preHsl").onclick = () => applyPreset(PRESETS.hsl);
   $("#edRevert").onclick = () => applyPreset(saved.colors);
   $("#edCopy").onclick = async () => {
-    const text = state.colors.map((c, i) => `${levelName(i)}: ${c}`).join("\n");
+    const text = state.colors.map((c, i) => `${nameAbs(i)}: ${c}`).join("\n");
     try { await navigator.clipboard.writeText(text); setStatus("stCopied"); } catch (e) { setStatus("stCopyFail"); }
   };
   function buildDoc(data) {
@@ -990,10 +1005,17 @@
     state.lang = l;
     try { localStorage.setItem("klangsaeule-lang", l); } catch (e) {}
     applyTexts(); renderColumn(); renderPanel(); updateInfo();
+    if (state.root != null) placePanel();
     if (editor.classList.contains("open")) renderEditorRows();
     if (status.dataset.k) setStatus(status.dataset.k, status.className);
   }
   $("#btnOverview").onclick = overview;
+  $("#btnFollow").onclick = () => {
+    state.follow = !state.follow;
+    $("#btnFollow").classList.toggle("on", state.follow);
+    renderColumn(); updateInfo();
+    if (state.root != null) { svg.classList.remove("rise"); void svg.getBBox(); svg.classList.add("rise"); setTimeout(() => svg.classList.remove("rise"), 1100); }
+  };
   $("#btnIn").onclick = () => zoomCenter(1.35);
   $("#btnOut").onclick = () => zoomCenter(1 / 1.35);
   $("#btnHT").onclick = () => setMode("ht");
@@ -1008,8 +1030,8 @@
     if (e.target.closest && e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
     switch (e.key) {
       case "Escape": overview(); break;
-      case "ArrowRight": case "ArrowUp": e.preventDefault(); selectLevel(Math.min(12, state.level == null ? 0 : state.level + 1), true); break;
-      case "ArrowLeft": case "ArrowDown": e.preventDefault(); selectLevel(Math.max(0, state.level == null ? 0 : state.level - 1), true); break;
+      case "ArrowRight": case "ArrowUp": e.preventDefault(); selectRoot(state.root == null ? 0 : state.root + 1); break;
+      case "ArrowLeft": case "ArrowDown": e.preventDefault(); selectRoot(state.root == null ? 0 : state.root - 1); break;
       case " ": e.preventDefault(); playScale(); break;
       case "+": case "=": zoomCenter(1.35); break;
       case "-": case "_": zoomCenter(1 / 1.35); break;
