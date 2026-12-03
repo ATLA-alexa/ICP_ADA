@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Klangsäule – chromatische Tonleiter</title>
+<style>
+  :root {
+    --ink: #2b2620;
+    --muted: #6d6458;
+    --ui: rgba(255, 251, 241, 0.94);
+    --line: rgba(120, 100, 60, 0.25);
+    --ht: #932C4A;   /* Halbton-Farbe */
+    --gt: #616FB8;   /* Ganzton-Farbe */
+    --bar-h: 60px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color: var(--ink); background: #e9dcc0;
+  }
+
+  /* ---------- Toolbar ---------- */
+  #toolbar {
+    position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 10;
+    display: flex; align-items: center; gap: 14px; padding: 0 16px;
+    background: var(--ui); border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 14px rgba(80, 60, 20, 0.08);
+    overflow-x: auto; white-space: nowrap;
+  }
+  #toolbar .brand { font-weight: 600; letter-spacing: .02em; margin-right: 4px; }
+  #toolbar .brand span { color: var(--muted); font-weight: 400; }
+  .grp { display: flex; align-items: center; gap: 6px; }
+  .grp > label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-right: 2px; }
+  .sep { width: 1px; height: 28px; background: var(--line); flex: none; }
+  button {
+    font: inherit; font-size: 14px; color: var(--ink); cursor: pointer;
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(90, 70, 40, 0.25); background: #fffdf7;
+    transition: background .15s, border-color .15s, box-shadow .15s, color .15s;
+  }
+  button:hover { background: #fff6e2; border-color: rgba(90, 70, 40, 0.45); }
+  button:focus-visible { outline: 2px solid var(--gt); outline-offset: 2px; }
+  button.on { background: var(--ink); color: #fffaf0; border-color: var(--ink); }
+  button.on.ht { background: var(--ht); border-color: var(--ht); }
+  button.on.gt { background: var(--gt); border-color: var(--gt); }
+  button.icon { width: 36px; padding: 7px 0; text-align: center; }
+
+  /* ---------- Viewport / Parchment ---------- */
+  #viewport {
+    position: fixed; inset: var(--bar-h) 0 0 0; overflow: hidden;
+    cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+    background:
+      radial-gradient(ellipse at 28% 18%, rgba(255, 251, 238, 0.95), transparent 60%),
+      radial-gradient(ellipse at 85% 85%, rgba(196, 168, 118, 0.40), transparent 55%),
+      radial-gradient(ellipse at 5% 100%, rgba(186, 154, 104, 0.35), transparent 50%),
+      radial-gradient(ellipse at 100% 0%, rgba(205, 180, 130, 0.30), transparent 45%),
+      #efe3c8;
+  }
+  #viewport.dragging { cursor: grabbing; }
+  /* weiche Notenlinien + Papierrauschen (offline, nur CSS/SVG) */
+  #paper {
+    position: absolute; inset: -300px; pointer-events: none; will-change: transform;
+    opacity: .32; filter: blur(1.4px);
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .2  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      repeating-linear-gradient(to bottom,
+        transparent 0 40px,
+        rgba(90, 70, 40, .55) 40px 41.5px, transparent 41.5px 53px,
+        rgba(90, 70, 40, .55) 53px 54.5px, transparent 54.5px 66px,
+        rgba(90, 70, 40, .55) 66px 67.5px, transparent 67.5px 79px,
+        rgba(90, 70, 40, .55) 79px 80.5px, transparent 80.5px 92px,
+        rgba(90, 70, 40, .55) 92px 93.5px, transparent 93.5px 140px);
+  }
+  #vignette {
+    position: absolute; inset: 0; pointer-events: none;
+    box-shadow: inset 0 0 160px rgba(120, 90, 40, 0.28);
+  }
+  #world { position: absolute; left: 0; top: 0; width: 2400px; height: 1840px; transform-origin: 0 0; }
+  #column { position: absolute; left: 0; top: 0; overflow: visible; }
+
+  /* ---------- Säule ---------- */
+  .hit { cursor: pointer; }
+  .disc { cursor: pointer; transition: opacity .25s, filter .25s; }
+  .disc .halo { opacity: 0; stroke-width: 6; stroke-dasharray: 18 10; transition: opacity .25s; }
+  .disc.root .halo { opacity: 1; animation: dash 1.6s linear infinite; }
+  .disc.hover { filter: drop-shadow(0 0 14px var(--c)) brightness(1.06); }
+  .disc.hl { filter: drop-shadow(0 0 16px var(--c)); }
+  .disc.hl .halo { opacity: 1; stroke: var(--ink); stroke-dasharray: none; stroke-width: 5; animation: none; }
+  .disc.mid .halo { opacity: .7; stroke: var(--ink); stroke-dasharray: 5 8; stroke-width: 4; animation: none; }
+  .disc.dim, .lbl.dim { opacity: .22; }
+  .disc.mid { opacity: .7; }
+  .lbl { transition: opacity .25s; pointer-events: none; }
+  .disc.pulse { animation: pulse .38s ease-out; }
+  @keyframes dash { to { stroke-dashoffset: -56; } }
+  @keyframes pulse { 0% { filter: brightness(1.6) drop-shadow(0 0 26px var(--c)); } 100% { filter: none; } }
+  #ivl { pointer-events: none; }
+
+  /* ---------- Karten in der Welt ---------- */
+  .card {
+    position: absolute; background: rgba(255, 253, 246, 0.9);
+    border: 1px solid rgba(140, 115, 70, 0.22); border-radius: 28px;
+    box-shadow: 0 18px 50px rgba(107, 85, 48, 0.18), 0 2px 6px rgba(107, 85, 48, 0.1);
+  }
+  #intro { left: 1100px; top: 640px; width: 1268px; padding: 48px 56px; }
+  #intro h2 { font-weight: 300; font-size: 54px; margin: 0 0 12px; }
+  #intro p, #intro li { font-size: 26px; line-height: 1.5; color: var(--muted); }
+  #intro ul { padding-left: 28px; margin: 18px 0 0; }
+  #intro b { color: var(--ink); }
+  .chips { display: flex; gap: 6px; margin-top: 26px; }
+  .chips i { flex: 1; height: 26px; border-radius: 8px; }
+
+  #panel {
+    left: 1100px; width: 1268px; padding: 36px 40px 30px;
+    opacity: 0; transform: translateX(-60px) scale(.96); transform-origin: left center;
+    pointer-events: none; transition: opacity .55s ease, transform .55s cubic-bezier(.2,.8,.2,1), top .6s ease;
+  }
+  #panel.show { opacity: 1; transform: none; pointer-events: auto; }
+  .ph { display: flex; align-items: center; gap: 28px; }
+  .ph .kicker { font-size: 15px; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
+  .ph h2 { margin: 4px 0 6px; font-size: 40px; font-weight: 300; }
+  .ph h2 b { font-weight: 600; }
+  .ph p { margin: 0; font-size: 19px; color: var(--muted); }
+  .pctl { display: flex; align-items: center; gap: 10px; margin: 24px 0 8px; flex-wrap: wrap; }
+  .pctl button { font-size: 17px; padding: 9px 16px; }
+  .seg { display: inline-flex; }
+  .seg button { border-radius: 0; }
+  .seg button:first-child { border-radius: 999px 0 0 999px; }
+  .seg button:last-child { border-radius: 0 999px 999px 0; margin-left: -1px; }
+
+  .stairs { position: relative; height: 420px; display: flex; align-items: flex-end; gap: 8px; margin-top: 10px; }
+  .blk {
+    position: relative; width: 84px; flex: none; border-radius: 14px 14px 6px 6px;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 12px 0 10px; cursor: pointer;
+    box-shadow: inset 0 -10px 18px rgba(0,0,0,.10), inset 0 8px 14px rgba(255,255,255,.35), 0 4px 10px rgba(80,60,30,.15);
+    transition: opacity .25s, filter .25s, transform .18s, box-shadow .2s;
+  }
+  .blk:hover { transform: translateY(-4px); }
+  .blk .nm { font-size: 23px; font-weight: 700; }
+  .blk .st {
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 16px; font-weight: 600; background: rgba(255,255,255,.55); color: var(--ink);
+  }
+  .blk.rootblk { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .blk .tag {
+    position: absolute; top: -34px; left: 50%; transform: translateX(-50%);
+    font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap;
+    background: #fff7df; border: 1px solid rgba(90,70,40,.3); border-radius: 999px; padding: 2px 9px;
+  }
+  .blk.off { opacity: .22; filter: saturate(.35); }
+  .blk.playing { transform: translateY(-14px) scale(1.06); filter: brightness(1.12); box-shadow: 0 0 0 4px #fff, 0 0 28px 6px rgba(255,255,255,.9); }
+  .blk.ivhl { outline: 4px solid var(--ink); outline-offset: 2px; }
+  .blk.ivmid { opacity: .7; }
+  .blk.ivdim { opacity: .2; }
+  .arcs { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+  .track { display: block; margin-top: 6px; overflow: visible; }
+  .legend { margin-top: 10px; font-size: 16px; color: var(--muted); display: flex; gap: 24px; align-items: center; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+
+  /* ---------- Info-Leiste ---------- */
+  #info {
+    position: fixed; left: 16px; bottom: 16px; z-index: 10; max-width: min(860px, calc(100% - 32px));
+    padding: 10px 16px; border-radius: 14px; font-size: 14px; line-height: 1.4;
+    background: var(--ui); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(80,60,20,.12);
+  }
+  #info b { color: var(--ink); }
+  #info .ht { color: var(--ht); font-weight: 700; }
+  #info .gt { color: var(--gt); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <div class="brand">Klangsäule <span>· chromatische Tonleiter</span></div>
+  <div class="sep"></div>
+  <div class="grp">
+    <button id="btnOverview" title="Gesamtansicht (Esc)">⤢ Übersicht</button>
+    <button id="btnOut" class="icon" title="Herauszoomen (−)">−</button>
+    <button id="btnIn" class="icon" title="Hineinzoomen (+)">+</button>
+  </div>
+  <div class="sep"></div>
+  <div class="grp">
+    <label>Intervall</label>
+    <button id="btnHT" class="ht" title="Halbtonschritt zeigen (H) – mit der Maus über einen Ton fahren">½ Halbtonschritt</button>
+    <button id="btnGT" class="gt" title="Ganzton zeigen (G) – mit der Maus über einen Ton fahren">1 Ganzton</button>
+    <button id="btnNat" title="Natürliche Halbtöne zwischen Stammtönen (N)">e–f · h–c</button>
+  </div>
+  <div class="sep"></div>
+  <div class="grp">
+    <label>Farben</label>
+    <button id="btnPal" class="on" title="Farben der Klangsäule (Bild-Palette)">Klangsäule</button>
+    <button id="btnHsl" title="HSL-Farbkreis: c = 0°, jeder Halbton +30°">HSL-Farbkreis</button>
+  </div>
+  <div class="sep"></div>
+  <button id="btnSound" class="on" title="Ton an/aus">🔊 Ton</button>
+</div>
+
+<div id="viewport">
+  <div id="paper"></div>
+  <div id="world">
+    <svg id="column" width="2400" height="1840" viewBox="0 0 2400 1840" xmlns="http://www.w3.org/2000/svg"></svg>
+
+    <div id="intro" class="card">
+      <h2>Wähle einen Grundton</h2>
+      <p>Klicke links auf eine Scheibe der Klangsäule. Die Ansicht fährt zu diesem Ton, und hier erscheint seine
+        <b>chromatische Tonleiter</b>: alle 12 Halbtonschritte bis zur Oktave, jeder Ton in seiner eigenen Farbe.</p>
+      <ul>
+        <li><b>Ziehen</b> verschiebt die Leinwand, <b>Mausrad</b> oder <b>Pinch</b> zoomt.</li>
+        <li><b>Halbtonschritt</b> / <b>Ganzton</b> oben einschalten und über einen Ton fahren.</li>
+        <li>Tasten: <b>← →</b> Grundton wechseln · <b>Leertaste</b> abspielen · <b>Esc</b> Übersicht.</li>
+      </ul>
+      <div class="chips" id="introChips"></div>
+    </div>
+
+    <div id="panel" class="card"></div>
+  </div>
+  <div id="vignette"></div>
+</div>
+
+<div id="info"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* =========================================================
+     Musikdaten
+     ========================================================= */
+  const SHARP  = ["c", "cis", "d", "dis", "e", "f", "fis", "g", "gis", "a", "ais", "h"];
+  const FLAT   = ["c", "des", "d", "es", "e", "f", "ges", "g", "as", "a", "b", "h"];
+  const IS_ACC = [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0];
+  const DUR    = [0, 2, 4, 5, 7, 9, 11, 12];          // Dur: GT GT HT GT GT GT HT
+  const DUR_SET = new Set(DUR);
+  const LETTERS = ["c", "d", "e", "f", "g", "a", "h"];
+  const LETTER_PC = [0, 2, 4, 5, 7, 9, 11];
+
+  /* Farben: Palette aus dem Bild (c … h) und alternativ HSL-Farbkreis */
+  const PALETTES = {
+    saeule: ["#932C4A", "#D07584", "#F9B296", "#F3B06A", "#FEE789", "#B9EA8C",
+             "#8DBE62", "#63C377", "#4CA5AB", "#7AA1D8", "#616FB8", "#A175CE"],
+    hsl: Array.from({ length: 12 }, (_, i) => hslToHex(i * 30, 80, 60))
+  };
+
+  /* =========================================================
+     Geometrie der Welt (Weltkoordinaten in px)
+     ========================================================= */
+  const WORLD = { w: 2400, h: 1840 };
+  const CX = 420, RX = 150, RY = 40;         // Zylinder
+  const LV = i => 1740 - i * 100;            // y-Position von Stufe i (0 = c … 12 = c')
+  const X_SHARP = 800, X_FLAT = 950, X_NAT = 170;
+  const PANEL_X = 1100, BLK_W = 84, BLK_GAP = 8;
+
+  /* =========================================================
+     Zustand
+     ========================================================= */
+  const state = {
+    scheme: "saeule",
+    root: null,        // Tonklasse 0..11
+    level: null,       // angeklickte Stufe 0..12
+    dir: "up",         // up = aufwärts (#), down = abwärts (b)
+    dur: false,        // Dur-Tonleiter markieren
+    mode: null,        // null | "ht" | "gt" | "nat"
+    hover: null,       // gehoverte Stufe
+    sound: true
+  };
+
+  const $ = s => document.querySelector(s);
+  const viewport = $("#viewport"), world = $("#world"), svg = $("#column");
+  const panel = $("#panel"), intro = $("#intro"), paper = $("#paper"), info = $("#info");
+
+  /* =========================================================
+     Farb-Helfer
+     ========================================================= */
+  function hslToHex(h, s, l) {
+    s /= 100; l /= 100;
+    const k = n => (n + h / 30) % 12;
+    const a = s * Math.min(l, 1 - l);
+    const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    return "#" + [f(0), f(8), f(4)].map(v => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
+  }
+  const hexToRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  function mix(a, b, t) {
+    const A = hexToRgb(a), B = hexToRgb(b);
+    return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  }
+  function luminance(hex) {
+    const [r, g, b] = hexToRgb(hex).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  const textOn = hex => luminance(hex) > 0.36 ? "#2b2620" : "#ffffff";
+  const col = pc => PALETTES[state.scheme][((pc % 12) + 12) % 12];
+
+  /* Namen */
+  const primes = n => "'".repeat(n);
+  function levelName(i) {                       // Stufe der Säule, z. B. "cis/des" oder "c'"
+    const pc = i % 12, o = Math.floor(i / 12);
+    return (IS_ACC[pc] ? SHARP[pc] + primes(o) + "/" + FLAT[pc] + primes(o) : SHARP[pc] + primes(o));
+  }
+  function chromaName(abs, up) {                // Name eines Tons in der chromatischen Leiter
+    return (up ? SHARP : FLAT)[abs % 12] + primes(Math.floor(abs / 12));
+  }
+  function spell(letter, alter) {
+    const b = LETTERS[letter];
+    if (alter === 0) return b;
+    if (alter === 1) return b + "is";
+    if (alter === 2) return b + "isis";
+    if (alter === -1) return ({ e: "es", a: "as", h: "b" })[b] || b + "es";
+    if (alter === -2) return ({ e: "eses", a: "asas", h: "heses" })[b] || b + "eses";
+    return b + "?";
+  }
+  /* Richtige Schreibweise der Dur-Tonleiter (übliche Tonart: Des, Es, Fis/Ges, As, B) */
+  function durSpelling(root, up) {
+    let l0, a0;
+    if (!IS_ACC[root]) { l0 = LETTER_PC.indexOf(root); a0 = 0; }
+    else if (root === 6 && up) { l0 = LETTER_PC.indexOf(5); a0 = 1; }       // Fis
+    else { l0 = LETTER_PC.indexOf((root + 1) % 12); a0 = -1; }              // Des, Es, Ges, As, B
+    const map = {};
+    DUR.forEach((semi, d) => {
+      const li = l0 + d, letter = li % 7;
+      const natural = LETTER_PC[letter] + 12 * Math.floor(li / 7);
+      const target = LETTER_PC[l0] + a0 + semi;
+      map[semi] = spell(letter, target - natural) + primes(Math.floor((root + semi) / 12));
+    });
+    const key = spell(l0, a0);
+    return { map, key: key.charAt(0).toUpperCase() + key.slice(1) + "-Dur" };
+  }
+
+  /* =========================================================
+     Säule zeichnen (SVG)
+     ========================================================= */
+  function renderColumn() {
+    let s = "<defs>";
+    s += `<filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#6b5530" flood-opacity=".2"/></filter>`;
+    s += `<linearGradient id="glass" x1="0" x2="1">
+            <stop offset="0" stop-color="#c98aa2" stop-opacity=".55"/>
+            <stop offset=".15" stop-color="#ffffff" stop-opacity=".45"/>
+            <stop offset=".5" stop-color="#f6dfe7" stop-opacity=".16"/>
+            <stop offset=".85" stop-color="#ffffff" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#c98aa2" stop-opacity=".6"/></linearGradient>`;
+    s += `<linearGradient id="ag" x1="0" x2="1">
+            <stop offset="0" stop-color="#f6f6f6"/><stop offset=".55" stop-color="#7e7e7e"/><stop offset="1" stop-color="#e2e2e2"/></linearGradient>`;
+    for (let i = 0; i <= 12; i++) {
+      const c = col(i);
+      s += `<radialGradient id="rg${i}" cx="42%" cy="38%" r="68%">
+              <stop offset="0" stop-color="${mix(c, "#ffffff", .55)}"/>
+              <stop offset=".55" stop-color="${c}"/>
+              <stop offset="1" stop-color="${mix(c, "#000000", .2)}"/></radialGradient>`;
+    }
+    s += `<symbol id="arUp" viewBox="0 0 60 60">
+            <polygon points="30,3 57,27 41,27 41,50 19,50 19,27 3,27" fill="url(#ag)" stroke="#5c5c5c" stroke-width="2" stroke-linejoin="round"/>
+            <ellipse cx="30" cy="50" rx="11" ry="4" fill="#fafafa" stroke="#5c5c5c" stroke-width="2"/></symbol>`;
+    s += `<symbol id="arDn" viewBox="0 0 60 60">
+            <polygon points="30,57 57,33 41,33 41,10 19,10 19,33 3,33" fill="url(#ag)" stroke="#5c5c5c" stroke-width="2" stroke-linejoin="round"/>
+            <ellipse cx="30" cy="10" rx="11" ry="4" fill="#fafafa" stroke="#5c5c5c" stroke-width="2"/></symbol>`;
+    s += "</defs>";
+
+    /* Karte, Titel, Kopfzeilen */
+    s += `<rect x="10" y="10" width="1050" height="1810" rx="30" fill="#fffdf6" fill-opacity=".86" filter="url(#cardShadow)"/>`;
+    s += `<text x="535" y="108" text-anchor="middle" font-size="84" font-weight="300" fill="#2b2620">Die Klangsäule</text>`;
+    s += `<text x="535" y="166" text-anchor="middle" font-size="40" fill="#6d6458">für die chromatische Tonleiter</text>`;
+    s += `<rect x="10" y="200" width="1050" height="56" fill="#bdb495" fill-opacity=".85"/>`;
+    const hy = [322, 398, 474];
+    s += `<text x="40" y="${hy[0]}" font-size="40" fill="#2b2620">Halbtonschritt</text>`;
+    s += `<use href="#arUp" x="${X_SHARP - 26}" y="${hy[0] - 44}" width="52" height="52"/>`;
+    s += `<use href="#arDn" x="${X_FLAT - 26}" y="${hy[0] - 44}" width="52" height="52"/>`;
+    s += `<text x="40" y="${hy[1]}" font-size="40" fill="#2b2620">Versetzungszeichen</text>`;
+    s += `<text x="${X_SHARP}" y="${hy[1]}" text-anchor="middle" font-size="48" font-weight="700" fill="#2b2620">#</text>`;
+    s += `<text x="${X_FLAT}" y="${hy[1]}" text-anchor="middle" font-size="52" font-weight="700" font-style="italic" fill="#2b2620">b</text>`;
+    s += `<text x="40" y="${hy[2]}" font-size="40" fill="#2b2620">Angehängte Silbe</text>`;
+    s += `<text x="${X_SHARP}" y="${hy[2]}" text-anchor="middle" font-size="44" fill="#2b2620">-is</text>`;
+    s += `<text x="${X_FLAT}" y="${hy[2]}" text-anchor="middle" font-size="44" fill="#2b2620">-es</text>`;
+
+    /* Zeilen: Klickflächen + gelbe Bänder für Versetzungszeichen */
+    for (let i = 0; i <= 12; i++) {
+      const y = LV(i);
+      s += `<rect class="hit" data-i="${i}" x="10" y="${y - 50}" width="1050" height="100" fill="transparent"/>`;
+      if (IS_ACC[i % 12]) s += `<rect class="hit" data-i="${i}" x="10" y="${y - 46}" width="1050" height="92" fill="#FBEFB0" fill-opacity=".85"/>`;
+    }
+
+    /* Glaskörper */
+    const top = LV(12), bot = LV(0);
+    s += `<path d="M${CX - RX},${top} V${bot} A${RX},${RY} 0 0 0 ${CX + RX},${bot} V${top} A${RX},${RY} 0 0 0 ${CX - RX},${top} Z"
+            fill="url(#glass)" stroke="#b77d93" stroke-opacity=".5" stroke-width="2" pointer-events="none"/>`;
+
+    /* Scheiben */
+    for (let i = 0; i <= 12; i++) {
+      const y = LV(i), c = col(i), acc = IS_ACC[i % 12];
+      s += `<g class="disc" data-i="${i}" style="--c:${c}">`;
+      s += `<ellipse class="halo" cx="${CX}" cy="${y}" rx="${RX + 18}" ry="${RY + 11}" fill="none" stroke="${c}"/>`;
+      s += `<ellipse cx="${CX}" cy="${y}" rx="${RX}" ry="${RY}" fill="url(#rg${i})" fill-opacity="${acc ? .8 : .95}"
+              stroke="${mix(c, "#000000", .3)}" stroke-opacity=".45" stroke-width="2"/>`;
+      if (acc) {
+        // Ringe in der Farbe des tieferen Nachbarn, Kern in der Farbe des höheren Nachbarn – „zwischen“ zwei Stammtönen
+        const lower = mix(col(i - 1), "#000000", .15), upper = mix(col(i + 1), "#000000", .1);
+        [130, 110, 90].forEach((rx, k) => {
+          s += `<ellipse cx="${CX}" cy="${y}" rx="${rx}" ry="${(rx * RY / RX).toFixed(1)}" fill="none"
+                  stroke="${lower}" stroke-width="${3 - k * .5}" stroke-opacity=".75"/>`;
+        });
+        s += `<ellipse cx="${CX}" cy="${y}" rx="72" ry="9" fill="${upper}" fill-opacity=".9"/>`;
+      }
+      s += `</g>`;
+    }
+
+    /* Beschriftungen + Pfeile */
+    for (let i = 0; i <= 12; i++) {
+      const y = LV(i), pc = i % 12;
+      if (!IS_ACC[pc]) {
+        s += `<text class="lbl" data-i="${i}" x="${X_NAT}" y="${y + 19}" text-anchor="middle" font-size="58" fill="#2b2620">${SHARP[pc]}${i === 12 ? "'" : ""}</text>`;
+        if (i < 12 && IS_ACC[(i + 1) % 12])
+          s += `<use class="lbl" data-i="${i}" href="#arUp" x="${X_SHARP - 24}" y="${y - 40}" width="48" height="48"/>`;
+        if (i > 0 && IS_ACC[(i - 1) % 12])
+          s += `<use class="lbl" data-i="${i}" href="#arDn" x="${X_FLAT - 24}" y="${y - 6}" width="48" height="48"/>`;
+      } else {
+        s += `<text class="lbl" data-i="${i}" x="${X_SHARP}" y="${y + 17}" text-anchor="middle" font-size="52" fill="#2b2620">${SHARP[pc]}</text>`;
+        s += `<text class="lbl" data-i="${i}" x="${X_FLAT}" y="${y + 17}" text-anchor="middle" font-size="52" fill="#2b2620">${FLAT[pc]}</text>`;
+      }
+    }
+
+    /* Glanzlichter vorne */
+    s += `<rect x="${CX - RX + 20}" y="${top}" width="14" height="${bot - top}" rx="7" fill="#fff" opacity=".38" pointer-events="none"/>`;
+    s += `<rect x="${CX + RX - 30}" y="${top}" width="6" height="${bot - top}" rx="3" fill="#fff" opacity=".3" pointer-events="none"/>`;
+
+    s += `<g id="ivl"></g>`;
+    svg.innerHTML = s;
+    refreshColumn();
+  }
+
+  /* Intervall-Paare, die gerade angezeigt werden: [[von, bis], …] in Stufen */
+  function intervalPairs() {
+    if (state.mode === "nat") return [[4, 5], [11, 12]];
+    if (!state.mode || state.hover == null) return [];
+    const st = state.mode === "ht" ? 1 : 2;
+    let a = state.hover, b = a + st;
+    if (b > 12) { b = a; a = a - st; }
+    return [[a, b]];
+  }
+
+  function refreshColumn() {
+    const pairs = intervalPairs(), ends = new Set(), mids = new Set();
+    pairs.forEach(([a, b]) => { ends.add(a); ends.add(b); for (let k = a + 1; k < b; k++) mids.add(k); });
+    const any = pairs.length > 0;
+    svg.querySelectorAll(".disc, .lbl").forEach(el => {
+      const i = +el.dataset.i;
+      el.classList.toggle("dim", any && !ends.has(i) && !mids.has(i));
+      el.classList.toggle("mid", el.classList.contains("disc") && mids.has(i));
+      el.classList.toggle("hl", el.classList.contains("disc") && ends.has(i));
+      el.classList.toggle("hover", el.classList.contains("disc") && !any && state.hover === i);
+      el.classList.toggle("root", el.classList.contains("disc") && state.root != null && i % 12 === state.root);
+    });
+
+    let o = "";
+    const x = 598;
+    pairs.forEach(([a, b]) => {
+      const y1 = LV(a), y2 = LV(b), st = b - a, color = st === 1 ? "#932C4A" : "#616FB8";
+      o += `<path d="M${x - 16},${y1} H${x} V${y2} H${x - 16}" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      for (let k = a + 1; k < b; k++) o += `<path d="M${x - 9},${LV(k)} H${x + 9}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>`;
+      const ym = (y1 + y2) / 2;
+      o += `<rect x="${x + 12}" y="${ym - 24}" width="148" height="48" rx="24" fill="${color}"/>`;
+      o += `<text x="${x + 86}" y="${ym + 8}" text-anchor="middle" font-size="24" font-weight="600" fill="#fff">${st === 1 ? "Halbton" : "Ganzton"}</text>`;
+    });
+    svg.querySelector("#ivl").innerHTML = o;
+  }
+
+  /* =========================================================
+     Tonleiter-Panel
+     ========================================================= */
+  const order = () => state.dir === "up" ? [...Array(13).keys()] : [...Array(13).keys()].reverse();
+  const blkH = v => 110 + v * 20;
+  const blkCenter = j => j * (BLK_W + BLK_GAP) + BLK_W / 2;
+  const STAIRS_W = 13 * BLK_W + 12 * BLK_GAP;
+
+  function arcSeg(cx, cy, r0, r1, a0, a1) {
+    const p = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    const [x0, y0] = p(r1, a0), [x1, y1] = p(r1, a1), [x2, y2] = p(r0, a1), [x3, y3] = p(r0, a0);
+    return `M${x0},${y0}A${r1},${r1} 0 0 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 0 0 ${x3},${y3}Z`;
+  }
+
+  function renderPanel() {
+    const r = state.root;
+    if (r == null) { intro.style.display = ""; return; }
+    intro.style.display = "none";
+    const up = state.dir === "up";
+    const ord = order();
+    const durInfo = state.dur ? durSpelling(r, up) : null;
+    const rootName = IS_ACC[r] ? `${SHARP[r]} / ${FLAT[r]}` : SHARP[r];
+
+    /* Farbkreis: 12 Farben ab dem Grundton */
+    let donut = `<svg width="150" height="150" viewBox="0 0 150 150">`;
+    for (let k = 0; k < 12; k++) {
+      const a0 = (-90 - 15 + k * 30) * Math.PI / 180, a1 = a0 + 30 * Math.PI / 180;
+      const push = k === 0 ? 7 : 0, mid = (a0 + a1) / 2;
+      const dx = Math.cos(mid) * push, dy = Math.sin(mid) * push;
+      const dim = state.dur && !DUR_SET.has(k) ? ` opacity=".28"` : "";
+      donut += `<path d="${arcSeg(75 + dx, 75 + dy, 36, 66, a0 + .02, a1 - .02)}" fill="${col(r + k)}"${dim}
+                  stroke="${k === 0 ? "#2b2620" : "none"}" stroke-width="2"><title>${chromaName(r + k, up)}</title></path>`;
+    }
+    donut += `<text x="75" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#2b2620">${up || !IS_ACC[r] ? SHARP[r] : FLAT[r]}</text></svg>`;
+
+    const title = state.dur
+      ? `<b style="color:${mix(col(r), "#000000", .25)}">${durInfo.key}</b> im chromatischen Kontext`
+      : `Chromatische Tonleiter ab <b style="color:${mix(col(r), "#000000", .25)}">${rootName}</b>`;
+    const sub = state.dur
+      ? `7 der 12 Töne · Muster: Ganzton – Ganzton – <span style="color:var(--ht);font-weight:600">Halbton</span> – Ganzton – Ganzton – Ganzton – <span style="color:var(--ht);font-weight:600">Halbton</span>`
+      : `12 Halbtonschritte ${up ? "aufwärts (mit #, Silbe -is)" : "abwärts (mit b, Silbe -es)"} bis zur Oktave – alle 12 Farben der Klangsäule.`;
+
+    /* Blöcke */
+    let blocks = "";
+    ord.forEach((v, j) => {
+      const abs = r + v, c = col(abs), inScale = !state.dur || DUR_SET.has(v);
+      const name = state.dur && DUR_SET.has(v) ? durInfo.map[v] : chromaName(abs, up);
+      const badge = state.dur ? (DUR_SET.has(v) ? DUR.indexOf(v) + 1 : "·") : v;
+      const tag = v === 0 ? `<span class="tag">Grundton</span>` : v === 12 ? `<span class="tag">Oktave</span>` : "";
+      blocks += `<div class="blk${inScale ? "" : " off"}${v === 0 || v === 12 ? " rootblk" : ""}" data-v="${v}" data-j="${j}"
+                   style="height:${blkH(v)}px;background:linear-gradient(180deg,${mix(c, "#ffffff", .25)},${c} 45%,${mix(c, "#000000", .12)});color:${textOn(c)}"
+                   title="${chromaName(abs, true)}${IS_ACC[abs % 12] ? " / " + chromaName(abs, false) : ""} · ${v} Halbtonschritt${v === 1 ? "" : "e"} über dem Grundton">
+                   ${tag}<span class="nm">${name}</span><span class="st">${badge}</span></div>`;
+    });
+
+    /* Intervall-Spur unter den Blöcken */
+    const shown = ord.map((v, j) => ({ v, j })).filter(o => !state.dur || DUR_SET.has(o.v));
+    let track = `<svg class="track" width="${STAIRS_W}" height="64" viewBox="0 0 ${STAIRS_W} 64">`;
+    for (let k = 0; k < shown.length - 1; k++) {
+      const A = shown[k], B = shown[k + 1], st = Math.abs(B.v - A.v);
+      const x1 = blkCenter(A.j) + 6, x2 = blkCenter(B.j) - 6, color = st === 1 ? "#932C4A" : "#616FB8";
+      track += `<path d="M${x1},4 V14 H${x2} V4" fill="none" stroke="${color}" stroke-width="${state.dur ? 3 : 2}" stroke-opacity="${state.dur ? 1 : .7}"/>`;
+      track += `<text x="${(x1 + x2) / 2}" y="${state.dur ? 40 : 36}" text-anchor="middle" font-size="${state.dur ? 20 : 15}" font-weight="700" fill="${color}">${st === 1 ? "HT" : "GT"}</text>`;
+    }
+    track += `</svg>`;
+
+    panel.innerHTML = `
+      <div class="ph">
+        ${donut}
+        <div>
+          <div class="kicker">Tonleiter</div>
+          <h2>${title}</h2>
+          <p>${sub}</p>
+        </div>
+      </div>
+      <div class="pctl">
+        <span class="seg">
+          <button data-dir="up" class="${up ? "on" : ""}">Aufwärts ↑ # (-is)</button>
+          <button data-dir="down" class="${up ? "" : "on"}">Abwärts ↓ b (-es)</button>
+        </span>
+        <button data-act="dur" class="${state.dur ? "on" : ""}">Dur-Tonleiter markieren</button>
+        <button data-act="play">▶ Abspielen</button>
+      </div>
+      <div class="stairs" style="width:${STAIRS_W}px">${blocks}<svg class="arcs" width="${STAIRS_W}" height="420"></svg></div>
+      ${track}
+      <div class="legend">
+        <span><i style="background:var(--ht)"></i>HT = Halbtonschritt</span>
+        <span><i style="background:var(--gt)"></i>GT = Ganzton (2 Halbtöne)</span>
+        <span>Zahl im Kreis = ${state.dur ? "Tonleiterstufe" : "Halbtöne über dem Grundton"}</span>
+      </div>`;
+  }
+
+  /* Intervall-Bogen im Panel (bei aktivem Halbton/Ganzton-Modus) */
+  function panelInterval(v) {
+    const arcs = panel.querySelector(".arcs");
+    const blks = [...panel.querySelectorAll(".blk")];
+    blks.forEach(b => b.classList.remove("ivhl", "ivmid", "ivdim"));
+    if (!arcs) return;
+    arcs.innerHTML = "";
+    if (v == null || (state.mode !== "ht" && state.mode !== "gt")) return;
+    const st = state.mode === "ht" ? 1 : 2, sign = state.dir === "up" ? 1 : -1;
+    let a = v, b = v + st * sign;
+    if (b < 0 || b > 12) { b = v; a = v - st * sign; }
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    blks.forEach(el => {
+      const bv = +el.dataset.v;
+      el.classList.add(bv === a || bv === b ? "ivhl" : bv > lo && bv < hi ? "ivmid" : "ivdim");
+    });
+    const ord = order(), ja = ord.indexOf(a), jb = ord.indexOf(b);
+    const xa = blkCenter(ja), xb = blkCenter(jb), ya = 420 - blkH(a) - 8, yb = 420 - blkH(b) - 8;
+    const peak = Math.min(ya, yb) - 46, color = st === 1 ? "#932C4A" : "#616FB8";
+    arcs.innerHTML = `
+      <path d="M${xa},${ya} Q${(xa + xb) / 2},${peak - 20} ${xb},${yb}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="${xb}" cy="${yb}" r="6" fill="${color}"/>
+      <rect x="${(xa + xb) / 2 - 58}" y="${peak - 48}" width="116" height="34" rx="17" fill="${color}"/>
+      <text x="${(xa + xb) / 2}" y="${peak - 25}" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">${st === 1 ? "Halbton" : "Ganzton"}</text>`;
+  }
+
+  /* =========================================================
+     Info-Leiste
+     ========================================================= */
+  function updateInfo() {
+    const pairs = intervalPairs();
+    if (state.mode === "nat") {
+      info.innerHTML = `<span class="ht">Natürliche Halbtonschritte:</span> Zwischen den Stammtönen <b>e–f</b> und <b>h–c</b> liegt nur ein Halbton – dort gibt es kein Versetzungszeichen dazwischen.`;
+    } else if (pairs.length) {
+      const [a, b] = pairs[0];
+      info.innerHTML = state.mode === "ht"
+        ? `<b>${levelName(a)} → ${levelName(b)}</b>: <span class="ht">Halbtonschritt</span> – direkt benachbarte Scheiben der Klangsäule (½ Ton).`
+        : `<b>${levelName(a)} → ${levelName(b)}</b>: <span class="gt">Ganzton</span> = 2 Halbtonschritte (${levelName(a)} – ${levelName(a + 1)} – ${levelName(b)}).`;
+    } else if (state.mode) {
+      info.innerHTML = `Fahre mit der Maus über einen Ton der Säule oder der Tonleiter, um den <span class="${state.mode}">${state.mode === "ht" ? "Halbtonschritt" : "Ganzton"}</span> zu sehen.`;
+    } else if (state.root != null) {
+      info.innerHTML = `Grundton <b>${levelName(state.root)}</b> · <b>← →</b> Grundton wechseln · <b>Leertaste</b> abspielen · <b>Esc</b> Übersicht · Ziehen = verschieben, Mausrad = zoomen`;
+    } else {
+      info.innerHTML = `<b>Klick</b> auf einen Ton = Tonleiter · <b>Ziehen</b> = verschieben · <b>Mausrad / Pinch</b> = zoomen · <b>Esc</b> = Übersicht`;
+    }
+  }
+
+  /* =========================================================
+     Kamera: Pan & Zoom (Prezi-Gefühl)
+     ========================================================= */
+  const cam = { x: 0, y: 0, s: 1 };
+  const MIN_S = 0.08, MAX_S = 5, INFO_H = 64;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  let animId = 0;
+
+  function apply() {
+    world.style.transform = `translate(${cam.x}px, ${cam.y}px) scale(${cam.s})`;
+    // leichte Parallaxe für das Notenpapier
+    const px = ((cam.x * 0.06) % 280 + 280) % 280, py = ((cam.y * 0.06) % 280 + 280) % 280;
+    paper.style.transform = `translate(${px - 140}px, ${py - 140}px)`;
+  }
+  function fit(r, pad = 40) {
+    const vw = viewport.clientWidth, vh = viewport.clientHeight - INFO_H;   // Platz für die Info-Leiste
+    const s = clamp(Math.min((vw - 2 * pad) / r.w, (vh - 2 * pad) / r.h), MIN_S, MAX_S);
+    return { s, x: vw / 2 - (r.x + r.w / 2) * s, y: vh / 2 - (r.y + r.h / 2) * s };
+  }
+  function animateTo(t, dur = 800) {
+    const id = ++animId, f = { ...cam };
+    const cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2;
+    const wf = { x: (cx - f.x) / f.s, y: (cy - f.y) / f.s }, wt = { x: (cx - t.x) / t.s, y: (cy - t.y) / t.s };
+    const t0 = performance.now();
+    return new Promise(res => {
+      function step(now) {
+        if (id !== animId) return res(false);
+        const p = Math.min(1, (now - t0) / dur);
+        const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        const s = f.s * Math.pow(t.s / f.s, e);
+        cam.s = s;
+        cam.x = cx - (wf.x + (wt.x - wf.x) * e) * s;
+        cam.y = cy - (wf.y + (wt.y - wf.y) * e) * s;
+        apply();
+        p < 1 ? requestAnimationFrame(step) : res(true);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  function zoomAt(px, py, k) {
+    const ns = clamp(cam.s * k, MIN_S, MAX_S), kk = ns / cam.s;
+    cam.x = px - (px - cam.x) * kk; cam.y = py - (py - cam.y) * kk; cam.s = ns;
+    apply();
+  }
+  function zoomCenter(k) {
+    const cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2;
+    const ns = clamp(cam.s * k, MIN_S, MAX_S), kk = ns / cam.s;
+    animateTo({ s: ns, x: cx - (cx - cam.x) * kk, y: cy - (cy - cam.y) * kk }, 350);
+  }
+  const overview = () => animateTo(fit({ x: 0, y: 0, w: WORLD.w, h: WORLD.h }, 30), 900);
+
+  /* Mausrad */
+  viewport.addEventListener("wheel", e => {
+    e.preventDefault(); animId++;
+    const r = viewport.getBoundingClientRect();
+    let dx = e.deltaX, dy = e.deltaY;
+    if (e.deltaMode === 1) { dx *= 16; dy *= 16; }
+    if (!e.ctrlKey && Math.abs(dx) > 0.5) { cam.x -= dx; cam.y -= dy; apply(); return; } // Trackpad: verschieben
+    zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.0015)));
+  }, { passive: false });
+
+  /* Ziehen + Pinch */
+  const ptrs = new Map();
+  let drag = null, pinch = null, moved = false;
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+
+  viewport.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    animId++;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 1) { drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y }; moved = false; }
+    else if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()];
+      pinch = { d: dist(a, b) || 1, m: mid(a, b), s: cam.s, cx: cam.x, cy: cam.y };
+      moved = true;
+    }
+  });
+  window.addEventListener("pointermove", e => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const r = viewport.getBoundingClientRect();
+    if (pinch && ptrs.size >= 2) {
+      const [a, b] = [...ptrs.values()];
+      const ns = clamp(pinch.s * dist(a, b) / pinch.d, MIN_S, MAX_S);
+      const wx = (pinch.m.x - r.left - pinch.cx) / pinch.s, wy = (pinch.m.y - r.top - pinch.cy) / pinch.s;
+      const m = mid(a, b);
+      cam.s = ns; cam.x = m.x - r.left - wx * ns; cam.y = m.y - r.top - wy * ns;
+      apply();
+    } else if (drag) {
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!moved && Math.hypot(dx, dy) > 5) { moved = true; viewport.classList.add("dragging"); }
+      if (moved) { cam.x = drag.cx + dx; cam.y = drag.cy + dy; apply(); }
+    }
+  });
+  function endPtr(e) {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.delete(e.pointerId);
+    if (ptrs.size < 2) pinch = null;
+    if (ptrs.size === 1) { const p = [...ptrs.values()][0]; drag = { x: p.x, y: p.y, cx: cam.x, cy: cam.y }; }
+    if (ptrs.size === 0) { drag = null; viewport.classList.remove("dragging"); }
+  }
+  window.addEventListener("pointerup", endPtr);
+  window.addEventListener("pointercancel", endPtr);
+  // Nach dem Ziehen keinen Klick auslösen
+  viewport.addEventListener("click", e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+
+  /* =========================================================
+     Audio (Web Audio, offline)
+     ========================================================= */
+  let actx = null;
+  function tone(semi, dur = 0.9, when = 0) {
+    if (!state.sound) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === "suspended") actx.resume();
+      const t = actx.currentTime + when, f = 261.63 * Math.pow(2, semi / 12);
+      const g = actx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.2, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      g.connect(actx.destination);
+      [[1, "triangle", 1], [2, "sine", 0.25], [3, "sine", 0.08]].forEach(([m, type, amp]) => {
+        const o = actx.createOscillator(), og = actx.createGain();
+        o.type = type; o.frequency.value = f * m; og.gain.value = amp;
+        o.connect(og).connect(g); o.start(t); o.stop(t + dur + 0.05);
+      });
+    } catch (err) { /* Audio nicht verfügbar */ }
+  }
+  function pulseDisc(level) {
+    const el = svg.querySelector(`.disc[data-i="${level}"]`);
+    if (!el) return;
+    el.classList.remove("pulse"); void el.getBBox(); el.classList.add("pulse");
+  }
+
+  let playTimers = [];
+  function stopPlay() {
+    playTimers.forEach(clearTimeout); playTimers = [];
+    panel.querySelectorAll(".blk.playing").forEach(b => b.classList.remove("playing"));
+  }
+  function playScale() {
+    if (state.root == null) return;
+    stopPlay();
+    const seq = order().filter(v => !state.dur || DUR_SET.has(v));
+    seq.forEach((v, j) => {
+      tone(state.root + v, 0.8, j * 0.32);
+      playTimers.push(setTimeout(() => {
+        panel.querySelectorAll(".blk.playing").forEach(b => b.classList.remove("playing"));
+        const b = panel.querySelector(`.blk[data-v="${v}"]`);
+        if (b) b.classList.add("playing");
+        let L = state.root + v; if (L > 12) L -= 12;
+        pulseDisc(L);
+      }, j * 320));
+    });
+    playTimers.push(setTimeout(() => panel.querySelectorAll(".blk.playing").forEach(b => b.classList.remove("playing")), seq.length * 320 + 200));
+  }
+
+  /* =========================================================
+     Grundton wählen → hineinzoomen → Tonleiter erscheint
+     ========================================================= */
+  async function selectLevel(i, quick = false) {
+    stopPlay();
+    state.root = i % 12; state.level = i;
+    tone(i, 1.0);
+    pulseDisc(i);
+    renderPanel(); refreshColumn(); updateInfo();
+
+    const ph = panel.offsetHeight;
+    const top = clamp(LV(i) - ph / 2, 30, WORLD.h - ph - 30);
+    panel.style.top = top + "px";
+    panel.classList.remove("show");
+
+    if (!quick) {
+      // Phase 1: auf die Scheibe zoomen
+      const ok = await animateTo(fit({ x: 120, y: LV(i) - 140, w: 900, h: 280 }, 50), 750);
+      if (!ok) { panel.classList.add("show"); return; }
+    }
+    // Phase 2: Tonleiter einblenden und Scheibe + Tonleiter rahmen
+    void panel.offsetWidth;
+    panel.classList.add("show");
+    const y0 = Math.min(LV(i) - 90, top), y1 = Math.max(LV(i) + 90, top + ph);
+    animateTo(fit({ x: 40, y: y0, w: PANEL_X + 1268 - 40, h: y1 - y0 }, 36), quick ? 550 : 950);
+  }
+
+  /* Ereignisse an der Säule */
+  svg.addEventListener("pointerover", e => {
+    const t = e.target.closest("[data-i]");
+    const i = t ? +t.dataset.i : null;
+    if (i !== state.hover) { state.hover = i; refreshColumn(); updateInfo(); }
+  });
+  svg.addEventListener("pointerleave", () => { state.hover = null; refreshColumn(); updateInfo(); });
+  svg.addEventListener("click", e => {
+    const t = e.target.closest("[data-i]");
+    if (!t) return;
+    const i = +t.dataset.i;
+    if (state.mode === "ht" || state.mode === "gt") { state.hover = i; refreshColumn(); updateInfo(); }
+    selectLevel(i);
+  });
+
+  /* Ereignisse im Panel */
+  panel.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (btn) {
+      if (btn.dataset.dir) { state.dir = btn.dataset.dir; stopPlay(); renderPanel(); }
+      else if (btn.dataset.act === "dur") { state.dur = !state.dur; stopPlay(); renderPanel(); }
+      else if (btn.dataset.act === "play") playScale();
+      return;
+    }
+    const b = e.target.closest(".blk");
+    if (b) {
+      const v = +b.dataset.v;
+      tone(state.root + v, 0.9);
+      let L = state.root + v; if (L > 12) L -= 12;
+      pulseDisc(L);
+      b.classList.remove("playing"); void b.offsetWidth; b.classList.add("playing");
+      setTimeout(() => b.classList.remove("playing"), 260);
+      if (state.mode === "ht" || state.mode === "gt") panelInterval(v);
+    }
+  });
+  panel.addEventListener("pointerover", e => {
+    const b = e.target.closest(".blk");
+    panelInterval(b ? +b.dataset.v : null);
+  });
+  panel.addEventListener("pointerleave", () => panelInterval(null));
+
+  /* =========================================================
+     Toolbar & Tastatur
+     ========================================================= */
+  const btn = id => document.getElementById(id);
+  function setMode(m) {
+    state.mode = state.mode === m ? null : m;
+    btn("btnHT").classList.toggle("on", state.mode === "ht");
+    btn("btnGT").classList.toggle("on", state.mode === "gt");
+    btn("btnNat").classList.toggle("on", state.mode === "nat");
+    refreshColumn(); updateInfo(); panelInterval(null);
+  }
+  function setScheme(s) {
+    state.scheme = s;
+    btn("btnPal").classList.toggle("on", s === "saeule");
+    btn("btnHsl").classList.toggle("on", s === "hsl");
+    renderColumn(); renderPanel(); renderIntroChips();
+  }
+  btn("btnOverview").onclick = overview;
+  btn("btnIn").onclick = () => zoomCenter(1.35);
+  btn("btnOut").onclick = () => zoomCenter(1 / 1.35);
+  btn("btnHT").onclick = () => setMode("ht");
+  btn("btnGT").onclick = () => setMode("gt");
+  btn("btnNat").onclick = () => setMode("nat");
+  btn("btnPal").onclick = () => setScheme("saeule");
+  btn("btnHsl").onclick = () => setScheme("hsl");
+  btn("btnSound").onclick = () => {
+    state.sound = !state.sound;
+    btn("btnSound").classList.toggle("on", state.sound);
+    btn("btnSound").textContent = state.sound ? "🔊 Ton" : "🔇 Ton";
+  };
+
+  window.addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
+    switch (e.key) {
+      case "Escape": overview(); break;
+      case "ArrowRight": case "ArrowUp":
+        e.preventDefault(); selectLevel(Math.min(12, state.level == null ? 0 : state.level + 1), true); break;
+      case "ArrowLeft": case "ArrowDown":
+        e.preventDefault(); selectLevel(Math.max(0, state.level == null ? 0 : state.level - 1), true); break;
+      case " ": e.preventDefault(); playScale(); break;
+      case "+": case "=": zoomCenter(1.35); break;
+      case "-": case "_": zoomCenter(1 / 1.35); break;
+      case "h": case "H": setMode("ht"); break;
+      case "g": case "G": setMode("gt"); break;
+      case "n": case "N": setMode("nat"); break;
+      case "d": case "D": if (state.root != null) { state.dur = !state.dur; renderPanel(); } break;
+    }
+  });
+
+  function renderIntroChips() {
+    $("#introChips").innerHTML = PALETTES[state.scheme].map((c, i) =>
+      `<i style="background:${c}" title="${levelName(i)}"></i>`).join("");
+  }
+
+  window.addEventListener("resize", () => { if (animId === 0) overview(); });
+
+  /* Start */
+  renderColumn();
+  renderIntroChips();
+  updateInfo();
+  Object.assign(cam, fit({ x: 0, y: 0, w: WORLD.w, h: WORLD.h }, 30));
+  apply();
+})();
+</script>
+</body>
+</html>
