@@ -54,13 +54,21 @@
   button.on.ht { background: var(--ht); border-color: var(--ht); }
   button.on.gt { background: var(--gt); border-color: var(--gt); }
   button.icon { width: 36px; padding: 7px 0; text-align: center; }
+  @media (max-width: 1700px) {
+    #toolbar { gap: 8px; padding: 0 10px; }
+    #toolbar .brand { display: none; }
+    #toolbar button { padding: 7px 10px; font-size: 13.5px; }
+    #toolbar button.icon { padding: 7px 0; }
+    .grp > label { display: none; }
+  }
   button.primary { background: var(--ink); color: #fffaf0; border-color: var(--ink); }
   button.primary:hover { background: #4a4036; }
   button:disabled { opacity: .45; cursor: default; }
   .seg { display: inline-flex; }
   .seg button { border-radius: 0; }
   .seg button:first-child { border-radius: 999px 0 0 999px; }
-  .seg button:last-child { border-radius: 0 999px 999px 0; margin-left: -1px; }
+  .seg button:last-child { border-radius: 0 999px 999px 0; }
+  .seg button + button { margin-left: -1px; }
 
   /* ---------- Viewport / Parchment ---------- */
   #viewport {
@@ -147,6 +155,7 @@
   }
   .blk:hover { transform: translateY(-4px); }
   .blk .nm { font-size: 23px; font-weight: 700; text-align: center; line-height: 1.1; }
+  .blk .nm.long { font-size: 18px; }
   .blk .nm small { display: block; font-size: 14px; font-weight: 600; opacity: .8; margin-top: 2px; }
   .ph h2 .alt { font-size: 28px; color: var(--muted); }
   .blk .st {
@@ -265,7 +274,7 @@
   <button id="btnSound" class="on" data-t="soundOn"></button>
   <div class="sep"></div>
   <span class="seg" role="group" aria-label="Language">
-    <button id="btnDE">DE</button><button id="btnEN">EN</button>
+    <button id="btnDE">DE</button><button id="btnEN">EN</button><button id="btnRU">RU</button>
   </span>
 </div>
 
@@ -318,7 +327,10 @@
           letters: ["c","d","e","f","g","a","h"] },
     en: { sharp: ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],
           flat:  ["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"],
-          letters: ["C","D","E","F","G","A","B"] }
+          letters: ["C","D","E","F","G","A","B"] },
+    ru: { sharp: ["до","до♯","ре","ре♯","ми","фа","фа♯","соль","соль♯","ля","ля♯","си"],
+          flat:  ["до","ре♭","ре","ми♭","ми","фа","соль♭","соль","ля♭","ля","си♭","си"],
+          letters: ["до","ре","ми","фа","соль","ля","си"] }
   };
   const IS_ACC = [0,1,0,1,0,0,1,0,1,0,1,0];
   const STEPS = {
@@ -401,7 +413,7 @@
       sc: { chrom: "Chromatisch", ionian: "Dur", aeolian: "Moll natürlich", harmonic: "Moll harmonisch", melodic: "Moll melodisch" },
       md: { ionian: "Ionisch", dorian: "Dorisch", phrygian: "Phrygisch", lydian: "Lydisch", mixolydian: "Mixolydisch", aeolian: "Äolisch", locrian: "Lokrisch" },
       mdLong: { ionian: "Ionisch (unsere Durtonleiter)", aeolian: "Äolisch (unser natürliches Moll)" },
-      degree: (n, r) => `${n} – ${r}. Stufe`,
+      degree: (n, r) => `${n} – ${r}. Stufe`, degLbl: r => `${r}. Stufe`,
       modesTitle: k => `Kirchentonarten von ${k}`,
       modesSub: "Gleiche Töne, anderer Grundton: Jede Stufe der Durtonleiter ergibt eine eigene Skala. Zeile anklicken, um sie anzuzeigen.",
       thDeg: "Grundlegender Skalenton / Stufe", thName: "Bezeichnung", thPat: "Intervallmuster",
@@ -464,7 +476,7 @@
       sc: { chrom: "Chromatic", ionian: "Major", aeolian: "Natural minor", harmonic: "Harmonic minor", melodic: "Melodic minor" },
       md: { ionian: "Ionian", dorian: "Dorian", phrygian: "Phrygian", lydian: "Lydian", mixolydian: "Mixolydian", aeolian: "Aeolian", locrian: "Locrian" },
       mdLong: { ionian: "Ionian (our major scale)", aeolian: "Aeolian (our natural minor)" },
-      degree: (n, r) => `${n} – degree ${r}`,
+      degree: (n, r) => `${n} – degree ${r}`, degLbl: r => `degree ${r}`,
       modesTitle: k => `Church modes of ${k}`,
       modesSub: "Same notes, different starting note: each degree of the major scale gives its own scale. Click a row to show it.",
       thDeg: "Starting note / degree", thName: "Name", thPat: "Step pattern",
@@ -487,6 +499,70 @@
       stSavedLocal: "Saved in this browser (file opened offline).", stCopied: "Hex codes copied.",
       stConflict: "Someone else just saved – the page is reloading.", stReadOnly: "View only: you can't save this page.",
       stError: "Saving failed.", stCopyFail: "Couldn't copy."
+    },
+    ru: {
+      brand: "Звуковая колонна", brandSub: "· хроматическая гамма",
+      overview: "⤢ Обзор", overviewTip: "Показать всё (Esc)",
+      interval: "Интервал", htBtn: "½ Полутон", gtBtn: "1 Тон", natBtn: "ми–фа · си–до",
+      htTip: "Показать полутон (H) – наведите на ноту", gtTip: "Показать целый тон (G) – наведите на ноту",
+      natTip: "Естественные полутоны между белыми клавишами (N)",
+      followBtn: "Колонна от тоники", followTip: "Перестроить колонну от выбранной тоники снизу вверх (вкл/выкл)",
+      coloursBtn: "Изменить цвета", soundOn: "♪ Звук вкл", soundOff: "♪ Звук выкл",
+      title: "Звуковая колонна", subtitle: "Klangsäule · для хроматической гаммы",
+      rowHT: "Полутон", rowAcc: "Знак альтерации", rowSyl: "Произносится",
+      symSharp: "♯", symFlat: "♭", sylSharp: "…-диез", sylFlat: "…-бемоль",
+      introH: "Выберите тонику",
+      introP: "Нажмите на диск звуковой колонны слева. Колонна перестроится от этой ноты снизу вверх, а здесь появится её <b>хроматическая гамма</b>: все 12 полутонов до октавы, каждая нота своим цветом.",
+      introL: ["<b>Перетаскивание</b> сдвигает холст, <b>колёсико</b> или <b>щипок</b> масштабирует.",
+               "Включите вверху <b>Полутон</b> / <b>Тон</b> и наведите на ноту.",
+               "<b>Изменить цвета</b>: настройте любой из 12 цветов и сохраните.",
+               "Клавиши: <b>← →</b> тоника · <b>Пробел</b> проиграть · <b>Esc</b> обзор."],
+      kicker: "Гамма",
+      chromTitle: n => `Хроматическая гамма от ${n}`, scaleTitle: k => `${k} в хроматическом контексте`,
+      chromSub: up => `12 полутонов ${up ? "вверх (с диезами ♯)" : "вниз (с бемолями ♭)"} до октавы – все 12 цветов колонны.`,
+      scaleSub: p => `7 из 12 нот · последовательность ступеней: ${p}`,
+      melDown: " · вниз как натуральный минор", harmNote: " · 1½ = увеличенная секунда",
+      keyName: (k, sc) => ({ ionian: `${k} мажор (ионийский)`, aeolian: `${k} минор натуральный (эолийский)`, harmonic: `${k} минор гармонический`, melodic: `${k} минор мелодический`,
+                  dorian: `${k} дорийский`, phrygian: `${k} фригийский`, lydian: `${k} лидийский`, mixolydian: `${k} миксолидийский`, locrian: `${k} локрийский` })[sc],
+      major: k => k + " мажор",
+      up: "Вверх ↑ ♯", down: "Вниз ↓ ♭", play: "▶ Проиграть",
+      grpScale: "Гамма", grpModes: "Церковные лады", spellLbl: "Написание",
+      pairBtn: "Две ноты", pairTip: "Нажмите две ноты – интервал будет назван и сыгран (I)",
+      q: { p: "чистая", m: "малая", M: "большая", t: "увеличенная / уменьшённая" },
+      ivName: s => ["чистая прима", "малая секунда", "большая секунда", "малая терция", "большая терция", "чистая кварта", "тритон",
+                    "чистая квинта", "малая секста", "большая секста", "малая септима", "большая септима", "чистая октава"][s],
+      ivLong: s => s === 6 ? "тритон (увеличенная кварта / уменьшённая квинта)" : null,
+      ivTitle: "Интервалы", ivSub: k => `Расстояние между двумя нотами, здесь от <b>${k}</b>. Нажмите на строку, чтобы увидеть и услышать интервал на колонне, или выберите две ноты сами кнопкой «Две ноты».`,
+      thSemi: "Полутоны", thIv: "Интервал", thEx: "Пример", thQ: "Вид",
+      infoPair0: "<b>Две ноты:</b> нажмите первую ноту на колонне или в гамме.",
+      infoPair1: n => `Первая нота: <b>${n}</b> – теперь нажмите вторую.`,
+      infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · полутонов: ${s} · третье нажатие начинает новый интервал.`,
+      sc: { chrom: "Хроматическая", ionian: "Мажор", aeolian: "Минор натуральный", harmonic: "Минор гармонический", melodic: "Минор мелодический" },
+      md: { ionian: "Ионийский", dorian: "Дорийский", phrygian: "Фригийский", lydian: "Лидийский", mixolydian: "Миксолидийский", aeolian: "Эолийский", locrian: "Локрийский" },
+      mdLong: { ionian: "Ионийский (наш мажор)", aeolian: "Эолийский (наш натуральный минор)" },
+      degLbl: r => `${r} ступень`,
+      modesTitle: k => `Церковные лады ${k}`,
+      modesSub: "Те же ноты, другая начальная нота: каждая ступень мажорной гаммы даёт свой лад. Нажмите на строку, чтобы показать его.",
+      thDeg: "Начальная нота / ступень", thName: "Название", thPat: "Последовательность",
+      root: "Тоника", octave: "Октава", H: "П", W: "Т", A2: "1½",
+      legH: "П = полутон", legW: "Т = тон (2 полутона)", legA2: "1½ = увеличенная секунда (3 полутона)",
+      legNum: d => d ? "Число в круге = ступень гаммы" : "Число в круге = полутоны от тоники",
+      blkTip: v => `полутонов от тоники: ${v}`,
+      half: "Полутон", whole: "Тон",
+      infoNat: "<span class=\"ht\">Естественные полутоны:</span> между <b>ми–фа</b> и <b>си–до</b> только полутон – между ними нет ноты с диезом или бемолем.",
+      infoHT: (a, b) => `<b>${a} → ${b}</b>: <span class="ht">полутон</span> – соседние диски колонны.`,
+      infoGT: (a, m, b) => `<b>${a} → ${b}</b>: <span class="gt">тон</span> = 2 полутона (${a} – ${m} – ${b}).`,
+      infoHover: m => `Наведите на ноту колонны или гаммы, чтобы увидеть <span class="${m}">${m === "ht" ? "полутон" : "тон"}</span>.`,
+      infoRoot: n => `Тоника <b>${n}</b> · <b>← →</b> сменить тонику · <b>Пробел</b> проиграть · <b>Esc</b> обзор`,
+      infoIdle: "<b>Нажмите</b> на ноту = гамма · <b>Перетаскивание</b> = сдвиг · <b>Колёсико / щипок</b> = масштаб · <b>Esc</b> = обзор",
+      edTitle: "Изменить цвета",
+      edHint: "Нажмите на образец цвета или введите hex-код. Колонна меняется сразу; «Сохранить» сохраняет цвета для всех, кто открывает эту страницу.",
+      edPresets: "Шаблоны", preSaeule: "Палитра Klangsäule", preHsl: "Цветовой круг HSL",
+      edSave: "Сохранить", edRevert: "Отменить", edCopy: "Копировать коды",
+      stDirty: "Несохранённые изменения", stSaving: "Сохранение …", stSaved: "Сохранено.",
+      stSavedLocal: "Сохранено в этом браузере (файл открыт офлайн).", stCopied: "Hex-коды скопированы.",
+      stConflict: "Кто-то только что сохранил – страница перезагружается.", stReadOnly: "Только просмотр: вы не можете сохранить эту страницу.",
+      stError: "Не удалось сохранить.", stCopyFail: "Не удалось скопировать."
     }
   };
 
@@ -507,7 +583,7 @@
     try {
       const d = JSON.parse(document.getElementById("saved").textContent);
       const colors = Array.isArray(d.colors) && d.colors.length === 12 && d.colors.every(c => HEX.test(c)) ? d.colors.map(c => c.toUpperCase()) : PRESETS.saeule.slice();
-      return { colors, lang: d.lang === "en" ? "en" : "de" };
+      return { colors, lang: ["de", "en", "ru"].includes(d.lang) ? d.lang : "de" };
     } catch (e) { return { colors: PRESETS.saeule.slice(), lang: "de" }; }
   }
   let saved = readSaved();
@@ -515,7 +591,7 @@
     colors: saved.colors.slice(), lang: saved.lang,
     root: null, follow: true, dir: "up", scale: "chrom", spell: 0, pair: [], mode: null, hover: null, sound: true
   };
-  try { const l = localStorage.getItem("klangsaeule-lang"); if (l === "de" || l === "en") state.lang = l; } catch (e) {}
+  try { const l = localStorage.getItem("klangsaeule-lang"); if (["de", "en", "ru"].includes(l)) state.lang = l; } catch (e) {}
 
   const $ = s => document.querySelector(s);
   const viewport = $("#viewport"), world = $("#world"), svg = $("#column");
@@ -558,7 +634,7 @@
   const chromaName = (abs, up) => (up ? N().sharp : N().flat)[abs % 12] + primes(Math.floor(abs / 12));
   function spell(letter, alter) {
     const b = N().letters[letter];
-    if (state.lang === "en") return b + ({ 0: "", 1: "♯", 2: "𝄪", "-1": "♭", "-2": "𝄫" })[alter];
+    if (state.lang !== "de") return b + ({ 0: "", 1: "♯", 2: "𝄪", "-1": "♭", "-2": "𝄫" })[alter];
     if (alter === 0) return b;
     if (alter === 1) return b + "is";
     if (alter === 2) return b + "isis";
@@ -613,6 +689,7 @@
     $("#btnSound").textContent = state.sound ? t.soundOn : t.soundOff;
     $("#btnDE").classList.toggle("on", state.lang === "de");
     $("#btnEN").classList.toggle("on", state.lang === "en");
+    $("#btnRU").classList.toggle("on", state.lang === "ru");
     intro.innerHTML = `<h2>${t.introH}</h2><p>${t.introP}</p><ul>${t.introL.map(x => `<li>${x}</li>`).join("")}</ul>
       <div class="chips">${state.colors.map((c, i) => `<i style="background:${c}" title="${nameAbs(i)}"></i>`).join("")}</div>`;
   }
@@ -757,7 +834,7 @@
       const pc = (par + STEPS.ionian[d]) % 12, active = state.root != null && state.scale === m;
       const st = STEPS[m];
       return `<tr data-mode="${m}" data-pc="${pc}" class="${active ? "active" : ""}">
-        <td><i class="sw" style="background:${col(pc)}"></i><b>${cap(strip(sp.map[STEPS.ionian[d]]))}</b> – ${state.lang === "de" ? ROMAN[d] + ". Stufe" : "degree " + ROMAN[d]}</td>
+        <td><i class="sw" style="background:${col(pc)}"></i><b>${cap(strip(sp.map[STEPS.ionian[d]]))}</b> – ${t.degLbl(ROMAN[d])}</td>
         <td>${(t.mdLong[m]) || t.md[m]}</td>
         <td class="pat">${patternOf(st, true)}</td></tr>`;
     }).join("");
@@ -810,7 +887,7 @@
       const tip = chromaName(abs, true) + (IS_ACC[abs % 12] ? " / " + chromaName(abs, false) : "") + " · " + t.blkTip(v);
       blocks += `<div class="blk${inScale ? "" : " off"}${v === 0 || v === 12 ? " rootblk" : ""}" data-v="${v}" title="${tip}"
         style="height:${blkH(v)}px;background:linear-gradient(180deg,${mix(c, "#ffffff", .25)},${c} 45%,${mix(c, "#000000", .12)});color:${textOn(c)}">
-        ${tag}<span class="nm">${name}</span><span class="st">${badge}</span></div>`;
+        ${tag}<span class="nm${name.replace(/<small>.*$/, "").length > 4 ? " long" : ""}">${name}</span><span class="st">${badge}</span></div>`;
     });
 
     const shown = ord.map((v, j) => ({ v, j })).filter(o => !set || set.has(o.v));
@@ -1264,6 +1341,7 @@
   $("#btnPair").onclick = () => setMode("pair");
   $("#btnDE").onclick = () => setLang("de");
   $("#btnEN").onclick = () => setLang("en");
+  $("#btnRU").onclick = () => setLang("ru");
   $("#btnSound").onclick = () => { state.sound = !state.sound; $("#btnSound").classList.toggle("on", state.sound); applyTexts(); };
 
   window.addEventListener("keydown", e => {
