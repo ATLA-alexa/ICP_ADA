@@ -88,7 +88,7 @@
         rgba(90, 70, 40, .55) 92px 93.5px, transparent 93.5px 140px);
   }
   #vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 160px rgba(120, 90, 40, 0.28); }
-  #world { position: absolute; left: 0; top: 0; width: 3260px; height: 1840px; transform-origin: 0 0; }
+  #world { position: absolute; left: 0; top: 0; width: 3440px; height: 1840px; transform-origin: 0 0; }
   #column { position: absolute; left: 0; top: 0; overflow: visible; }
 
   /* ---------- Column ---------- */
@@ -183,7 +183,7 @@
   #modes .sw { display: inline-block; width: 22px; height: 22px; border-radius: 6px; vertical-align: -4px; margin-right: 10px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
   #modes .pat { font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
   #modes .pat .h { color: var(--ht); }
-  #ivcard { left: 2420px; top: 40px; width: 820px; padding: 30px 36px 26px; }
+  #ivcard { left: 2420px; top: 40px; width: 1000px; padding: 30px 36px 26px; }
   #ivcard h3 { margin: 0; font-size: 34px; font-weight: 300; }
   #ivcard .sub { margin: 6px 0 14px; font-size: 18px; color: var(--muted); line-height: 1.4; }
   #ivcard table { width: 100%; border-collapse: collapse; font-size: 22px; }
@@ -493,7 +493,7 @@
   /* =========================================================
      World geometry (world px)
      ========================================================= */
-  const WORLD = { w: 3260, h: 1840 };
+  const WORLD = { w: 3440, h: 1840 };
   const CX = 420, RX = 150, RY = 40;
   const LV = i => 1740 - i * 100;
   const X_SHARP = 800, X_FLAT = 950, X_NAT = 170;
@@ -1085,8 +1085,8 @@
       if (state.mode === "ht" || state.mode === "gt") panelInterval(v);
     }
   });
-  function spellIv(root, semi, bOver) {
-    const a0 = IS_ACC[root] ? (state.spell === 1 ? 1 : -1) : 0;
+  function spellIv(root, semi, bOver, force) {
+    const a0 = IS_ACC[root] ? (force || (state.spell === 1 ? 1 : -1)) : 0;
     const l0 = LETTER_PC.indexOf((root - a0 + 12) % 12), li = l0 + (bOver == null ? IVS[semi].b : bOver);
     const letter = li % 7, natural = LETTER_PC[letter] + 12 * Math.floor(li / 7);
     return { from: spell(l0, a0), to: spell(letter, LETTER_PC[l0] + a0 + semi - natural) + primes(Math.floor(li / 7)) };
@@ -1094,16 +1094,22 @@
   function renderIntervals() {
     const t = L(), r = state.root == null ? 0 : state.root;
     const p = state.pair, cur = state.mode === "pair" && p.length === 2 ? Math.abs(p[1] - p[0]) : -1;
+    const forces = IS_ACC[r] ? [1, -1] : [0];             // sharp and flat spelling for cis/des, fis/ges …
+    const exCell = (sIdx, f) => {
+      const ex = spellIv(r, sIdx, null, f);
+      return `<td class="ex"><i style="background:${col(r)}"></i>${ex.from} – <i style="background:${col(r + sIdx)}"></i>${ex.to}${sIdx === 6 ? " / " + spellIv(r, 6, 4, f).to : ""}</td>`;
+    };
     const rows = IVS.map((v, sIdx) => {
-      const ex = spellIv(r, sIdx);
       return `<tr data-semi="${sIdx}" class="${cur === sIdx ? "active" : ""}">
         <td class="n">${sIdx}</td>
         <td><b>${t.ivName(sIdx)}</b></td>
-        <td class="ex"><i style="background:${col(r)}"></i>${ex.from} – <i style="background:${col(r + sIdx)}"></i>${ex.to}${sIdx === 6 ? " / " + spellIv(r, 6, 4).to : ""}</td>
+        ${forces.map(f => exCell(sIdx, f)).join("")}
         <td><span class="q" style="background:${QCOL[v.q]}">${t.q[v.q]}</span></td></tr>`;
     }).join("");
-    $("#ivcard").innerHTML = `<h3>${t.ivTitle}</h3><p class="sub">${t.ivSub(cap(spellIv(r, 0).from))}</p>
-      <table><thead><tr><th>${t.thSemi}</th><th>${t.thIv}</th><th>${t.thEx}</th><th>${t.thQ}</th></tr></thead><tbody>${rows}</tbody></table>`;
+    const rootLbl = forces.map(f => cap(spellIv(r, 0, null, f).from)).join(" / ");
+    const exHead = forces.map(f => `<th>${t.thEx}${f ? ` (${spellIv(r, 0, null, f).from} ${f === 1 ? "♯" : "♭"})` : ""}</th>`).join("");
+    $("#ivcard").innerHTML = `<h3>${t.ivTitle}</h3><p class="sub">${t.ivSub(rootLbl)}</p>
+      <table><thead><tr><th>${t.thSemi}</th><th>${t.thIv}</th>${exHead}<th>${t.thQ}</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
   $("#ivcard").addEventListener("click", e => {
     const tr = e.target.closest("tr[data-semi]");
