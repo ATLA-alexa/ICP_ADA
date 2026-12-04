@@ -439,83 +439,60 @@ button.iv-tag.on { font-weight: 600; }
 @media print { .iv-hmenu, .th-m, .iv-tag-add { display: none; } }
 @media print { .iv-grip, tr.inv-new, .iv-mgr, .iv-ack, .c-plus, .iv-unpriced, .iv-recount { display: none; } }
 @media (max-width: 719px) {
-  .inv-t, .inv-t tbody, .inv-t td { display: block; width: 100%; }
-  .inv-t thead { display: none; }
-
-  /* Two lines, not ten. The name and the count you are about to change sit
-     on the first line; Per week and Still to buy sit on the second as chips.
-     Everything else is behind the toggle, in the order the columns are set. */
-  .inv-t tr.inv-r { display: flex; flex-wrap: wrap; align-items: flex-start;
+  /* Cards (04.12.26): only when Columns is not chosen */
+  body:not(.iv-cols) .inv-t, body:not(.iv-cols) .inv-t tbody, body:not(.iv-cols) .inv-t td { display: block; width: 100%; }
+  body:not(.iv-cols) .inv-t thead { display: none; }
+  body:not(.iv-cols) .inv-t tr.inv-r { display: flex; flex-wrap: wrap; align-items: flex-start;
     gap: 3px 12px; border-bottom: 1px solid var(--gold-pale); padding: 9px 0; width: 100%; }
-  .inv-t tr.inv-r td { border: 0; padding: 0; display: inline-flex; flex-wrap: wrap;
+  body:not(.iv-cols) .inv-t tr.inv-r td { border: 0; padding: 0; display: inline-flex; flex-wrap: wrap;
     align-items: baseline; gap: 5px; width: auto; min-width: 0; }
-  .inv-t tr.inv-r td::before { content: attr(data-l); font-size: 9.5px; letter-spacing: .09em;
+  body:not(.iv-cols) .inv-t tr.inv-r td::before { content: attr(data-l); font-size: 9.5px; letter-spacing: .09em;
     text-transform: uppercase; color: var(--gold); white-space: nowrap; }
-
-  .inv-t tr.inv-r td.c-item { order: -4; flex: 1 1 calc(100% - 118px);
+  body:not(.iv-cols) .inv-t tr.inv-r td.c-item { order: -4; flex: 1 1 calc(100% - 118px);
     display: block; padding-left: 40px; position: relative; }
-  .inv-t tr.inv-r td.c-item::before { display: none; }   /* the name needs no label */
-  .inv-t tr.inv-r td.c-have { order: -3; flex: 0 0 auto; }
-  .inv-t tr.inv-r td.c-need { order: -2; }
-  .inv-t tr.inv-r td.c-buy  { order: -1; }
-  .inv-t tr.inv-r td.c-order { order: -1; }
-  /* the brand on one small line over the name, as Sligro prints it; the
-     English name waits for the open card, so a closed one wraps less */
-  .inv-t tr.inv-r .iv-brand { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .inv-t tr.inv-r:not(.open) .iv-gl { display: none; }
-  .inv-t tr.inv-r td.c-order.none { display: none; }
-  .inv-t tr.inv-r td.num { text-align: left; }
-  /* Scoped to closed cards, so opening one needs no rule strong enough to
-     beat this: the :not() chain outranks any plain .open selector. */
-  .inv-t tr.inv-r:not(.open) td:not(.c-item):not(.c-have):not(.c-need):not(.c-buy):not(.c-order):not(.c-st),
-  .inv-t tr.inv-r td.c-plus { display: none; }
-  .inv-t tr.inv-r.open td.c-where, .inv-t tr.inv-r.open td.c-dot, .inv-t tr.inv-r.open td.c-cat { flex: 1 1 100%; }
-  .inv-t tr.inv-r.open td.c-note, .inv-t tr.inv-r.open td.c-x { display: block; flex: 1 1 100%; }
-  .inv-t tr.inv-r.open td.c-note::before, .inv-t tr.inv-r.open td.c-x::before { display: block; margin-bottom: 2px; }
-  .inv-t tr.inv-r td.c-cat .iv-field { min-width: 0; flex: 1 1 140px; }
-  /* A status sits on the first line of a closed card, right of the name,
-     so the card stays two lines tall. */
-  .inv-t tr.inv-r:not(.open) td.c-st { order: -4; flex: 0 0 auto; }
-  .inv-t tr.inv-r:not(.open) td.c-st::before { display: none; }
-  .inv-t tr.inv-r:not(.open) td.c-st .iv-ssel { max-width: 104px; font-size: 11px; padding: 3px 2px 3px 6px; }
-
-  .inv-t tr.inv-r .iv-grip { position: absolute; left: 0; top: 0; width: 14px; height: 22px; margin: 0; }
-  .iv-more { display: block; position: absolute; left: 18px; top: 1px; width: 20px; height: 20px;
+  body:not(.iv-cols) .inv-t tr.inv-r td.c-item::before { display: none; }
+  body:not(.iv-cols) .inv-t tr.inv-r td.c-have { order: -3; flex: 0 0 auto; }
+  body:not(.iv-cols) .inv-t tr.inv-r td.c-need { order: -2; }
+  body:not(.iv-cols) .inv-t tr.inv-r td.c-buy { order: -1; }
+  body:not(.iv-cols) .inv-t tr.inv-r td.c-order { order: -1; }
+  body:not(.iv-cols) .inv-t tr.inv-r .iv-brand { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  body:not(.iv-cols) .inv-t tr.inv-r:not(.open) .iv-gl { display: none; }
+  body:not(.iv-cols) .inv-t tr.inv-r td.c-order.none { display: none; }
+  body:not(.iv-cols) .inv-t tr.inv-r td.num { text-align: left; }
+  body:not(.iv-cols) .inv-t tr.inv-r:not(.open) td:not(.c-item):not(.c-have):not(.c-need):not(.c-buy):not(.c-order):not(.c-st), body:not(.iv-cols) .inv-t tr.inv-r td.c-plus { display: none; }
+  body:not(.iv-cols) .inv-t tr.inv-r.open td.c-where, body:not(.iv-cols) .inv-t tr.inv-r.open td.c-dot, body:not(.iv-cols) .inv-t tr.inv-r.open td.c-cat { flex: 1 1 100%; }
+  body:not(.iv-cols) .inv-t tr.inv-r.open td.c-note, body:not(.iv-cols) .inv-t tr.inv-r.open td.c-x { display: block; flex: 1 1 100%; }
+  body:not(.iv-cols) .inv-t tr.inv-r.open td.c-note::before, body:not(.iv-cols) .inv-t tr.inv-r.open td.c-x::before { display: block; margin-bottom: 2px; }
+  body:not(.iv-cols) .inv-t tr.inv-r td.c-cat .iv-field { min-width: 0; flex: 1 1 140px; }
+  body:not(.iv-cols) .inv-t tr.inv-r:not(.open) td.c-st { order: -4; flex: 0 0 auto; }
+  body:not(.iv-cols) .inv-t tr.inv-r:not(.open) td.c-st::before { display: none; }
+  body:not(.iv-cols) .inv-t tr.inv-r:not(.open) td.c-st .iv-ssel { max-width: 104px; font-size: 11px; padding: 3px 2px 3px 6px; }
+  body:not(.iv-cols) .inv-t tr.inv-r .iv-grip { position: absolute; left: 0; top: 0; width: 14px; height: 22px; margin: 0; }
+  body:not(.iv-cols) .iv-more { display: block; position: absolute; left: 18px; top: 1px; width: 20px; height: 20px;
     border: 0; background: none; padding: 0; }
-  .iv-more::before { content: ""; position: absolute; left: 5px; top: 6px;
+  body:not(.iv-cols) .iv-more::before { content: ""; position: absolute; left: 5px; top: 6px;
     border-left: 5px solid var(--gold); border-top: 4px solid transparent;
     border-bottom: 4px solid transparent; transition: transform 120ms; }
-  .inv-r.open .iv-more::before { transform: rotate(90deg); }
-  .inv-t tr.inv-r td.c-item .iv-del { display: none; }
-  .inv-t tr.inv-r.open td.c-item .iv-del { display: inline; opacity: .55; }
-
-  /* The editable fields carry margin:0 -3px so the hover pad sits flush with
-     the text. Stacked, that bleeds 3px past the container and reintroduces a
-     sideways scroll, so drop the pull on a phone. */
-  .inv-t tr.inv-r .iv-name, .inv-t tr.inv-r .iv-need { margin-left: 0; margin-right: 0; }
-  .inv-t tr.inv-r .inv-qty { width: 62px; }
-  .inv-t td.c-item, .inv-t td.c-note, .inv-t td.c-x { min-width: 0; }
-  /* Two class names on purpose: ".inv-t td" above also matches this cell and
-     ties on specificity, and a tie is settled by source order, which put the
-     count flush against a long category name with no gap. */
-  .inv-t tr.inv-cat { display: block; width: 100%; }
-  .inv-t tr.inv-cat td { display: flex; width: 100%; }
-  .inv-t tr.inv-new { display: block; }
-  .inv-t tr.inv-new td { display: block; border: 0; padding: 0 0 6px; }
-  .inv-t tr.drop-a { box-shadow: inset 0 3px 0 var(--gold); }
-  .inv-t tr.drop-b { box-shadow: inset 0 -3px 0 var(--gold); }
-  .inv-t tr.inv-r.drag-src { opacity: .4; }
-  /* The bar caption says "0 / 11.2 L (0%)", which the per-week and
-     still-to-buy chips on the next line already say. The bar itself stays. */
-  .inv-t tr.inv-r .barlbl { display: none; }
-  .inv-t tr.inv-r.open .barlbl { display: block; font-size: 11px; }
-  /* "= 11.2 L" waits for the open card, so a closed one stays two lines */
-  .inv-t tr.inv-r:not(.open) .iv-eq { display: none; }
-  .inv-cat td { display: block; }
-  /* Sligro's department sits small above the shelf heading */
-  .inv-t tr.inv-cat .cat-in { flex-wrap: wrap; row-gap: 1px; }
-  .inv-t tr.inv-cat .cat-pa { flex: 1 1 100%; padding-left: 17px; }
-  .inv-t tr.inv-cat .cat-gl { margin-left: 0; }
+  body:not(.iv-cols) .inv-r.open .iv-more::before { transform: rotate(90deg); }
+  body:not(.iv-cols) .inv-t tr.inv-r td.c-item .iv-del { display: none; }
+  body:not(.iv-cols) .inv-t tr.inv-r.open td.c-item .iv-del { display: inline; opacity: .55; }
+  body:not(.iv-cols) .inv-t tr.inv-r .iv-name, body:not(.iv-cols) .inv-t tr.inv-r .iv-need { margin-left: 0; margin-right: 0; }
+  body:not(.iv-cols) .inv-t tr.inv-r .inv-qty { width: 62px; }
+  body:not(.iv-cols) .inv-t td.c-item, body:not(.iv-cols) .inv-t td.c-note, body:not(.iv-cols) .inv-t td.c-x { min-width: 0; }
+  body:not(.iv-cols) .inv-t tr.inv-cat { display: block; width: 100%; }
+  body:not(.iv-cols) .inv-t tr.inv-cat td { display: flex; width: 100%; }
+  body:not(.iv-cols) .inv-t tr.inv-new { display: block; }
+  body:not(.iv-cols) .inv-t tr.inv-new td { display: block; border: 0; padding: 0 0 6px; }
+  body:not(.iv-cols) .inv-t tr.drop-a { box-shadow: inset 0 3px 0 var(--gold); }
+  body:not(.iv-cols) .inv-t tr.drop-b { box-shadow: inset 0 -3px 0 var(--gold); }
+  body:not(.iv-cols) .inv-t tr.inv-r.drag-src { opacity: .4; }
+  body:not(.iv-cols) .inv-t tr.inv-r .barlbl { display: none; }
+  body:not(.iv-cols) .inv-t tr.inv-r.open .barlbl { display: block; font-size: 11px; }
+  body:not(.iv-cols) .inv-t tr.inv-r:not(.open) .iv-eq { display: none; }
+  body:not(.iv-cols) .inv-cat td { display: block; }
+  body:not(.iv-cols) .inv-t tr.inv-cat .cat-in { flex-wrap: wrap; row-gap: 1px; }
+  body:not(.iv-cols) .inv-t tr.inv-cat .cat-pa { flex: 1 1 100%; padding-left: 17px; }
+  body:not(.iv-cols) .inv-t tr.inv-cat .cat-gl { margin-left: 0; }
 }
 /* price book */
 .pb-t { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -913,6 +890,24 @@ button.isl-stop:hover, button.isl-stop:focus { background: rgba(168,134,60,.14);
 #log-fab:hover { background: rgba(168,134,60,.10); }
 #log-fab[aria-pressed="true"] { background: var(--gold); color: #fff; }
 #log-fab .lf-i { font-size: 13px; line-height: 1; }
+.cp { margin-top: 18px; border-top: 1px solid var(--gold-pale); padding-top: 12px; }
+.cp-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ink); background: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+.cp-btn[aria-expanded="true"] { background: var(--ink); color: #fff; }
+.cp-list { margin-top: 12px; }
+.cp-l { display: flex; gap: 10px; justify-content: space-between; align-items: flex-start; padding: 8px 0; border-bottom: 1px dotted var(--gold-pale); }
+.cp-n { min-width: 0; flex: 1 1 auto; }
+.cp-n b { font-weight: 600; }
+.cp-a { color: var(--ink-soft); font-size: 13px; }
+.cp-s { display: block; color: var(--ink-soft); font-size: 12px; line-height: 1.35; }
+.cp-c { flex: 0 0 auto; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cp-p { display: block; color: var(--ink-soft); font-size: 12px; }
+.cp-none .cp-n b { color: var(--ink-soft); }
+.cp-sell { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 6px; }
+.cp-sell input { width: 96px; padding: 8px; border: 1px solid var(--gold-pale); border-radius: 8px; font: inherit; font-size: 15px; text-align: right; }
+.cp-tot, .cp-row2 { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-variant-numeric: tabular-nums; }
+.cp-tot { font-size: 17px; border-top: 2px solid var(--ink); padding-top: 8px; }
+.cp-gp b { color: #2f6b3a; }
+.cp-miss { color: #9E2B3B; font-size: 12.5px; margin: 4px 0; }
 #j-fab { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--gold-pale); background: transparent;
   color: var(--ink-soft); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; opacity: .55; padding: 0; }
 #j-fab[aria-pressed="true"] { opacity: 1; background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -1131,6 +1126,41 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
 }
 @media print { #cmt-fab, #cmt-panel, #cmt-compose, #cmt-bar { display: none !important; }
   #root .has-cmt { box-shadow: none; } #root .has-cmt::after { display: none; } }
+@media (max-width: 719px) {
+  /* Columns on a phone (04.12.26): the full table, swiped sideways inside its
+     frame, the name pinned on the left, as on a wider screen */
+  body.iv-cols .inv-t td.c-item { min-width: 250px; }
+  body.iv-cols .inv-t th.c-item, body.iv-cols .inv-t td.c-item { position: sticky; left: 0; z-index: 1; background: #fff;
+    box-shadow: inset -1px 0 0 var(--limestone-deep); }
+  body.iv-cols .inv-t th.c-item { background: var(--limestone-deep); z-index: 2; }
+  body.iv-cols .inv-t tr.par td.c-item { background: #FBF9F5; }
+  body.iv-cols .inv-t tr.inv-cat td { display: table-cell; }
+  body.iv-cols .inv-t tr.inv-cat .cat-in { position: sticky; left: 10px; display: inline-flex; align-items: baseline;
+    gap: 10px; max-width: 740px; }
+  body.iv-cols .inv-t tr.inv-cat .cat-r { margin-left: 14px; }
+  body.iv-cols .inv-t td.c-have, body.iv-cols .inv-t td.c-need, body.iv-cols .inv-t td.c-buy { white-space: nowrap; }
+  body.iv-cols .inv-t td.c-unit { white-space: nowrap; }
+  body.iv-cols .inv-t td.c-unit .iv-per-hint, body.iv-cols .inv-t td.c-unit .iv-sync:not(.on) { white-space: normal; }
+  body.iv-cols .inv-t td.c-cost { min-width: 180px; }
+  body.iv-cols .inv-t td.c-where { min-width: 120px; }
+  body.iv-cols .inv-t td.c-dot { min-width: 230px; }
+  body.iv-cols .inv-t td.c-dot .mk { flex-wrap: wrap; }
+  body.iv-cols .inv-t td.c-dot .mk-out { flex: 1 0 100%; }
+  body.iv-cols .inv-t td, body.iv-cols .inv-t tr.inv-cat td { padding-top: 7px; padding-bottom: 7px; }
+  body.iv-cols .inv-t .barlbl { display: none; }
+  body.iv-cols .inv-t th.pin, body.iv-cols .inv-t td.pin { position: sticky; z-index: 1; background: #fff; }
+  body.iv-cols .inv-t th.pin { background: var(--limestone-deep); z-index: 2; }
+  body.iv-cols .inv-t tr.par td.pin { background: #FBF9F5; }
+  body.iv-cols .inv-t .pin-last { box-shadow: inset -1px 0 0 var(--gold-pale); }
+  body.iv-cols .inv-t .iv-ed .ed-t { display: none; }
+  body.iv-cols .inv-t td.c-item { min-width: 170px; }
+}
+.iv-lay { display: none; }
+@media (max-width: 719px) {
+  .iv-lay { display: flex; gap: 6px; align-items: center; margin: 0 0 10px; }
+  .iv-lay button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+  .iv-lay button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+}
 </style>
 <script>
 (function () {
@@ -2686,12 +2716,26 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
 
   /* Pinned columns stick at the left edge, each one just right of the last.
      Their offsets depend on rendered widths, so they are set after a draw. */
+  /* Inventory on a phone: all the columns, swiped sideways (the main app),
+     or a card per line for counting one-handed (the crew app). Each phone
+     keeps its own choice (04.12.26). */
+  var IVLAY = (function () { try { return localStorage.getItem("quatro-inv-layout-v1"); } catch (e) { return null; } })() ||
+              (window.QUATRO_CREW ? "cards" : "cols");
+  function ivLay() { document.body.classList.toggle("iv-cols", IVLAY === "cols"); }
+  ivLay();
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-ivlay]");
+    if (!b) return;
+    IVLAY = b.getAttribute("data-ivlay");
+    try { localStorage.setItem("quatro-inv-layout-v1", IVLAY); } catch (x) {}
+    ivLay(); render();
+  });
   function ivPinLayout() {
     var t = document.querySelector("#root table.inv-t");
     if (!t) return;
     var ths = t.querySelectorAll("thead th.pin"), i, j;
     if (!ths.length) return;
-    var wide = window.innerWidth >= 720;
+    var wide = window.innerWidth >= 720 || document.body.classList.contains("iv-cols");
     var item = t.querySelector("thead th.c-item"), left = item ? item.offsetWidth : 0;
     for (i = 0; i < ths.length; i++) {
       var id = ths[i].getAttribute("data-col");
@@ -3460,6 +3504,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
              nl: "Ze tellen mee in de aantallen, maar niet in de bedragen hieronder." }) +
         (FILTER === "nopri" ? "" : ' <button type="button" class="iv-ack" id="iv-only">' + et({ en: "Show only these", nl: "Toon alleen deze" }) + "</button>") +
         ' <button type="button" class="iv-ack" id="iv-ack">' + et({ en: "Done", nl: "Klaar" }) + "</button></div>" : "") +
+      '<div class="iv-lay"><span class="smallcaps">' + et({ en: "On this phone", nl: "Op deze telefoon" }) + "</span>" +
+        '<button type="button" data-ivlay="cols" aria-pressed="' + (IVLAY === "cols") + '">' + et({ en: "Columns", nl: "Kolommen" }) + "</button>" +
+        '<button type="button" data-ivlay="cards" aria-pressed="' + (IVLAY === "cards") + '">' + et({ en: "Cards", nl: "Kaarten" }) + "</button></div>" +
       '<div class="tablewrap"><table class="inv-t' + (sortC ? " sorted" : "") + '"><thead><tr>' +
       cols.map(function (c) {
         var sd = sortC && sortC.id === c.id ? SORT.dir : 0;
@@ -8285,6 +8332,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-comments-v1":      ["list:k", function (v) { CMT = v || []; }, 1],
     "quatro-comments-cleared-v1": ["list:k", function (v) { CMTX = v || []; }, 1],
     "quatro-inv-reset-backup-v1": ["val", null, 0],
+    "quatro-sell-v1":          ["map", function (v) { SELL = v || {}; }, 1],
     "quatro-inv-rows-v1":      ["list:id", function (v) { if (v && v.length) ROWS = v; }, 0],
     "quatro-inv-parked-v1":    ["list:key", function (v) { PARKROWS = v || []; }, 0],
     "quatro-suppliers-v1":     ["val", function (v) { SUPS = v; }, 0],
@@ -8427,6 +8475,159 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   syConnect();
 
+  /* ---- Cost per drink (04.12.26) --------------------------------------------
+     Opened from a drink on the Menu tab. Each ingredient: how much goes in,
+     what that costs at today's price-book price, and its share of the glass.
+     Amounts come from the build. Where the build gives no ml (fruit, garnish,
+     foam) the amount is an estimate and says so. A line with no price on
+     file says so and is left out of the total. Plus 0.05 a drink for
+     consumables and spill, as in Milo and Jade's sheet. The menu price is
+     typed in once, kept online, and gives the margin. */
+  var CPR = {
+    hibiscus:       { house: "hib" },
+    peatea:         { house: "bpt" },
+    mintsyrup:      { house: "mint" },
+    orange:         { pb: "sl-orange-fresh" },
+    strawpuree:     { pb: "sl-straw-puree" },
+    vanilla:        { pb: "sl-monin-vanilla" },
+    lemon:          { pb: "sl-boiron-lemon" },
+    lime:           { pb: "sl-boiron-lime", zero: { pb: "sl-limes", q: 0.25, u: "pcs", label: { en: "Lime wedges", nl: "Limoenpartjes" },
+                      note: { en: "2 wedges, a quarter of a lime", nl: "2 partjes, een kwart limoen" } } },
+    simple:         { pb: "sl-monin-sugar" },
+    cassis:         { pb: "sl-cassis" },
+    soda:           { pb: "sl-spa-rood-l" },
+    passionjuice:   { pb: "sl-passionfruit-juice" },
+    applepear:      { pb: "ah-pear-apple" },
+    passionpuree:   { pb: "sl-passion-puree" },
+    pineapple:      { pb: "sl-pineapple" },
+    coconutcream:   { pb: "sl-coconut-cream" },
+    cocolopez:      { none: 1 },
+    ice:            { free: 1 },
+    gingerbeer:     { pb: "sl-gingerbeer", zero: { q: 150, u: "ml", note: { en: "About 150 ml, half the glass. The build gives no amount.", nl: "Ongeveer 150 ml, half glas. De opbouw noemt geen hoeveelheid." } } },
+    jalapeno:       { pb: "sl-jalapeno", zero: { q: 42, u: "g", note: { en: "3 jalapeños, about 14 g each", nl: "3 jalapeños, elk ongeveer 14 g" } } },
+    mint:           { pb: "sl-mint", zero: { q: 2, u: "g", note: { en: "A sprig or 8 to 10 leaves, about 2 g", nl: "Een takje of 8 tot 10 blaadjes, ongeveer 2 g" } } },
+    orangezest:     { pb: "sl-oranges", zero: { q: 10, u: "g", note: { en: "2 big or 4 small slices of zest, about 10 g", nl: "2 grote of 4 kleine stukjes schil, ongeveer 10 g" } } },
+    eggfoam:        { pb: "sl-egg-white", zero: { q: 15, u: "ml", note: { en: "Priced as egg white. With foamer drops instead it is under 0.01.", nl: "Gerekend als eiwit. Met schuimer-druppels is het minder dan 0,01." } } },
+    strawberry:     { pb: "sl-strawberries", zero: { q: 42, u: "g", note: { en: "3 to 4 strawberries, about 12 g each", nl: "3 tot 4 aardbeien, elk ongeveer 12 g" } } },
+    passionfresh:   { pb: "sl-passionfruit", zero: { q: 20, u: "g", note: { en: "Half a passion fruit, about 20 g", nl: "Een halve passievrucht, ongeveer 20 g" } } },
+    pineapplechunk: { pb: "sl-pineapple-tidbits", gPerPc: 567, zero: { q: 30, u: "g", note: { en: "2 tablespoons, about 30 g", nl: "2 eetlepels, ongeveer 30 g" } } },
+    pineapplewedge: { pb: "ah-pineapple-chunks", gPerPc: 567, zero: { q: 30, u: "g", note: { en: "3 big chunks, about 30 g", nl: "3 grote stukken, ongeveer 30 g" } } }
+  };
+  var LS_SELL = "quatro-sell-v1";
+  var SELL = load(LS_SELL, {});
+  var CP_OPEN = false;
+  function cpPer(id) { var e = PB[id]; return e && priceNow(e) != null && e.qty ? priceNow(e) / e.qty : null; }
+  /* What a millilitre of the bar's own batches costs. */
+  function cpHouse(k) {
+    var hib = cpPer("ao-hibiscus"), bp = cpPer("ao-butterfly-pea"), mint = cpPer("sl-mint");
+    var sug = rowById("crystal-sugar"), sugKg = sug && sug.cost ? sug.cost : 1.5;
+    if (k === "hib") return { ml: hib == null ? null : hib * 10 / 2500,
+      basis: tln("Made here: 10 g dried hibiscus per 2.5 L pitcher", "Hier gemaakt: 10 g gedroogde hibiscus per kan van 2,5 L") };
+    if (k === "bpt") return { ml: bp == null ? null : bp * 10 / 2500,
+      basis: tln("Made here: up to 10 g dried butterfly pea per 2.5 L", "Hier gemaakt: tot 10 g gedroogde vlindererwt per 2,5 L") };
+    return { ml: mint == null ? null : (mint * 100 + sugKg) / 1500,
+      basis: tln("Made here: 100 g mint and 1 kg sugar make about 1.5 L", "Hier gemaakt: 100 g munt en 1 kg suiker geven ongeveer 1,5 L") };
+  }
+  function cpAmt(q, u) { return (u === "pcs" ? dec(String(q)) : dec(String(Math.round(q * 10) / 10))) + " " + (u === "pcs" ? tln("lime", "limoen") : u); }
+  function cpLine(b) {
+    var r = CPR[b.ref], ing = ING[b.ref], L = { name: ing ? t(ing.name) : b.ref, amt: "", basis: "", cost: null, est: false, note: "", none: false, free: false };
+    if (!r) { L.none = true; return L; }
+    if (r.free) { L.free = true; L.cost = 0; L.basis = tln("From the ice machine", "Uit de ijsmachine"); return L; }
+    var q = b.ml, u = "ml", src = r, z = null;
+    if (!(b.ml > 0)) {
+      z = r.zero;
+      if (!z) { L.none = true; return L; }
+      var m = /(\d+(?:[.,]\d+)?)\s*ml\b/i.exec((b.note && b.note.en) || "");
+      if (m && z.u === "ml") q = +m[1].replace(",", ".");
+      else { q = z.q; L.est = true; }
+      L.note = et(z.note);
+      u = z.u;
+      if (z.pb) src = z;
+      if (z.label) L.name = et(z.label);
+    }
+    L.amt = cpAmt(q, u);
+    if (r.none) { L.none = true; return L; }
+    if (r.house) {
+      var h = cpHouse(r.house);
+      if (h.ml == null) { L.none = true; return L; }
+      L.cost = h.ml * q; L.basis = h.basis; return L;
+    }
+    var e = PB[src.pb], per = cpPer(src.pb);
+    if (!e || per == null) { L.none = true; return L; }
+    L.cost = per * (src.gPerPc && e.u === "pcs" ? q / src.gPerPc : q);
+    L.basis = e.sup + " · " + e.pack + " · " + n2(priceNow(e));
+    return L;
+  }
+  function cpMoney(v) { return v > 0 && v < 0.005 ? "< " + n2(0.01) : n2(v); }
+  function cpCalc(id) {
+    var d = byId[id], lines = (d && d.build || []).map(cpLine), tot = SPILL, miss = [];
+    lines.forEach(function (L) { if (L.none) miss.push(L.name); else tot += L.cost || 0; });
+    return { lines: lines, tot: tot, miss: miss };
+  }
+  function cpSumHTML(id, C) {
+    var sell = +SELL[id] || 0, h = '<div class="cp-tot"><span>' + et({ en: "Cost per drink", nl: "Kostprijs per drankje" }) + "</span><b>€ " + n2(C.tot) + "</b></div>";
+    if (C.miss.length) h += '<p class="cp-miss">' + et({ en: "Not in the total, no price or amount on file: ", nl: "Niet in het totaal, geen prijs of hoeveelheid bekend: " }) + esc(C.miss.join(", ")) + "</p>";
+    if (sell > 0) {
+      var net = sell / 1.09, gp = net - C.tot;
+      h += '<div class="cp-row2"><span>' + et({ en: "Menu price without 9% VAT", nl: "Menuprijs zonder 9% btw" }) + "</span><b>€ " + n2(net) + "</b></div>" +
+        '<div class="cp-row2"><span>' + et({ en: "Cost as a share of that", nl: "Kostprijs als deel daarvan" }) + "</span><b>" + Math.round(C.tot / net * 100) + "%</b></div>" +
+        '<div class="cp-row2 cp-gp"><span>' + et({ en: "Left per glass", nl: "Over per glas" }) + "</span><b>€ " + n2(gp) + "</b></div>";
+    } else h += '<p class="cp-miss">' + et({ en: "Type the menu price to see what is left per glass.", nl: "Vul de menuprijs in om te zien wat er per glas overblijft." }) + "</p>";
+    return h;
+  }
+  function cpHTML(id) {
+    var h = '<button type="button" class="cp-btn" data-cpbtn="' + esc(id) + '" aria-expanded="' + CP_OPEN + '">' +
+      et({ en: "Cost per drink", nl: "Kostprijs per drankje" }) + (CP_OPEN ? " &#9652;" : " &#9662;") + "</button>";
+    if (!CP_OPEN) return h;
+    var C = cpCalc(id);
+    h += '<div class="cp-list">' + C.lines.map(function (L) {
+      var share = !L.none && C.tot > 0 ? Math.round((L.cost || 0) / C.tot * 100) : null;
+      return '<div class="cp-l' + (L.none ? " cp-none" : "") + '"><div class="cp-n"><b>' + esc(L.name) + "</b>" +
+        (L.amt ? ' <span class="cp-a">' + esc(L.amt) + (L.est ? " · " + et({ en: "estimate", nl: "schatting" }) : "") + "</span>" : "") +
+        (L.note ? '<span class="cp-s">' + esc(L.note) + "</span>" : "") +
+        (L.basis ? '<span class="cp-s">' + esc(L.basis) + "</span>" : "") +
+        (L.none ? '<span class="cp-s">' + et({ en: "No price on file yet", nl: "Nog geen prijs bekend" }) + "</span>" : "") + "</div>" +
+        '<div class="cp-c">' + (L.none ? "&ndash;" : "€ " + cpMoney(L.cost || 0)) + (share != null ? '<span class="cp-p">' + share + "%</span>" : "") + "</div></div>";
+    }).join("") +
+      '<div class="cp-l"><div class="cp-n"><b>' + et({ en: "Consumables and spill", nl: "Verbruik en morsen" }) + '</b><span class="cp-s">' +
+      et({ en: "A flat amount per drink, as in Milo and Jade's sheet", nl: "Een vast bedrag per drankje, zoals in het bestand van Milo en Jade" }) + "</span></div>" +
+      '<div class="cp-c">€ ' + n2(SPILL) + '<span class="cp-p">' + Math.round(SPILL / C.tot * 100) + "%</span></div></div></div>" +
+      '<label class="cp-sell"><span>' + et({ en: "Menu price, with VAT", nl: "Menuprijs, met btw" }) + '</span><input type="text" inputmode="decimal" data-cpsell="' + esc(id) +
+      '" value="' + (SELL[id] ? esc(dec(String(SELL[id]))) : "") + '" placeholder="0.00"></label>' +
+      '<div class="cp-sum">' + cpSumHTML(id, C) + "</div>" +
+      '<p class="cp-s">' + et({ en: "Prices as they stand in the price book today. Fruit, garnish and foam are estimated where the build gives no amount.",
+        nl: "Prijzen zoals ze vandaag in het prijsboek staan. Fruit, garnering en schuim zijn geschat waar de opbouw geen hoeveelheid noemt." }) + "</p>";
+    return h;
+  }
+  function cpPaint(id) { var w = document.querySelector('#sheet-body .cp[data-cpd="' + id + '"]'); if (w) w.innerHTML = cpHTML(id); }
+  (function () {
+    var open1 = window.openSheet;
+    if (typeof open1 !== "function") return;
+    window.openSheet = function (id) {
+      var out = open1.apply(this, arguments);
+      try {
+        var body = document.getElementById("sheet-body");
+        if (body && byId[id] && ONMENU.indexOf(id) !== -1 && !window.QUATRO_CREW)
+          body.insertAdjacentHTML("beforeend", '<div class="cp" data-cpd="' + esc(id) + '">' + cpHTML(id) + "</div>");
+      } catch (err) {}
+      return out;
+    };
+  })();
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-cpbtn]");
+    if (!b) return;
+    CP_OPEN = !CP_OPEN; cpPaint(b.getAttribute("data-cpbtn"));
+  });
+  document.addEventListener("input", function (e) {
+    var i = e.target;
+    if (!i || !i.getAttribute || !i.getAttribute("data-cpsell")) return;
+    var id = i.getAttribute("data-cpsell"), v = parseFloat(String(i.value).replace(",", "."));
+    if (v > 0) SELL[id] = Math.round(v * 100) / 100; else delete SELL[id];
+    save(LS_SELL, SELL);
+    var s = document.querySelector('#sheet-body .cp[data-cpd="' + id + '"] .cp-sum');
+    if (s) s.innerHTML = cpSumHTML(id, cpCalc(id));
+  });
+
   /* ---- J: the owner's own notes, page by page (04.12.26) -------------------
      Shown to the artifact's owner and nobody else. The notes are not in this
      file: they live in the app's database under brief/, which the access
@@ -8544,7 +8745,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         var cpo = document.getElementById("cmt-panel");
         document.body.classList.toggle("cmt-list", !!(cpo && cpo.classList.contains("open")));
         labelWide();
-        ivPinLayout();
+        ivLay(); ivPinLayout();
         coffeeMount();
         cmtUI(); cmtLabels(); cmtRenderPanel(); cmtFit();
         logUI(); jUI();
