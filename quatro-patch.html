@@ -97,6 +97,8 @@ tr.rail-r.on td { background: rgba(168,134,60,.12); }
 .iv-del { border: none; background: none; color: var(--ink-soft); font-size: 17px; cursor: pointer;
   line-height: 1; padding: 0 4px; margin-left: 6px; opacity: .45; }
 .iv-del:hover { opacity: 1; color: #9E2B3B; }
+.is-armed { background: #9E2B3B !important; border-color: #9E2B3B !important; color: #fff !important; opacity: 1 !important; }
+.iv-del.is-armed { font-size: 12px; padding: 2px 8px; border-radius: 999px; }
 .iv-tbd { color: #9E2B3B; font-size: 12px; font-style: italic; }
 tr.par td { background: rgba(168,134,60,.05); }
 /* fallbacks, in case the host page does not already define these */
@@ -2185,6 +2187,25 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
 
   function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  /* The browser's own "Are you sure?" box is blocked inside the Claude app:
+     it answered no every time, so Clear all, Delete row and Reset did
+     nothing (04.12.26). Instead the button asks on itself: a second tap
+     within a few seconds confirms. */
+  function armed(btn, ask) {
+    if (btn.getAttribute("data-armed") === "1") {
+      clearTimeout(btn.__armT); btn.removeAttribute("data-armed"); btn.classList.remove("is-armed");
+      if (btn.__armTxt != null) btn.textContent = btn.__armTxt;
+      return true;
+    }
+    btn.__armTxt = btn.textContent; btn.textContent = ask;
+    btn.setAttribute("data-armed", "1"); btn.classList.add("is-armed");
+    clearTimeout(btn.__armT);
+    btn.__armT = setTimeout(function () {
+      btn.removeAttribute("data-armed"); btn.classList.remove("is-armed");
+      if (btn.__armTxt != null) btn.textContent = btn.__armTxt;
+    }, 4000);
+    return false;
+  }
   function save(k, v) {
     try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
     if (typeof SY !== "undefined" && SY && SY[k]) syTouch(k);
@@ -3647,12 +3668,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var d = e.target.closest && e.target.closest("[data-del]");
     if (d) { var dr = ROWS.filter(function (r) { return r.id === d.dataset.del; })[0];
              var nm = dr ? rowName(dr) : tt({ en: "this row", nl: "deze regel" });
-             if (window.confirm(tt({ en: "Delete ", nl: "Verwijder " }) + nm + "?")) {
+             if (armed(d, tln("Delete?", "Verwijderen?"))) {
                ROWS = ROWS.filter(function (r) { return r.id !== d.dataset.del; }); persist(); invRender(); }
              return; }
     if (e.target.id === "iv-reset") {
-      if (window.confirm(tt({ en: "Reset every row and every stock count back to the defaults?",
-                              nl: "Alle regels en alle voorraadtellingen terugzetten naar de standaard?" }))) {
+      if (armed(e.target, tln("Tap again: every row and count back to the defaults", "Tik nog eens: alle regels en tellingen terug naar standaard"))) {
+        /* what was there is kept, online too, before the reset */
+        save("quatro-inv-reset-backup-v1", { at: new Date().toISOString(), rows: ROWS, have: HAVE });
         ROWS = SEED.slice(); HAVE = {}; persist(); invRender(); }
       return;
     }
@@ -7443,6 +7465,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   function cmtFor(id) { return CMT.filter(function (c) { return c.id === id; }); }
   function cmtSave() { save(LS_CMT, CMT); }
+  /* Clear all keeps what it clears, so a note is never lost (04.12.26). */
+  var LS_CMTX = "quatro-comments-cleared-v1";
+  var CMTX = load(LS_CMTX, []);
   function cmtStamp() {
     var d = new Date(), p2 = function (n) { return ("0" + n).slice(-2); };
     return p2(d.getDate()) + "." + p2(d.getMonth() + 1) + "." + String(d.getFullYear()).slice(-2);
@@ -7538,6 +7563,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (n) { n.textContent = CMT.length; n.style.display = CMT.length ? "" : "none"; }
     var lb = document.getElementById("cmt-list");
     if (lb) lb.textContent = tt({ en: "Notes", nl: "Notities" }) + " (" + CMT.length + ")";
+    var bk = document.getElementById("cmt-back");
+    if (bk) { bk.style.display = CMTX.length ? "" : "none";
+              bk.textContent = tln("Bring back {n} cleared", "{n} gewiste terugzetten").replace("{n}", CMTX.length); }
     cmtMark();
   }
 
@@ -7629,7 +7657,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         '<div class="cp-body"></div>' +
         '<div class="cp-f"><button type="button" id="cmt-copy"></button>' +
         '<button type="button" id="cmt-dl"></button>' +
-        '<button type="button" id="cmt-clear"></button></div>';
+        '<button type="button" id="cmt-clear"></button>' +
+        '<button type="button" id="cmt-back"></button></div>';
       document.body.appendChild(panel);
       /* Inside the artifact viewer a page cannot hand the viewer a file, so the
          download button would be a button that does nothing. Copy all works
@@ -7732,11 +7761,21 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       return;
     }
     if (t.closest("#cmt-clear")) {
-      if (CMT.length && window.confirm(tt({
-            en: "Delete all " + CMT.length + " comments? This cannot be undone.",
-            nl: "Alle " + CMT.length + " opmerkingen verwijderen? Dit kan niet terug." }))) {
+      var cb = t.closest("#cmt-clear");
+      if (CMT.length && armed(cb, tln("Tap again to clear {n}", "Tik nog eens om {n} te wissen").replace("{n}", CMT.length))) {
+        var when = cmtStamp();
+        CMTX = CMT.map(function (c) { var x = {}; Object.keys(c).forEach(function (k) { x[k] = c[k]; }); x.cleared = when; return x; }).concat(CMTX);
+        save(LS_CMTX, CMTX);
         CMT = []; cmtSave(); cmtCloseCompose(); cmtRenderPanel();
       }
+      e.preventDefault(); e.stopPropagation();
+      return;
+    }
+    if (t.closest("#cmt-back")) {
+      var have = {}; CMT.forEach(function (c) { have[c.k] = 1; });
+      CMT = CMT.concat(CMTX.filter(function (c) { return !have[c.k]; }).map(function (c) {
+        var x = {}; Object.keys(c).forEach(function (k) { if (k !== "cleared") x[k] = c[k]; }); return x; }));
+      CMTX = []; save(LS_CMTX, CMTX); cmtSave(); cmtRenderPanel();
       e.preventDefault(); e.stopPropagation();
       return;
     }
@@ -8181,6 +8220,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-offers-off-v1":    ["map", function (v) { OFFOFF = v || {}; }, 1],
     "quatro-sales-v1":         ["map", function (v) { SALES = v || {}; }, 1],
     "quatro-comments-v1":      ["list:k", function (v) { CMT = v || []; }, 1],
+    "quatro-comments-cleared-v1": ["list:k", function (v) { CMTX = v || []; }, 1],
+    "quatro-inv-reset-backup-v1": ["val", null, 0],
     "quatro-inv-rows-v1":      ["list:id", function (v) { if (v && v.length) ROWS = v; }, 0],
     "quatro-inv-parked-v1":    ["list:key", function (v) { PARKROWS = v || []; }, 0],
     "quatro-suppliers-v1":     ["val", function (v) { SUPS = v; }, 0],
