@@ -608,7 +608,7 @@ button.iv-tag.on { font-weight: 600; }
 #q-parked .pk-n { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--limestone-deep);
   color: var(--ink-soft); font-size: 10.5px; letter-spacing: 0; text-align: center; }
 #q-parked .pk-l { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
-#q-parked .pk-cols { columns: 2 220px; column-gap: 24px; }
+#q-parked .pk-cols, #q-parked .pk-pbl { columns: 2 220px; column-gap: 24px; }
 #q-parked .pk-for { color: var(--ink-soft); font-size: 13px; }
 #q-parked .pk-d { border-top: 1px solid var(--limestone-deep); padding: 7px 0; font-size: 14px; }
 #q-parked .pk-d summary { cursor: pointer; line-height: 1.45; }
@@ -1000,6 +1000,26 @@ body.logprint #log-print { display: block; max-width: 820px; margin: 0 auto; pad
 .lgp table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .lgp th, .lgp td { text-align: left; padding: 5px 6px; border-bottom: 1px solid #e6dfd2; }
 .lgp td.num { text-align: right; }
+/* The list always fits its box, in any language and on a phone: fixed
+   column widths, long words and headings wrap (04.12.26). */
+.lgp table.lgp-w, .lgp table.lgp-c { table-layout: fixed; }
+.lgp th, .lgp td { overflow-wrap: break-word; vertical-align: top; }
+.lgp th { white-space: normal; }
+.lgp-w th:nth-child(1) { width: 17%; } .lgp-w th:nth-child(2) { width: 20%; } .lgp-w th:nth-child(3) { width: 25%; }
+.lgp-w th:nth-child(4) { width: 15%; } .lgp-w th:nth-child(5) { width: 23%; }
+.lgp-c th:nth-child(1) { width: 24%; } .lgp-c th:nth-child(2) { width: 32%; } .lgp-c th:nth-child(3) { width: 28%; } .lgp-c th:nth-child(4) { width: 16%; }
+@media (max-width: 600px) {
+  .lgp { padding: 12px 10px; }
+  .lgp table { font-size: 11.5px; }
+  .lgp th { font-size: 8.5px; letter-spacing: 0; }
+  .lgp th, .lgp td { padding: 4px 3px; }
+}
+@media (max-width: 370px) {
+  .lgp { padding: 10px 6px; }
+  .lgp table { font-size: 11px; }
+  .lgp th { font-size: 8px; }
+  .lgp th, .lgp td { padding: 4px 2px; }
+}
 @media print {
   #log-fab, #log-sheet { display: none !important; }
   body.logprint #log-print .bk-bar { display: none !important; }
@@ -6622,6 +6642,33 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (typeof render === "function") render();
   });
 
+  /* Price lines only the parked drinks use wait on the Future tab with the
+     rest of what comes back with them (04.12.26): those of the parked stock
+     lines, plus the gold glitter spray for the Lychee Siren's garnish. */
+  function pbParked(e) {
+    if (!e) return false;
+    if (e.m === "gold-glitter") return true;
+    return Object.keys(PARK_KEYS).some(function (k) { return ROW_PRICE[k] === e.m; });
+  }
+  function rcptHTML(r) {
+    return '<h3 class="owner-h">' + et({ en: "Receipt", nl: "Bon" }) + " " + esc(r.date) + "</h3>" +
+      '<div class="rcpt"><div class="rcpt-h"><b>' + esc(r.shop) + "</b><br>" + esc(r.addr) +
+      "<br>" + esc(r.reg) + "<br>" +
+      et({ en: "Invoice", nl: "Factuur" }) + " " + esc(r.inv) + "  ·  " + esc(r.bon) + "</div>" +
+      '<table class="rcpt-t"><tbody>' +
+      r.lines.map(function (l) {
+        return "<tr><td>" + esc(l[0]) + "</td><td>" + esc(l[1]) +
+          (l[2] ? ' <span class="pb-art">' + esc(l[2]) + "</span>" : "") + "</td>" +
+          '<td class="num">' + (l[3] == null ? "" : n2(l[3])) + "</td>" +
+          '<td class="num">' + n2(l[4]) + "</td></tr>";
+      }).join("") +
+      '<tr class="rcpt-tot"><td></td><td><b>' + et({ en: "Total", nl: "Totaal" }) +
+      '</b></td><td></td><td class="num"><b>' + n2(r.total) + "</b></td></tr>" +
+      "</tbody></table>" +
+      '<div class="rcpt-f">' + et(r.paid) + "  ·  " +
+      et({ en: "Discount", nl: "Korting" }) + " " + n2(r.disc) + "  ·  " +
+      et({ en: "VAT", nl: "BTW" }) + " " + n2(r.vatTotal[1]) + "</div></div>";
+  }
   function pricesHTML() {
     var L = {
       prod:  tt({ en: "Product",      nl: "Product" }),
@@ -6638,8 +6685,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
            nl: "Elke prijs die de bar op papier heeft, winkel voor winkel, elk in de volgorde van de eigen lijst van die winkel, met het artikelnummer en de prijs per liter, kilo of stuk. Tik op een winkel om alleen die winkel te zien. De kostprijs volgt het bestand van Milo en Jade: prijs per verpakking gedeeld door de inhoud, maal wat een drankje nodig heeft, plus " + n2(SPILL) + " per drankje voor verbruik en morsen." }) +
       "</p></div>";
 
-    var na = PRICEBOOK.filter(function (e) { return e.sl && e.sl.na && !e.sl.dup; });
-    var offers = PRICEBOOK.filter(function (e) { return offerOn(e) && !e.sl.dup; });
+    var na = PRICEBOOK.filter(function (e) { return e.sl && e.sl.na && !e.sl.dup && !pbParked(e); });
+    var offers = PRICEBOOK.filter(function (e) { return offerOn(e) && !e.sl.dup && !pbParked(e); });
     h += '<div class="qflag" style="margin:0 0 16px">' +
       et({ en: "The Sligro prices are from the Bar Inventory list as printed on 26 November, excluding VAT, laid out the way that list is: Sligro's headings, Sligro's order, brand, name, article number and pack. ",
            nl: "De Sligro-prijzen komen van de lijst Bar Inventory zoals afgedrukt op 26 november, exclusief btw, ingedeeld zoals die lijst: de rubrieken van Sligro, de volgorde van Sligro, merk, naam, artikelnummer en verpakking. " }) +
@@ -6653,7 +6700,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     /* One section per shop, Sligro first and laid out as its own list. The
        litre line for the bar's soda water is the same crate as the bottled
        one, so it is counted on the Inventory but not listed twice here. */
-    var listed = function (e) { return !(e.sl && e.sl.dup); };
+    var listed = function (e) { return !(e.sl && e.sl.dup) && !pbParked(e); };
     var shops = {}, order = [];
     PRICEBOOK.forEach(function (e) {
       if (!listed(e)) return;
@@ -6715,26 +6762,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       h += "</tbody></table></div>";
     });
 
-    /* the receipt, transcribed */
-    RECEIPTS.forEach(function (r) {
-      h += '<h3 class="owner-h">' + et({ en: "Receipt", nl: "Bon" }) + " " + esc(r.date) + "</h3>" +
-        '<div class="rcpt"><div class="rcpt-h"><b>' + esc(r.shop) + "</b><br>" + esc(r.addr) +
-        "<br>" + esc(r.reg) + "<br>" +
-        et({ en: "Invoice", nl: "Factuur" }) + " " + esc(r.inv) + "  ·  " + esc(r.bon) + "</div>" +
-        '<table class="rcpt-t"><tbody>' +
-        r.lines.map(function (l) {
-          return "<tr><td>" + esc(l[0]) + "</td><td>" + esc(l[1]) +
-            (l[2] ? ' <span class="pb-art">' + esc(l[2]) + "</span>" : "") + "</td>" +
-            '<td class="num">' + (l[3] == null ? "" : n2(l[3])) + "</td>" +
-            '<td class="num">' + n2(l[4]) + "</td></tr>";
-        }).join("") +
-        '<tr class="rcpt-tot"><td></td><td><b>' + et({ en: "Total", nl: "Totaal" }) +
-        '</b></td><td></td><td class="num"><b>' + n2(r.total) + "</b></td></tr>" +
-        "</tbody></table>" +
-        '<div class="rcpt-f">' + et(r.paid) + "  ·  " +
-        et({ en: "Discount", nl: "Korting" }) + " " + n2(r.disc) + "  ·  " +
-        et({ en: "VAT", nl: "BTW" }) + " " + n2(r.vatTotal[1]) + "</div></div>";
-    });
+    /* The receipt and the parked drinks' price lines wait on the Future tab
+       (04.12.26). */
+    var pk = PRICEBOOK.filter(function (e) { return pbParked(e) && !(e.sl && e.sl.dup); }).length;
+    if (pk || RECEIPTS.length)
+      h += '<p class="legend">' + et({ en: "The price lines for the parked drinks, and the Amazing Oriental receipt of 17.08.26, wait on the Future tab.",
+                                       nl: "De prijsregels voor de geparkeerde drankjes, en de bon van Amazing Oriental van 17.08.26, wachten op het tabblad Toekomst." }) + "</p>";
 
     h += noteBox("prices-1", { en: "Price notes. A new receipt, a changed pack size, a supplier swap.",
                                nl: "Notities over prijzen. Een nieuwe bon, een ander verpakkingsformaat, een andere leverancier." });
@@ -7429,6 +7462,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         (n ? ' <span class="pk-for">' + tidy(n) + " " + esc(unitLabel(r.unit)) + et({ en: " in house", nl: " in huis" }) + "</span>" : "") +
         "</li>";
     }).join("") + "</ul>";
+    var pbOff = PRICEBOOK.filter(function (e) { return pbParked(e) && !(e.sl && e.sl.dup); });
+    var pbH = '<ul class="pk-l pk-pbl">' + pbOff.map(function (e) {
+      var sl = e.sl, nm = (sl && sl.b && sl.b !== "Unbranded" ? sl.b + " " : "") + (sl ? sl.t : e.name);
+      return "<li>" + esc(nm) + ' <span class="pk-for">' + esc(e.sup) + (e.art ? " " + esc(e.art) : "") + " &middot; " + esc(e.pack) +
+        (e.price != null ? " &middot; " + n2(priceNow(e)) : "") + "</span></li>";
+    }).join("") + "</ul>";
     var kitH = '<dl class="pk-kit">' + PARKED_KIT.map(function (k) {
       return "<div><dt>" + et(k[0]) + "</dt><dd>" + et(k[1]) + "</dd></div>";
     }).join("") + "</dl>";
@@ -7441,6 +7480,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       grp({ en: "Prep", nl: "Prep" }, PREP_OFF.length, prepH) +
       grp({ en: "Stock lines", nl: "Voorraadregels" }, PARKROWS.length, stockH) +
       grp({ en: "Garnish, kit and storage", nl: "Garnering, gereedschap en opslag" }, null, kitH) +
+      grp({ en: "Price lines", nl: "Prijsregels" }, pbOff.length, pbH) +
+      (RECEIPTS.length ? grp({ en: "Receipts", nl: "Bonnen" }, RECEIPTS.length, RECEIPTS.map(rcptHTML).join("")) : "") +
       "</div>";
   }
 
@@ -8169,7 +8210,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       (R ? esc(lgStamp(R.from)) + (R.to !== R.from ? " – " + esc(dotOf(lgDate(R.to))) : "") : et({ en: "Everything written down", nl: "Alles wat is opgeschreven" })) + "</p>" +
       (rows.length ? order.map(function (w) {
         var es = wk[w];
-        return '<h2>' + tt({ en: "Week ", nl: "Week " }) + w.split("-")[1] + "</h2><table><thead><tr>" + head + "</tr></thead><tbody>" + es.map(function (e) {
+        return '<h2>' + tt({ en: "Week ", nl: "Week " }) + w.split("-")[1] + '</h2><table class="' + (L === "waste" ? "lgp-w" : "lgp-c") + '"><thead><tr>' + head + "</tr></thead><tbody>" + es.map(function (e) {
           return "<tr><td>" + esc(dotOf(lgDate(e.day))) + "</td><td>" + esc(e.drink) + "</td>" +
             (L === "waste" ? "<td>" + (LG_WHY[e.reason] ? et(LG_WHY[e.reason]) : "") + "</td><td>" +
               (e.reason === "guest" && e.table ? tt({ en: "Table ", nl: "Tafel " }) + esc(e.table) : esc(e.name || "")) + "</td><td>" + esc(e.note || "") + "</td>"
