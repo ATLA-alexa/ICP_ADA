@@ -3551,8 +3551,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
        opens from every ingredient list, so the dot lives here too. A house
        item carries its own keep window, so the use-by works itself out; a
        bought-in one has none on file and says so. */
-    body += dateCell("src-" + key, v.t === "house" ? v.keeps : srcKeeps(key),
-      { en: "Day dot on the one in use", nl: "Dagsticker op degene in gebruik" });
+    /* Ice and drinks built to order are never stored, so there is nothing
+       to date. Everything made here counts from when it was made. */
+    if (!(v.t === "house" && /filled at open|made to order|not stored/i.test(String((v.keeps && v.keeps.en) || v.keeps || ""))))
+      body += dateCell("src-" + key, v.t === "house" ? v.keeps : srcKeeps(key),
+        { en: "Day dot on the one in use", nl: "Dagsticker op degene in gebruik" }, v.t === "house" ? "made" : undefined);
     body += '<p class="src-hint">' +
       et({ en: "Supplier, pack and where it lives are editable. Click one and type, it saves in this browser.",
            nl: "Leverancier, verpakking en waar het staat zijn aan te passen. Klik erop en typ, het wordt in deze browser bewaard." }) + "</p>";
@@ -6511,6 +6514,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      does not change with the language on screen. */
   function keepsDays(keeps) {
     var s = String((keeps && keeps.en) || keeps || "").toLowerCase();
+    /* cut fresh for the day: good until the end of that same day (04.12.26) */
+    if (/same day|zelfde dag/.test(s)) return 0;
     var m = s.match(/\d+/);
     if (!m) return null;
     var n = parseInt(m[0], 10);
@@ -6615,7 +6620,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "simple syrup": "monin-sugar-syrup", "mint": "mint", "strawberries": "strawberries", "jalapeno": "jalapenos",
     "fresh passion fruit": "passion-fruit-fresh", "ginger beer": "ginger-beer-royal-club", "sparkling water": "soda-water-spa-rood",
     "lime juice": "boiron-lime-puree-pasteurised", "lemon juice": "boiron-lemon-puree-pasteurised",
-    "coco lopez": "coco-lopez-cream-of-coconut", "foam drops": "fee-foam-or-aquafaba" };
+    "coco lopez": "coco-lopez-cream-of-coconut", "foam drops": "fee-foam-or-aquafaba",
+    /* the small chunks for the Pina Colada are the canned tidbits */
+    "pineapple chunks, small": "pineapple-tidbits-grand-g-rard", "pineapple-chunks-small": "pineapple-tidbits-grand-g-rard" };
   function srcKeeps(key) {
     var id = SRC_OL[key], w = id ? olOf({ id: id }) : null;
     return w ? w[0] : "";
@@ -6655,7 +6662,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var r = useBy(v, keeps), txt = "", cls = "mk-out";
     if (r === false) { txt = tt({ en: "not a date", nl: "geen datum" }); cls += " bad"; }
     else if (r && r.exp) {
-      var left = (r.exp - new Date()) / 86400000;
+      /* "Same day" is good until that day ends; longer windows run out as
+         they always did */
+      var end = keepsDays(keeps) === 0 ? new Date(r.exp.getFullYear(), r.exp.getMonth(), r.exp.getDate() + 1) : r.exp;
+      var left = (end - new Date()) / 86400000;
       cls += left < 0 ? " due" : left < 1 ? " warn" : " ok";
       txt = (left < 0 ? tt({ en: "PAST DATE, bin it. Was due ", nl: "OVER DATUM, weggooien. Was THT " })
                       : tt({ en: "Use by ", nl: "THT " })) + dotOf(r.exp) +
