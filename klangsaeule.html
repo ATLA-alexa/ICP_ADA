@@ -190,6 +190,8 @@
   #modes tbody tr.active { background: rgba(43, 38, 32, .9); color: #fffaf0; }
   #modes tbody tr.active .pat .h { color: #ffb3c4; }
   #modes .sw { display: inline-block; width: 22px; height: 22px; border-radius: 6px; vertical-align: -4px; margin-right: 10px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+  #modes table { font-size: 20px; }
+  #modes .notes { font-size: 18px; white-space: nowrap; }
   #modes .pat { font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
   #modes .pat .h { color: var(--ht); }
   #ivcard { left: 2420px; top: 40px; width: 1000px; padding: 30px 36px 26px; }
@@ -414,9 +416,10 @@
       md: { ionian: "Ionisch", dorian: "Dorisch", phrygian: "Phrygisch", lydian: "Lydisch", mixolydian: "Mixolydisch", aeolian: "Äolisch", locrian: "Lokrisch" },
       mdLong: { ionian: "Ionisch (unsere Durtonleiter)", aeolian: "Äolisch (unser natürliches Moll)" },
       degree: (n, r) => `${n} – ${r}. Stufe`, degLbl: r => `${r}. Stufe`,
-      modesTitle: k => `Kirchentonarten von ${k}`,
-      modesSub: "Gleiche Töne, anderer Grundton: Jede Stufe der Durtonleiter ergibt eine eigene Skala. Zeile anklicken, um sie anzuzeigen.",
-      thDeg: "Grundlegender Skalenton / Stufe", thName: "Bezeichnung", thPat: "Intervallmuster",
+      modesTitle: k => `Kirchentonarten auf ${k}`,
+      modesSub: "Alle sieben Kirchentonarten auf deinem Grundton. Jede hat die gleichen Töne wie eine Durtonleiter, nur ab einer anderen Stufe. Zeile anklicken, um sie anzuzeigen.",
+      thDeg: "Stufe · gleiche Töne wie", thName: "Bezeichnung", thPat: "Intervallmuster", thNotes: "Töne",
+      degOf: (r, k) => `${r}. Stufe von ${k}`,
       root: "Grundton", octave: "Oktave", H: "H", W: "G", A2: "1½",
       legH: "H = Halbtonschritt", legW: "G = Ganzton (2 Halbtöne)", legA2: "1½ = übermäßige Sekunde (3 Halbtöne)",
       legNum: d => d ? "Zahl im Kreis = Tonleiterstufe" : "Zahl im Kreis = Halbtöne über dem Grundton",
@@ -477,9 +480,10 @@
       md: { ionian: "Ionian", dorian: "Dorian", phrygian: "Phrygian", lydian: "Lydian", mixolydian: "Mixolydian", aeolian: "Aeolian", locrian: "Locrian" },
       mdLong: { ionian: "Ionian (our major scale)", aeolian: "Aeolian (our natural minor)" },
       degree: (n, r) => `${n} – degree ${r}`, degLbl: r => `degree ${r}`,
-      modesTitle: k => `Church modes of ${k}`,
-      modesSub: "Same notes, different starting note: each degree of the major scale gives its own scale. Click a row to show it.",
-      thDeg: "Starting note / degree", thName: "Name", thPat: "Step pattern",
+      modesTitle: k => `Church modes on ${k}`,
+      modesSub: "All seven church modes on your root note. Each has the same notes as a major scale, just starting from a different degree. Click a row to show it.",
+      thDeg: "Degree · same notes as", thName: "Name", thPat: "Step pattern", thNotes: "Notes",
+      degOf: (r, k) => `degree ${r} of ${k}`,
       root: "Root", octave: "Octave", H: "H", W: "W", A2: "1½",
       legH: "H = half step", legW: "W = whole step (2 half steps)", legA2: "1½ = augmented second (3 half steps)",
       legNum: d => d ? "Number in circle = scale degree" : "Number in circle = half steps above the root",
@@ -541,9 +545,10 @@
       md: { ionian: "Ионийский", dorian: "Дорийский", phrygian: "Фригийский", lydian: "Лидийский", mixolydian: "Миксолидийский", aeolian: "Эолийский", locrian: "Локрийский" },
       mdLong: { ionian: "Ионийский (наш мажор)", aeolian: "Эолийский (наш натуральный минор)" },
       degLbl: r => `${r} ступень`,
-      modesTitle: k => `Церковные лады ${k}`,
-      modesSub: "Те же ноты, другая начальная нота: каждая ступень мажорной гаммы даёт свой лад. Нажмите на строку, чтобы показать его.",
-      thDeg: "Начальная нота / ступень", thName: "Название", thPat: "Последовательность",
+      modesTitle: k => `Церковные лады от ${k}`,
+      modesSub: "Все семь церковных ладов от вашей тоники. В каждом те же ноты, что в мажорной гамме, только от другой ступени. Нажмите на строку, чтобы показать лад.",
+      thDeg: "Ступень · те же ноты, что", thName: "Название", thPat: "Последовательность", thNotes: "Ноты",
+      degOf: (r, k) => `${r} ступень · ${k}`,
       root: "Тоника", octave: "Октава", H: "П", W: "Т", A2: "1½",
       legH: "П = полутон", legW: "Т = тон (2 полутона)", legA2: "1½ = увеличенная секунда (3 полутона)",
       legNum: d => d ? "Число в круге = ступень гаммы" : "Число в круге = полутоны от тоники",
@@ -657,7 +662,7 @@
         cost += Math.abs(alt) + (Math.abs(alt) > 1 ? 4 : 0);
         map[semi] = spell(letter, alt) + primes(Math.floor(li / 7));   // octave follows the letter (his, not his')
       });
-      if (!best || cost < best.cost) best = { cost, map, key: spell(l0, a0), a0 };
+      if (!best || cost < best.cost) best = { cost, map, key: spell(l0, a0), a0, l0 };
     });
     return best;
   }
@@ -827,20 +832,28 @@
     return `M${x0},${y0}A${r1},${r1} 0 0 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 0 0 ${x3},${y3}Z`;
   }
 
+  /* Church-mode table: all seven modes on the CURRENT root, each with the major key it shares its notes with */
   function renderModes() {
-    const t = L(), par = parentPc(), sp = scaleSpelling(par, STEPS.ionian, true);
-    const strip = x => x.replace(/'/g, "");
+    const t = L(), r = state.root == null ? 0 : state.root, up = state.dir === "up";
+    const force = IS_ACC[r] ? (state.spell || scaleSpelling(r, STEPS.ionian, up).a0) : 0;   // one spelling for all rows
     const rows = MODES.map((m, d) => {
-      const pc = (par + STEPS.ionian[d]) % 12, active = state.root != null && state.scale === m;
-      const st = STEPS[m];
-      return `<tr data-mode="${m}" data-pc="${pc}" class="${active ? "active" : ""}">
-        <td><i class="sw" style="background:${col(pc)}"></i><b>${cap(strip(sp.map[STEPS.ionian[d]]))}</b> – ${t.degLbl(ROMAN[d])}</td>
-        <td>${(t.mdLong[m]) || t.md[m]}</td>
-        <td class="pat">${patternOf(st, true)}</td></tr>`;
+      const st = STEPS[m], sp = scaleSpelling(r, st, up, force);
+      // parent major key: its letter lies d letters below the root's letter
+      const pl = (sp.l0 - d + 7) % 7, ppc = (r - MODE_OFF[m] + 12) % 12;
+      let pa = ppc - LETTER_PC[pl]; if (pa > 6) pa -= 12; if (pa < -6) pa += 12;
+      const parent = t.major(cap(spell(pl, pa)));
+      const notes = st.map(v => sp.map[v]).join(" ");
+      const active = state.root != null && state.scale === m;
+      return `<tr data-mode="${m}" class="${active ? "active" : ""}">
+        <td><i class="sw" style="background:${col(r)}"></i><b>${t.mdLong[m] || t.md[m]}</b></td>
+        <td>${t.degOf(ROMAN[d === 0 ? 0 : d], `<i class="sw" style="background:${col(ppc)}"></i>${parent}`)}</td>
+        <td class="pat">${patternOf(st, true)}</td>
+        <td class="notes">${notes}</td></tr>`;
     }).join("");
-    $("#modes").innerHTML = `<h3>${t.modesTitle(`<b style="color:${mix(col(par), "#000000", .25)}">${t.major(cap(sp.key))}</b>`)}</h3>
+    const rootLbl = IS_ACC[r] && !state.spell ? `${cap(N().sharp[r])} / ${cap(N().flat[r])}` : cap(scaleSpelling(r, STEPS.ionian, up, state.spell || 0).key);
+    $("#modes").innerHTML = `<h3>${t.modesTitle(`<b style="color:${mix(col(r), "#000000", .25)}">${rootLbl}</b>`)}</h3>
       <p class="sub">${t.modesSub}</p>
-      <table><thead><tr><th>${t.thDeg}</th><th>${t.thName}</th><th>${t.thPat}</th></tr></thead><tbody>${rows}</tbody></table>`;
+      <table><thead><tr><th>${t.thName}</th><th>${t.thDeg}</th><th>${t.thPat}</th><th>${t.thNotes}</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   function renderPanel() {
@@ -1202,8 +1215,8 @@
     const tr = e.target.closest("tr[data-mode]");
     if (!tr) return;
     state.scale = tr.dataset.mode;
-    selectRoot(+tr.dataset.pc);
-    renderPanel(); placePanel();
+    if (state.root == null) selectRoot(0);
+    stopPlay(); renderPanel(); placePanel();
   });
   panel.addEventListener("pointerover", e => { const b = e.target.closest(".blk"); panelInterval(b ? +b.dataset.v : null); });
   panel.addEventListener("pointerleave", () => panelInterval(null));
