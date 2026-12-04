@@ -88,7 +88,7 @@
         rgba(90, 70, 40, .55) 92px 93.5px, transparent 93.5px 140px);
   }
   #vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 160px rgba(120, 90, 40, 0.28); }
-  #world { position: absolute; left: 0; top: 0; width: 2400px; height: 1840px; transform-origin: 0 0; }
+  #world { position: absolute; left: 0; top: 0; width: 3260px; height: 1840px; transform-origin: 0 0; }
   #column { position: absolute; left: 0; top: 0; overflow: visible; }
 
   /* ---------- Column ---------- */
@@ -183,6 +183,20 @@
   #modes .sw { display: inline-block; width: 22px; height: 22px; border-radius: 6px; vertical-align: -4px; margin-right: 10px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
   #modes .pat { font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
   #modes .pat .h { color: var(--ht); }
+  #ivcard { left: 2420px; top: 40px; width: 820px; padding: 30px 36px 26px; }
+  #ivcard h3 { margin: 0; font-size: 34px; font-weight: 300; }
+  #ivcard .sub { margin: 6px 0 14px; font-size: 18px; color: var(--muted); line-height: 1.4; }
+  #ivcard table { width: 100%; border-collapse: collapse; font-size: 22px; }
+  #ivcard th { text-align: left; font-size: 16px; font-weight: 600; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  #ivcard td { padding: 9px 10px; border-bottom: 1px solid rgba(120,100,60,.12); }
+  #ivcard td.n { text-align: right; font-variant-numeric: tabular-nums; width: 70px; }
+  #ivcard tbody tr { cursor: pointer; transition: background .15s; }
+  #ivcard tbody tr:hover { background: rgba(255, 236, 190, .55); }
+  #ivcard tbody tr.active { background: rgba(43, 38, 32, .9); color: #fffaf0; }
+  #ivcard .q { display: inline-block; font-size: 15px; font-weight: 700; color: #fff; border-radius: 999px; padding: 2px 10px; }
+  #ivcard .ex { white-space: nowrap; }
+  #ivcard .ex i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -2px; margin: 0 4px; }
+  .blk.picked { outline: 4px solid var(--ink); outline-offset: 2px; transform: translateY(-8px); }
   .legend { margin-top: 10px; font-size: 16px; color: var(--muted); display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
   .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
 
@@ -243,6 +257,7 @@
     <button id="btnHT" class="ht" data-t="htBtn" data-tt="htTip"></button>
     <button id="btnGT" class="gt" data-t="gtBtn" data-tt="gtTip"></button>
     <button id="btnNat" data-t="natBtn" data-tt="natTip"></button>
+    <button id="btnPair" data-t="pairBtn" data-tt="pairTip"></button>
   </div>
   <div class="sep"></div>
   <button id="btnFollow" class="on" data-t="followBtn" data-tt="followTip"></button>
@@ -259,6 +274,7 @@
   <div id="world">
     <svg id="column" width="2400" height="1840" viewBox="0 0 2400 1840" xmlns="http://www.w3.org/2000/svg"></svg>
     <div id="modes" class="card"></div>
+    <div id="ivcard" class="card"></div>
     <div id="intro" class="card"></div>
     <div id="panel" class="card"></div>
   </div>
@@ -319,6 +335,19 @@
   const MODES = ["ionian","dorian","phrygian","lydian","mixolydian","aeolian","locrian"];
   const MODE_OFF = { ionian: 0, dorian: 2, phrygian: 4, lydian: 5, mixolydian: 7, aeolian: 9, locrian: 11 };
   const ROMAN = ["I","II","III","IV","V","VI","VII"];
+  /* Intervals by half steps: quality (p perfect, m minor, M major, t tritone) and letter distance */
+  const IVS = [
+    { q: "p", b: 0, de: "Prime",   en: "unison" },
+    { q: "m", b: 1, de: "Sekunde", en: "second" }, { q: "M", b: 1, de: "Sekunde", en: "second" },
+    { q: "m", b: 2, de: "Terz",    en: "third" },  { q: "M", b: 2, de: "Terz",    en: "third" },
+    { q: "p", b: 3, de: "Quarte",  en: "fourth" },
+    { q: "t", b: 3, de: "Tritonus", en: "tritone" },
+    { q: "p", b: 4, de: "Quinte",  en: "fifth" },
+    { q: "m", b: 5, de: "Sexte",   en: "sixth" },  { q: "M", b: 5, de: "Sexte",   en: "sixth" },
+    { q: "m", b: 6, de: "Septime", en: "seventh" },{ q: "M", b: 6, de: "Septime", en: "seventh" },
+    { q: "p", b: 7, de: "Oktave",  en: "octave" }
+  ];
+  const QCOL = { p: "#2b2620", m: "#932C4A", M: "#616FB8", t: "#C77A1E" };
   const LETTER_PC = [0,2,4,5,7,9,11];
 
   const PRESETS = {
@@ -360,6 +389,15 @@
       major: k => k + "-Dur",
       up: "Aufwärts ↑ # (-is)", down: "Abwärts ↓ b (-es)", play: "▶ Abspielen",
       grpScale: "Tonleiter", grpModes: "Kirchentonarten", spellLbl: "Schreibweise",
+      pairBtn: "Zwei Töne", pairTip: "Zwei Töne anklicken – das Intervall wird benannt und gespielt (I)",
+      q: { p: "rein", m: "klein", M: "groß", t: "übermäßig / vermindert" },
+      ivName: s => { const v = IVS[s]; if (v.q === "t") return "Tritonus"; return ({ p: "reine", m: "kleine", M: "große" })[v.q] + " " + v.de; },
+      ivLong: s => s === 6 ? "Tritonus (übermäßige Quarte / verminderte Quinte)" : null,
+      ivTitle: "Intervalle", ivSub: k => `Der Abstand zwischen zwei Tönen, hier ab <b>${k}</b>. Zeile anklicken, um das Intervall auf der Säule zu zeigen und zu hören, oder mit „Zwei Töne“ selbst zwei Töne wählen.`,
+      thSemi: "Halbtöne", thIv: "Intervall", thEx: "Beispiel", thQ: "Art",
+      infoPair0: "<b>Zwei Töne:</b> Klicke den ersten Ton auf der Säule oder in der Tonleiter an.",
+      infoPair1: n => `Erster Ton: <b>${n}</b> – jetzt den zweiten Ton anklicken.`,
+      infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · ${s} Halbt${s === 1 ? "on" : "öne"} · ein dritter Klick beginnt ein neues Intervall.`,
       sc: { chrom: "Chromatisch", ionian: "Dur", aeolian: "Moll natürlich", harmonic: "Moll harmonisch", melodic: "Moll melodisch" },
       md: { ionian: "Ionisch", dorian: "Dorisch", phrygian: "Phrygisch", lydian: "Lydisch", mixolydian: "Mixolydisch", aeolian: "Äolisch", locrian: "Lokrisch" },
       mdLong: { ionian: "Ionisch (unsere Durtonleiter)", aeolian: "Äolisch (unser natürliches Moll)" },
@@ -414,6 +452,15 @@
       major: k => k + " major",
       up: "Ascending ↑ ♯", down: "Descending ↓ ♭", play: "▶ Play",
       grpScale: "Scale", grpModes: "Church modes", spellLbl: "Spelling",
+      pairBtn: "Two notes", pairTip: "Click two notes – the interval is named and played (I)",
+      q: { p: "perfect", m: "minor", M: "major", t: "augmented / diminished" },
+      ivName: s => { const v = IVS[s]; if (v.q === "t") return "tritone"; return ({ p: "perfect", m: "minor", M: "major" })[v.q] + " " + v.en; },
+      ivLong: s => s === 6 ? "tritone (augmented 4th / diminished 5th)" : null,
+      ivTitle: "Intervals", ivSub: k => `The distance between two notes, here from <b>${k}</b>. Click a row to see and hear it on the column, or use “Two notes” to pick two notes yourself.`,
+      thSemi: "Half steps", thIv: "Interval", thEx: "Example", thQ: "Quality",
+      infoPair0: "<b>Two notes:</b> click the first note on the column or in the scale.",
+      infoPair1: n => `First note: <b>${n}</b> – now click the second note.`,
+      infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · ${s} half step${s === 1 ? "" : "s"} · a third click starts a new interval.`,
       sc: { chrom: "Chromatic", ionian: "Major", aeolian: "Natural minor", harmonic: "Harmonic minor", melodic: "Melodic minor" },
       md: { ionian: "Ionian", dorian: "Dorian", phrygian: "Phrygian", lydian: "Lydian", mixolydian: "Mixolydian", aeolian: "Aeolian", locrian: "Locrian" },
       mdLong: { ionian: "Ionian (our major scale)", aeolian: "Aeolian (our natural minor)" },
@@ -446,7 +493,7 @@
   /* =========================================================
      World geometry (world px)
      ========================================================= */
-  const WORLD = { w: 2400, h: 1840 };
+  const WORLD = { w: 3260, h: 1840 };
   const CX = 420, RX = 150, RY = 40;
   const LV = i => 1740 - i * 100;
   const X_SHARP = 800, X_FLAT = 950, X_NAT = 170;
@@ -466,7 +513,7 @@
   let saved = readSaved();
   const state = {
     colors: saved.colors.slice(), lang: saved.lang,
-    root: null, follow: true, dir: "up", scale: "chrom", spell: 0, mode: null, hover: null, sound: true
+    root: null, follow: true, dir: "up", scale: "chrom", spell: 0, pair: [], mode: null, hover: null, sound: true
   };
   try { const l = localStorage.getItem("klangsaeule-lang"); if (l === "de" || l === "en") state.lang = l; } catch (e) {}
 
@@ -650,6 +697,10 @@
       for (let i = 0; i < 12; i++) { const pc = absOf(i) % 12; if (pc === 4 || pc === 11) out.push([i, i + 1]); }
       return out;
     }
+    if (state.mode === "pair") {
+      const p = state.pair;
+      return p.length === 2 ? [[Math.min(p[0], p[1]), Math.max(p[0], p[1])]] : [];
+    }
     if (!state.mode || state.hover == null) return [];
     const st = state.mode === "ht" ? 1 : 2;
     let a = state.hover, b = a + st;
@@ -660,7 +711,8 @@
   function refreshColumn() {
     const pairs = intervalPairs(), ends = new Set(), mids = new Set();
     pairs.forEach(([a, b]) => { ends.add(a); ends.add(b); for (let k = a + 1; k < b; k++) mids.add(k); });
-    const any = pairs.length > 0;
+    if (state.mode === "pair" && state.pair.length === 1) ends.add(state.pair[0]);
+    const any = ends.size > 0;
     svg.querySelectorAll(".disc, .lbl").forEach(el => {
       const i = +el.dataset.i, disc = el.classList.contains("disc");
       el.classList.toggle("dim", any && !ends.has(i) && !mids.has(i));
@@ -672,12 +724,14 @@
     let o = "";
     const x = 598, t = L();
     pairs.forEach(([a, b]) => {
-      const y1 = LV(a), y2 = LV(b), st = b - a, color = st === 1 ? "#932C4A" : "#616FB8";
+      const y1 = LV(a), y2 = LV(b), st = b - a, isPair = state.mode === "pair";
+      const color = isPair ? QCOL[IVS[st].q] : st === 1 ? "#932C4A" : "#616FB8";
+      const label = isPair ? t.ivName(st) : st === 1 ? t.half : t.whole, pw = Math.max(148, label.length * 14 + 36);
       o += `<path d="M${x - 16},${y1} H${x} V${y2} H${x - 16}" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
       for (let k = a + 1; k < b; k++) o += `<path d="M${x - 9},${LV(k)} H${x + 9}" stroke="${color}" stroke-width="4" stroke-linecap="round"/>`;
       const ym = (y1 + y2) / 2;
-      o += `<rect x="${x + 12}" y="${ym - 24}" width="148" height="48" rx="24" fill="${color}"/>`;
-      o += `<text x="${x + 86}" y="${ym + 8}" text-anchor="middle" font-size="24" font-weight="600" fill="#fff">${st === 1 ? t.half : t.whole}</text>`;
+      o += `<rect x="${x + 12}" y="${ym - 24}" width="${pw}" height="48" rx="24" fill="${color}"/>`;
+      o += `<text x="${x + 12 + pw / 2}" y="${ym + 8}" text-anchor="middle" font-size="24" font-weight="600" fill="#fff">${label}</text>`;
     });
     const g = svg.querySelector("#ivl");
     if (g) g.innerHTML = o;
@@ -714,6 +768,8 @@
 
   function renderPanel() {
     renderModes();
+    renderIntervals();
+    setTimeout(markPicked, 0);
     const r = state.root, t = L(), n = N();
     if (r == null) { intro.style.display = ""; return; }
     intro.style.display = "none";
@@ -809,6 +865,12 @@
   function updateInfo() {
     const t = L(), pairs = intervalPairs();
     if (state.mode === "nat") info.innerHTML = t.infoNat;
+    else if (state.mode === "pair") {
+      const p = state.pair;
+      if (p.length === 0) info.innerHTML = t.infoPair0;
+      else if (p.length === 1) info.innerHTML = t.infoPair1(levelName(p[0]));
+      else { const a = Math.min(p[0], p[1]), b = Math.max(p[0], p[1]), d = b - a; info.innerHTML = t.infoPair2(levelName(a), levelName(b), t.ivLong(d) || t.ivName(d), d); }
+    }
     else if (pairs.length) {
       const [a, b] = pairs[0];
       info.innerHTML = state.mode === "ht" ? t.infoHT(levelName(a), levelName(b)) : t.infoGT(levelName(a), levelName(a + 1), levelName(b));
@@ -960,6 +1022,7 @@
   function selectRoot(pc) {
     stopPlay();
     const changed = state.root !== pc;
+    if (changed && state.follow) state.pair = [];
     state.root = ((pc % 12) + 12) % 12;
     tone(state.root, 1.0);
     renderColumn();
@@ -975,10 +1038,28 @@
     if (i !== state.hover) { state.hover = i; refreshColumn(); updateInfo(); }
   });
   svg.addEventListener("pointerleave", () => { state.hover = null; refreshColumn(); updateInfo(); });
+  function pickLevel(i) {
+    if (state.pair.length >= 2) state.pair = [];
+    state.pair.push(i);
+    if (state.pair.length === 2) {
+      const [a, b] = state.pair;
+      tone(absOf(a), 0.8, 0); tone(absOf(b), 0.8, 0.45);
+      tone(absOf(a), 1.3, 1.0); tone(absOf(b), 1.3, 1.0);       // then both together
+    } else tone(absOf(i), 0.9);
+    pulseDisc(i);
+    refreshColumn(); updateInfo(); markPicked(); renderIntervals();
+  }
+  function markPicked() {
+    panel.querySelectorAll(".blk").forEach(b => {
+      const lv = state.root == null ? -1 : levelOfAbs(state.root + +b.dataset.v);
+      b.classList.toggle("picked", state.mode === "pair" && state.pair.includes(lv));
+    });
+  }
   svg.addEventListener("click", e => {
     const t = e.target.closest("[data-i]");
     if (!t) return;
     const i = +t.dataset.i;
+    if (state.mode === "pair") { pickLevel(i); return; }
     const pc = absOf(i) % 12;
     selectRoot(pc);
     if (state.mode === "ht" || state.mode === "gt") { state.hover = levelOfAbs(pc); refreshColumn(); updateInfo(); }
@@ -994,6 +1075,7 @@
       return;
     }
     const b = e.target.closest(".blk");
+    if (b && state.mode === "pair") { pickLevel(levelOfAbs(state.root + +b.dataset.v)); return; }
     if (b) {
       const v = +b.dataset.v;
       tone(state.root + v, 0.9);
@@ -1002,6 +1084,36 @@
       setTimeout(() => b.classList.remove("playing"), 260);
       if (state.mode === "ht" || state.mode === "gt") panelInterval(v);
     }
+  });
+  function spellIv(root, semi, bOver) {
+    const a0 = IS_ACC[root] ? (state.spell === 1 ? 1 : -1) : 0;
+    const l0 = LETTER_PC.indexOf((root - a0 + 12) % 12), li = l0 + (bOver == null ? IVS[semi].b : bOver);
+    const letter = li % 7, natural = LETTER_PC[letter] + 12 * Math.floor(li / 7);
+    return { from: spell(l0, a0), to: spell(letter, LETTER_PC[l0] + a0 + semi - natural) + primes(Math.floor(li / 7)) };
+  }
+  function renderIntervals() {
+    const t = L(), r = state.root == null ? 0 : state.root;
+    const p = state.pair, cur = state.mode === "pair" && p.length === 2 ? Math.abs(p[1] - p[0]) : -1;
+    const rows = IVS.map((v, sIdx) => {
+      const ex = spellIv(r, sIdx);
+      return `<tr data-semi="${sIdx}" class="${cur === sIdx ? "active" : ""}">
+        <td class="n">${sIdx}</td>
+        <td><b>${t.ivName(sIdx)}</b></td>
+        <td class="ex"><i style="background:${col(r)}"></i>${ex.from} – <i style="background:${col(r + sIdx)}"></i>${ex.to}${sIdx === 6 ? " / " + spellIv(r, 6, 4).to : ""}</td>
+        <td><span class="q" style="background:${QCOL[v.q]}">${t.q[v.q]}</span></td></tr>`;
+    }).join("");
+    $("#ivcard").innerHTML = `<h3>${t.ivTitle}</h3><p class="sub">${t.ivSub(cap(spellIv(r, 0).from))}</p>
+      <table><thead><tr><th>${t.thSemi}</th><th>${t.thIv}</th><th>${t.thEx}</th><th>${t.thQ}</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  $("#ivcard").addEventListener("click", e => {
+    const tr = e.target.closest("tr[data-semi]");
+    if (!tr) return;
+    const semi = +tr.dataset.semi;
+    if (state.mode !== "pair") setMode("pair");
+    let a = levelOfAbs(state.root == null ? 0 : state.root);
+    if (a + semi > 12) a = 12 - semi;
+    state.pair = [a];
+    pickLevel(a + semi);
   });
   $("#modes").addEventListener("click", e => {
     const tr = e.target.closest("tr[data-mode]");
@@ -1119,7 +1231,9 @@
     $("#btnHT").classList.toggle("on", state.mode === "ht");
     $("#btnGT").classList.toggle("on", state.mode === "gt");
     $("#btnNat").classList.toggle("on", state.mode === "nat");
-    refreshColumn(); updateInfo(); panelInterval(null);
+    $("#btnPair").classList.toggle("on", state.mode === "pair");
+    state.pair = [];
+    refreshColumn(); updateInfo(); panelInterval(null); markPicked(); renderIntervals();
   }
   function setLang(l) {
     state.lang = l;
@@ -1141,6 +1255,7 @@
   $("#btnHT").onclick = () => setMode("ht");
   $("#btnGT").onclick = () => setMode("gt");
   $("#btnNat").onclick = () => setMode("nat");
+  $("#btnPair").onclick = () => setMode("pair");
   $("#btnDE").onclick = () => setLang("de");
   $("#btnEN").onclick = () => setLang("en");
   $("#btnSound").onclick = () => { state.sound = !state.sound; $("#btnSound").classList.toggle("on", state.sound); applyTexts(); };
@@ -1158,6 +1273,7 @@
       case "h": case "H": setMode("ht"); break;
       case "g": case "G": setMode("gt"); break;
       case "n": case "N": setMode("nat"); break;
+      case "i": case "I": setMode("pair"); break;
       case "d": case "D": if (state.root != null) { state.scale = state.scale === "ionian" ? "chrom" : "ionian"; renderPanel(); placePanel(); } break;
       case "m": case "M": if (state.root != null) { state.scale = state.scale === "aeolian" ? "chrom" : "aeolian"; renderPanel(); placePanel(); } break;
     }
