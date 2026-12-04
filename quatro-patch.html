@@ -913,6 +913,25 @@ button.isl-stop:hover, button.isl-stop:focus { background: rgba(168,134,60,.14);
 #log-fab:hover { background: rgba(168,134,60,.10); }
 #log-fab[aria-pressed="true"] { background: var(--gold); color: #fff; }
 #log-fab .lf-i { font-size: 13px; line-height: 1; }
+#j-fab { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 999px; border: 1px solid var(--gold-pale); background: transparent;
+  color: var(--ink-soft); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; opacity: .55; padding: 0; }
+#j-fab[aria-pressed="true"] { opacity: 1; background: var(--ink); color: #fff; border-color: var(--ink); }
+#j-sheet { display: none; }
+body.j-open #j-sheet { display: block; position: fixed; inset: 0; z-index: 85; background: rgba(26,22,16,.38); }
+.j-box { position: absolute; top: 0; right: 0; bottom: 0; width: min(620px, 100vw); box-sizing: border-box; overflow-y: auto;
+  background: #fff; padding: 12px 18px 48px; box-shadow: -8px 0 30px rgba(26,22,16,.18); font-size: 15px; line-height: 1.5; }
+.j-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.j-head b { font-size: 20px; }
+#j-close { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; font-size: 22px; cursor: pointer; }
+.j-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.j-chips button { min-height: 34px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; font: inherit; font-size: 12.5px; cursor: pointer; }
+.j-chips button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.j-box h3 { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 22px; margin: 6px 0 4px; }
+.j-box h4 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 14px 0 4px; }
+.j-box ol, .j-box ul { margin: 0; padding-left: 20px; }
+.j-box li { margin: 3px 0; }
+.j-m { color: var(--ink-soft); }
+@media print { #j-fab, #j-sheet { display: none !important; } }
 #log-sheet { display: none; }
 body.log-open #log-sheet { display: block; position: fixed; inset: 0; z-index: 80; background: rgba(26,22,16,.38); }
 .lg-box { position: absolute; top: 0; right: 0; bottom: 0; width: min(580px, 100vw); box-sizing: border-box; overflow-y: auto;
@@ -8398,6 +8417,107 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   syConnect();
 
+  /* ---- J: the owner's own notes, page by page (04.12.26) -------------------
+     Shown to the artifact's owner and nobody else. The notes are not in this
+     file: they live in the app's database under brief/, which the access
+     rules let only the owner read, and they are fetched when J is pressed.
+     For anyone else there is no button and nothing to fetch. */
+  var JB = { on: false, open: false, data: null, err: false, loading: false, page: null };
+  function jPage() {
+    if (LOGV.open) return "lists";
+    var cp = document.getElementById("cmt-panel");
+    if (CMTMODE || (cp && cp.classList.contains("open"))) return "comments";
+    if (document.body.classList.contains("booklet")) return "booklet";
+    if (typeof MODE !== "undefined" && MODE === "menu") return "menu";
+    return typeof TAB !== "undefined" && TAB ? TAB : "builds";
+  }
+  function jLoad() {
+    if (JB.data || JB.loading) return;
+    JB.loading = true; JB.err = false;
+    window.claude.use("db").then(function (db) {
+      if (!db) throw new Error("no db");
+      return db.doc("brief/main").get();
+    }).then(function (s) {
+      JB.loading = false;
+      var b = s && s.exists ? s.data() : null;
+      JB.data = b && b.pages ? b : null;
+      if (!JB.data) JB.err = true;
+      jRender();
+    }, function () { JB.loading = false; JB.err = true; jRender(); });
+  }
+  function jList(a, tag) {
+    return a && a.length ? "<" + tag + ">" + a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</" + tag + ">" : "";
+  }
+  function jHTML() {
+    var d = JB.data, k = JB.page || jPage(), h = '<div class="j-box" role="dialog" aria-modal="true" aria-label="J">' +
+      '<div class="j-head"><b>J</b><button type="button" id="j-close" aria-label="Close">&times;</button></div>';
+    if (JB.err) return h + '<p class="j-m">Could not load your notes. Check the connection and press J again.</p></div>';
+    if (!d) return h + '<p class="j-m">Loading&hellip;</p></div>';
+    var order = d.order || Object.keys(d.pages);
+    h += '<div class="j-chips">' + [["who", (d.profile && d.profile.title) || "Him"]].concat(order.map(function (p) { return [p, (d.pages[p] || {}).title || p]; }))
+      .map(function (c) { return '<button type="button" data-jp="' + esc(c[0]) + '" aria-pressed="' + (c[0] === k) + '">' + esc(c[1]) + "</button>"; }).join("") + "</div>";
+    if (k === "who") {
+      var pr = d.profile || {};
+      h += "<h3>" + esc(pr.title || "Him") + "</h3>" + (pr.note ? '<p class="j-m">' + esc(pr.note) + "</p>" : "") +
+        (pr.sections || []).map(function (s) { return "<h4>" + esc(s.h) + "</h4>" + jList(s.items, s.ordered ? "ol" : "ul"); }).join("");
+    } else {
+      var p = d.pages[k];
+      if (!p) h += '<p class="j-m">No note for this page yet.</p>';
+      else h += "<h3>" + esc(p.title) + "</h3>" +
+        "<h4>Order of operations</h4>" + jList(p.does, "ol") +
+        "<h4>What it takes off his plate</h4>" + jList(p.pain, "ul") +
+        "<h4>What it brings</h4>" + jList(p.value, "ul") +
+        "<h4>Say it his way</h4>" + jList(p.say, "ul") +
+        "<h4>Agree on</h4>" + jList(p.agree, "ul");
+    }
+    return h + "</div>";
+  }
+  function jRender() {
+    var s = document.getElementById("j-sheet");
+    document.body.classList.toggle("j-open", JB.open);
+    if (s) s.innerHTML = JB.open ? jHTML() : "";
+    var f = document.getElementById("j-fab");
+    if (f) f.setAttribute("aria-pressed", String(JB.open));
+  }
+  function jUI() {
+    if (!JB.on) return;
+    if (!document.getElementById("j-fab")) {
+      var b = document.createElement("button");
+      b.id = "j-fab"; b.type = "button"; b.textContent = "J"; b.setAttribute("aria-label", "J");
+      var lf = document.getElementById("log-fab") || document.getElementById("cmt-fab");
+      if (lf && lf.parentNode) lf.parentNode.insertBefore(b, lf.nextSibling);
+      else { var bar = document.querySelector(".topbar-inner"); if (bar) bar.appendChild(b); }
+    }
+    if (!document.getElementById("j-sheet")) { var s = document.createElement("div"); s.id = "j-sheet"; document.body.appendChild(s); }
+    jRender();
+  }
+  function jToggle() {
+    JB.open = !JB.open;
+    if (JB.open) { JB.page = null; jLoad(); }
+    jRender();
+  }
+  (function jConnect() {
+    if (window.QUATRO_CREW || !window.claude || typeof window.claude.use !== "function") return;
+    window.claude.use("user").then(function (u) {
+      if (!u || typeof u.isOwner !== "function") return;
+      return u.isOwner().then(function (yes) { if (yes === true) { JB.on = true; jUI(); } });
+    }).catch(function () {});
+  })();
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!JB.on || !t || !t.closest) return;
+    if (t.closest("#j-fab")) { jToggle(); return; }
+    if (t.closest("#j-close") || t.id === "j-sheet") { JB.open = false; jRender(); return; }
+    var c = t.closest("[data-jp]");
+    if (c) { JB.page = c.getAttribute("data-jp"); jRender(); var bx = document.querySelector("#j-sheet .j-box"); if (bx) bx.scrollTop = 0; }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!JB.on) return;
+    var a = document.activeElement, typing = a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable);
+    if (e.key === "Escape" && JB.open) { JB.open = false; jRender(); return; }
+    if ((e.key === "j" || e.key === "J") && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) jToggle();
+  });
+
   /* Keep the marks, the count and the panel right across every re-render and
      every language switch, without touching the app's own render code. */
   (function () {
@@ -8417,7 +8537,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         ivPinLayout();
         coffeeMount();
         cmtUI(); cmtLabels(); cmtRenderPanel(); cmtFit();
-        logUI();
+        logUI(); jUI();
       } catch (err) {
         /* This catch is here so a fault in the patch cannot take the whole
            app down mid-service. It used to swallow the error silently, which
