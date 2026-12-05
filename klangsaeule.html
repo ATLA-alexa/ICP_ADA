@@ -212,10 +212,10 @@
   #modes .notes { font-size: 18px; white-space: nowrap; }
   #modes .pat { font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
   #modes .pat .h { color: var(--ht); }
-  #moods { left: 2420px; top: 1000px; width: 1000px; padding: 30px 36px 30px; }
+  #moods { left: 2420px; top: 1000px; width: 1640px; padding: 30px 36px 30px; }
   #moods h3 { margin: 0; font-size: 34px; font-weight: 300; }
   #moods .sub { margin: 6px 0 16px; font-size: 18px; color: var(--muted); }
-  #moods .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  #moods .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
   .mood { border-radius: 18px; padding: 16px 18px 14px; background: #fffdf7; border: 1px solid rgba(120,100,60,.18); border-left: 10px solid var(--mc); cursor: pointer; transition: transform .15s, box-shadow .15s; }
   .mood:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(80,60,30,.12); }
   .mood.active { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -225,6 +225,8 @@
   .mood dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 17px; line-height: 1.35; }
   .mood dt { font-weight: 700; color: var(--ink); }
   .mood dd { margin: 0; color: #4a4238; }
+  .mood dd.myrep { background: rgba(161,117,206,.08); border-radius: 8px; padding: 4px 8px; }
+  .mood dd.myrep span { font-size: 15px; }
   .mood .note { display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--mc); color: var(--mt); }
   .mood button { font-size: 14px; padding: 5px 12px; min-height: 0; }
   .rep { margin-top: 18px; padding: 14px 18px; border-radius: 16px; background: #fffdf7; border: 1px solid rgba(120,100,60,.2); border-left: 8px solid #A175CE; }
@@ -628,7 +630,7 @@
       thDeg: "Stufe · gleiche Töne wie", thName: "Bezeichnung", thPat: "Intervallmuster", thNotes: "Töne",
       degOf: (r, k) => `${r}. Stufe von ${k}`,
       moodTitle: "Kirchentonarten im Alltag", moodSub: "Wie klingt jede Kirchentonart, wo hörst du sie, und was will sie sagen? Karte anklicken = anhören.",
-      repTitle: "Aus deinem Repertoire", repTry: "Zum Ausprobieren", lRep: "Dein Repertoire", lFeel: "Gefühl", lWhere: "Hörst du in", lMsg: "Botschaft", listen: "▶ Anhören", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
+      repTitle: "Aus deinem Repertoire", repTry: "Zum Ausprobieren", lRep: "Dein Repertoire", lFeel: "Gefühl", lWhere: "Auch bekannt aus", lMsg: "Botschaft", listen: "▶ Anhören", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
       root: "Grundton", octave: "Oktave", H: "H", W: "G", A2: "1½",
       legH: "H = Halbtonschritt", legW: "G = Ganzton (2 Halbtöne)", legA2: "1½ = übermäßige Sekunde (3 Halbtöne)",
       legNum: d => d ? "Zahl im Kreis = Tonleiterstufe" : "Zahl im Kreis = Halbtöne über dem Grundton",
@@ -696,7 +698,7 @@
       thDeg: "Degree · same notes as", thName: "Name", thPat: "Step pattern", thNotes: "Notes",
       degOf: (r, k) => `degree ${r} of ${k}`,
       moodTitle: "Church modes in everyday life", moodSub: "How does each mode sound, where do you hear it, and what does it want to say? Click a card to listen.",
-      repTitle: "From your repertoire", repTry: "Try it yourself", lRep: "Your repertoire", lFeel: "Feeling", lWhere: "You hear it in", lMsg: "Message", listen: "▶ Listen", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
+      repTitle: "From your repertoire", repTry: "Try it yourself", lRep: "Your repertoire", lFeel: "Feeling", lWhere: "Also known from", lMsg: "Message", listen: "▶ Listen", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
       root: "Root", octave: "Octave", H: "H", W: "W", A2: "1½",
       legH: "H = half step", legW: "W = whole step (2 half steps)", legA2: "1½ = augmented second (3 half steps)",
       legNum: d => d ? "Number in circle = scale degree" : "Number in circle = half steps above the root",
@@ -765,7 +767,7 @@
       thDeg: "Ступень · те же ноты, что", thName: "Название", thPat: "Последовательность", thNotes: "Ноты",
       degOf: (r, k) => `${r} ступень · ${k}`,
       moodTitle: "Церковные лады в жизни", moodSub: "Как звучит каждый лад, где его слышно и что он хочет сказать? Нажмите на карточку, чтобы послушать.",
-      repTitle: "Из твоего репертуара", repTry: "Попробуй сама", lRep: "Твой репертуар", lFeel: "Чувство", lWhere: "Где услышать", lMsg: "Послание", listen: "▶ Слушать", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
+      repTitle: "Из твоего репертуара", repTry: "Попробуй сама", lRep: "Твой репертуар", lFeel: "Чувство", lWhere: "Также звучит в", lMsg: "Послание", listen: "▶ Слушать", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
       root: "Тоника", octave: "Октава", H: "П", W: "Т", A2: "1½",
       legH: "П = полутон", legW: "Т = тон (2 полутона)", legA2: "1½ = увеличенная секунда (3 полутона)",
       legNum: d => d ? "Число в круге = ступень гаммы" : "Число в круге = полутоны от тоники",
@@ -1138,7 +1140,7 @@
       return `<div class="mood${state.root != null && state.scale === m ? " active" : ""}" data-mode="${m}" style="--mc:${c};--mt:${textOn(c)}">
         <div class="top"><span class="nm">${t.md[m]}</span><button data-listen="${m}">${t.listen}</button></div>
         <div class="word">${d.word}</div>
-        <dl><dt>${t.lFeel}</dt><dd>${d.feel}</dd><dt>${t.lWhere}</dt><dd>${d.where}</dd><dt>${t.lMsg}</dt><dd>${d.msg}</dd>${REP[m].list.length ? `<dt>${t.lRep}</dt><dd>${REP[m].list.map(x => x.p).join(", ")}</dd>` : ""}</dl>
+        <dl><dt>${t.lFeel}</dt><dd>${d.feel}</dd><dt>🎹 ${t.lRep}</dt><dd class="myrep">${REP[m].list.length ? REP[m].list.map(x => `<b>${x.p}</b><br><span>${x[state.lang]}</span>`).join("<br>") : `<i>${t.repTry}:</i> ${REP[m][state.lang]}`}</dd><dt>${t.lWhere}</dt><dd>${d.where}</dd><dt>${t.lMsg}</dt><dd>${d.msg}</dd></dl>
         <span class="note">${d.note}</span></div>`;
     }).join("");
     const el = $("#moods"), iv = $("#ivcard");
