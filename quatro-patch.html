@@ -360,9 +360,9 @@ tr.inv-new td { padding: 2px 10px; border-bottom: 1px solid var(--limestone-deep
 .iv-cr.drop-a { box-shadow: inset 0 3px 0 var(--gold); }
 .iv-cr.drop-b { box-shadow: inset 0 -3px 0 var(--gold); }
 .iv-cr.drag-src { opacity: .45; }
-.iv-cgrip { width: 22px; height: 30px; flex: none; border: 0; padding: 0; cursor: grab; touch-action: none; border-radius: 6px;
+.iv-cgrip { width: 28px; height: 40px; flex: none; border: 0; padding: 0; cursor: grab; touch-action: none; border-radius: 6px;
   background-color: transparent; background-image: radial-gradient(circle, var(--ink) 1.3px, transparent 1.7px);
-  background-size: 7px 7px; background-position: 4px 4px; opacity: .45; }
+  background-size: 7px 7px; background-position: 7px 6px; opacity: .55; }
 .iv-cgrip:hover, .iv-cgrip:focus { opacity: 1; background-color: rgba(168,134,60,.12); outline: none; }
 .iv-cgrip.off { background-image: none; cursor: default; }
 .iv-ck { flex: none; width: 34px; height: 24px; display: inline-grid; place-items: center; border-radius: 6px;
@@ -376,6 +376,15 @@ tr.inv-new td { padding: 2px 10px; border-bottom: 1px solid var(--limestone-deep
 .iv-eye { flex: none; width: 40px; height: 34px; border-radius: 8px; border: 1px solid var(--gold-pale); background: #fff;
   color: var(--gold); cursor: pointer; display: inline-grid; place-items: center; padding: 0; }
 .iv-eye:not(.on) { color: var(--ink-soft); background: transparent; border-style: dashed; }
+.iv-cmv { flex: none; display: inline-flex; gap: 4px; }
+/* a long name wraps in its own space, so the arrows and the eye stay on its line */
+.iv-cl .iv-cn { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.iv-cmv button { width: 36px; height: 34px; border-radius: 8px; border: 1px solid var(--gold-pale); background: #fff; color: var(--gold);
+  font-size: 11px; line-height: 1; cursor: pointer; padding: 0; }
+.iv-cmv button:disabled { opacity: .3; cursor: default; }
+.iv-cmv button:not(:disabled):active { background: rgba(168,134,60,.16); }
+.iv-cd { flex: 1 1 100%; font-size: 12px; line-height: 1.4; color: var(--ink-soft); padding: 0 0 2px; padding-inline-start: 82px; margin-top: -6px; }
+.iv-hm-d { font-size: 12px; line-height: 1.45; color: var(--ink-soft); padding: 0 10px 8px; max-width: 280px; }
 .iv-clock { flex: none; display: inline-flex; align-items: center; gap: 5px; color: var(--ink-soft); font-size: 11.5px; font-style: italic; }
 .iv-cx { flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px; padding: 6px 0 4px 66px; }
 .iv-cx-l { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; }
@@ -2577,19 +2586,37 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       return;
     }
   });
+  /* One step up or down among the columns on the table. */
+  function stepCol(id, d) {
+    var shown = COLS.filter(function (c) { return c.show && c.id !== "item"; });
+    var i = shown.map(function (c) { return c.id; }).indexOf(id), j = i + d;
+    if (i < 0 || j < 0 || j >= shown.length) return false;
+    moveCol(id, shown[j].id, d > 0);
+    invRender();
+    return true;
+  }
   document.addEventListener("keydown", function (e) {
     var g = e.target;
     if (!g || !g.getAttribute || g.getAttribute("data-cgrip") == null) return;
     if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
     e.preventDefault();
     var id = g.getAttribute("data-cgrip");
-    var shown = COLS.filter(function (c) { return c.show && c.id !== "item"; });
-    var i = shown.map(function (c) { return c.id; }).indexOf(id), j = e.key === "ArrowUp" ? i - 1 : i + 1;
-    if (j < 0 || j >= shown.length) return;
-    moveCol(id, shown[j].id, e.key === "ArrowDown");
-    invRender();
+    if (!stepCol(id, e.key === "ArrowUp" ? -1 : 1)) return;
     var again = document.querySelector('#root [data-cgrip="' + CSS.escape(id) + '"]');
     if (again) again.focus({ preventScroll: true });
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("#root [data-cmv]");
+    if (!b || b.disabled) return;
+    var p = b.getAttribute("data-cmv").split("|"), d = +p[1];
+    /* the list redraws; keep the moved line where the finger is */
+    var li = b.closest("li"), y0 = li ? li.getBoundingClientRect().top : 0;
+    if (!stepCol(p[0], d)) return;
+    var nb = document.querySelector('#root [data-cmv="' + CSS.escape(p[0]) + "|" + d + '"]');
+    var nli = nb ? nb.closest("li") : document.querySelector('#root li[data-cm="' + CSS.escape(p[0]) + '"]');
+    if (nli) window.scrollBy(0, nli.getBoundingClientRect().top - y0);
+    if (nb && !nb.disabled) nb.focus({ preventScroll: true });
+    else if (nli) { var ob = nli.querySelector("[data-cmv]:not([disabled])"); if (ob) ob.focus({ preventScroll: true }); }
   });
 
   /* Column types beyond plain text: a number, a status picked from a short
@@ -2795,7 +2822,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     m.className = "iv-hmenu";
     m.setAttribute("role", "menu");
     m.setAttribute("data-for", id);
-    m.innerHTML = '<div class="iv-hm-t">' + esc(colName(c)) + "</div>" + items.map(function (it) {
+    m.innerHTML = '<div class="iv-hm-t">' + esc(colName(c)) + "</div>" +
+      (colDesc(c) ? '<div class="iv-hm-d">' + esc(colDesc(c)) + "</div>" : "") + items.map(function (it) {
       if (it === "-") return '<div class="iv-hm-sep"></div>';
       return '<button type="button" role="menuitem" data-hm="' + it[0] + '"' + (it[2] ? " disabled" : "") + ">" + et(it[1]) + "</button>";
     }).join("");
@@ -2996,6 +3024,39 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function visCols() { return COLS.filter(function (c) { return c.show; }); }
   function colById(id) { return COLS.filter(function (c) { return c.id === id; })[0]; }
   function colName(c) { return c.custom ? (c.name || tt({ en: "Untitled", nl: "Naamloos" })) : (INVCOL()[c.id] || c.id); }
+  /* What each column is for, in one plain line: under its name in the
+     Columns list, at the top of its heading menu, and on the heading. */
+  var COLDESC = {
+    item:  { en: "The ingredient, with the brand, pack and price it is bought in. Always on the left.",
+             nl: "Het ingrediënt, met het merk, de verpakking en de prijs waarin het gekocht wordt. Staat altijd links." },
+    have:  { en: "How much is on the shelf right now. You type it in when you count.",
+             nl: "Hoeveel er nu op de plank staat. Dit vul je in als je telt." },
+    need:  { en: "How much the bar goes through in a week: the stock to have on hand.",
+             nl: "Hoeveel de bar in een week gebruikt: de voorraad die er moet zijn." },
+    buy:   { en: "Per week minus In stock: what is missing. It says covered when there is enough.",
+             nl: "Per week min Voorraad: wat er ontbreekt. Er staat gedekt als er genoeg is." },
+    order: { en: "What is missing, in whole packs to put in the cart, and what they cost today.",
+             nl: "Wat ontbreekt, in hele verpakkingen voor in het winkelmandje, en wat ze vandaag kosten." },
+    unit:  { en: "The unit you count in, such as bottles or kilos, and how much one holds.",
+             nl: "De eenheid waarin je telt, zoals flessen of kilo's, en hoeveel er in een zit." },
+    cost:  { en: "What the missing amount costs, and where that price comes from.",
+             nl: "Wat het ontbrekende kost, en waar die prijs vandaan komt." },
+    where: { en: "The shop it is bought at.", nl: "De winkel waar het gekocht wordt." },
+    cat:   { en: "The group the line is filed under in this list.", nl: "De groep waaronder de regel in deze lijst staat." },
+    note:  { en: "Anything to remember about the line, with the date.", nl: "Alles om te onthouden over de regel, met de datum." },
+    dot:   { en: "The day an open pack was opened, and the day to use it by.",
+             nl: "De dag dat een open verpakking is geopend, en tot wanneer je hem gebruikt." }
+  };
+  function colDesc(c) {
+    if (!c) return "";
+    if (!c.custom) return COLDESC[c.id] ? tt(COLDESC[c.id]) : "";
+    var o = (c.opts || []).map(function (x) { return optLabel(x.v); }).join(", ");
+    if (c.type === "status") return tt({ en: "Your own column. Pick one:", nl: "Je eigen kolom. Kies er een:" }) + (o ? " " + o + "." : "");
+    if (c.type === "tags") return tt({ en: "Your own column. Pick any of:", nl: "Je eigen kolom. Kies wat past:" }) + (o ? " " + o + "." : "");
+    if (c.type === "number") return tt({ en: "Your own column, for a number.", nl: "Je eigen kolom, voor een getal." });
+    if (c.type === "check") return tt({ en: "Your own column, a box to tick.", nl: "Je eigen kolom, een vakje om aan te vinken." });
+    return tt({ en: "Your own column, for any text.", nl: "Je eigen kolom, voor elke tekst." });
+  }
 
   /* Units are a list you can add to, like the shops. Stored in English and
      shown in Dutch through UNIT_NL; a unit someone adds reads as typed. */
@@ -3125,7 +3186,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
          until you open one of your own columns to rename or edit it. */
       var shownC = COLS.filter(function (c) { return c.show && c.id !== "item"; });
       var hidC = COLS.filter(function (c) { return !c.show && c.id !== "item"; });
-      var crow = function (c, on) {
+      var crow = function (c, on, pos) {
         var open = c.custom && CEXP === c.id;
         return '<li class="iv-cr' + (open ? " open" : "") + '" data-cm="' + esc(c.id) + '">' +
           (on ? '<button type="button" class="iv-cgrip" data-cgrip="' + esc(c.id) + '" aria-label="' +
@@ -3135,9 +3196,15 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           (c.custom ? '<button type="button" class="iv-cn iv-cn-b" data-cexp="' + esc(c.id) + '" aria-expanded="' + open + '">' +
                       esc(colName(c)) + (typeLabel(c.type) === colName(c) ? "" : '<span class="iv-cn-k">' + esc(typeLabel(c.type)) + "</span>") + "</button>"
                     : '<span class="iv-cn">' + esc(colName(c)) + "</span>") +
+          (on ? '<span class="iv-cmv">' +
+                  '<button type="button" data-cmv="' + esc(c.id) + '|-1"' + (pos === 0 ? " disabled" : "") + ' aria-label="' +
+                    et({ en: "Move " + colName(c) + " up", nl: "Zet " + colName(c) + " hoger" }) + '">&#9650;</button>' +
+                  '<button type="button" data-cmv="' + esc(c.id) + '|1"' + (pos === shownC.length - 1 ? " disabled" : "") + ' aria-label="' +
+                    et({ en: "Move " + colName(c) + " down", nl: "Zet " + colName(c) + " lager" }) + '">&#9660;</button></span>' : "") +
           '<button type="button" class="iv-eye' + (on ? " on" : "") + '" data-ceye="' + esc(c.id) + '" aria-pressed="' + on + '" aria-label="' +
             (on ? et({ en: "Hide " + colName(c), nl: "Verberg " + colName(c) }) : et({ en: "Show " + colName(c), nl: "Toon " + colName(c) })) + '">' +
             eyeSVG(on) + "</button>" +
+          (colDesc(c) ? '<span class="iv-cd">' + esc(colDesc(c)) + "</span>" : "") +
           (open ? '<div class="iv-cx">' +
               '<label class="iv-cx-l">' + et({ en: "Name", nl: "Naam" }) +
               ' <input class="iv-field iv-cname" data-cname="' + esc(c.id) + '" value="' + esc(c.name) + '"></label>' +
@@ -3156,15 +3223,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           "</li>";
       };
       h += '<div class="iv-mgr-h">' + et({ en: "Columns", nl: "Kolommen" }) + "</div>" +
-        '<p class="iv-mgr-p">' + et({ en: "Drag the dots to change the order. Tap the eye to show or hide a column. The table changes straight away.",
-                                      nl: "Sleep de puntjes om de volgorde te veranderen. Tik op het oog om een kolom te tonen of te verbergen. De tabel verandert meteen." }) + "</p>" +
+        '<p class="iv-mgr-p">' + et({ en: "Tap the arrows, or drag the dots, to change the order. Tap the eye to show or hide a column. Under each name is what the column is for. The table changes straight away.",
+                                      nl: "Tik op de pijltjes, of sleep de puntjes, om de volgorde te veranderen. Tik op het oog om een kolom te tonen of te verbergen. Onder elke naam staat waar de kolom voor is. De tabel verandert meteen." }) + "</p>" +
         '<div class="iv-cg-h">' + et({ en: "On the table", nl: "In de tabel" }) + " <span>" + (shownC.length + 1) + "</span></div>" +
         '<ul class="iv-cl shown">' +
           '<li class="iv-cr lock"><span class="iv-cgrip off" aria-hidden="true"></span><span class="iv-ck" aria-hidden="true">Aa</span>' +
           '<span class="iv-cn">' + esc(colName(COLS[0])) + "</span>" +
           '<span class="iv-clock" title="' + et({ en: "The name always sits on the left", nl: "De naam staat altijd links" }) + '">' +
-          lockSVG() + '<span class="iv-clock-t">' + et({ en: "stays on the left", nl: "blijft links" }) + "</span></span></li>" +
-          shownC.map(function (c) { return crow(c, true); }).join("") + "</ul>" +
+          lockSVG() + '<span class="iv-clock-t">' + et({ en: "stays on the left", nl: "blijft links" }) + "</span></span>" +
+          '<span class="iv-cd">' + esc(colDesc(COLS[0])) + "</span></li>" +
+          shownC.map(function (c, i) { return crow(c, true, i); }).join("") + "</ul>" +
         '<div class="iv-cg-h">' + et({ en: "Hidden", nl: "Verborgen" }) + " <span>" + hidC.length + "</span></div>" +
         '<ul class="iv-cl hid">' + (hidC.length ? hidC.map(function (c) { return crow(c, false); }).join("")
           : '<li class="iv-cr none">' + et({ en: "Nothing hidden. Tap an eye above to hide a column.", nl: "Niets verborgen. Tik hierboven op een oog om een kolom te verbergen." }) + "</li>") + "</ul>" +
@@ -3533,8 +3601,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         return '<th data-col="' + esc(c.id) + '" class="c-' + (c.custom ? "x" : esc(c.id)) +
           (c.id === "need" || c.id === "cost" ? " num" : "") + (c.pin ? " pin" : "") + (c.id === lastPin ? " pin-last" : "") +
           (c.fit ? " fit" : "") + (sd ? " sorted" : "") + '" aria-haspopup="menu"' + (sd ? ' aria-sort="' + (sd === 1 ? "ascending" : "descending") + '"' : "") +
-          (c.id === "cost" ? ' title="' + et({ en: "What the missing quantity will cost to order",
-                                               nl: "Wat het ontbrekende aantal kost om te bestellen" }) + '"' : "") + ">" +
+          (colDesc(c) ? ' title="' + esc(colDesc(c)) + '"' : "") + ">" +
           esc(colName(c)) + (sd ? '<span class="th-s">' + (sd === 1 ? "&uarr;" : "&darr;") + "</span>" : "") +
           '<span class="th-m" aria-hidden="true"></span></th>';
       }).join("") +
@@ -3791,12 +3858,17 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     dragClear();
     DRAG.tgt = null;
     var hit = document.elementFromPoint(x, y);
-    if (!hit || !hit.closest) return;
+    if (DRAG.kind !== "pcol" && (!hit || !hit.closest)) return;
     if (DRAG.kind === "pcol") {
-      var li = hit.closest("#root .iv-cl.shown li[data-cm]");
+      /* By height alone, so a finger that strays over the sticky bar, or
+         past either end of the list, still has a place to drop: above the
+         list is the top, below it the bottom. */
+      var lis = document.querySelectorAll("#root .iv-cl.shown li[data-cm]"), li = null, past = false;
+      for (var i = 0; i < lis.length && !li; i++) if (y < lis[i].getBoundingClientRect().bottom) li = lis[i];
+      if (!li && lis.length) { li = lis[lis.length - 1]; past = true; }
       if (!li || li.getAttribute("data-cm") === DRAG.id) return;
       var lr = li.getBoundingClientRect();
-      DRAG.after = y > lr.top + lr.height / 2;
+      DRAG.after = past || y > lr.top + lr.height / 2;
       DRAG.tgt = li;
       li.classList.add(DRAG.after ? "drop-b" : "drop-a");
       return;
@@ -3842,6 +3914,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var top = (bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0) + 48;
     var bot = window.innerHeight - 48;
     ASY = y < top ? -Math.ceil((top - y) / 3) : y > bot ? Math.ceil((y - bot) / 3) : 0;
+    /* the Columns list scrolls only while part of it is out of sight */
+    var cl = DRAG && DRAG.kind === "pcol" && document.querySelector("#root .iv-cl.shown");
+    if (cl && ASY) {
+      var lr = cl.getBoundingClientRect();
+      if ((ASY < 0 && lr.top >= top - 48) || (ASY > 0 && lr.bottom <= bot + 48)) ASY = 0;
+    }
     if (ASY && !ASRAF) ASRAF = requestAnimationFrame(stepScroll);
   }
   function stepScroll() {
@@ -3937,7 +4015,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }
     e.preventDefault();
     dragOver(e.clientX, e.clientY);
-    if (DRAG.kind === "row") autoScroll(e.clientY); else autoScrollX(e.clientX);
+    if (DRAG.kind === "row" || DRAG.kind === "pcol") autoScroll(e.clientY); else autoScrollX(e.clientX);
   });
   document.addEventListener("pointerup", function (e) {
     if (!DRAG || e.pointerId !== DRAG.pid) return;
