@@ -9213,14 +9213,35 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       jRender();
     }, function () { JB.loading = false; JB.err = true; jRender(); });
   }
+  /* The same notes in the language on screen, kept beside the English and
+     just as private. Until one has loaded, or where there is none, the
+     English shows. */
+  function jLang() { return typeof LANG !== "undefined" && LANG ? LANG : "en"; }
+  function jLoadLang(l) {
+    JB.tr = JB.tr || {}; JB.trl = JB.trl || {};
+    if (l === "en" || JB.tr[l] !== undefined || JB.trl[l]) return;
+    JB.trl[l] = true;
+    window.claude.use("db").then(function (db) {
+      if (!db) throw new Error("no db");
+      return db.doc("brief/" + l).get();
+    }).then(function (s) {
+      var b = s && s.exists ? s.data() : null;
+      JB.tr[l] = b && b.pages ? b : null;
+      JB.trl[l] = false;
+      jRender();
+    }, function () { JB.trl[l] = false; JB.tr[l] = null; jRender(); });
+  }
   function jList(a, tag) {
     return a && a.length ? "<" + tag + ">" + a.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</" + tag + ">" : "";
   }
   function jHTML() {
-    var d = JB.data, k = JB.page || jPage(), h = '<div class="j-box" role="dialog" aria-modal="true" aria-label="J">' +
+    var L = jLang();
+    if (L !== "en" && JB.open) jLoadLang(L);
+    var d = (L !== "en" && JB.tr && JB.tr[L]) || JB.data, U = (d && d.ui) || {}, k = JB.page || jPage(),
+      h = '<div class="j-box" role="dialog" aria-modal="true" aria-label="J">' +
       '<div class="j-head"><b>J</b><button type="button" id="j-close" aria-label="Close">&times;</button></div>';
-    if (JB.err) return h + '<p class="j-m">Could not load your notes. Check the connection and press J again.</p></div>';
-    if (!d) return h + '<p class="j-m">Loading&hellip;</p></div>';
+    if (JB.err) return h + '<p class="j-m">' + esc(U.err || "Could not load your notes. Check the connection and press J again.") + "</p></div>";
+    if (!d) return h + '<p class="j-m">' + esc(U.loading || "Loading\u2026") + "</p></div>";
     var order = d.order || Object.keys(d.pages);
     h += '<div class="j-chips">' + [["who", (d.profile && d.profile.title) || "Him"]].concat(order.map(function (p) { return [p, (d.pages[p] || {}).title || p]; }))
       .map(function (c) { return '<button type="button" data-jp="' + esc(c[0]) + '" aria-pressed="' + (c[0] === k) + '">' + esc(c[1]) + "</button>"; }).join("") + "</div>";
@@ -9230,13 +9251,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         (pr.sections || []).map(function (s) { return "<h4>" + esc(s.h) + "</h4>" + jList(s.items, s.ordered ? "ol" : "ul"); }).join("");
     } else {
       var p = d.pages[k];
-      if (!p) h += '<p class="j-m">No note for this page yet.</p>';
+      if (!p) h += '<p class="j-m">' + esc(U.none || "No note for this page yet.") + "</p>";
       else h += "<h3>" + esc(p.title) + "</h3>" +
-        "<h4>Order of operations</h4>" + jList(p.does, "ol") +
-        "<h4>What it takes off his plate</h4>" + jList(p.pain, "ul") +
-        "<h4>What it brings</h4>" + jList(p.value, "ul") +
-        "<h4>Say it his way</h4>" + jList(p.say, "ul") +
-        "<h4>Agree on</h4>" + jList(p.agree, "ul");
+        "<h4>" + esc(U.order || "Order of operations") + "</h4>" + jList(p.does, "ol") +
+        "<h4>" + esc(U.pain || "What it takes off his plate") + "</h4>" + jList(p.pain, "ul") +
+        "<h4>" + esc(U.value || "What it brings") + "</h4>" + jList(p.value, "ul") +
+        "<h4>" + esc(U.say || "Say it his way") + "</h4>" + jList(p.say, "ul") +
+        "<h4>" + esc(U.agree || "Agree on") + "</h4>" + jList(p.agree, "ul");
     }
     return h + "</div>";
   }
