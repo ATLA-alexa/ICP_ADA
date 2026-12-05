@@ -1044,6 +1044,8 @@ button.isl-stop:hover, button.isl-stop:focus { background: rgba(168,134,60,.14);
 .cp-p { display: block; color: var(--ink-soft); font-size: 12px; }
 .cp-none .cp-n b { color: var(--ink-soft); }
 .cp-sell { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 14px 0 6px; }
+.cp-own { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--ink-soft); }
+.cp-own input { width: 80px; padding: 6px 8px; border: 1px solid var(--gold-pale); border-radius: 8px; font: inherit; font-size: 14px; text-align: right; }
 .cp-sell input { width: 96px; padding: 8px; border: 1px solid var(--gold-pale); border-radius: 8px; font: inherit; font-size: 15px; text-align: right; }
 .cp-tot, .cp-row2 { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-variant-numeric: tabular-nums; }
 .cp-tot { font-size: 17px; border-top: 2px solid var(--ink); padding-top: 8px; }
@@ -9238,7 +9240,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     passionpuree:   { pb: "sl-passion-puree" },
     pineapple:      { pb: "sl-pineapple" },
     coconutcream:   { pb: "sl-coconut-cream" },
-    cocolopez:      { none: 1 },
+    /* 05.12.26: not bought yet. Priced from the cheapest Dutch shop seen
+       online with it in stock, until the bar's own price is typed in */
+    cocolopez:      { est: { price: 5.49, g: 425, shop: "Tokogembira.nl", seen: "05.12.26" } },
     ice:            { free: 1 },
     gingerbeer:     { pb: "sl-gingerbeer", zero: { q: 150, u: "ml", note: { en: "About 150 ml, half the glass. The build gives no amount.", nl: "Ongeveer 150 ml, half glas. De opbouw noemt geen hoeveelheid." } } },
     jalapeno:       { pb: "sl-jalapeno", zero: { q: 42, u: "g", note: { en: "3 jalapeños, about 14 g each", nl: "3 jalapeños, elk ongeveer 14 g" } } },
@@ -9288,6 +9292,17 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }
     L.amt = cpAmt(q, u);
     if (r.none) { L.none = true; return L; }
+    if (r.est) {
+      /* a 425 g can taken as about 425 ml; the price the bar types in wins */
+      var own = +SELL["x-" + b.ref] || 0, pr = own || r.est.price;
+      L.cost = pr / r.est.g * q;
+      L.basis = own ? tln("Your price: {p} for a {g} g can", "Jouw prijs: {p} voor een blik van {g} g").replace("{p}", n2(own)).replace("{g}", r.est.g)
+                    : tln("Estimated: {p} for a {g} g can at {shop}, as listed online on {d}. The real price follows.",
+                          "Geschat: {p} voor een blik van {g} g bij {shop}, zoals online vermeld op {d}. De echte prijs volgt.")
+                        .replace("{p}", n2(r.est.price)).replace("{g}", r.est.g).replace("{shop}", r.est.shop).replace("{d}", r.est.seen);
+      L.own = { ref: b.ref, v: own, g: r.est.g };
+      return L;
+    }
     if (r.house) {
       var h = cpHouse(r.house);
       if (h.ml == null) { L.none = true; return L; }
@@ -9327,7 +9342,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         (L.amt ? ' <span class="cp-a">' + esc(L.amt) + (L.est ? " · " + et({ en: "estimate", nl: "schatting" }) : "") + "</span>" : "") +
         (L.note ? '<span class="cp-s">' + esc(L.note) + "</span>" : "") +
         (L.basis ? '<span class="cp-s">' + esc(L.basis) + "</span>" : "") +
-        (L.none ? '<span class="cp-s">' + et({ en: "No price on file yet", nl: "Nog geen prijs bekend" }) + "</span>" : "") + "</div>" +
+        (L.none ? '<span class="cp-s">' + et({ en: "No price on file yet", nl: "Nog geen prijs bekend" }) + "</span>" : "") +
+        (L.own ? '<label class="cp-own"><span>' + tln("Price you pay for a {g} g can", "Prijs die jij betaalt voor een blik van {g} g").replace("{g}", L.own.g) +
+          '</span><input type="text" inputmode="decimal" data-cpown="' + esc(L.own.ref) + '" data-cpd2="' + esc(id) + '" value="' +
+          (L.own.v ? esc(dec(String(L.own.v))) : "") + '" placeholder="' + esc(dec("5.49")) + '"></label>' : "") + "</div>" +
         '<div class="cp-c">' + (L.none ? "&ndash;" : "€ " + cpMoney(L.cost || 0)) + (share != null ? '<span class="cp-p">' + share + "%</span>" : "") + "</div></div>";
     }).join("") +
       '<div class="cp-l"><div class="cp-n"><b>' + et({ en: "Consumables and spill", nl: "Verbruik en morsen" }) + '</b><span class="cp-s">' +
@@ -9358,6 +9376,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var b = e.target && e.target.closest && e.target.closest("[data-cpbtn]");
     if (!b) return;
     CP_OPEN = !CP_OPEN; cpPaint(b.getAttribute("data-cpbtn"));
+  });
+  /* the bar's own price for an estimated line: kept online, and the sheet
+     redraws once the field is left, so typing is not interrupted */
+  document.addEventListener("change", function (e) {
+    var i = e.target;
+    if (!i || !i.getAttribute || !i.getAttribute("data-cpown")) return;
+    var k = "x-" + i.getAttribute("data-cpown"), v = parseFloat(String(i.value).replace(",", "."));
+    if (v > 0) SELL[k] = Math.round(v * 100) / 100; else delete SELL[k];
+    save(LS_SELL, SELL);
+    cpPaint(i.getAttribute("data-cpd2"));
   });
   document.addEventListener("input", function (e) {
     var i = e.target;
