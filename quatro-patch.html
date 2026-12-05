@@ -843,6 +843,10 @@ button.iv-tag.on { font-weight: 600; }
 .mk-na { color: var(--ink-soft); }
 .ol-p summary { cursor: pointer; }
 .ol-t td:nth-child(2) { white-space: nowrap; }
+.ol-t td.ol-dot { min-width: 230px; }
+.ol-t td.ol-dot .mk { flex-wrap: wrap; }
+.ol-t td.ol-dot .mk-out { flex: 1 0 100%; }
+@media (max-width: 719px) { .ol-t td.ol-dot { min-width: 0; } }
 table.wide.ol-t { min-width: 0; }
 @media print { .mk-now { display: none; } }
 .mk-out { font-size: 11.5px; font-weight: 600; min-height: 16px; line-height: 1.35; }
@@ -5485,16 +5489,21 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!OL) OL = olBuild();
     var rows = Object.keys(OL).filter(function (id) { return OL[id] && rowById(id); }).map(function (id) {
       var w = OL[id];
+      /* The same day dot as the Inventory line: Today here shows there too */
       return "<tr><td><b>" + esc(rowName(rowById(id))) + "</b></td><td>" +
-        (w[0] ? esc(keepsLabel(w[0])) : '<span class="qdash">?</span>') + "</td><td>" + et(w[1]) + "</td></tr>";
+        (w[0] ? esc(keepsLabel(w[0])) : '<span class="qdash">?</span>') + '</td><td class="ol-dot">' + dateCell("inv-" + id, w[0] || "", null) +
+        "</td><td>" + et(w[1]) + "</td></tr>";
     }).join("");
     return '<details class="panel ol-p"><summary><b>' +
       et({ en: "Once open: how long each bought-in line keeps", nl: "Na openen: hoe lang elke ingekochte regel goed blijft" }) + "</b></summary>" +
       '<p class="legend" style="margin:8px 0">' +
       et({ en: "The day dot on an Inventory line says when it has to go, from these windows: the maker's own where the maker gives one, the house rule where the bar set one, the safe end of general guidance where the pack only says limited. Refrigerated once open, unless the line says otherwise.",
-           nl: "De dagsticker op een Voorraad-regel zegt wanneer het weg moet, op basis van deze termijnen: die van de maker als de maker er een geeft, de huisregel als de bar er een heeft, de veilige kant van de richtlijn als op het pak alleen beperkt houdbaar staat. Gekoeld na openen, tenzij de regel iets anders zegt." }) + "</p>" +
+           nl: "De dagsticker op een Voorraad-regel zegt wanneer het weg moet, op basis van deze termijnen: die van de maker als de maker er een geeft, de huisregel als de bar er een heeft, de veilige kant van de richtlijn als op het pak alleen beperkt houdbaar staat. Gekoeld na openen, tenzij de regel iets anders zegt." }) + " " +
+      et({ en: "Tap Today when you open one: the use-by date shows here and on its Inventory line.",
+           nl: "Tik op Vandaag als je er een opent: de houdbaarheidsdatum staat dan hier en op de Voorraad-regel." }) + "</p>" +
       '<div class="tablewrap"><table class="wide ol-t"><thead><tr><th>' + et({ en: "Line", nl: "Regel" }) + "</th><th>" +
-      et({ en: "Once open", nl: "Na openen" }) + "</th><th>" + et({ en: "Why", nl: "Waarom" }) + "</th></tr></thead><tbody>" + rows +
+      et({ en: "Once open", nl: "Na openen" }) + "</th><th>" + et({ en: "Day dot", nl: "Dagsticker" }) + "</th><th>" +
+      et({ en: "Why", nl: "Waarom" }) + "</th></tr></thead><tbody>" + rows +
       "</tbody></table></div></details>";
   }
 

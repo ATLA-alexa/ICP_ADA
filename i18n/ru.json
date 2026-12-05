@@ -1439,6 +1439,7 @@
 "Take this offer off. It also goes by itself after its last day.": "Убрать эту акцию. Она и сама исчезнет после последнего дня.",
 "Taken off the Rail, Prep and FIFO, Inventory, Storage and the order of operations on 30.11.26, so those tabs only show what the five on the menu need. Nothing is thrown away: stock counts and notes are kept, and each line goes back where it was when its drink returns.": "Убрано со вкладок «Спидрейл», «Заготовки и FIFO», «Запасы», «Хранение» и из порядка действий 30.11.26, чтобы эти вкладки показывали только то, что нужно пяти напиткам в меню. Ничего не выброшено: остатки и заметки сохранены, и каждая строка вернётся на место, когда вернётся её напиток.",
 "Tall glass, 270 ml": "Высокий стакан, 270 мл",
+"Tap Today when you open one: the use-by date shows here and on its Inventory line.": "Нажмите «Сегодня», когда открываете упаковку: срок годности появится здесь и в строке в Запасах.",
 "Tap a drink to go to its line in Inventory.": "Нажмите на напиток, чтобы перейти к его строке в запасах.",
 "Tap a drink to write it down. Every tap is one drink.": "Нажмите на напиток, чтобы записать его. Каждое нажатие — один напиток.",
 "Tap again to clear {n}": "Нажмите ещё раз, чтобы очистить {n}",

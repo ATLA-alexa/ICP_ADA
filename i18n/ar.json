@@ -1439,6 +1439,7 @@
 "Take this offer off. It also goes by itself after its last day.": "أزل هذا العرض. يختفي أيضًا من تلقاء نفسه بعد آخر يوم له.",
 "Taken off the Rail, Prep and FIFO, Inventory, Storage and the order of operations on 30.11.26, so those tabs only show what the five on the menu need. Nothing is thrown away: stock counts and notes are kept, and each line goes back where it was when its drink returns.": "رُفعت من السبيد ريل والتحضير وFIFO والمخزون والتخزين وترتيب العمليات في 30.11.26، لتعرض تلك التبويبات فقط ما تحتاجه المشروبات الخمسة في القائمة. لم يُرمَ شيء: أرقام المخزون والملاحظات محفوظة، وكل سطر يعود إلى مكانه عندما يعود مشروبه.",
 "Tall glass, 270 ml": "كأس طويل، 270 مل",
+"Tap Today when you open one: the use-by date shows here and on its Inventory line.": "اضغط «اليوم» عندما تفتح واحدة: يظهر تاريخ الاستهلاك هنا وفي سطرها في المخزون.",
 "Tap a drink to go to its line in Inventory.": "اضغط على مشروب للانتقال إلى سطره في المخزون.",
 "Tap a drink to write it down. Every tap is one drink.": "اضغط على مشروب لتسجيله. كل ضغطة مشروب واحد.",
 "Tap again to clear {n}": "اضغط مرة أخرى لمسح {n}",
