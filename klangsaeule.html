@@ -96,7 +96,7 @@
         rgba(90, 70, 40, .55) 92px 93.5px, transparent 93.5px 140px);
   }
   #vignette { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 160px rgba(120, 90, 40, 0.28); }
-  #world { position: absolute; left: 0; top: 0; width: 3440px; height: 1840px; transform-origin: 0 0; }
+  #world { position: absolute; left: 0; top: 0; width: 4100px; height: 1840px; transform-origin: 0 0; }
   #column { position: absolute; left: 0; top: 0; overflow: visible; }
 
   /* ---------- Column ---------- */
@@ -211,12 +211,19 @@
   .mood button { font-size: 14px; padding: 5px 12px; min-height: 0; }
   .ph p.moodline { margin-top: 6px; font-size: 18px; color: var(--ink); }
   .ph p.moodline b { color: var(--ink); }
-  #ivcard { left: 2420px; top: 40px; width: 1000px; padding: 30px 36px 26px; }
+  #ivcard { left: 2420px; top: 40px; width: 1640px; padding: 30px 36px 26px; }
   #ivcard h3 { margin: 0; font-size: 34px; font-weight: 300; }
   #ivcard .sub { margin: 6px 0 14px; font-size: 18px; color: var(--muted); line-height: 1.4; }
   #ivcard table { width: 100%; border-collapse: collapse; font-size: 22px; }
   #ivcard th { text-align: left; font-size: 16px; font-weight: 600; color: var(--muted); padding: 6px 10px; border-bottom: 1px solid var(--line); }
   #ivcard td { padding: 9px 10px; border-bottom: 1px solid rgba(120,100,60,.12); }
+  #ivcard td.fn { font-size: 17px; line-height: 1.35; color: #4a4238; min-width: 420px; }
+  #ivcard td.fn b { color: var(--ink); }
+  #ivcard tr.active td.fn, #ivcard tr.active td.fn b { color: #fffaf0; }
+  #ivcard td.md { white-space: nowrap; }
+  .mc { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 6px; margin: 1px 2px 1px 0; border-radius: 6px; background: #ece4d2; color: #b3a790; }
+  .mc.in { background: var(--gt); color: #fff; }
+  .mc.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
   #ivcard td.n { text-align: right; font-variant-numeric: tabular-nums; width: 70px; }
   #ivcard tbody tr { cursor: pointer; transition: background .15s; }
   #ivcard tbody tr:hover { background: rgba(255, 236, 190, .55); }
@@ -411,6 +418,48 @@
       en: { word: "Restless & eerie", feel: "unstable, unresolved, wobbly", where: "tension in horror films, short metal riffs – whole songs are rare", msg: "Nothing is safe here.", note: "Key note: diminished 5th – the ground is missing" },
       ru: { word: "Тревожно и жутко", feel: "неустойчиво, нерешённо, шатко", where: "напряжение в фильмах ужасов, короткие метал-риффы – целые песни редки", msg: "Здесь нет ничего надёжного.", note: "Характерная нота: уменьшённая квинта – нет опоры" } }
   };
+  /* What each interval does in harmony (Harmonielehre) */
+  const IVFN = [
+    { de: "<b>Vollkommene Konsonanz.</b> Einklang: derselbe Ton – Verdopplung im Chor oder Orchester.",
+      en: "<b>Perfect consonance.</b> Same note – doubling a voice in choir or orchestra.",
+      ru: "<b>Совершенный консонанс.</b> Тот же звук – удвоение голоса в хоре или оркестре." },
+    { de: "<b>Scharfe Dissonanz.</b> Leittonschritt (h→c): erzeugt Reibung und will sich auflösen.",
+      en: "<b>Sharp dissonance.</b> The leading-tone step (B→C): creates friction that wants to resolve.",
+      ru: "<b>Резкий диссонанс.</b> Шаг вводного тона (си→до): трение, которое хочет разрешиться." },
+    { de: "<b>Milde Dissonanz.</b> Ganztonschritt – Grundbaustein jeder Melodie, oft Durchgangston.",
+      en: "<b>Mild dissonance.</b> The whole step – basic building block of melodies, often a passing note.",
+      ru: "<b>Мягкий диссонанс.</b> Целый тон – основа мелодии, часто проходящий звук." },
+    { de: "<b>Unvollkommene Konsonanz.</b> Macht den Akkord zu Moll: Grundton + kleine Terz.",
+      en: "<b>Imperfect consonance.</b> Makes a chord minor: root + minor third.",
+      ru: "<b>Несовершенный консонанс.</b> Делает аккорд минорным: тоника + малая терция." },
+    { de: "<b>Unvollkommene Konsonanz.</b> Macht den Akkord zu Dur: Grundton + große Terz.",
+      en: "<b>Imperfect consonance.</b> Makes a chord major: root + major third.",
+      ru: "<b>Несовершенный консонанс.</b> Делает аккорд мажорным: тоника + большая терция." },
+    { de: "<b>Vollkommene Konsonanz</b> (im zweistimmigen Satz heikel). Weg zur Subdominante (IV); Quartvorhalt im Sus4-Akkord.",
+      en: "<b>Perfect consonance</b> (tricky in two-part writing). Path to the subdominant (IV); the suspended 4th in sus4 chords.",
+      ru: "<b>Совершенный консонанс</b> (в двухголосии сложен). Путь к субдоминанте (IV); задержание кварты в аккорде sus4." },
+    { de: "<b>Dissonanz – „Diabolus in musica“.</b> Steckt im Dominantseptakkord (zwischen Terz und Septime) und drängt zur Tonika.",
+      en: "<b>Dissonance – “diabolus in musica”.</b> Sits inside the dominant seventh chord (between 3rd and 7th) and pushes to the tonic.",
+      ru: "<b>Диссонанс – «дьявол в музыке».</b> Есть в доминантсептаккорде (между терцией и септимой) и тянет к тонике." },
+    { de: "<b>Vollkommene Konsonanz.</b> Gerüst jedes Dreiklangs; Weg zur Dominante (V); Quintenzirkel. Im strengen Satz keine Quintparallelen.",
+      en: "<b>Perfect consonance.</b> Frame of every triad; path to the dominant (V); circle of fifths. No parallel fifths in strict part-writing.",
+      ru: "<b>Совершенный консонанс.</b> Каркас любого трезвучия; путь к доминанте (V); квинтовый круг. В строгом стиле – без параллельных квинт." },
+    { de: "<b>Unvollkommene Konsonanz.</b> Umkehrung der großen Terz; weicher, typischer Moll-Klang (VI. Stufe).",
+      en: "<b>Imperfect consonance.</b> Inversion of the major third; soft, typical minor colour (degree VI).",
+      ru: "<b>Несовершенный консонанс.</b> Обращение большой терции; мягкий, типично минорный цвет (VI ступень)." },
+    { de: "<b>Unvollkommene Konsonanz.</b> Umkehrung der kleinen Terz; warmer Klang – die „dorische Sexte“ im Moll.",
+      en: "<b>Imperfect consonance.</b> Inversion of the minor third; warm sound – the “Dorian sixth” in minor.",
+      ru: "<b>Несовершенный консонанс.</b> Обращение малой терции; тёплый звук – «дорийская секста» в миноре." },
+    { de: "<b>Dissonanz.</b> Macht den Dominantseptakkord (V7) – will zur Tonika; typisch für Blues und Mixolydisch.",
+      en: "<b>Dissonance.</b> Forms the dominant seventh chord (V7) – wants to go to the tonic; typical of blues and Mixolydian.",
+      ru: "<b>Диссонанс.</b> Образует доминантсептаккорд (V7) – стремится к тонике; типичен для блюза и миксолидийского лада." },
+    { de: "<b>Scharfe Dissonanz.</b> Der Leitton liegt einen Halbton unter der Oktave; im Maj7-Akkord klingt sie jazzig und verträumt.",
+      en: "<b>Sharp dissonance.</b> The leading tone a half step below the octave; in a maj7 chord it sounds jazzy and dreamy.",
+      ru: "<b>Резкий диссонанс.</b> Вводный тон на полутон ниже октавы; в аккорде maj7 звучит джазово и мечтательно." },
+    { de: "<b>Vollkommene Konsonanz.</b> Derselbe Ton eine Etage höher – Rahmen der Tonleiter, Verdopplung.",
+      en: "<b>Perfect consonance.</b> The same note one floor up – frame of the scale, doubling.",
+      ru: "<b>Совершенный консонанс.</b> Тот же звук этажом выше – рамка гаммы, удвоение." }
+  ];
   const QCOL = { p: "#2b2620", m: "#932C4A", M: "#616FB8", t: "#C77A1E" };
   const LETTER_PC = [0,2,4,5,7,9,11];
 
@@ -458,7 +507,8 @@
       ivName: s => { const v = IVS[s]; if (v.q === "t") return "Tritonus"; return ({ p: "reine", m: "kleine", M: "große" })[v.q] + " " + v.de; },
       ivLong: s => s === 6 ? "Tritonus (übermäßige Quarte / verminderte Quinte)" : null,
       ivTitle: "Intervalle", ivSub: k => `Der Abstand zwischen zwei Tönen, hier ab <b>${k}</b>. Zeile anklicken, um das Intervall auf der Säule zu zeigen und zu hören, oder mit „Zwei Töne“ selbst zwei Töne wählen.`,
-      thSemi: "Halbtöne", thIv: "Intervall", thEx: "Beispiel", thQ: "Art",
+      thSemi: "Halbtöne", thIv: "Intervall", thEx: "Beispiel", thQ: "Art", thModes: "Vorhanden in (ab Grundton)", thFn: "Aufgabe in der Harmonielehre",
+      mdShort: { ionian: "Ion", dorian: "Dor", phrygian: "Phr", lydian: "Lyd", mixolydian: "Mix", aeolian: "Äol", locrian: "Lok" },
       infoPair0: "<b>Zwei Töne:</b> Klicke den ersten Ton auf der Säule oder in der Tonleiter an.",
       infoPair1: n => `Erster Ton: <b>${n}</b> – jetzt den zweiten Ton anklicken.`,
       infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · ${s} Halbt${s === 1 ? "on" : "öne"} · ein dritter Klick beginnt ein neues Intervall.`,
@@ -524,7 +574,8 @@
       ivName: s => { const v = IVS[s]; if (v.q === "t") return "tritone"; return ({ p: "perfect", m: "minor", M: "major" })[v.q] + " " + v.en; },
       ivLong: s => s === 6 ? "tritone (augmented 4th / diminished 5th)" : null,
       ivTitle: "Intervals", ivSub: k => `The distance between two notes, here from <b>${k}</b>. Click a row to see and hear it on the column, or use “Two notes” to pick two notes yourself.`,
-      thSemi: "Half steps", thIv: "Interval", thEx: "Example", thQ: "Quality",
+      thSemi: "Half steps", thIv: "Interval", thEx: "Example", thQ: "Quality", thModes: "Found in (from the root)", thFn: "Job in harmony",
+      mdShort: { ionian: "Ion", dorian: "Dor", phrygian: "Phr", lydian: "Lyd", mixolydian: "Mix", aeolian: "Aeo", locrian: "Loc" },
       infoPair0: "<b>Two notes:</b> click the first note on the column or in the scale.",
       infoPair1: n => `First note: <b>${n}</b> – now click the second note.`,
       infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · ${s} half step${s === 1 ? "" : "s"} · a third click starts a new interval.`,
@@ -591,7 +642,8 @@
                     "чистая квинта", "малая секста", "большая секста", "малая септима", "большая септима", "чистая октава"][s],
       ivLong: s => s === 6 ? "тритон (увеличенная кварта / уменьшённая квинта)" : null,
       ivTitle: "Интервалы", ivSub: k => `Расстояние между двумя нотами, здесь от <b>${k}</b>. Нажмите на строку, чтобы увидеть и услышать интервал на колонне, или выберите две ноты сами кнопкой «Две ноты».`,
-      thSemi: "Полутоны", thIv: "Интервал", thEx: "Пример", thQ: "Вид",
+      thSemi: "Полутоны", thIv: "Интервал", thEx: "Пример", thQ: "Вид", thModes: "Есть в ладах (от тоники)", thFn: "Роль в гармонии",
+      mdShort: { ionian: "Ион", dorian: "Дор", phrygian: "Фриг", lydian: "Лид", mixolydian: "Микс", aeolian: "Эол", locrian: "Лок" },
       infoPair0: "<b>Две ноты:</b> нажмите первую ноту на колонне или в гамме.",
       infoPair1: n => `Первая нота: <b>${n}</b> – теперь нажмите вторую.`,
       infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · полутонов: ${s} · третье нажатие начинает новый интервал.`,
@@ -630,7 +682,7 @@
   /* =========================================================
      World geometry (world px)
      ========================================================= */
-  const WORLD = { w: 3440, h: 1840 };
+  const WORLD = { w: 4100, h: 1840 };
   const CX = 420, RX = 150, RY = 40;
   const LV = i => 1740 - i * 100;
   const X_SHARP = 800, X_FLAT = 950, X_NAT = 170;
@@ -1266,12 +1318,14 @@
         <td class="n">${sIdx}</td>
         <td><b>${t.ivName(sIdx)}</b></td>
         ${forces.map(f => exCell(sIdx, f)).join("")}
-        <td><span class="q" style="background:${QCOL[v.q]}">${t.q[v.q]}</span></td></tr>`;
+        <td><span class="q" style="background:${QCOL[v.q]}">${t.q[v.q]}</span></td>
+        <td class="md">${MODES.map(m => `<span class="mc${STEPS[m].includes(sIdx) ? " in" : ""}${state.root != null && state.scale === m ? " cur" : ""}" title="${t.md[m]}">${t.mdShort[m]}</span>`).join("")}</td>
+        <td class="fn">${IVFN[sIdx][state.lang]}</td></tr>`;
     }).join("");
     const rootLbl = forces.map(f => cap(spellIv(r, 0, null, f).from)).join(" / ");
     const exHead = forces.map(f => `<th>${t.thEx}${f ? ` (${spellIv(r, 0, null, f).from} ${f === 1 ? "♯" : "♭"})` : ""}</th>`).join("");
     $("#ivcard").innerHTML = `<h3>${t.ivTitle}</h3><p class="sub">${t.ivSub(rootLbl)}</p>
-      <table><thead><tr><th>${t.thSemi}</th><th>${t.thIv}</th>${exHead}<th>${t.thQ}</th></tr></thead><tbody>${rows}</tbody></table>`;
+      <table><thead><tr><th>${t.thSemi}</th><th>${t.thIv}</th>${exHead}<th>${t.thQ}</th><th>${t.thModes}</th><th>${t.thFn}</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
   $("#ivcard").addEventListener("click", e => {
     const tr = e.target.closest("tr[data-semi]");
