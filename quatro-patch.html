@@ -957,6 +957,8 @@ details.ph summary .ph-s { color: var(--ink-soft); font-weight: 400; }
 .ph-in { flex: 1; min-width: 0; max-width: 170px; font: inherit; font-size: 12.5px; padding: 4px 8px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; }
 .ph-x { border: 0; background: none; color: var(--ink-soft); font-size: 16px; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
 .ph-x.is-armed { background: #9E2B3B; color: #fff; font-size: 12px; }
+.pk-back { font: inherit; font-size: 13px; padding: 8px 14px; min-height: 38px; border-radius: 10px; border: 1px solid var(--gold); background: #fff;
+  color: var(--ink); cursor: pointer; margin-top: 4px; }
 .qdash { color: var(--ink-soft); font-style: italic; }
 .qopen { color: #9E2B3B; font-weight: 500; }
 .isl-route { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 4px 0 4px;
@@ -4069,7 +4071,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '<p class="legend">' +
       et({ en: "The last figure is the one to act on: everything still short, rounded up to whole packs the way the shop sells them, at today's price, an offer included while it runs. Lines marked price TBD are counted in quantity but not in money, so the true order is higher until they are priced.",
            nl: "Het laatste bedrag is waar je op stuurt: alles wat nog tekort is, naar boven afgerond op hele verpakkingen zoals de winkel ze verkoopt, tegen de prijs van vandaag, een aanbieding meegerekend zolang die loopt. Regels met prijs volgt tellen wel mee in aantal maar niet in geld, dus de echte bestelling valt hoger uit tot ze een prijs hebben." }) + "</p>" +
-      salesHTML() +
+      (salesOff() ? "" : salesHTML()) +
       (typeof ownerBlockHTML === "function" ? ownerBlockHTML() : "") +
       "</section>";
   }
@@ -7630,6 +7632,33 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   /* ---- sales counter: how many of each cocktail went out this week ---- */
   var LS_SALES = "quatro-sales-v1";
   var SALES = load(LS_SALES, {});
+  /* Tools parked for now (05.12.26: the sales counter). Parked unless
+     someone has brought it back from the Future tab; its counts are kept. */
+  var LS_FPARK = "quatro-feat-parked-v1";
+  var FPARK = load(LS_FPARK, {});
+  function salesOff() { return FPARK.sales !== false; }
+  function featParkHTML() {
+    if (!salesOff()) return "";
+    var weeks = 0, total = 0;
+    Object.keys(SALES).forEach(function (k) {
+      var n = 0; for (var d in SALES[k]) n += Number(SALES[k][d] || 0);
+      if (n > 0) { weeks++; total += n; }
+    });
+    return '<div class="panel" id="q-fpark"><h3>' + et({ en: "Parked for now", nl: "Voorlopig geparkeerd" }) + "</h3>" +
+      '<div class="pk-g"><h4>' + et({ en: "Drinks sold this week", nl: "Deze week verkochte drankjes" }) + "</h4>" +
+      '<p class="pk-m">' + et({ en: "The weekly counter of drinks sold, from the foot of the Inventory. Parked on 05.12.26.",
+                                 nl: "De wekelijkse teller van verkochte drankjes, onderaan de Voorraad. Geparkeerd op 05.12.26." }) + " " +
+        (total ? tln("{n} drinks counted over {w} weeks, all kept.", "{n} drankjes geteld over {w} weken, alles bewaard.").replace("{n}", total).replace("{w}", weeks)
+               : et({ en: "Nothing was counted yet, so nothing is lost.", nl: "Er was nog niets geteld, dus er gaat niets verloren." })) + "</p>" +
+      '<button type="button" class="pk-back" data-fpark="sales">' + et({ en: "Bring it back", nl: "Terugzetten" }) + "</button></div></div>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-fpark]");
+    if (!b) return;
+    FPARK[b.getAttribute("data-fpark")] = false;
+    save(LS_FPARK, FPARK);
+    render();
+  });
   var WEEK0 = new Date(2026, 7, 27); /* Thursday 27.08.2026, the first counted week */
   function weekKey(d) {
     var ms = d - WEEK0, w = Math.floor(ms / (7 * 864e5));
@@ -8159,7 +8188,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       var futureBase = TABS.future;
       TABS.future = function () {
         var h = futureBase.apply(this, arguments), at = h.indexOf('<section class="section" id="sec-matcha"');
-        return at > -1 ? h.slice(0, at) + parkedHTML() + h.slice(at) : h + parkedHTML();
+        return at > -1 ? h.slice(0, at) + parkedHTML() + featParkHTML() + h.slice(at) : h + parkedHTML() + featParkHTML();
       };
     }
   }
@@ -9046,7 +9075,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-units-v1":         ["val", function (v) { UNITLIST = v; }, 0],
     "quatro-recount-v1":       ["val", null, 0],
     "quatro-inv-counted-v1":   ["map", function (v) { CNT = v || {}; }, 1],
-    "quatro-prep-hist-v1":     ["map", function (v) { PHIST = v || {}; }, 1]
+    "quatro-prep-hist-v1":     ["map", function (v) { PHIST = v || {}; }, 1],
+    "quatro-feat-parked-v1":   ["map", function (v) { FPARK = v || {}; }, 1]
   };
   var SYDB = null, SYSNAP = false, SYR = {}, SYQ = {}, SYFLY = {}, SYT = {}, SYWAIT = {}, SYWT = null, SYBADK = {}, SYCHG = false;
   var SYM = load("quatro-sync-v1", {}), SYB = load("quatro-sync-base-v1", {});
