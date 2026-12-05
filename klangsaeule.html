@@ -194,6 +194,23 @@
   #modes .notes { font-size: 18px; white-space: nowrap; }
   #modes .pat { font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
   #modes .pat .h { color: var(--ht); }
+  #moods { left: 2420px; top: 1000px; width: 1000px; padding: 30px 36px 30px; }
+  #moods h3 { margin: 0; font-size: 34px; font-weight: 300; }
+  #moods .sub { margin: 6px 0 16px; font-size: 18px; color: var(--muted); }
+  #moods .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mood { border-radius: 18px; padding: 16px 18px 14px; background: #fffdf7; border: 1px solid rgba(120,100,60,.18); border-left: 10px solid var(--mc); cursor: pointer; transition: transform .15s, box-shadow .15s; }
+  .mood:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(80,60,30,.12); }
+  .mood.active { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .mood .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .mood .nm { font-size: 17px; color: var(--muted); }
+  .mood .word { font-size: 28px; font-weight: 700; line-height: 1.15; margin: 2px 0 8px; }
+  .mood dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; font-size: 17px; line-height: 1.35; }
+  .mood dt { font-weight: 700; color: var(--ink); }
+  .mood dd { margin: 0; color: #4a4238; }
+  .mood .note { display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--mc); color: var(--mt); }
+  .mood button { font-size: 14px; padding: 5px 12px; min-height: 0; }
+  .ph p.moodline { margin-top: 6px; font-size: 18px; color: var(--ink); }
+  .ph p.moodline b { color: var(--ink); }
   #ivcard { left: 2420px; top: 40px; width: 1000px; padding: 30px 36px 26px; }
   #ivcard h3 { margin: 0; font-size: 34px; font-weight: 300; }
   #ivcard .sub { margin: 6px 0 14px; font-size: 18px; color: var(--muted); line-height: 1.4; }
@@ -286,6 +303,7 @@
     <svg id="column" width="2400" height="1840" viewBox="0 0 2400 1840" xmlns="http://www.w3.org/2000/svg"></svg>
     <div id="modes" class="card"></div>
     <div id="ivcard" class="card"></div>
+    <div id="moods" class="card"></div>
     <div id="intro" class="card"></div>
     <div id="panel" class="card"></div>
   </div>
@@ -361,6 +379,38 @@
     { q: "m", b: 6, de: "Septime", en: "seventh" },{ q: "M", b: 6, de: "Septime", en: "seventh" },
     { q: "p", b: 7, de: "Oktave",  en: "octave" }
   ];
+  /* What each church mode feels like and where you hear it – short and scannable.
+     ch = characteristic half step above the root (the "Merkton"). */
+  const MOOD = {
+    ionian: { ch: 11,
+      de: { word: "Hell & sicher", feel: "fröhlich, klar, stabil", where: "Kinderlieder, „Happy Birthday“, Werbejingles, Hymnen", msg: "Alles ist gut, alles ist klar.", note: "Merkton: große Septime – zieht nach Hause zum Grundton" },
+      en: { word: "Bright & safe", feel: "happy, clear, stable", where: "nursery songs, “Happy Birthday”, ad jingles, anthems", msg: "Everything is fine and clear.", note: "Key note: major 7th – pulls home to the root" },
+      ru: { word: "Светло и надёжно", feel: "радостно, ясно, устойчиво", where: "детские песни, «Happy Birthday», рекламные джинглы, гимны", msg: "Всё хорошо, всё ясно.", note: "Характерная нота: большая септима – тянет домой к тонике" } },
+    dorian: { ch: 9,
+      de: { word: "Nachdenklich, aber cool", feel: "ernst und trotzdem hoffnungsvoll", where: "„Scarborough Fair“, „Oye Como Va“ (Santana), „So What“ (Miles Davis), irische Folk-Musik, Tavernen in Fantasy-Spielen", msg: "Es ist ernst – aber ich gebe nicht auf.", note: "Merkton: große Sexte – ein Lichtstrahl im Moll" },
+      en: { word: "Thoughtful but cool", feel: "serious, yet hopeful", where: "“Scarborough Fair”, “Oye Como Va” (Santana), “So What” (Miles Davis), Irish folk, taverns in fantasy games", msg: "It’s serious – but I won’t give up.", note: "Key note: major 6th – a ray of light in minor" },
+      ru: { word: "Задумчиво, но круто", feel: "серьёзно, но с надеждой", where: "«Scarborough Fair», «Oye Como Va» (Santana), «So What» (Miles Davis), ирландский фолк, таверны в фэнтези-играх", msg: "Всё серьёзно – но я не сдаюсь.", note: "Характерная нота: большая секста – луч света в миноре" } },
+    phrygian: { ch: 1,
+      de: { word: "Dunkel & feurig", feel: "spannend, bedrohlich, leidenschaftlich", where: "Flamenco, viele Metal-Riffs, Filmmusik für Wüste, Gefahr oder Kampf", msg: "Achtung – gleich wird es dramatisch!", note: "Merkton: kleine Sekunde – reibt direkt am Grundton" },
+      en: { word: "Dark & fiery", feel: "tense, threatening, passionate", where: "flamenco, many metal riffs, film music for deserts, danger or battle", msg: "Watch out – drama is coming!", note: "Key note: minor 2nd – rubs right against the root" },
+      ru: { word: "Тёмно и пламенно", feel: "напряжённо, угрожающе, страстно", where: "фламенко, многие метал-риффы, музыка к фильмам о пустыне, опасности или битве", msg: "Внимание – сейчас будет драма!", note: "Характерная нота: малая секунда – трётся прямо о тонику" } },
+    lydian: { ch: 6,
+      de: { word: "Schwebend & magisch", feel: "staunend, träumerisch, leicht", where: "Titelmelodie der „Simpsons“, Flug- und Zauberszenen in Filmen", msg: "Staune – alles ist möglich!", note: "Merkton: übermäßige Quarte – lässt die Musik abheben" },
+      en: { word: "Floating & magical", feel: "amazed, dreamy, light", where: "“The Simpsons” theme, flying and magic scenes in films", msg: "Wonder – anything is possible!", note: "Key note: augmented 4th – makes the music lift off" },
+      ru: { word: "Парит и волшебно", feel: "изумлённо, мечтательно, легко", where: "заставка «Симпсонов», сцены полёта и волшебства в кино", msg: "Удивляйся – всё возможно!", note: "Характерная нота: увеличенная кварта – музыка взлетает" } },
+    mixolydian: { ch: 10,
+      de: { word: "Locker & rockig", feel: "gut gelaunt, entspannt, bodenständig", where: "„Sweet Home Alabama“, „Norwegian Wood“ (Beatles), Blues und Rock, Dudelsack", msg: "Entspann dich – wir feiern!", note: "Merkton: kleine Septime – Dur mit lässiger Kante" },
+      en: { word: "Laid-back & rocking", feel: "cheerful, relaxed, down-to-earth", where: "“Sweet Home Alabama”, “Norwegian Wood” (Beatles), blues and rock, bagpipes", msg: "Relax – let’s party!", note: "Key note: minor 7th – major with a casual edge" },
+      ru: { word: "Легко и роково", feel: "весело, расслабленно, просто", where: "«Sweet Home Alabama», «Norwegian Wood» (Beatles), блюз и рок, волынка", msg: "Расслабься – празднуем!", note: "Характерная нота: малая септима – мажор с лёгкой небрежностью" } },
+    aeolian: { ch: 8,
+      de: { word: "Traurig & sehnsüchtig", feel: "melancholisch, ernst, nach innen", where: "Balladen über Abschied, „Zombie“ (The Cranberries), traurige Filmszenen", msg: "Ich fühle etwas Schweres.", note: "Merkton: kleine Sexte – macht das Moll so wehmütig" },
+      en: { word: "Sad & longing", feel: "melancholic, serious, inward", where: "ballads about goodbyes, “Zombie” (The Cranberries), sad film scenes", msg: "I feel something heavy.", note: "Key note: minor 6th – what makes minor so wistful" },
+      ru: { word: "Грустно и с тоской", feel: "меланхолично, серьёзно, вглубь себя", where: "баллады о расставании, «Zombie» (The Cranberries), грустные сцены в кино", msg: "Мне тяжело на душе.", note: "Характерная нота: малая секста – делает минор таким печальным" } },
+    locrian: { ch: 6,
+      de: { word: "Unruhig & unheimlich", feel: "instabil, ungelöst, wackelig", where: "Spannung in Horrorfilmen, kurze Metal-Riffs – ganze Lieder sind selten", msg: "Hier ist nichts sicher.", note: "Merkton: verminderte Quinte – der Boden fehlt" },
+      en: { word: "Restless & eerie", feel: "unstable, unresolved, wobbly", where: "tension in horror films, short metal riffs – whole songs are rare", msg: "Nothing is safe here.", note: "Key note: diminished 5th – the ground is missing" },
+      ru: { word: "Тревожно и жутко", feel: "неустойчиво, нерешённо, шатко", where: "напряжение в фильмах ужасов, короткие метал-риффы – целые песни редки", msg: "Здесь нет ничего надёжного.", note: "Характерная нота: уменьшённая квинта – нет опоры" } }
+  };
   const QCOL = { p: "#2b2620", m: "#932C4A", M: "#616FB8", t: "#C77A1E" };
   const LETTER_PC = [0,2,4,5,7,9,11];
 
@@ -420,6 +470,8 @@
       modesSub: "Alle sieben Kirchentonarten auf deinem Grundton. Jede hat die gleichen Töne wie eine Durtonleiter, nur ab einer anderen Stufe. Zeile anklicken, um sie anzuzeigen.",
       thDeg: "Stufe · gleiche Töne wie", thName: "Bezeichnung", thPat: "Intervallmuster", thNotes: "Töne",
       degOf: (r, k) => `${r}. Stufe von ${k}`,
+      moodTitle: "Kirchentonarten im Alltag", moodSub: "Wie klingt jede Kirchentonart, wo hörst du sie, und was will sie sagen? Karte anklicken = anhören.",
+      lFeel: "Gefühl", lWhere: "Hörst du in", lMsg: "Botschaft", listen: "▶ Anhören", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
       root: "Grundton", octave: "Oktave", H: "H", W: "G", A2: "1½",
       legH: "H = Halbtonschritt", legW: "G = Ganzton (2 Halbtöne)", legA2: "1½ = übermäßige Sekunde (3 Halbtöne)",
       legNum: d => d ? "Zahl im Kreis = Tonleiterstufe" : "Zahl im Kreis = Halbtöne über dem Grundton",
@@ -484,6 +536,8 @@
       modesSub: "All seven church modes on your root note. Each has the same notes as a major scale, just starting from a different degree. Click a row to show it.",
       thDeg: "Degree · same notes as", thName: "Name", thPat: "Step pattern", thNotes: "Notes",
       degOf: (r, k) => `degree ${r} of ${k}`,
+      moodTitle: "Church modes in everyday life", moodSub: "How does each mode sound, where do you hear it, and what does it want to say? Click a card to listen.",
+      lFeel: "Feeling", lWhere: "You hear it in", lMsg: "Message", listen: "▶ Listen", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
       root: "Root", octave: "Octave", H: "H", W: "W", A2: "1½",
       legH: "H = half step", legW: "W = whole step (2 half steps)", legA2: "1½ = augmented second (3 half steps)",
       legNum: d => d ? "Number in circle = scale degree" : "Number in circle = half steps above the root",
@@ -549,6 +603,8 @@
       modesSub: "Все семь церковных ладов от вашей тоники. В каждом те же ноты, что в мажорной гамме, только от другой ступени. Нажмите на строку, чтобы показать лад.",
       thDeg: "Ступень · те же ноты, что", thName: "Название", thPat: "Последовательность", thNotes: "Ноты",
       degOf: (r, k) => `${r} ступень · ${k}`,
+      moodTitle: "Церковные лады в жизни", moodSub: "Как звучит каждый лад, где его слышно и что он хочет сказать? Нажмите на карточку, чтобы послушать.",
+      lFeel: "Чувство", lWhere: "Где услышать", lMsg: "Послание", listen: "▶ Слушать", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
       root: "Тоника", octave: "Октава", H: "П", W: "Т", A2: "1½",
       legH: "П = полутон", legW: "Т = тон (2 полутона)", legA2: "1½ = увеличенная секунда (3 полутона)",
       legNum: d => d ? "Число в круге = ступень гаммы" : "Число в круге = полутоны от тоники",
@@ -856,8 +912,24 @@
       <table><thead><tr><th>${t.thName}</th><th>${t.thDeg}</th><th>${t.thPat}</th><th>${t.thNotes}</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
+  function renderMoods() {
+    const t = L(), r = state.root == null ? 0 : state.root;
+    const tiles = MODES.map(m => {
+      const d = MOOD[m][state.lang], c = col(r + MOOD[m].ch);
+      return `<div class="mood${state.root != null && state.scale === m ? " active" : ""}" data-mode="${m}" style="--mc:${c};--mt:${textOn(c)}">
+        <div class="top"><span class="nm">${t.md[m]}</span><button data-listen="${m}">${t.listen}</button></div>
+        <div class="word">${d.word}</div>
+        <dl><dt>${t.lFeel}</dt><dd>${d.feel}</dd><dt>${t.lWhere}</dt><dd>${d.where}</dd><dt>${t.lMsg}</dt><dd>${d.msg}</dd></dl>
+        <span class="note">${d.note}</span></div>`;
+    }).join("");
+    const el = $("#moods"), iv = $("#ivcard");
+    el.innerHTML = `<h3>${t.moodTitle}</h3><p class="sub">${t.moodSub}</p><div class="grid">${tiles}</div>`;
+    el.style.top = (iv.offsetTop + iv.offsetHeight + 30) + "px";
+  }
+
   function renderPanel() {
     renderModes();
+    renderMoods();
     renderIntervals();
     setTimeout(markPicked, 0);
     const r = state.root, t = L(), n = N();
@@ -917,7 +989,7 @@
 
     const chip = (key, label) => `<button data-scale="${key}" class="${state.scale === key ? "on" : ""}">${label}</button>`;
     panel.innerHTML = `
-      <div class="ph">${donut}<div><div class="kicker">${t.kicker}</div><h2>${title}</h2><p>${sub}</p></div></div>
+      <div class="ph">${donut}<div><div class="kicker">${t.kicker}</div><h2>${title}</h2><p>${sub}</p>${MOOD[state.scale] ? `<p class="moodline">${t.moodLine(MOOD[state.scale][state.lang].word, MOOD[state.scale][state.lang].msg)}</p>` : ""}</div></div>
       <div class="pctl">
         <span class="seg"><button data-dir="up" class="${up ? "on" : ""}">${t.up}</button><button data-dir="down" class="${up ? "" : "on"}">${t.down}</button></span>
         <button data-act="play">${t.play}</button>
@@ -1012,7 +1084,7 @@
     const cx = viewport.clientWidth / 2, cy = viewport.clientHeight / 2, ns = clamp(cam.s * k, MIN_S, MAX_S), kk = ns / cam.s;
     animateTo({ s: ns, x: cx - (cx - cam.x) * kk, y: cy - (cy - cam.y) * kk }, 350);
   }
-  const worldH = () => Math.max(WORLD.h, panel.classList.contains("show") ? panel.offsetTop + panel.offsetHeight + 30 : 0);
+  const worldH = () => Math.max(WORLD.h, panel.classList.contains("show") ? panel.offsetTop + panel.offsetHeight + 30 : 0, $("#moods").offsetTop + $("#moods").offsetHeight + 30);
   const overview = () => animateTo(fit({ x: 0, y: 0, w: WORLD.w, h: worldH() }, 30), 900);
 
   viewport.addEventListener("wheel", e => {
@@ -1210,6 +1282,14 @@
     if (a + semi > 12) a = 12 - semi;
     state.pair = [a];
     pickLevel(a + semi);
+  });
+  $("#moods").addEventListener("click", e => {
+    const tile = e.target.closest(".mood");
+    if (!tile) return;
+    state.scale = tile.dataset.mode;
+    if (state.root == null) selectRoot(0);
+    stopPlay(); renderPanel(); placePanel();
+    playScale();
   });
   $("#modes").addEventListener("click", e => {
     const tr = e.target.closest("tr[data-mode]");
