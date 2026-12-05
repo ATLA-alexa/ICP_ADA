@@ -11054,7 +11054,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   var LG_WHY = { staff: { en: "Employee mistake", nl: "Fout van medewerker" }, guest: { en: "Customer mistake", nl: "Fout van gast" } };
   var LG_LIST = { waste: { en: "Waste list", nl: "Wastelijst" }, closing: { en: "Closing drinks", nl: "Sluitingsdrankjes" },
-                  made: { en: "Made and opened", nl: "Gemaakt en geopend" } };
+                  /* 05.12.26: what was opened only; batches made are in History and Reports */
+                  made: { en: "Opened", nl: "Geopend" } };
   function lgNames() {
     var n = {};
     LOG.waste.concat(LOG.closing).forEach(function (e) { if (e.name) n[e.name] = 1; });
@@ -11130,13 +11131,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     });
     return out;
   }
-  function mdCount(day) {
-    return mdBatches().filter(function (b) { return b.day === day; }).length + mdOpens().filter(function (o) { return o.day === day; }).length;
-  }
+  function mdCount(day) { return mdOpens().filter(function (o) { return o.day === day; }).length; }
   function mdDdmmyy(iso) { var p = iso.split("-"); return p[2] + p[1] + p[0].slice(2); }
   function mdHTML() {
     var day = lgDay(), isToday = day === lgToday();
-    var B = mdBatches(), made = B.filter(function (b) { return b.day === day; });
     var O = mdOpens(), cnt = {};
     O.forEach(function (o) { if (o.day === day) cnt[o.id] = (cnt[o.id] || 0) + 1; });
     var ids = Object.keys(cnt).sort(function (a, b) { return mdOpenName(a) < mdOpenName(b) ? -1 : 1; });
@@ -11144,7 +11142,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var pick = Object.keys(OL).filter(function (id) { return OL[id] && rowById(id); })
       .map(function (id) { return ["inv-" + id, rowName(rowById(id))]; }).sort(function (a, b) { return a[1] < b[1] ? -1 : 1; });
     var others = {};
-    B.concat(O).forEach(function (e) { if (e.day !== day) others[e.day] = (others[e.day] || 0) + 1; });
+    O.forEach(function (e) { if (e.day !== day) others[e.day] = (others[e.day] || 0) + 1; });
     var od = Object.keys(others).sort().reverse().slice(0, 21);
     return '<div class="lg-box" role="dialog" aria-modal="true" aria-label="' + et(LG_LIST.made) + '">' +
       '<div class="lg-head"><b>' + et(LG_LIST.made) + "</b>" +
@@ -11155,11 +11153,6 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '<button type="button" class="lg-ar" data-lgday="1"' + (isToday ? " disabled" : "") + ' aria-label="' + et({ en: "Day after", nl: "Dag erna" }) + '">&rsaquo;</button>' +
       '<input class="lg-in" type="text" inputmode="numeric" maxlength="8" placeholder="DDMMYY" aria-label="' + et({ en: "Another day", nl: "Een andere dag" }) + '">' +
       (isToday ? "" : '<button type="button" class="lg-today" data-lgday="0">' + et({ en: "Today", nl: "Vandaag" }) + "</button>") + "</div>" +
-      '<div class="lg-list md-l"><div class="lg-lt">' + et({ en: "Made here", nl: "Hier gemaakt" }) + " · " + made.length + "</div>" +
-      (made.length ? made.map(function (b) {
-        return '<div class="md-e"><b>' + esc(mdPrepName(b.id)) + "</b>" + (b.q ? '<span class="md-q">' + esc(b.q) + "</span>" : "") + "</div>"; }).join("")
-        : '<p class="lg-none">' + et({ en: "No batch made this day.", nl: "Deze dag geen batch gemaakt." }) + "</p>") +
-      '<p class="lg-hint">' + et({ en: "From History on each Prep and FIFO line: Today there, or Add an earlier batch.", nl: "Uit Geschiedenis op elke regel van Prep en FIFO: Vandaag daar, of Een eerdere batch toevoegen." }) + "</p></div>" +
       '<div class="lg-list md-l"><div class="lg-lt">' + et({ en: "Cartons and bottles opened", nl: "Pakken en flessen geopend" }) + " · " +
         ids.reduce(function (n, id) { return n + cnt[id]; }, 0) + "</div>" +
       (ids.length ? ids.map(function (id) {
@@ -11190,7 +11183,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function mdPrintHTML() {
     var R = lgRange(), today = lgToday();
     var inR = function (d) { return !R || (d >= R.from && d <= R.to); };
-    var B = mdBatches().filter(function (b) { return inR(b.day); }), O = mdOpens().filter(function (o) { return inR(o.day); });
+    var B = [], O = mdOpens().filter(function (o) { return inR(o.day); });
     var first = B.concat(O).reduce(function (m, e) { return !m || e.day < m ? e.day : m; }, null);
     var from = R ? R.from : (first || today), to = R ? (R.to < today ? R.to : today) : today;
     var ndays = Math.max(1, Math.round((lgDate(to) - lgDate(from)) / 86400000) + 1);
@@ -11211,24 +11204,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var oids = Object.keys(oc).sort(function (a, b) { return oc[b] - oc[a] || (mdOpenName(a) < mdOpenName(b) ? -1 : 1); });
     var r1 = function (x) { return dec(String(Math.round(x * 10) / 10)); };
     var LASTED = function (n) { return n === 1 ? tt({ en: "1 day", nl: "1 dag" }) : tln("{n} days", "{n} dagen").replace("{n}", n); };
-    return '<div class="bk-bar"><div class="bk-bt"><b>' + et(LG_LIST.made) + "</b><span>" + B.length + " · " + O.length + " · " +
+    return '<div class="bk-bar"><div class="bk-bt"><b>' + et(LG_LIST.made) + "</b><span>" + O.length + " · " +
       et({ en: "In the print screen, pick Save as PDF to keep a file.", nl: "Kies in het afdrukscherm Opslaan als pdf om een bestand te bewaren." }) + "</span></div>" +
       '<button type="button" id="bk-print">' + et({ en: "Print", nl: "Afdrukken" }) + "</button>" +
       '<button type="button" id="lg-pclose">' + et({ en: "Close", nl: "Sluiten" }) + "</button></div>" +
-      '<div class="lgp"><h1>' + et({ en: "Made and opened", nl: "Gemaakt en geopend" }) + '</h1><p class="lgp-sub">Quatro Amsterdam · ' +
+      '<div class="lgp"><h1>' + et({ en: "Cartons and bottles opened", nl: "Pakken en flessen geopend" }) + '</h1><p class="lgp-sub">Quatro Amsterdam · ' +
       esc(lgStamp(from)) + (to !== from ? " – " + esc(dotOf(lgDate(to))) : "") + " · " +
       (ndays === 1 ? tt({ en: "1 day", nl: "1 dag" }) : tln("{n} days", "{n} dagen").replace("{n}", ndays)) + "</p>" +
-      "<h2>" + et({ en: "Made here", nl: "Hier gemaakt" }) + "</h2>" +
-      (B.length ? "<table><thead><tr><th>" + et({ en: "Line", nl: "Regel" }) + '</th><th class="num">' + et({ en: "Batches", nl: "Batches" }) + '</th><th class="num">' +
-        et({ en: "Made, as written", nl: "Gemaakt, zoals opgeschreven" }) + '</th><th class="num">' + et({ en: "A batch lasted", nl: "Een batch ging mee" }) + "</th></tr></thead><tbody>" +
-        porder.map(function (id) { var p = per[id], a = p.last.length ? p.last.reduce(function (x, y) { return x + y; }, 0) / p.last.length : null;
-          return "<tr><td>" + esc(mdPrepName(id)) + '</td><td class="num">' + p.n + '</td><td class="num">' + (p.hasL ? r1(p.L) + " L" : "") +
-            '</td><td class="num">' + (a == null ? "" : (p.last.length > 1 ? tt({ en: "on average ", nl: "gemiddeld " }) : "") + (a === 1 ? tt({ en: "1 day", nl: "1 dag" }) : tln("{n} days", "{n} dagen").replace("{n}", r1(a)))) + "</td></tr>"; }).join("") +
-        "</tbody></table><table><thead><tr><th>" + et({ en: "Date", nl: "Datum" }) + "</th><th>" + et({ en: "Line", nl: "Regel" }) + "</th><th>" +
-        et({ en: "How much", nl: "Hoeveel" }) + "</th><th>" + et({ en: "Lasted", nl: "Ging mee" }) + "</th></tr></thead><tbody>" +
-        B.map(function (b) { return "<tr><td>" + esc(dotOf(lgDate(b.day))) + "</td><td>" + esc(mdPrepName(b.id)) + "</td><td>" + esc(b.q) + "</td><td>" +
-          (b.lasted == null ? tt({ en: "still in use", nl: "nog in gebruik" }) : LASTED(b.lasted)) + "</td></tr>"; }).join("") + "</tbody></table>"
-        : '<p class="lg-none">' + et({ en: "No batch made on these days.", nl: "Op deze dagen geen batch gemaakt." }) + "</p>") +
       "<h2>" + et({ en: "Cartons and bottles opened", nl: "Pakken en flessen geopend" }) + "</h2>" +
       (O.length ? "<table><thead><tr><th>" + et({ en: "Line", nl: "Regel" }) + '</th><th class="num">' + et({ en: "Opened", nl: "Geopend" }) + '</th><th class="num">' +
         et({ en: "A day", nl: "Per dag" }) + "</th></tr></thead><tbody>" +
