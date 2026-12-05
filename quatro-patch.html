@@ -982,6 +982,15 @@ details.ph summary .ph-s { color: var(--ink-soft); font-weight: 400; }
 .ph-ok { background: var(--ink); color: #fff; border-color: var(--ink); }
 .ph-msg { flex: 1 0 100%; color: #9E2B3B; font-size: 12px; }
 .ph-msg:empty { display: none; }
+.md-l { margin-top: 12px; }
+.md-e { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px dashed var(--limestone-deep); }
+.md-e b { flex: 1; font-weight: 600; }
+.md-q { color: var(--ink-soft); font-size: 13px; }
+.md-n { min-width: 26px; text-align: center; font-weight: 700; font-size: 16px; }
+.md-b { min-width: 36px; min-height: 34px; border-radius: 10px; border: 1px solid var(--gold); background: #fff; color: var(--ink); font: inherit; font-size: 16px; cursor: pointer; }
+.md-add { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.md-add select { flex: 1; min-width: 0; min-height: 36px; font: inherit; font-size: 13px; border: 1px solid var(--gold-pale); border-radius: 10px; background: #fff; padding: 0 8px; }
+.md-go { font-size: 13px; padding: 0 12px; background: var(--ink); color: #fff; border-color: var(--ink); }
 .dst { display: grid; gap: 14px; }
 @media (min-width: 720px) { .dst { grid-template-columns: 1fr 1fr; } }
 .dst-c { border: 1px solid var(--limestone-deep); border-radius: 12px; padding: 12px 14px; background: #fff; }
@@ -5731,6 +5740,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     /* Repaint only this cell's readout, so the caret stays put. */
     paintMk(i);
     if (String(i.dataset.made).indexOf("prep-") === 0 && /^\d{6}$/.test(i.value) && phDate(i.value)) phLater(i.dataset.made);
+    if (String(i.dataset.made).indexOf("inv-") === 0 && /^\d{6}$/.test(i.value) && phDate(i.value)) opLater(i.dataset.made);
   });
 
   /* One tap for the common case: the container is being opened right now. */
@@ -5744,10 +5754,30 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     save(LS_MADE, MADE);
     paintMk(i);
     if (String(b.dataset.today).indexOf("prep-") === 0) { phRecord(b.dataset.today, i.value); phPaint(b.dataset.today); }
+    if (String(b.dataset.today).indexOf("inv-") === 0) opRecord(b.dataset.today, i.value);
   });
   /* A typed date counts once the field is left, so 0512 on the way to 051226 is not a batch */
   var PHT = {};
   function phLater(id) { clearTimeout(PHT[id]); PHT[id] = setTimeout(function () { delete PHT[id]; phRecord(id, MADE[id]); phPaint(id); }, 1500); }
+  /* ---- Opened (05.12.26) ----------------------------------------------
+     Today on a bought-in line's day dot means one carton or bottle was just
+     opened. Each one goes on a list for that line, so the Lists can say how
+     many cartons and bottles the bar really goes through in a day. Kept
+     online with the day dots. */
+  var LS_OPENED = "quatro-opened-v1";
+  var OPENED = load(LS_OPENED, {});
+  function opRecord(id, d, typed) {
+    if (String(id).indexOf("inv-") !== 0 || !phDate(d)) return;
+    d = String(d).replace(/\D/g, "");
+    var h = OPENED[id] = OPENED[id] || [], last = h[h.length - 1], now = new Date(), ago = last && last.at ? now - new Date(last.at) : 1e12;
+    /* a double tap is one carton; a typed date put right a moment later is the same carton */
+    if (!typed && ago < 3000 && last.d === d) return;
+    if (typed && last && last.t && ago < 120000) { last.d = d; last.at = now.toISOString(); }
+    else h.push(typed ? { d: d, at: now.toISOString(), t: 1 } : { d: d, at: now.toISOString() });
+    save(LS_OPENED, OPENED);
+  }
+  var OPT = {};
+  function opLater(id) { clearTimeout(OPT[id]); OPT[id] = setTimeout(function () { delete OPT[id]; opRecord(id, MADE[id], true); }, 1500); }
   function phPaint(id) {
     var cells = document.querySelectorAll('#root [data-made="' + CSS.escape(id) + '"]');
     for (var i = 0; i < cells.length; i++) {
@@ -9043,7 +9073,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     return { mocktail: m, soft: sd, hot: hd };
   }
   var LG_WHY = { staff: { en: "Employee mistake", nl: "Fout van medewerker" }, guest: { en: "Customer mistake", nl: "Fout van gast" } };
-  var LG_LIST = { waste: { en: "Waste list", nl: "Wastelijst" }, closing: { en: "Closing drinks", nl: "Sluitingsdrankjes" } };
+  var LG_LIST = { waste: { en: "Waste list", nl: "Wastelijst" }, closing: { en: "Closing drinks", nl: "Sluitingsdrankjes" },
+                  made: { en: "Made and opened", nl: "Gemaakt en geopend" } };
   function lgNames() {
     var n = {};
     LOG.waste.concat(LOG.closing).forEach(function (e) { if (e.name) n[e.name] = 1; });
@@ -9082,8 +9113,157 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             (e.table ? " · " + tt({ en: "Table ", nl: "Tafel " }) + esc(e.table) : "") + "</div>"; }).join("") + "</div>" : "") +
       "</div>";
   }
+  function lgTabsHTML(day) {
+    return '<div class="lg-tabs" role="tablist">' + ["waste", "closing", "made"].map(function (k) {
+      return '<button type="button" role="tab" data-lglist="' + k + '" aria-selected="' + (LOGV.list === k) + '">' + et(LG_LIST[k]) +
+        '<span class="lg-tn">' + (k === "made" ? mdCount(day) : LOG[k].filter(function (e) { return e.day === day; }).length) + "</span></button>";
+    }).join("") + "</div>";
+  }
+  /* ---- Made and opened (05.12.26) -------------------------------------
+     The batches made here (from History on Prep and FIFO) and the cartons
+     and bottles opened (from Today on a bought-in line's day dot), day by
+     day, with the same export as the waste list: a day, a week, a month. */
+  function mdPrepName(id) {
+    var r = PREP2.concat(PREP_OFF).filter(function (x) { return prepId(x) === id; })[0];
+    var ed = PREPED[id] && PREPED[id]["item_" + LANG];
+    return ed != null && ed !== "" ? ed : r ? tt(r[0]) : id.replace(/^prep-/, "").replace(/-/g, " ");
+  }
+  function mdOpenName(id) { var r = rowById(id.replace(/^inv-/, "")); return r ? rowName(r) : id.replace(/^inv-/, ""); }
+  function mdIso(d) { var x = phDate(d); return x ? lgISO(x) : null; }
+  /* every batch, with the days until the next one of its line */
+  function mdBatches() {
+    var out = [];
+    Object.keys(PHIST).forEach(function (id) {
+      var h = phSort((PHIST[id] || []).slice());
+      h.forEach(function (x, i) {
+        var dd = phDate(x.d); if (!dd) return;
+        var nx = i > 0 ? phDate(h[i - 1].d) : null;
+        out.push({ id: id, day: lgISO(dd), q: x.q || "", lasted: nx ? phDays(dd, nx) : null });
+      });
+    });
+    return out.sort(function (a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : mdPrepName(a.id) < mdPrepName(b.id) ? -1 : 1; });
+  }
+  function mdOpens() {
+    var out = [];
+    Object.keys(OPENED).forEach(function (id) {
+      (OPENED[id] || []).forEach(function (x, i) { var day = mdIso(x.d); if (day) out.push({ id: id, day: day, i: i }); });
+    });
+    return out;
+  }
+  function mdCount(day) {
+    return mdBatches().filter(function (b) { return b.day === day; }).length + mdOpens().filter(function (o) { return o.day === day; }).length;
+  }
+  function mdDdmmyy(iso) { var p = iso.split("-"); return p[2] + p[1] + p[0].slice(2); }
+  function mdHTML() {
+    var day = lgDay(), isToday = day === lgToday();
+    var B = mdBatches(), made = B.filter(function (b) { return b.day === day; });
+    var O = mdOpens(), cnt = {};
+    O.forEach(function (o) { if (o.day === day) cnt[o.id] = (cnt[o.id] || 0) + 1; });
+    var ids = Object.keys(cnt).sort(function (a, b) { return mdOpenName(a) < mdOpenName(b) ? -1 : 1; });
+    if (!OL) OL = olBuild();
+    var pick = Object.keys(OL).filter(function (id) { return OL[id] && rowById(id); })
+      .map(function (id) { return ["inv-" + id, rowName(rowById(id))]; }).sort(function (a, b) { return a[1] < b[1] ? -1 : 1; });
+    var others = {};
+    B.concat(O).forEach(function (e) { if (e.day !== day) others[e.day] = (others[e.day] || 0) + 1; });
+    var od = Object.keys(others).sort().reverse().slice(0, 21);
+    return '<div class="lg-box" role="dialog" aria-modal="true" aria-label="' + et(LG_LIST.made) + '">' +
+      '<div class="lg-head"><b>' + et(LG_LIST.made) + "</b>" +
+      '<button type="button" id="lg-close" aria-label="' + et({ en: "Close", nl: "Sluiten" }) + '">&times;</button></div>' +
+      lgTabsHTML(day) +
+      '<div class="lg-day"><button type="button" class="lg-ar" data-lgday="-1" aria-label="' + et({ en: "Day before", nl: "Dag ervoor" }) + '">&lsaquo;</button>' +
+      '<span class="lg-dd">' + esc(lgStamp(day)) + "</span>" +
+      '<button type="button" class="lg-ar" data-lgday="1"' + (isToday ? " disabled" : "") + ' aria-label="' + et({ en: "Day after", nl: "Dag erna" }) + '">&rsaquo;</button>' +
+      '<input class="lg-in" type="text" inputmode="numeric" maxlength="8" placeholder="DDMMYY" aria-label="' + et({ en: "Another day", nl: "Een andere dag" }) + '">' +
+      (isToday ? "" : '<button type="button" class="lg-today" data-lgday="0">' + et({ en: "Today", nl: "Vandaag" }) + "</button>") + "</div>" +
+      '<div class="lg-list md-l"><div class="lg-lt">' + et({ en: "Made here", nl: "Hier gemaakt" }) + " · " + made.length + "</div>" +
+      (made.length ? made.map(function (b) {
+        return '<div class="md-e"><b>' + esc(mdPrepName(b.id)) + "</b>" + (b.q ? '<span class="md-q">' + esc(b.q) + "</span>" : "") + "</div>"; }).join("")
+        : '<p class="lg-none">' + et({ en: "No batch made this day.", nl: "Deze dag geen batch gemaakt." }) + "</p>") +
+      '<p class="lg-hint">' + et({ en: "From History on each Prep and FIFO line: Today there, or Add an earlier batch.", nl: "Uit Geschiedenis op elke regel van Prep en FIFO: Vandaag daar, of Een eerdere batch toevoegen." }) + "</p></div>" +
+      '<div class="lg-list md-l"><div class="lg-lt">' + et({ en: "Cartons and bottles opened", nl: "Pakken en flessen geopend" }) + " · " +
+        ids.reduce(function (n, id) { return n + cnt[id]; }, 0) + "</div>" +
+      (ids.length ? ids.map(function (id) {
+        return '<div class="md-e"><b>' + esc(mdOpenName(id)) + '</b><span class="md-n">' + cnt[id] + "</span>" +
+          '<button type="button" class="md-b" data-opm="' + esc(id) + '" aria-label="' + et({ en: "One less", nl: "Eén minder" }) + '">&minus;</button>' +
+          '<button type="button" class="md-b" data-opp="' + esc(id) + '" aria-label="' + et({ en: "One more", nl: "Eén meer" }) + '">+</button></div>'; }).join("")
+        : '<p class="lg-none">' + et({ en: "Nothing opened this day.", nl: "Deze dag niets geopend." }) + "</p>") +
+      '<div class="md-add"><select id="md-pick" aria-label="' + et({ en: "Which line", nl: "Welke regel" }) + '"><option value="">' +
+        et({ en: "Opened another…", nl: "Nog een geopend…" }) + "</option>" +
+        pick.map(function (x) { return '<option value="' + esc(x[0]) + '">' + esc(x[1]) + "</option>"; }).join("") + "</select>" +
+        '<button type="button" class="md-b md-go" id="md-addone">' + et({ en: "Add one", nl: "Eén toevoegen" }) + "</button></div>" +
+      '<p class="lg-hint">' + et({ en: "Every Today tapped on a bought-in line's day dot counts as one carton or bottle opened: the once-open list on Prep and FIFO, or the Inventory. Put a count right here with − and +.",
+                                  nl: "Elke keer Vandaag op de dagsticker van een ingekochte regel telt als één geopend pak of fles: de lijst Na openen op Prep en FIFO, of de Voorraad. Zet een telling hier recht met − en +." }) + "</p></div>" +
+      (od.length ? '<div class="lg-oth"><span class="lg-lb">' + et({ en: "Other days", nl: "Andere dagen" }) + "</span><div class=\"lg-wk\">" + od.map(function (d) {
+        return '<button type="button" data-lgjump="' + d + '">' + esc(dotOf(lgDate(d)).replace(/\.\d\d$/, "")) + " <b>" + others[d] + "</b></button>"; }).join("") + "</div></div>" : "") +
+      '<div class="lg-ex"><span class="lg-lb">' + et({ en: "Report: print or save as PDF", nl: "Rapport: afdrukken of als pdf bewaren" }) + "</span>" +
+      '<select id="lg-range" aria-label="' + et({ en: "Which days", nl: "Welke dagen" }) + '">' + [
+        ["day", isToday ? et({ en: "Today", nl: "Vandaag" }) : esc(dotOf(lgDate(day)))], ["week", et({ en: "This week", nl: "Deze week" })],
+        ["month", et({ en: "This month", nl: "Deze maand" })], ["last", et({ en: "Last month", nl: "Vorige maand" })],
+        ["quarter", et({ en: "This quarter", nl: "Dit kwartaal" })], ["year", et({ en: "This year", nl: "Dit jaar" })],
+        ["all", et({ en: "Everything", nl: "Alles" })]].map(function (o) {
+        return '<option value="' + o[0] + '"' + (LOGV.range === o[0] ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>" +
+      '<button type="button" id="lg-pdf">' + et({ en: "Export", nl: "Exporteren" }) + "</button></div>" +
+      '<p class="lg-hint">' + et({ en: "Saved online with the day dots. Export follows the day shown: its week, month, quarter or year.",
+                                  nl: "Online bewaard met de dagstickers. Exporteren volgt de getoonde dag: zijn week, maand, kwartaal of jaar." }) + "</p></div>";
+  }
+  /* The report for J: what was made and what was opened, for the days chosen */
+  function mdPrintHTML() {
+    var R = lgRange(), today = lgToday();
+    var inR = function (d) { return !R || (d >= R.from && d <= R.to); };
+    var B = mdBatches().filter(function (b) { return inR(b.day); }), O = mdOpens().filter(function (o) { return inR(o.day); });
+    var first = B.concat(O).reduce(function (m, e) { return !m || e.day < m ? e.day : m; }, null);
+    var from = R ? R.from : (first || today), to = R ? (R.to < today ? R.to : today) : today;
+    var ndays = Math.max(1, Math.round((lgDate(to) - lgDate(from)) / 86400000) + 1);
+    if (to < from) ndays = 1;
+    /* made: per line */
+    var per = {}, porder = [];
+    B.forEach(function (b) {
+      if (!per[b.id]) { per[b.id] = { n: 0, L: 0, hasL: false, last: [] }; porder.push(b.id); }
+      var p = per[b.id]; p.n++;
+      var m = /(\d+(?:[.,]\d+)?)\s*(ml|l\b|liter|litre|л|لتر)/i.exec(b.q || "");
+      if (m) { var v = parseFloat(m[1].replace(",", ".")); if (/ml/i.test(m[2])) v /= 1000; p.L += v; p.hasL = true; }
+      if (b.lasted != null) p.last.push(b.lasted);
+    });
+    porder.sort(function (a, b) { return mdPrepName(a) < mdPrepName(b) ? -1 : 1; });
+    /* opened: per line, and per day */
+    var oc = {}, oday = {};
+    O.forEach(function (o) { oc[o.id] = (oc[o.id] || 0) + 1; (oday[o.day] = oday[o.day] || {})[o.id] = (oday[o.day][o.id] || 0) + 1; });
+    var oids = Object.keys(oc).sort(function (a, b) { return oc[b] - oc[a] || (mdOpenName(a) < mdOpenName(b) ? -1 : 1); });
+    var r1 = function (x) { return dec(String(Math.round(x * 10) / 10)); };
+    var LASTED = function (n) { return n === 1 ? tt({ en: "1 day", nl: "1 dag" }) : tln("{n} days", "{n} dagen").replace("{n}", n); };
+    return '<div class="bk-bar"><div class="bk-bt"><b>' + et(LG_LIST.made) + "</b><span>" + B.length + " · " + O.length + " · " +
+      et({ en: "In the print screen, pick Save as PDF to keep a file.", nl: "Kies in het afdrukscherm Opslaan als pdf om een bestand te bewaren." }) + "</span></div>" +
+      '<button type="button" id="bk-print">' + et({ en: "Print", nl: "Afdrukken" }) + "</button>" +
+      '<button type="button" id="lg-pclose">' + et({ en: "Close", nl: "Sluiten" }) + "</button></div>" +
+      '<div class="lgp"><h1>' + et({ en: "Made and opened", nl: "Gemaakt en geopend" }) + '</h1><p class="lgp-sub">Quatro Amsterdam · ' +
+      esc(lgStamp(from)) + (to !== from ? " – " + esc(dotOf(lgDate(to))) : "") + " · " +
+      (ndays === 1 ? tt({ en: "1 day", nl: "1 dag" }) : tln("{n} days", "{n} dagen").replace("{n}", ndays)) + "</p>" +
+      "<h2>" + et({ en: "Made here", nl: "Hier gemaakt" }) + "</h2>" +
+      (B.length ? "<table><thead><tr><th>" + et({ en: "Line", nl: "Regel" }) + '</th><th class="num">' + et({ en: "Batches", nl: "Batches" }) + '</th><th class="num">' +
+        et({ en: "Made, as written", nl: "Gemaakt, zoals opgeschreven" }) + '</th><th class="num">' + et({ en: "A batch lasted", nl: "Een batch ging mee" }) + "</th></tr></thead><tbody>" +
+        porder.map(function (id) { var p = per[id], a = p.last.length ? p.last.reduce(function (x, y) { return x + y; }, 0) / p.last.length : null;
+          return "<tr><td>" + esc(mdPrepName(id)) + '</td><td class="num">' + p.n + '</td><td class="num">' + (p.hasL ? r1(p.L) + " L" : "") +
+            '</td><td class="num">' + (a == null ? "" : (p.last.length > 1 ? tt({ en: "on average ", nl: "gemiddeld " }) : "") + (a === 1 ? tt({ en: "1 day", nl: "1 dag" }) : tln("{n} days", "{n} dagen").replace("{n}", r1(a)))) + "</td></tr>"; }).join("") +
+        "</tbody></table><table><thead><tr><th>" + et({ en: "Date", nl: "Datum" }) + "</th><th>" + et({ en: "Line", nl: "Regel" }) + "</th><th>" +
+        et({ en: "How much", nl: "Hoeveel" }) + "</th><th>" + et({ en: "Lasted", nl: "Ging mee" }) + "</th></tr></thead><tbody>" +
+        B.map(function (b) { return "<tr><td>" + esc(dotOf(lgDate(b.day))) + "</td><td>" + esc(mdPrepName(b.id)) + "</td><td>" + esc(b.q) + "</td><td>" +
+          (b.lasted == null ? tt({ en: "still in use", nl: "nog in gebruik" }) : LASTED(b.lasted)) + "</td></tr>"; }).join("") + "</tbody></table>"
+        : '<p class="lg-none">' + et({ en: "No batch made on these days.", nl: "Op deze dagen geen batch gemaakt." }) + "</p>") +
+      "<h2>" + et({ en: "Cartons and bottles opened", nl: "Pakken en flessen geopend" }) + "</h2>" +
+      (O.length ? "<table><thead><tr><th>" + et({ en: "Line", nl: "Regel" }) + '</th><th class="num">' + et({ en: "Opened", nl: "Geopend" }) + '</th><th class="num">' +
+        et({ en: "A day", nl: "Per dag" }) + "</th></tr></thead><tbody>" +
+        oids.map(function (id) { return "<tr><td>" + esc(mdOpenName(id)) + '</td><td class="num">' + oc[id] + '</td><td class="num">' + r1(oc[id] / ndays) + "</td></tr>"; }).join("") +
+        "<tr><td><b>" + et({ en: "All", nl: "Alles" }) + '</b></td><td class="num"><b>' + O.length + '</b></td><td class="num"><b>' + r1(O.length / ndays) + "</b></td></tr></tbody></table>" +
+        "<table><thead><tr><th>" + et({ en: "Date", nl: "Datum" }) + "</th><th>" + et({ en: "Opened", nl: "Geopend" }) + "</th></tr></thead><tbody>" +
+        Object.keys(oday).sort().map(function (d) { return "<tr><td>" + esc(dotOf(lgDate(d))) + "</td><td>" +
+          Object.keys(oday[d]).sort(function (a, b) { return mdOpenName(a) < mdOpenName(b) ? -1 : 1; }).map(function (id) { return esc(mdOpenName(id)) + " " + oday[d][id]; }).join(" · ") +
+          "</td></tr>"; }).join("") + "</tbody></table>" +
+        '<p class="lgp-sub">' + et({ en: "A day: opened, divided by the days in the period up to today.", nl: "Per dag: geopend, gedeeld door de dagen in de periode tot vandaag." }) + "</p>"
+        : '<p class="lg-none">' + et({ en: "Nothing opened on these days.", nl: "Op deze dagen niets geopend." }) + "</p>") + "</div>";
+  }
   function lgHTML() {
     if (window.QUATRO_CREW) return lgCrewHTML();
+    if (LOGV.list === "made") return mdHTML();
     var L = LOGV.list, day = lgDay(), list = LOG[L], rows = list.filter(function (e) { return e.day === day; });
     var cnt = {};
     rows.forEach(function (e) { cnt[e.drink] = (cnt[e.drink] || 0) + 1; });
@@ -9102,10 +9282,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     return '<div class="lg-box" role="dialog" aria-modal="true" aria-label="' + et({ en: "Waste list and closing drinks", nl: "Wastelijst en sluitingsdrankjes" }) + '">' +
       '<div class="lg-head"><b>' + et({ en: "Waste and closing drinks", nl: "Waste en sluitingsdrankjes" }) + "</b>" +
       '<button type="button" id="lg-close" aria-label="' + et({ en: "Close", nl: "Sluiten" }) + '">&times;</button></div>' +
-      '<div class="lg-tabs" role="tablist">' + ["waste", "closing"].map(function (k) {
-        return '<button type="button" role="tab" data-lglist="' + k + '" aria-selected="' + (L === k) + '">' + et(LG_LIST[k]) +
-          '<span class="lg-tn">' + LOG[k].filter(function (e) { return e.day === day; }).length + "</span></button>";
-      }).join("") + "</div>" +
+      lgTabsHTML(day) +
       '<div class="lg-day"><button type="button" class="lg-ar" data-lgday="-1" aria-label="' + et({ en: "Day before", nl: "Dag ervoor" }) + '">&lsaquo;</button>' +
       '<span class="lg-dd">' + esc(lgStamp(day)) + "</span>" +
       '<button type="button" class="lg-ar" data-lgday="1"' + (isToday ? " disabled" : "") + ' aria-label="' + et({ en: "Day after", nl: "Dag erna" }) + '">&rsaquo;</button>' +
@@ -9158,6 +9335,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     return { from: lgISO(from), to: lgISO(to) };
   }
   function lgPrintHTML() {
+    if (LOGV.list === "made") return mdPrintHTML();
     var L = LOGV.list, R = lgRange();
     var rows = LOG[L].filter(function (e) { return !R || (e.day >= R.from && e.day <= R.to); })
       .sort(function (a, b) { return a.day < b.day ? -1 : a.day > b.day ? 1 : (a.at < b.at ? -1 : 1); });
@@ -9216,6 +9394,19 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     lgRender();
     if (!lgConnect.done) { lgConnect.done = 1; lgConnect(); }
   }
+  document.addEventListener("click", function (e) {
+    var t = e.target, b = t && t.closest && t.closest("#log-sheet [data-opp], #log-sheet [data-opm], #log-sheet #md-addone");
+    if (!b) return;
+    var id = b.getAttribute("data-opp") || b.getAttribute("data-opm");
+    if (b.id === "md-addone") { var sel = document.getElementById("md-pick"); id = sel && sel.value; if (!id) { sel && sel.focus(); return; } }
+    var d = mdDdmmyy(lgDay()), h = OPENED[id] = OPENED[id] || [];
+    if (b.getAttribute("data-opm")) {
+      for (var i = h.length - 1; i >= 0; i--) if (mdIso(h[i].d) === lgDay()) { h.splice(i, 1); break; }
+      if (!h.length) delete OPENED[id];
+    } else h.push({ d: d, at: new Date().toISOString(), h: 1 });
+    save(LS_OPENED, OPENED);
+    lgRender();
+  });
   function lgFind(id) { var L = LOG[LOGV.list]; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
   document.addEventListener("click", function (e) {
     var t = e.target;
@@ -9350,6 +9541,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-recount-v1":       ["val", null, 0],
     "quatro-inv-counted-v1":   ["map", function (v) { CNT = v || {}; }, 1],
     "quatro-prep-hist-v1":     ["map", function (v) { PHIST = v || {}; }, 1],
+    "quatro-opened-v1":        ["map", function (v) { OPENED = v || {}; }, 1],
     "quatro-feat-parked-v1":   ["map", function (v) { FPARK = v || {}; }, 1]
   };
   var SYDB = null, SYSNAP = false, SYR = {}, SYQ = {}, SYFLY = {}, SYT = {}, SYWAIT = {}, SYWT = null, SYBADK = {}, SYCHG = false;
