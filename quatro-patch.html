@@ -973,6 +973,15 @@ details.ph summary .ph-s { color: var(--ink-soft); font-weight: 400; }
 .ph-in { flex: 1; min-width: 0; max-width: 170px; font: inherit; font-size: 12.5px; padding: 4px 8px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; }
 .ph-x { border: 0; background: none; color: var(--ink-soft); font-size: 16px; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
 .ph-x.is-armed { background: #9E2B3B; color: #fff; font-size: 12px; }
+.ph-add { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 0 2px; border-top: 1px dashed var(--limestone-deep); }
+.ph-al { color: var(--ink-soft); font-weight: 600; flex: 1 0 100%; }
+.ph-ar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ph-or { color: var(--ink-soft); }
+.ph-ad { width: 92px; flex: none; }
+.ph-yd, .ph-ok { font: inherit; font-size: 12.5px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--gold); background: #fff; color: var(--ink); cursor: pointer; }
+.ph-ok { background: var(--ink); color: #fff; border-color: var(--ink); }
+.ph-msg { flex: 1 0 100%; color: #9E2B3B; font-size: 12px; }
+.ph-msg:empty { display: none; }
 .dst { display: grid; gap: 14px; }
 @media (min-width: 720px) { .dst { grid-template-columns: 1fr 1fr; } }
 .dst-c { border: 1px solid var(--limestone-deep); border-radius: 12px; padding: 12px 14px; background: #fff; }
@@ -1435,7 +1444,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "coconut water":       { t:"buy", shop:"Sligro 57133", pack:"Healthy People, 1 L carton, 2.37", home:"Open cartons: FRA2, bottom shelf",
                              warn:"NOT ON THE BUY LIST. Until it is bought, Lychee Siren cannot be made." },
     "butterfly pea tea":   { t:"house", from:"Amazing Oriental dried butterfly pea flower, 3.15 per 50 g", yield:"2.5 L, and the squeeze bottle is drawn off the same batch", keeps:"5 days", home:"FRA1 bottom shelf, 3 L pitcher",
-                             note:"Two bottles in the fridge at all times: it is re-batched before the old one runs out. Steep 20 minutes, then drain into one prebatch bottle and one large squeeze bottle, and that squeeze bottle is what the Ocean Mojito floats." },
+                             note:"Re-batched before the old one runs out. Steep 20 minutes, then drain only into the squeeze bottles: that is what the Ocean Mojito floats. No prebatch bottle: that one was only for the butterfly pea infused coconut water." },
     "lime juice":          { t:"buy", shop:"Boiron, via Sligro 217504", pack:"Pasteurised lime puree, 1 kg", home:"FRA1 rail slot 1",
                              note:"Boiron pasteurised puree, not hand squeezed. Fresh limes are still bought, but only for wedges and garnish." },
     "lemon juice":         { t:"buy", shop:"Boiron, via Sligro 217502", pack:"Pasteurised lemon puree, 1 kg", home:"FRA1 rail slot 2",
@@ -1685,7 +1694,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "Press once only. A second press turns it bitter.": "Slechts een keer persen. Een tweede keer maakt het bitter.",
     "Seeds out as standard. Ask the guest before leaving them in.": "Standaard zonder zaadjes. Vraag het de gast voor je ze laat zitten.",
     "Stir before every use, it separates in the can.": "Voor elk gebruik doorroeren, hij scheidt in het blik.",
-    "Two bottles in the fridge at all times: it is re-batched before the old one runs out. Steep 20 minutes, then drain into one prebatch bottle and one large squeeze bottle, and that squeeze bottle is what the Ocean Mojito floats.": "Altijd twee flessen in de koeling: er wordt bijgemaakt voordat de oude op is. 20 minuten laten trekken, dan afgieten in een prebatchfles en een grote knijpfles, en die knijpfles is wat op de Ocean Mojito drijft.",
+    "Re-batched before the old one runs out. Steep 20 minutes, then drain only into the squeeze bottles: that is what the Ocean Mojito floats. No prebatch bottle: that one was only for the butterfly pea infused coconut water.": "Er wordt bijgemaakt voordat de oude op is. 20 minuten laten trekken, dan alleen afgieten in de knijpflessen: die drijven op de Ocean Mojito. Geen prebatchfles: die was alleen voor het kokoswater met vlindererwt.",
     "Depends on the machine being repaired in time.": "Hangt ervan af of de machine op tijd gemaakt is.",
     "Depends on the machine being repaired in time. If it is not, ice is a bought line at 0.89 per kg and someone has to carry it.": "Hangt ervan af of de machine op tijd gemaakt is. Zo niet, dan is ijs een inkooppost van 0,89 per kg en moet iemand het sjouwen.",
     "NOT ON THE BUY LIST. Until it is bought, Lychee Siren cannot be made.": "STAAT NIET OP DE INKOOPLIJST. Tot dit gekocht is, kan de Lychee Siren niet gemaakt worden.",
@@ -5232,10 +5241,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     [{en:"Butterfly pea tea",nl:"Vlindererwtthee"},
      {en:"2.5 L",nl:"2,5 L"},
      {en:"5 days",nl:"5 dagen"},
-     {en:"The blue squeeze bottle at the middle station, for the Ocean Mojito; its prebatch refill bottle FRA1 middle. The 3 L pitcher, a semi-clear plastic measuring jug or a mixing jug with a handle, FRA1 bottom shelf.",
-      nl:"De blauwe knijpfles op het middenstation, voor de Ocean Mojito; de prebatchfles om bij te vullen FRA1 midden. De kan van 3 L, een semi-transparante kunststof maatbeker of een mengkan met handvat, FRA1 onderste plank."},
-     {en:"BOILED water, straight off the boil, into the semi-clear plastic measuring jug. Fill to 2.5 litres. Up to 10 g dried flowers, or one loose handful. Steep 20 minutes, then drain into one prebatch bottle AND one large butterfly pea squeeze bottle.",
-      nl:"GEKOOKT water, direct van de kook, in de semi-transparante kunststof maatbeker. Vul tot 2,5 liter. Tot 10 g gedroogde bloemen, of een losse handvol. 20 minuten laten trekken, dan afgieten in een prebatchfles EN een grote vlindererwt-knijpfles."},
+     {en:"The blue squeeze bottle at the middle station, for the Ocean Mojito. The 3 L pitcher, a semi-clear plastic measuring jug or a mixing jug with a handle, FRA1 bottom shelf.",
+      nl:"De blauwe knijpfles op het middenstation, voor de Ocean Mojito. De kan van 3 L, een semi-transparante kunststof maatbeker of een mengkan met handvat, FRA1 onderste plank."},
+     {en:"BOILED water, straight off the boil, into the semi-clear plastic measuring jug. Fill to 2.5 litres. 10 to 15 g dried flowers. Steep 20 minutes, then drain ONLY into the butterfly pea squeeze bottles. No prebatch bottle: that one was only for the butterfly pea infused coconut water.",
+      nl:"GEKOOKT water, direct van de kook, in de semi-transparante kunststof maatbeker. Vul tot 2,5 liter. 10 tot 15 g gedroogde bloemen. 20 minuten laten trekken, dan ALLEEN afgieten in de vlindererwt-knijpflessen. Geen prebatchfles: die was alleen voor het kokoswater met vlindererwt."},
      {en:"The squeeze bottle is filled from this same batch. There is no separate strong infusion to make any more.",
       nl:"De knijpfles wordt uit dezelfde batch gevuld. Er hoeft geen aparte sterke infusie meer gemaakt te worden."}],
     [{en:"Hibiscus tea, strong",nl:"Hibiscusthee, sterk"},
@@ -5582,7 +5591,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var h = PHIST[id] = PHIST[id] || [], top = h[0], now = new Date();
     if (h.some(function (x) { return x.d === d; })) return;
     /* the same batch, its date corrected a moment after it was set */
-    if (top && !top.s && top.at && now - new Date(top.at) < 15 * 60000) { top.d = d; top.at = now.toISOString(); }
+    if (top && !top.s && !top.a && top.at && now - new Date(top.at) < 15 * 60000) { top.d = d; top.at = now.toISOString(); }
     else h.push({ d: d, at: now.toISOString() });
     phSort(h);
     save(LS_PHIST, PHIST);
@@ -5592,9 +5601,25 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var x = new Date(a.getFullYear(), a.getMonth(), a.getDate()), y = new Date(b.getFullYear(), b.getMonth(), b.getDate());
     return Math.round((y - x) / 86400000);
   }
+  /* 05.12.26: a batch made on an earlier day can be put on the list
+     afterwards, without touching the day dot of the batch in use */
+  function phAddHTML(id) {
+    var k = esc(id);
+    return '<div class="ph-add"><span class="ph-al">' + et({ en: "Add an earlier batch", nl: "Een eerdere batch toevoegen" }) + "</span>" +
+      '<span class="ph-ar"><button type="button" class="ph-yd" data-phyday="' + k + '">' + et({ en: "Yesterday", nl: "Gisteren" }) + "</button>" +
+      '<span class="ph-or">' + et({ en: "or", nl: "of" }) + "</span>" +
+      '<input type="text" class="ph-in ph-ad" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="DDMMYY" data-phaddin="' + k +
+        '" aria-label="' + et({ en: "Date it was made", nl: "Datum waarop hij gemaakt is" }) + '">' +
+      '<button type="button" class="ph-ok" data-phadd="' + k + '">' + et({ en: "Add", nl: "Toevoegen" }) + "</button></span>" +
+      '<span class="ph-msg" aria-live="polite"></span></div>';
+  }
   function phHTML(id) {
     var h = PHIST[id];
-    if (!h || !h.length) return "";
+    if (!h || !h.length) {
+      return '<details class="ph"' + (PHOPEN[id] ? " open" : "") + ' data-ph="' + esc(id) + '"><summary>' +
+        et({ en: "History", nl: "Geschiedenis" }) + ': <span class="ph-s">' + et({ en: "no batches yet", nl: "nog geen batches" }) + "</span></summary>" +
+        phAddHTML(id) + "</details>";
+    }
     phSort(h);
     var lasted = [];
     for (var i = 1; i < h.length; i++) { var a = phDate(h[i].d), b = phDate(h[i - 1].d); if (a && b) lasted.push(phDays(a, b)); }
@@ -5617,7 +5642,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           '<span class="ph-q"><input type="text" class="ph-in" data-phq="' + key + '" value="' + esc(x.q || "") + '" placeholder="' +
             et({ en: "How much? e.g. 1.8 L", nl: "Hoeveel? bv. 1,8 L" }) + '" aria-label="' + et({ en: "How much this batch made", nl: "Hoeveel deze batch opleverde" }) + '">' +
           '<button type="button" class="ph-x" data-phdel="' + key + '" aria-label="' + et({ en: "Remove this batch", nl: "Deze batch weghalen" }) + '">&times;</button></span></li>';
-      }).join("") + "</ol></details>";
+      }).join("") + "</ol>" + phAddHTML(id) + "</details>";
   }
   var PHOPEN = {};
   document.addEventListener("toggle", function (e) {
@@ -5645,6 +5670,40 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!f.h.length) delete PHIST[f.id];
     save(LS_PHIST, PHIST);
     var y = window.scrollY || 0; render(); window.scrollTo(0, y);
+  });
+  function phAdd(id, raw, box) {
+    var msg = box && box.querySelector(".ph-msg"), say = function (t) { if (msg) msg.textContent = t; };
+    var d = String(raw || "").replace(/\D/g, ""), dd = phDate(d);
+    if (!dd || (d.length !== 6 && d.length !== 8)) { say(tt({ en: "Type the date as DDMMYY, for example 041226.", nl: "Typ de datum als DDMMJJ, bijvoorbeeld 041226." })); return; }
+    if (d.length === 8) d = d.slice(0, 4) + d.slice(6, 8);
+    if (phDays(dd, new Date()) < 0) { say(tt({ en: "That day has not come yet.", nl: "Die dag is nog niet geweest." })); return; }
+    var h = PHIST[id] = PHIST[id] || [];
+    if (h.some(function (x) { return phDate(x.d) && phDays(phDate(x.d), dd) === 0; })) { say(tt({ en: "That day is already on the list.", nl: "Die dag staat al in de lijst." })); return; }
+    h.push({ d: d, at: new Date().toISOString(), a: 1 });
+    phSort(h);
+    save(LS_PHIST, PHIST);
+    /* the newest batch is the one in use, so its date goes on the day dot */
+    var cur = phDate(MADE[id]);
+    if (!cur || phDays(cur, dd) > 0) { MADE[id] = d; save(LS_MADE, MADE); }
+    PHOPEN[id] = true;
+    var y = window.scrollY || 0; render(); window.scrollTo(0, y);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target && e.target.closest && e.target.closest("[data-phyday],[data-phadd]");
+    if (!t) return;
+    var box = t.closest(".ph-add");
+    if (t.hasAttribute("data-phyday")) {
+      var y = new Date(); y.setDate(y.getDate() - 1);
+      var p2 = function (n) { return ("0" + n).slice(-2); };
+      phAdd(t.getAttribute("data-phyday"), p2(y.getDate()) + p2(y.getMonth() + 1) + String(y.getFullYear()).slice(-2), box);
+    } else {
+      var i = box && box.querySelector("[data-phaddin]");
+      phAdd(t.getAttribute("data-phadd"), i ? i.value : "", box);
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    var i = e.target; if (e.key !== "Enter" || !i || !i.getAttribute || i.getAttribute("data-phaddin") == null) return;
+    e.preventDefault(); phAdd(i.getAttribute("data-phaddin"), i.value, i.closest(".ph-add"));
   });
   /* The newest batch's size, read as litres, for the cost per drink */
   function phLitres(id) {
@@ -8003,10 +8062,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           lead: true,
           items: {
             en: ["There is always a 3 L pitcher of each, butterfly pea and hibiscus, on the bottom shelf of FRA1. Both often run out during service, so check them between drinks.",
-                 "Butterfly pea tea. 2.5 L, boiled water, up to 10 g or a loose handful, steep 20 minutes, then drain into one prebatch bottle and one large squeeze bottle.",
+                 "Butterfly pea tea. 2.5 L, boiled water, 10 to 15 g, steep 20 minutes, then drain only into the squeeze bottles.",
                  "Hibiscus tea. Two 2.5 L pitchers, 10 g each, 5 L in all. WARM water, not hot, left to macerate overnight so it does not draw bitter."],
             nl: ["Er staat altijd een kan van 3 L van allebei, vlindererwt en hibiscus, op de onderste plank van FRA1. Ze raken tijdens de service vaak op, dus controleer ze tussen de drankjes door.",
-                 "Vlindererwtthee. 2,5 L, gekookt water, tot 10 g of een losse handvol, 20 minuten laten trekken, dan afgieten in een prebatchfles en een grote knijpfles.",
+                 "Vlindererwtthee. 2,5 L, gekookt water, 10 tot 15 g, 20 minuten laten trekken, dan alleen afgieten in de knijpflessen.",
                  "Hibiscusthee. Twee kannen van 2,5 L, 10 g per kan, 5 L in totaal. WARM water, niet heet, een nacht laten macereren zodat hij niet bitter trekt."] },
           go: [null, "prep-butterfly-pea-tea", "prep-hibiscus-tea-strong"] },
         { title: { en: "Clean as you go", nl: "Schoonhouden tijdens de service" },
@@ -9477,8 +9536,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var sug = rowById("crystal-sugar"), sugKg = sug && sug.cost ? sug.cost : 1.5;
     if (k === "hib") return { ml: hib == null ? null : hib * 10 / 2500,
       basis: tln("Made here: 10 g dried hibiscus per 2.5 L pitcher", "Hier gemaakt: 10 g gedroogde hibiscus per kan van 2,5 L") };
-    if (k === "bpt") return { ml: bp == null ? null : bp * 10 / 2500,
-      basis: tln("Made here: up to 10 g dried butterfly pea per 2.5 L", "Hier gemaakt: tot 10 g gedroogde vlindererwt per 2,5 L") };
+    /* 05.12.26: 10 to 15 g a batch; priced at the 15, so the cost is not shown low */
+    if (k === "bpt") return { ml: bp == null ? null : bp * 15 / 2500,
+      basis: tln("Made here: 10 to 15 g dried butterfly pea per 2.5 L, priced at 15 g", "Hier gemaakt: 10 tot 15 g gedroogde vlindererwt per 2,5 L, gerekend met 15 g") };
     /* 05.12.26: 1 box of mint (200 g) and 500 g sugar; the batch size is the
        one last written in the history, 1.8 L until someone measures one */
     var yl = phLitres("prep-jade-s-homemade-mint-syrup"), L = yl || 1.8;
