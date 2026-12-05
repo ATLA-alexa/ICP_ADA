@@ -209,6 +209,12 @@
   .mood dd { margin: 0; color: #4a4238; }
   .mood .note { display: inline-block; margin-top: 10px; font-size: 15px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--mc); color: var(--mt); }
   .mood button { font-size: 14px; padding: 5px 12px; min-height: 0; }
+  .rep { margin-top: 18px; padding: 14px 18px; border-radius: 16px; background: #fffdf7; border: 1px solid rgba(120,100,60,.2); border-left: 8px solid #A175CE; }
+  .rep h4 { margin: 0 0 8px; font-size: 20px; }
+  .rep ul { margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.4; }
+  .rep li { margin-bottom: 8px; }
+  .rep .rk { font-size: 14px; color: var(--muted); }
+  .rep p { margin: 6px 0 0; font-size: 17px; line-height: 1.4; }
   .ph p.moodline { margin-top: 6px; font-size: 18px; color: var(--ink); }
   .ph p.moodline b { color: var(--ink); }
   #ivcard { left: 2420px; top: 40px; width: 1640px; padding: 30px 36px 26px; }
@@ -418,6 +424,88 @@
       en: { word: "Restless & eerie", feel: "unstable, unresolved, wobbly", where: "tension in horror films, short metal riffs – whole songs are rare", msg: "Nothing is safe here.", note: "Key note: diminished 5th – the ground is missing" },
       ru: { word: "Тревожно и жутко", feel: "неустойчиво, нерешённо, шатко", where: "напряжение в фильмах ужасов, короткие метал-риффы – целые песни редки", msg: "Здесь нет ничего надёжного.", note: "Характерная нота: уменьшённая квинта – нет опоры" } }
   };
+  /* Pieces from Catherine's own piano repertoire for each scale.
+     p = piece, k = its original key, de/en/ru = what to listen for.
+     try = a play-it-yourself tip where no piece of the list is a clear example. */
+  const REP = {
+    chrom: { list: [
+      { p: "Bizet – Habanera (Carmen)", k: "d-Moll / D minor / ре минор",
+        de: "Die Melodie rutscht Halbton für Halbton abwärts: d – cis – c – h – b – a. Das ist die chromatische Tonleiter als Verführung.",
+        en: "The tune slides down one half step at a time: D – C♯ – C – B – B♭ – A. That's the chromatic scale as seduction.",
+        ru: "Мелодия сползает вниз по полутонам: ре – до♯ – до – си – си♭ – ля. Это хроматическая гамма как соблазн." },
+      { p: "Chopin – Fantaisie-Impromptu op. 66", k: "cis-Moll / C♯ minor / до-диез минор",
+        de: "Gleich die erste Figur umspielt den Ton gis mit seinen Halbton-Nachbarn: gis – a – gis – fisis – gis.",
+        en: "The very first figure circles G♯ with its half-step neighbours: G♯ – A – G♯ – F𝄪 – G♯.",
+        ru: "Уже первая фигура обвивает соль♯ соседними полутонами: соль♯ – ля – соль♯ – фа𝄪 – соль♯." } ] },
+    ionian: { list: [
+      { p: "Liszt – Liebestraum Nr. 3", k: "As-Dur / A♭ major / ля-бемоль мажор",
+        de: "Warmes, sicheres Dur: Die Melodie singt ruhig und kommt immer wieder nach Hause.",
+        en: "Warm, safe major: the melody sings calmly and keeps coming home.",
+        ru: "Тёплый, надёжный мажор: мелодия спокойно поёт и всё время возвращается домой." },
+      { p: "Mozart – Rondo alla Turca (K. 331)", k: "A-Dur-Schluss / A major ending / финал в ля мажоре",
+        de: "Das Stück beginnt in a-Moll, aber der Schluss strahlt in A-Dur – hör den Wechsel von Moll nach Dur.",
+        en: "It starts in A minor, but the ending shines in A major – listen for the switch from minor to major.",
+        ru: "Пьеса начинается в ля миноре, а финал сияет в ля мажоре – послушай переход из минора в мажор." },
+      { p: "The Beatles – Yesterday", k: "F-Dur / F major / фа мажор",
+        de: "Die Grundtonart ist F-Dur; kurze Moll-Färbungen machen sie wehmütig.",
+        en: "The home key is F major; short minor colours make it wistful.",
+        ru: "Основная тональность – фа мажор; короткие минорные краски делают её грустной." },
+      { p: "Голубой вагон (Шаинский)", k: "Dur / major / мажор",
+        de: "Ein fröhliches Kinderlied in Dur – genau die Stimmung „Alles ist gut“.",
+        en: "A cheerful children's song in major – exactly the “everything is fine” mood.",
+        ru: "Весёлая детская песня в мажоре – именно настроение «всё хорошо»." } ] },
+    aeolian: { list: [
+      { p: "The White Stripes – Seven Nation Army", k: "e-Moll / E minor / ми минор",
+        de: "Riff: e – e – g – e – d – c – h. Das d und das c haben kein ♯ – reines, natürliches Moll.",
+        en: "Riff: E – E – G – E – D – C – B. The D and the C have no ♯ – pure natural minor.",
+        ru: "Рифф: ми – ми – соль – ми – ре – до – си. Ре и до без диеза – чистый натуральный минор." },
+      { p: "George Michael – Careless Whisper", k: "d-Moll / D minor / ре минор",
+        de: "Akkorde Dm7 – Gm7 – B♭maj7 – Am7: Die Dominante ist a-Moll (c statt cis). Kein Leitton, darum klingt es so weich und schwebend.",
+        en: "Chords Dm7 – Gm7 – B♭maj7 – Am7: the dominant is A minor (C instead of C♯). No leading tone, so it sounds soft and floating.",
+        ru: "Аккорды Dm7 – Gm7 – B♭maj7 – Am7: доминанта минорная (до вместо до♯). Нет вводного тона, поэтому звучит мягко и парит." } ] },
+    harmonic: { list: [
+      { p: "C. P. E. Bach – Solfeggietto", k: "c-Moll / C minor / до минор",
+        de: "In den Läufen hörst du h statt b: Der Leitton zieht ständig zurück zum c.",
+        en: "In the runs you hear B instead of B♭: the leading tone keeps pulling back to C.",
+        ru: "В пассажах звучит си вместо си♭: вводный тон всё время тянет обратно к до." },
+      { p: "Mozart – Rondo alla Turca (K. 331)", k: "a-Moll / A minor / ля минор",
+        de: "Der Anfang h – a – gis – a – c: Das gis ist der Leitton von a-Moll.",
+        en: "The opening B – A – G♯ – A – C: the G♯ is the leading tone of A minor.",
+        ru: "Начало си – ля – соль♯ – ля – до: соль♯ – вводный тон ля минора." },
+      { p: "Chopin – Fantaisie-Impromptu op. 66", k: "cis-Moll / C♯ minor / до-диез минор",
+        de: "Achte auf das his in den Sechzehnteln: der Leitton (7. Stufe erhöht) direkt unter dem cis.",
+        en: "Listen for the B♯ in the sixteenths: the raised 7th, the leading tone right below C♯.",
+        ru: "Обрати внимание на си♯ в шестнадцатых: повышенная VII ступень, вводный тон прямо под до♯." },
+      { p: "Amy Winehouse – Back to Black", k: "d-Moll / D minor / ре минор",
+        de: "Der A-Dur-Akkord (mit cis) am Ende der Phrase führt zurück nach d-Moll – Leitton aus harmonisch Moll.",
+        en: "The A major chord (with C♯) at the end of the phrase leads back to D minor – the leading tone of harmonic minor.",
+        ru: "Аккорд ля мажор (с до♯) в конце фразы ведёт обратно в ре минор – вводный тон гармонического минора." } ] },
+    melodic: { list: [],
+      de: "In deiner Liste ist kein Stück ein ganz klares Beispiel – melodisch Moll steckt meist in kurzen Läufen aufwärts. Probier: Spiel a-Moll aufwärts mit fis und gis, abwärts mit g und f. Hör, wie es aufwärts fast nach Dur klingt.",
+      en: "No piece in your list is a really clear example – melodic minor usually hides in short upward runs. Try it: play A minor up with F♯ and G♯, down with G and F. Hear how it almost sounds like major going up.",
+      ru: "В твоём списке нет совсем явного примера – мелодический минор обычно прячется в коротких пассажах вверх. Попробуй: ля минор вверх с фа♯ и соль♯, вниз с соль и фа. Послушай, как вверх он звучит почти как мажор." },
+    dorian: { list: [],
+      de: "Kein klares Beispiel in deiner Liste. Probier: Spiel den Careless-Whisper-Groove in d-Moll, aber mit h statt b – sofort klingt es dorisch, wie „Oye Como Va“.",
+      en: "No clear example in your list. Try it: play the Careless Whisper groove in D minor, but with B instead of B♭ – it turns Dorian at once, like “Oye Como Va”.",
+      ru: "Явного примера в списке нет. Попробуй: сыграй грув Careless Whisper в ре миноре, но с си вместо си♭ – сразу звучит дорийски, как «Oye Como Va»." },
+    phrygian: { list: [
+      { p: "Canción del Mariachi", k: "a-Moll, Kadenz auf E / A minor, cadence on E / ля минор, каденция на ми",
+        de: "Der spanische Klang: Am – G – F – E. Über dem E liegt der Halbton f – genau der phrygische Merkton (mit großer Terz gis: „spanisch-phrygisch“).",
+        en: "The Spanish sound: Am – G – F – E. Above E sits the half step F – the Phrygian key note (with a major third G♯: “Spanish Phrygian”).",
+        ru: "Испанский звук: Am – G – F – E. Над ми лежит полутон фа – характерная фригийская нота (с большой терцией соль♯: «испанский фригийский»)." } ] },
+    lydian: { list: [],
+      de: "Kein klares Beispiel in deiner Liste. Probier: Spiel die Melodie vom Liebestraum Nr. 3 in As-Dur, aber mit d statt des – die erhöhte Quarte lässt sie sofort schweben.",
+      en: "No clear example in your list. Try it: play the Liebestraum No. 3 melody in A♭ major, but with D instead of D♭ – the raised 4th makes it float at once.",
+      ru: "Явного примера в списке нет. Попробуй: сыграй мелодию «Грёз любви» №3 в ля-бемоль мажоре, но с ре вместо ре♭ – повышенная кварта сразу заставляет её парить." },
+    mixolydian: { list: [],
+      de: "Kein klares Beispiel in deiner Liste. Probier: Spiel „Yesterday“ in F-Dur, aber mit es statt e – Dur mit kleiner Septime klingt sofort lässig und rockig.",
+      en: "No clear example in your list. Try it: play “Yesterday” in F major, but with E♭ instead of E – major with a minor 7th sounds laid-back and rocky at once.",
+      ru: "Явного примера в списке нет. Попробуй: сыграй «Yesterday» в фа мажоре, но с ми♭ вместо ми – мажор с малой септимой сразу звучит расслабленно и по-роковому." },
+    locrian: { list: [],
+      de: "Lokrisch kommt in deinem Repertoire nicht als ganze Tonart vor – das ist normal, es ist die seltenste. Probier: nur weiße Tasten von h bis h' – hör, wie der Boden fehlt.",
+      en: "Locrian doesn't appear as a whole key in your repertoire – that's normal, it's the rarest. Try it: white keys only from B to B – hear how the ground is missing.",
+      ru: "Локрийский лад не встречается в твоём репертуаре как целая тональность – это нормально, он самый редкий. Попробуй: только белые клавиши от си до си – послушай, как пропадает опора." }
+  };
   /* What each interval does in harmony (Harmonielehre) */
   const IVFN = [
     { de: "<b>Vollkommene Konsonanz.</b> Einklang: derselbe Ton – Verdopplung im Chor oder Orchester.",
@@ -521,7 +609,7 @@
       thDeg: "Stufe · gleiche Töne wie", thName: "Bezeichnung", thPat: "Intervallmuster", thNotes: "Töne",
       degOf: (r, k) => `${r}. Stufe von ${k}`,
       moodTitle: "Kirchentonarten im Alltag", moodSub: "Wie klingt jede Kirchentonart, wo hörst du sie, und was will sie sagen? Karte anklicken = anhören.",
-      lFeel: "Gefühl", lWhere: "Hörst du in", lMsg: "Botschaft", listen: "▶ Anhören", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
+      repTitle: "Aus deinem Repertoire", repTry: "Zum Ausprobieren", lRep: "Dein Repertoire", lFeel: "Gefühl", lWhere: "Hörst du in", lMsg: "Botschaft", listen: "▶ Anhören", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
       root: "Grundton", octave: "Oktave", H: "H", W: "G", A2: "1½",
       legH: "H = Halbtonschritt", legW: "G = Ganzton (2 Halbtöne)", legA2: "1½ = übermäßige Sekunde (3 Halbtöne)",
       legNum: d => d ? "Zahl im Kreis = Tonleiterstufe" : "Zahl im Kreis = Halbtöne über dem Grundton",
@@ -588,7 +676,7 @@
       thDeg: "Degree · same notes as", thName: "Name", thPat: "Step pattern", thNotes: "Notes",
       degOf: (r, k) => `degree ${r} of ${k}`,
       moodTitle: "Church modes in everyday life", moodSub: "How does each mode sound, where do you hear it, and what does it want to say? Click a card to listen.",
-      lFeel: "Feeling", lWhere: "You hear it in", lMsg: "Message", listen: "▶ Listen", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
+      repTitle: "From your repertoire", repTry: "Try it yourself", lRep: "Your repertoire", lFeel: "Feeling", lWhere: "You hear it in", lMsg: "Message", listen: "▶ Listen", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
       root: "Root", octave: "Octave", H: "H", W: "W", A2: "1½",
       legH: "H = half step", legW: "W = whole step (2 half steps)", legA2: "1½ = augmented second (3 half steps)",
       legNum: d => d ? "Number in circle = scale degree" : "Number in circle = half steps above the root",
@@ -656,7 +744,7 @@
       thDeg: "Ступень · те же ноты, что", thName: "Название", thPat: "Последовательность", thNotes: "Ноты",
       degOf: (r, k) => `${r} ступень · ${k}`,
       moodTitle: "Церковные лады в жизни", moodSub: "Как звучит каждый лад, где его слышно и что он хочет сказать? Нажмите на карточку, чтобы послушать.",
-      lFeel: "Чувство", lWhere: "Где услышать", lMsg: "Послание", listen: "▶ Слушать", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
+      repTitle: "Из твоего репертуара", repTry: "Попробуй сама", lRep: "Твой репертуар", lFeel: "Чувство", lWhere: "Где услышать", lMsg: "Послание", listen: "▶ Слушать", moodLine: (w, f) => `<b>${w}</b> · ${f}`,
       root: "Тоника", octave: "Октава", H: "П", W: "Т", A2: "1½",
       legH: "П = полутон", legW: "Т = тон (2 полутона)", legA2: "1½ = увеличенная секунда (3 полутона)",
       legNum: d => d ? "Число в круге = ступень гаммы" : "Число в круге = полутоны от тоники",
@@ -971,12 +1059,19 @@
       return `<div class="mood${state.root != null && state.scale === m ? " active" : ""}" data-mode="${m}" style="--mc:${c};--mt:${textOn(c)}">
         <div class="top"><span class="nm">${t.md[m]}</span><button data-listen="${m}">${t.listen}</button></div>
         <div class="word">${d.word}</div>
-        <dl><dt>${t.lFeel}</dt><dd>${d.feel}</dd><dt>${t.lWhere}</dt><dd>${d.where}</dd><dt>${t.lMsg}</dt><dd>${d.msg}</dd></dl>
+        <dl><dt>${t.lFeel}</dt><dd>${d.feel}</dd><dt>${t.lWhere}</dt><dd>${d.where}</dd><dt>${t.lMsg}</dt><dd>${d.msg}</dd>${REP[m].list.length ? `<dt>${t.lRep}</dt><dd>${REP[m].list.map(x => x.p).join(", ")}</dd>` : ""}</dl>
         <span class="note">${d.note}</span></div>`;
     }).join("");
     const el = $("#moods"), iv = $("#ivcard");
     el.innerHTML = `<h3>${t.moodTitle}</h3><p class="sub">${t.moodSub}</p><div class="grid">${tiles}</div>`;
     el.style.top = (iv.offsetTop + iv.offsetHeight + 30) + "px";
+  }
+
+  function repBox() {
+    const t = L(), R = REP[state.scale];
+    if (!R) return "";
+    const items = R.list.map(x => `<li><b>${x.p}</b> <span class="rk">${x.k.split(" / ")[state.lang === "de" ? 0 : state.lang === "en" ? 1 : 2]}</span><br>${x[state.lang]}</li>`).join("");
+    return `<div class="rep"><h4>🎹 ${R.list.length ? t.repTitle : t.repTry}</h4>${items ? `<ul>${items}</ul>` : ""}${R[state.lang] ? `<p>${R[state.lang]}</p>` : ""}</div>`;
   }
 
   function renderPanel() {
@@ -1051,7 +1146,8 @@
       <div class="scales"><span>${t.grpModes}</span>${MODES.map(k => chip(k, t.md[k])).join("")}</div>
       <div class="stairs" style="width:${STAIRS_W}px">${blocks}<svg class="arcs" width="${STAIRS_W}" height="420"></svg></div>
       ${track}
-      <div class="legend"><span><i style="background:var(--ht)"></i>${t.legH}</span><span><i style="background:var(--gt)"></i>${t.legW}</span>${hasA2 ? `<span><i style="background:#C77A1E"></i>${t.legA2}</span>` : ""}<span>${t.legNum(!!set)}</span></div>`;
+      <div class="legend"><span><i style="background:var(--ht)"></i>${t.legH}</span><span><i style="background:var(--gt)"></i>${t.legW}</span>${hasA2 ? `<span><i style="background:#C77A1E"></i>${t.legA2}</span>` : ""}<span>${t.legNum(!!set)}</span></div>
+      ${repBox()}`;
   }
 
   function panelInterval(v) {
