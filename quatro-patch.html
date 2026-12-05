@@ -4825,7 +4825,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ]],
     [{en:"Right holder",nl:"Rechterhouder"},[
       {en:"Mint sprigs, for garnish",nl:"Munttakjes, voor de garnering"},
-      {en:"Jalapenos. Halves for muddling and whole wheels for garnish, SEEDS OUT",nl:"Jalapenos. Halve schijfjes om te kneuzen en hele voor de garnering, ZONDER ZAADJES"},
+      {en:"Jalapenos. Thick slices, 4 to 5 mm, for muddling and for the garnish, SEEDS OUT",nl:"Jalapenos. Dikke schijfjes, 4 tot 5 mm, om te kneuzen en voor de garnering, ZONDER ZAADJES"},
       {en:"Lime wedges again",nl:"Opnieuw limoenpartjes"}
     ]]
   ];
@@ -5236,7 +5236,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       nl:"Blaadjes en aardbeien 24 uur als ze niet dezelfde dag op gaan. Limoenpartjes, ananasstukjes, jalapenos en sinaasappelzeste 48 uur. Uiteindelijk gaat het erom alles weg te gooien wat er niet meer goed uitziet."},
      {en:"Condiment boxes FRA2 middle shelf. Fresh citrus and fruit in the big right cooler in the kitchen.",
       nl:"Condimentenbakken FRA2 middelste plank. Verse citrus en fruit in de grote rechterkoeling in de keuken."},
-     "",
+     /* 05.12.26: thicker jalapeno slices, seeds out in water */
+     {en:"Jalapenos: cut in thick slices, 4 to 5 mm. Put the slices in a bowl of water to get the seeds out, then into the garnish tub.",
+      nl:"Jalapenos: in dikke schijfjes snijden, 4 tot 5 mm. Leg de schijfjes in een kom water om de zaadjes eruit te halen, dan in het garneringsbakje."},
      {en:"Full garnish list is on the Rail tab, one bucket per item.",
       nl:"De volledige garneringslijst staat op het tabblad Speedrail, een bakje per item."}],
     [{en:"Rosemary-lemon sea salt rim mix",nl:"Rozemarijn-citroen-zeezout voor de rand"},
@@ -6008,7 +6010,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
 
     { id:"jalapeno-mule", name:"Spicy Jalapeno Mule", sw:"#5E8C4A",
       spec:{en:"Highball  ·  Crushed  ·  Stir and strain", nl:"Highball  ·  Crushed  ·  Roeren en zeven"},
-      b:[[{en:"Mixing glass",nl:"Mengglas"},{en:"3 whole jalapenos or 6 slices, seeds out · 20 lime · 10 simple · muddle",nl:"3 hele jalapenos of 6 schijfjes, zonder zaadjes · 20 limoen · 10 suikersiroop · kneuzen"}],
+      b:[[{en:"Mixing glass",nl:"Mengglas"},{en:"4 to 5 whole jalapeno slices, 4 to 5 mm thick, seeds out · 20 lime · 10 simple · muddle",nl:"4 tot 5 hele jalapenoschijfjes, 4 tot 5 mm dik, zonder zaadjes · 20 limoen · 10 suikersiroop · kneuzen"}],
          [{en:"Stir",nl:"Roeren"},{en:"Ice in, 8 to 10",nl:"Ijs erbij, 8 tot 10 keer"}],
          [{en:"Glass",nl:"Glas"},{en:"Ginger beer FIRST, half the glass, two thirds at most",nl:"EERST gemberbier, de helft van het glas, hooguit twee derde"}],
          [{en:"Ice",nl:"IJs"},{en:"Crushed, about two thirds of a metal scoop, to roughly 1 cm from the rim",nl:"Crushed, ongeveer twee derde van een metalen schep, tot ongeveer 1 cm onder de rand"}],
@@ -7787,13 +7789,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           items: {
             en: ["Check the quantities for the day, listed below.",
                  "Cut lime wedges, lemon wedges, orange zests.",
-                 "Slice the jalapenos, seeds out as standard.",
+                 "Slice the jalapenos thick, 4 to 5 mm. Put the slices in a bowl of water to get the seeds out.",
                  "Fill the garnish tubs: mint and strawberries.",
                  "Halve the passion fruit, open the pineapple chunks.",
                  "Whole fruit, ginger and jalapenos come from the bar box in the big kitchen fridge. The strawberry box is in FRA2 and FRA3, top and middle shelves; the mint and ginger boxes lie flat at the bottom of the fridge under the coffee machine, above the 2 L orange juices. What each must always hold is below."],
             nl: ["Controleer de hoeveelheden voor de dag, hieronder.",
                  "Snijd limoenpartjes, citroenpartjes, sinaasappelzestes.",
-                 "Snijd de jalapenos, standaard zonder zaadjes.",
+                 "Snijd de jalapenos in dikke schijfjes, 4 tot 5 mm. Leg de schijfjes in een kom water om de zaadjes eruit te halen.",
                  "Vul de garneringsbakjes: munt en aardbeien.",
                  "Halveer de passievruchten, open de ananasstukjes.",
                  "Heel fruit, gember en jalapenos komen uit de barbak in de grote koeling in de keuken. De aardbeienbak staat in FRA2 en FRA3, bovenste en middelste plank; de munt- en gemberbak liggen plat onderin de koeling onder de koffiemachine, boven de sinaasappelsap van 2 L. Wat er altijd minstens in moet, staat hieronder."] },
@@ -9245,7 +9247,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     cocolopez:      { est: { price: 5.49, g: 425, shop: "Tokogembira.nl", seen: "05.12.26" } },
     ice:            { free: 1 },
     gingerbeer:     { pb: "sl-gingerbeer", zero: { q: 150, u: "ml", note: { en: "About 150 ml, half the glass. The build gives no amount.", nl: "Ongeveer 150 ml, half glas. De opbouw noemt geen hoeveelheid." } } },
-    jalapeno:       { pb: "sl-jalapeno", zero: { q: 42, u: "g", note: { en: "3 jalapeños, about 14 g each", nl: "3 jalapeños, elk ongeveer 14 g" } } },
+    jalapeno:       { pb: "sl-jalapeno", zero: { q: 5, u: "g", note: { en: "4 to 5 thick slices, about 5 g together", nl: "4 tot 5 dikke schijfjes, samen ongeveer 5 g" } } },
     mint:           { pb: "sl-mint", zero: { q: 2, u: "g", note: { en: "A sprig or 8 to 10 leaves, about 2 g", nl: "Een takje of 8 tot 10 blaadjes, ongeveer 2 g" } } },
     orangezest:     { pb: "sl-oranges", zero: { q: 10, u: "g", note: { en: "2 big or 4 small slices of zest, about 10 g", nl: "2 grote of 4 kleine stukjes schil, ongeveer 10 g" } } },
     eggfoam:        { pb: "sl-egg-white", zero: { q: 15, u: "ml", note: { en: "Priced as egg white. With foamer drops instead it is under 0.01.", nl: "Gerekend als eiwit. Met schuimer-druppels is het minder dan 0,01." } } },
