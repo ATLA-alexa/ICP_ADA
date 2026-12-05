@@ -191,6 +191,24 @@
   #modes tbody tr.active .pat .h { color: #ffb3c4; }
   #modes .sw { display: inline-block; width: 22px; height: 22px; border-radius: 6px; vertical-align: -4px; margin-right: 10px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
   #modes table { font-size: 20px; }
+  #modes .funcs { margin-top: 26px; border-top: 2px solid var(--line); padding-top: 18px; }
+  #modes .funcs h3 { font-size: 28px; }
+  #modes .fxgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  #modes .fxcol { border-radius: 14px; padding: 10px 12px; border: 1px solid rgba(120,100,60,.15); }
+  #modes .fxcol.cur { border: 2px solid #2b2620; }
+  #modes .fxcol h4 { margin: 0 0 6px; font-size: 19px; }
+  #modes .fxcol h4 small { font-weight: 400; color: var(--muted); font-size: 14px; }
+  #modes table.fx { font-size: 16px; }
+  #modes table.fx td { padding: 6px 8px; vertical-align: top; }
+  #modes table.fx th { padding: 4px 8px; font-size: 14px; }
+  #modes table.fx tbody tr { cursor: default; }
+  #modes table.fx tbody tr:hover { background: transparent; }
+  #modes table.fx tr.hm { background: rgba(199,122,30,.08); }
+  #modes table.fx .notes { font-size: 15px; white-space: nowrap; }
+  #modes table.fx td:nth-child(-n+2) { white-space: nowrap; }
+  #modes table.fx .sw { width: 16px; height: 16px; margin-right: 6px; vertical-align: -2px; }
+  #modes .fs { display: inline-block; min-width: 46px; font-weight: 700; font-size: 18px; }
+  #modes .lt { margin: 8px 0 0; font-size: 15px; }
   #modes .notes { font-size: 18px; white-space: nowrap; }
   #modes .pat { font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
   #modes .pat .h { color: var(--ht); }
@@ -587,7 +605,7 @@
         return ({ ionian: `${K}-Dur (Ionisch)`, aeolian: `${lo}-Moll natürlich (Äolisch)`, harmonic: `${lo}-Moll harmonisch`, melodic: `${lo}-Moll melodisch`,
                   dorian: `${K}-Dorisch`, phrygian: `${K}-Phrygisch`, lydian: `${K}-Lydisch`, mixolydian: `${K}-Mixolydisch`, locrian: `${K}-Lokrisch` })[sc];
       },
-      major: k => k + "-Dur",
+      major: k => k + "-Dur", minor: k => k.toLowerCase() + "-Moll",
       up: "Aufwärts ↑ # (-is)", down: "Abwärts ↓ b (-es)", play: "▶ Abspielen",
       grpScale: "Tonleiter", grpModes: "Kirchentonarten", spellLbl: "Schreibweise",
       pairBtn: "Zwei Töne", pairTip: "Zwei Töne anklicken – das Intervall wird benannt und gespielt (I)",
@@ -606,6 +624,7 @@
       degree: (n, r) => `${n} – ${r}. Stufe`, degLbl: r => `${r}. Stufe`,
       modesTitle: k => `Kirchentonarten auf ${k}`,
       modesSub: "Alle sieben Kirchentonarten auf deinem Grundton. Jede hat die gleichen Töne wie eine Durtonleiter, nur ab einer anderen Stufe. Zeile anklicken, um sie anzuzeigen.",
+      fxTitle: "Funktionen: Stufenakkorde", fxSub: "Welcher Dreiklang auf welcher Stufe steht – und welche Aufgabe er hat (Funktionstheorie nach Riemann).", fxMaj: "Dur", fxMin: "Moll", fxMinNote: "natürlich; V und vii° aus harmonisch Moll", thChord: "Akkord", thFx: "Funktion", thSt: "Stufe", lt: (a, b) => `<b>Leitton:</b> ${a} → ${b} (Halbton unter dem Grundton, will nach oben aufgelöst werden)`, harm: "harm.",
       thDeg: "Stufe · gleiche Töne wie", thName: "Bezeichnung", thPat: "Intervallmuster", thNotes: "Töne",
       degOf: (r, k) => `${r}. Stufe von ${k}`,
       moodTitle: "Kirchentonarten im Alltag", moodSub: "Wie klingt jede Kirchentonart, wo hörst du sie, und was will sie sagen? Karte anklicken = anhören.",
@@ -654,7 +673,7 @@
       melDown: " · descending like natural minor", harmNote: " · 1½ = augmented second",
       keyName: (k, sc) => ({ ionian: `${k} major (Ionian)`, aeolian: `${k} natural minor (Aeolian)`, harmonic: `${k} harmonic minor`, melodic: `${k} melodic minor`,
                   dorian: `${k} Dorian`, phrygian: `${k} Phrygian`, lydian: `${k} Lydian`, mixolydian: `${k} Mixolydian`, locrian: `${k} Locrian` })[sc],
-      major: k => k + " major",
+      major: k => k + " major", minor: k => k + " minor",
       up: "Ascending ↑ ♯", down: "Descending ↓ ♭", play: "▶ Play",
       grpScale: "Scale", grpModes: "Church modes", spellLbl: "Spelling",
       pairBtn: "Two notes", pairTip: "Click two notes – the interval is named and played (I)",
@@ -673,6 +692,7 @@
       degree: (n, r) => `${n} – degree ${r}`, degLbl: r => `degree ${r}`,
       modesTitle: k => `Church modes on ${k}`,
       modesSub: "All seven church modes on your root note. Each has the same notes as a major scale, just starting from a different degree. Click a row to show it.",
+      fxTitle: "Functions: chords on each degree", fxSub: "Which triad sits on which degree – and what job it does (Riemann function theory).", fxMaj: "Major", fxMin: "Minor", fxMinNote: "natural; V and vii° from harmonic minor", thChord: "Chord", thFx: "Function", thSt: "Degree", lt: (a, b) => `<b>Leading tone:</b> ${a} → ${b} (half step below the root, wants to resolve up)`, harm: "harm.",
       thDeg: "Degree · same notes as", thName: "Name", thPat: "Step pattern", thNotes: "Notes",
       degOf: (r, k) => `degree ${r} of ${k}`,
       moodTitle: "Church modes in everyday life", moodSub: "How does each mode sound, where do you hear it, and what does it want to say? Click a card to listen.",
@@ -721,7 +741,7 @@
       melDown: " · вниз как натуральный минор", harmNote: " · 1½ = увеличенная секунда",
       keyName: (k, sc) => ({ ionian: `${k} мажор (ионийский)`, aeolian: `${k} минор натуральный (эолийский)`, harmonic: `${k} минор гармонический`, melodic: `${k} минор мелодический`,
                   dorian: `${k} дорийский`, phrygian: `${k} фригийский`, lydian: `${k} лидийский`, mixolydian: `${k} миксолидийский`, locrian: `${k} локрийский` })[sc],
-      major: k => k + " мажор",
+      major: k => k + " мажор", minor: k => k + " минор",
       up: "Вверх ↑ ♯", down: "Вниз ↓ ♭", play: "▶ Проиграть",
       grpScale: "Гамма", grpModes: "Церковные лады", spellLbl: "Написание",
       pairBtn: "Две ноты", pairTip: "Нажмите две ноты – интервал будет назван и сыгран (I)",
@@ -741,6 +761,7 @@
       degLbl: r => `${r} ступень`,
       modesTitle: k => `Церковные лады от ${k}`,
       modesSub: "Все семь церковных ладов от вашей тоники. В каждом те же ноты, что в мажорной гамме, только от другой ступени. Нажмите на строку, чтобы показать лад.",
+      fxTitle: "Функции: аккорды на ступенях", fxSub: "Какое трезвучие стоит на какой ступени – и какую роль оно играет (функциональная теория Римана).", fxMaj: "Мажор", fxMin: "Минор", fxMinNote: "натуральный; V и vii° из гармонического", thChord: "Аккорд", thFx: "Функция", thSt: "Ступень", lt: (a, b) => `<b>Вводный тон:</b> ${a} → ${b} (полутон под тоникой, стремится вверх)`, harm: "гарм.",
       thDeg: "Ступень · те же ноты, что", thName: "Название", thPat: "Последовательность", thNotes: "Ноты",
       degOf: (r, k) => `${r} ступень · ${k}`,
       moodTitle: "Церковные лады в жизни", moodSub: "Как звучит каждый лад, где его слышно и что он хочет сказать? Нажмите на карточку, чтобы послушать.",
@@ -1029,6 +1050,63 @@
   }
 
   /* Church-mode table: all seven modes on the CURRENT root, each with the major key it shares its notes with */
+  /* Function theory (Riemann): triad on each degree. d = scale degree index (0-6),
+     q = quality (M major, m minor, o diminished), h = 7th degree taken from harmonic minor. */
+  const FX_NAMES = {
+    T:  { de: "Tonika", en: "Tonic", ru: "Тоника" },
+    S:  { de: "Subdominante", en: "Subdominant", ru: "Субдоминанта" },
+    D:  { de: "Dominante", en: "Dominant", ru: "Доминанта" },
+    Tp: { de: "Tonikaparallele", en: "Tonic parallel (relative minor)", ru: "Параллель тоники" },
+    Sp: { de: "Subdominantparallele", en: "Subdominant parallel", ru: "Параллель субдоминанты" },
+    Dp: { de: "Dominantparallele", en: "Dominant parallel", ru: "Параллель доминанты" },
+    Tg: { de: "Tonikagegenklang (Leittonwechselklang)", en: "Tonic counter-chord (leading-tone exchange)", ru: "Противозвучие тоники (вводнотоновая замена)" },
+    Dv: { de: "verkürzter Dominantseptakkord (D⁷ ohne Grundton)", en: "incomplete dominant 7th (D⁷ without root)", ru: "неполный доминантсептаккорд (D⁷ без основного тона)" },
+    sDim: { de: "verminderter Dreiklang, wirkt subdominantisch (s⁶ ohne Grundton)", en: "diminished triad, works as subdominant (s⁶ without root)", ru: "уменьшённое трезвучие, звучит субдоминантово (s⁶ без основного тона)" },
+    t:  { de: "Moll-Tonika", en: "Minor tonic", ru: "Минорная тоника" },
+    s:  { de: "Moll-Subdominante", en: "Minor subdominant", ru: "Минорная субдоминанта" },
+    d:  { de: "Moll-Dominante (ohne Leitton – weich)", en: "Minor dominant (no leading tone – soft)", ru: "Минорная доминанта (без вводного тона – мягко)" },
+    DM: { de: "Dur-Dominante (mit Leitton – zieht zur Tonika)", en: "Major dominant (with leading tone – pulls to the tonic)", ru: "Мажорная доминанта (с вводным тоном – тянет к тонике)" },
+    tP: { de: "Tonikaparallele (Dur-Parallele)", en: "Tonic parallel (relative major)", ru: "Параллель тоники (параллельный мажор)" },
+    sP: { de: "Subdominantparallele (= Tonikagegenklang tG)", en: "Subdominant parallel (= tonic counter-chord tG)", ru: "Параллель субдоминанты (= противозвучие тоники tG)" },
+    dP: { de: "Dominantparallele", en: "Dominant parallel", ru: "Параллель доминанты" }
+  };
+  const FX = {
+    maj: [ { d: 0, q: "M", f: ["T"] }, { d: 1, q: "m", f: ["Sp"] }, { d: 2, q: "m", f: ["Dp", "Tg"] }, { d: 3, q: "M", f: ["S"] },
+           { d: 4, q: "M", f: ["D"] }, { d: 5, q: "m", f: ["Tp"] }, { d: 6, q: "o", f: ["Dv"], sym: "D̸⁷" } ],
+    min: [ { d: 0, q: "m", f: ["t"] }, { d: 1, q: "o", f: ["sDim"], sym: "(s)" }, { d: 2, q: "M", f: ["tP"] }, { d: 3, q: "m", f: ["s"] },
+           { d: 4, q: "m", f: ["d"] }, { d: 4, q: "M", f: ["DM"], h: 1, sym: "D" }, { d: 5, q: "M", f: ["sP"] }, { d: 6, q: "M", f: ["dP"] },
+           { d: 6, q: "o", f: ["Dv"], h: 1, sym: "D̸⁷" } ]
+  };
+  function renderFuncs(r) {
+    const t = L(), lang = state.lang, ro = ["I", "II", "III", "IV", "V", "VI", "VII"];
+    const strip = x => x.replace(/['’′,]+$/g, "");
+    const table = (kind) => {
+      const nat = kind === "maj" ? STEPS.ionian : STEPS.aeolian;
+      const sp = scaleSpelling(r, nat, true, state.spell || 0);
+      const hs = kind === "min" ? scaleSpelling(r, STEPS.harmonic, true, sp.a0 || 0) : sp;
+      const nm = i => strip(sp.map[nat[i % 7]]);
+      const rows = FX[kind].map(c => {
+        const deg = i => (c.h && i % 7 === 6) ? strip(hs.map[11]) : nm(i);
+        const notes = [c.d, c.d + 2, c.d + 4].map(deg);
+        const rn = c.q === "M" ? ro[c.d] : c.q === "m" ? ro[c.d].toLowerCase() : ro[c.d].toLowerCase() + "°";
+        const chord = lang === "de" ? (c.q === "M" ? cap(notes[0]) : notes[0] + (c.q === "o" ? "°" : "")) : lang === "ru" ? cap(notes[0]) + (c.q === "m" ? " мин." : c.q === "o" ? " ум." : "") : cap(notes[0]) + (c.q === "m" ? "m" : c.q === "o" ? "°" : "");
+        const sym = c.sym || c.f.join(" / ");
+        const semi = (c.h && c.d === 6) ? 11 : nat[c.d];
+        return `<tr${c.h ? ' class="hm"' : ""}><td><b>${rn}</b>${c.h ? ` <small>${t.harm}</small>` : ""}</td>
+          <td><i class="sw" style="background:${col(r + semi)}"></i>${chord}</td><td class="notes">${notes.join(" – ")}</td>
+          <td><span class="fs">${sym}</span> ${c.f.map(k => FX_NAMES[k][lang]).join(" · ")}</td></tr>`;
+      }).join("");
+      const ltNote = strip((kind === "maj" ? sp : hs).map[11]);
+      const key = kind === "maj" ? t.major(cap(sp.key)) : t.minor(cap(sp.key));
+      const cur = (kind === "min") === ["aeolian", "harmonic", "melodic"].includes(state.scale);
+      return `<div class="fxcol${cur ? " cur" : ""}">
+        <h4>${kind === "maj" ? t.fxMaj : t.fxMin}: ${key}${kind === "min" ? ` <small>(${t.fxMinNote})</small>` : ""}</h4>
+        <table class="fx"><thead><tr><th>${t.thSt}</th><th>${t.thChord}</th><th>${t.thNotes}</th><th>${t.thFx}</th></tr></thead><tbody>${rows}</tbody></table>
+        <p class="lt">${t.lt(ltNote, nm(0))}</p></div>`;
+    };
+    return `<div class="funcs"><h3>${t.fxTitle}</h3><p class="sub">${t.fxSub}</p><div class="fxgrid">${table("maj")}${table("min")}</div></div>`;
+  }
+
   function renderModes() {
     const t = L(), r = state.root == null ? 0 : state.root, up = state.dir === "up";
     const force = IS_ACC[r] ? (state.spell || scaleSpelling(r, STEPS.ionian, up).a0) : 0;   // one spelling for all rows
@@ -1049,7 +1127,8 @@
     const rootLbl = IS_ACC[r] && !state.spell ? `${cap(N().sharp[r])} / ${cap(N().flat[r])}` : cap(scaleSpelling(r, STEPS.ionian, up, state.spell || 0).key);
     $("#modes").innerHTML = `<h3>${t.modesTitle(`<b style="color:${mix(col(r), "#000000", .25)}">${rootLbl}</b>`)}</h3>
       <p class="sub">${t.modesSub}</p>
-      <table><thead><tr><th>${t.thName}</th><th>${t.thDeg}</th><th>${t.thPat}</th><th>${t.thNotes}</th></tr></thead><tbody>${rows}</tbody></table>`;
+      <table><thead><tr><th>${t.thName}</th><th>${t.thDeg}</th><th>${t.thPat}</th><th>${t.thNotes}</th></tr></thead><tbody>${rows}</tbody></table>
+      ${renderFuncs(r)}`;
   }
 
   function renderMoods() {
