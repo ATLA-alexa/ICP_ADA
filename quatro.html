@@ -788,19 +788,22 @@ var SECTIONS = [
         { ref: "gingerbeer", fill: 0.55, ml: 0, note: { en: "In FIRST, straight into the glass. Fills it half, two thirds at most. Volume not recorded", nl: "ALS EERSTE erin, direct in het glas. Vult het half, hooguit twee derde. Hoeveelheid niet vastgelegd" } },
         { ref: "ice", ml: 0, in: true, note: { en: "Crushed, about two thirds of a metal scoop, on top of the ginger beer", nl: "Crushed, ongeveer twee derde van een metalen schep, op het gemberbier" } },
         { ref: "jalapeno", ml: 0, pre: { en: "Mixing glass, strained over", nl: "Mengglas, erover gezeefd" }, note: { en: "4 to 5 whole slices, 4 to 5 mm thick, seeds out as standard, muddled", nl: "4 tot 5 hele schijfjes, 4 tot 5 mm dik, standaard zonder zaadjes, gekneusd" } },
-        { ref: "lime", ml: 20, pre: { en: "Mixing glass, strained over", nl: "Mengglas, erover gezeefd" } },
-        { ref: "simple", ml: 10, pre: { en: "Mixing glass, strained over", nl: "Mengglas, erover gezeefd" } },
+        /* 05.12.26: the jalapeno is muddled with the syrup first, the lime goes in after */
+        { ref: "simple", ml: 10, pre: { en: "Mixing glass, strained over", nl: "Mengglas, erover gezeefd" }, note: { en: "Muddled with the jalapeno first", nl: "Eerst samen met de jalapeno gekneusd" } },
+        { ref: "lime", ml: 20, pre: { en: "Mixing glass, strained over", nl: "Mengglas, erover gezeefd" }, note: { en: "In after the muddle", nl: "Na het kneuzen erbij" } },
         { ref: "mint", ml: 0, note: { en: "Sprig, with a jalapeno wheel", nl: "Takje, met een schijfje jalapeno" } }
       ],
       bar: { en: [
-        "Muddle 4 to 5 whole jalapeno slices, 4 to 5 mm thick, seeds out as standard, with the lime and simple syrup in the mixing glass or tin.",
+        "Muddle 4 to 5 whole jalapeno slices, 4 to 5 mm thick, seeds out as standard, with the simple syrup in the mixing glass or tin.",
+        "Then add 20 ml lime.",
         "Add ice and stir 8 to 10 times.",
         "Ginger beer FIRST. Fill the highball half, two thirds at most.",
         "Then crushed ice, about two thirds of a metal scoop, until there is roughly 1 cm left.",
         "Top up with the jalapeno cordial mix from the mixing glass, strained. The top should turn green.",
         "Cap with crushed ice if necessary, slap the mint sprig, add the jalapeno wheel."
       ], nl: [
-        "Kneus 4 tot 5 hele jalapenoschijfjes, 4 tot 5 mm dik, standaard zonder zaadjes, met de limoen en suikersiroop in het mengglas of de tin.",
+        "Kneus 4 tot 5 hele jalapenoschijfjes, 4 tot 5 mm dik, standaard zonder zaadjes, met de suikersiroop in het mengglas of de tin.",
+        "Voeg daarna 20 ml limoen toe.",
         "Ijs erbij en 8 tot 10 keer roeren.",
         "EERST ginger beer. Vul de highball voor de helft, hooguit twee derde.",
         "Dan crushed ice, ongeveer twee derde van een metalen schep, tot er nog ongeveer 1 cm over is.",
