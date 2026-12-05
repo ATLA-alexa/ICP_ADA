@@ -29,6 +29,22 @@
     color: var(--ink); background: #e9dcc0;
   }
 
+  /* ---------- Key picker (circle of fifths + mode + parallel/relative) ---------- */
+  #btnKey { font-weight: 600; }
+  #btnKey small { font-weight: 500; color: var(--muted); letter-spacing: .08em; margin-right: 6px; font-size: 11px; }
+  #btnKey.open { background: var(--ink); color: #fffaf0; }
+  #btnKey.open small { color: #d9ccb0; }
+  #keypop { position: fixed; z-index: 30; width: 330px; padding: 16px 18px 14px; border-radius: 22px;
+    background: #fffdf7; border: 1px solid rgba(90,70,40,.25); box-shadow: 0 18px 50px rgba(60,40,10,.25); }
+  #keypop[hidden] { display: none; }
+  #keypop svg { display: block; margin: 0 auto 10px; }
+  #keypop svg .seg { cursor: pointer; transition: opacity .15s; }
+  #keypop svg .seg:hover path { opacity: 1; }
+  #keypop select { width: 100%; font: inherit; font-size: 16px; padding: 9px 12px; border-radius: 12px; border: 1px solid rgba(90,70,40,.3); background: #fff; color: var(--ink); }
+  #keypop .rel { display: flex; gap: 6px; margin-top: 12px; }
+  #keypop .rel button { flex: 1; }
+  #keypop .hint { margin: 10px 2px 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); min-height: 38px; }
+  #keypop .hint b { color: var(--ink); }
   /* ---------- Toolbar ---------- */
   #toolbar {
     position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 20;
@@ -313,6 +329,8 @@
     <button id="btnIn" class="icon" aria-label="+">+</button>
   </div>
   <div class="sep"></div>
+  <button id="btnKey" aria-haspopup="dialog" aria-expanded="false"></button>
+  <div class="sep"></div>
   <div class="grp">
     <label data-t="interval"></label>
     <button id="btnHT" class="ht" data-t="htBtn" data-tt="htTip"></button>
@@ -329,6 +347,8 @@
     <button id="btnDE">DE</button><button id="btnEN">EN</button><button id="btnRU">RU</button>
   </span>
 </div>
+
+<div id="keypop" role="dialog" aria-label="Key" hidden></div>
 
 <div id="viewport">
   <div id="paper"></div>
@@ -617,6 +637,7 @@
       ivTitle: "Intervalle", ivSub: k => `Der Abstand zwischen zwei Tönen, hier ab <b>${k}</b>. Zeile anklicken, um das Intervall auf der Säule zu zeigen und zu hören, oder mit „Zwei Töne“ selbst zwei Töne wählen.`,
       thSemi: "Halbtöne", thIv: "Intervall", thEx: "Beispiel", thQ: "Art", thModes: "Vorhanden in (ab Grundton)", thFn: "Aufgabe in der Harmonielehre",
       mdShort: { ionian: "Ion", dorian: "Dor", phrygian: "Phr", lydian: "Lyd", mixolydian: "Mix", aeolian: "Äol", locrian: "Lok" },
+      kpKey: "TONART", kpNone: "wählen", kpShort: { chrom: "chrom.", ionian: "Dur", aeolian: "Moll", harmonic: "harm. Moll", melodic: "mel. Moll", dorian: "dor", phrygian: "phr", lydian: "lyd", mixolydian: "mix", locrian: "lok" }, kpRing: "Quintenzirkel", kpGrpScale: "Tonleitern", kpGrpMode: "Kirchentonarten", kpPar: "Parallel", kpRel: "Relativ", kpParHint: "<b>Parallel:</b> Grundton bleibt, die Tonart wechselt (H-Dur → H-Phrygisch).", kpRelHint: "<b>Relativ:</b> Die Töne bleiben, der Grundton wandert (h-Moll → Fis-Phrygisch: gleiche Töne wie D-Dur).",
       infoPair0: "<b>Zwei Töne:</b> Klicke den ersten Ton auf der Säule oder in der Tonleiter an.",
       infoPair1: n => `Erster Ton: <b>${n}</b> – jetzt den zweiten Ton anklicken.`,
       infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · ${s} Halbt${s === 1 ? "on" : "öne"} · ein dritter Klick beginnt ein neues Intervall.`,
@@ -685,6 +706,7 @@
       ivTitle: "Intervals", ivSub: k => `The distance between two notes, here from <b>${k}</b>. Click a row to see and hear it on the column, or use “Two notes” to pick two notes yourself.`,
       thSemi: "Half steps", thIv: "Interval", thEx: "Example", thQ: "Quality", thModes: "Found in (from the root)", thFn: "Job in harmony",
       mdShort: { ionian: "Ion", dorian: "Dor", phrygian: "Phr", lydian: "Lyd", mixolydian: "Mix", aeolian: "Aeo", locrian: "Loc" },
+      kpKey: "KEY", kpNone: "choose", kpShort: { chrom: "chrom.", ionian: "maj", aeolian: "min", harmonic: "harm. min", melodic: "mel. min", dorian: "dor", phrygian: "phr", lydian: "lyd", mixolydian: "mix", locrian: "loc" }, kpRing: "Circle of fifths", kpGrpScale: "Scales", kpGrpMode: "Church modes", kpPar: "Parallel", kpRel: "Relative", kpParHint: "<b>Parallel:</b> the root stays, the mode changes (B major → B Phrygian).", kpRelHint: "<b>Relative:</b> the notes stay, the root moves (B minor → F♯ Phrygian: same notes as D major).",
       infoPair0: "<b>Two notes:</b> click the first note on the column or in the scale.",
       infoPair1: n => `First note: <b>${n}</b> – now click the second note.`,
       infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · ${s} half step${s === 1 ? "" : "s"} · a third click starts a new interval.`,
@@ -754,6 +776,7 @@
       ivTitle: "Интервалы", ivSub: k => `Расстояние между двумя нотами, здесь от <b>${k}</b>. Нажмите на строку, чтобы увидеть и услышать интервал на колонне, или выберите две ноты сами кнопкой «Две ноты».`,
       thSemi: "Полутоны", thIv: "Интервал", thEx: "Пример", thQ: "Вид", thModes: "Есть в ладах (от тоники)", thFn: "Роль в гармонии",
       mdShort: { ionian: "Ион", dorian: "Дор", phrygian: "Фриг", lydian: "Лид", mixolydian: "Микс", aeolian: "Эол", locrian: "Лок" },
+      kpKey: "ТОНАЛЬНОСТЬ", kpNone: "выбрать", kpShort: { chrom: "хром.", ionian: "мажор", aeolian: "минор", harmonic: "гарм. минор", melodic: "мел. минор", dorian: "дор", phrygian: "фриг", lydian: "лид", mixolydian: "микс", locrian: "лок" }, kpRing: "Квинтовый круг", kpGrpScale: "Гаммы", kpGrpMode: "Церковные лады", kpPar: "Одноимённо", kpRel: "Параллельно", kpParHint: "<b>Одноимённо:</b> тоника остаётся, меняется лад (си мажор → си фригийский).", kpRelHint: "<b>Параллельно:</b> ноты остаются, тоника сдвигается (си минор → фа♯ фригийский: те же ноты, что ре мажор).",
       infoPair0: "<b>Две ноты:</b> нажмите первую ноту на колонне или в гамме.",
       infoPair1: n => `Первая нота: <b>${n}</b> – теперь нажмите вторую.`,
       infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · полутонов: ${s} · третье нажатие начинает новый интервал.`,
@@ -818,6 +841,7 @@
   try { const l = localStorage.getItem("klangsaeule-lang"); if (["de", "en", "ru"].includes(l)) state.lang = l; } catch (e) {}
 
   const $ = s => document.querySelector(s);
+  var keyReady = false;
   const viewport = $("#viewport"), world = $("#world"), svg = $("#column");
   const panel = $("#panel"), intro = $("#intro"), paper = $("#paper"), info = $("#info");
   const L = () => T[state.lang];
@@ -1156,6 +1180,7 @@
   }
 
   function renderPanel() {
+    if (keyReady) { updateKeyBtn(); if (!keypop.hidden) renderKeyPop(); }
     renderModes();
     renderMoods();
     renderIntervals();
@@ -1650,6 +1675,75 @@
     if (editor.classList.contains("open")) renderEditorRows();
     if (status.dataset.k) setStatus(status.dataset.k, status.className);
   }
+  /* ---------- Key picker: circle of fifths, mode, parallel / relative ---------- */
+  const keypop = $("#keypop"), btnKey = $("#btnKey");
+  const FIFTHS = [0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5];
+  const REL_OFF = sc => sc in MODE_OFF ? MODE_OFF[sc] : (sc === "harmonic" || sc === "melodic") ? 9 : null;
+  let keyRel = false;
+  keyReady = true;
+  function keyLabel() {
+    const t = L(), n = N(), r = state.root;
+    if (r == null) return `<small>${t.kpKey}</small>${t.kpNone}`;
+    const nm = IS_ACC[r] ? (state.spell === -1 ? n.flat[r] : state.spell === 1 ? n.sharp[r] : `${cap(n.sharp[r])}/${cap(n.flat[r])}`) : n.sharp[r];
+    return `<small>${t.kpKey}</small>${cap(nm)} ${t.kpShort[state.scale]}`;
+  }
+  function updateKeyBtn() { btnKey.innerHTML = keyLabel(); }
+  function renderKeyPop() {
+    const t = L(), n = N(), r = state.root, R1 = 128, R0 = 74, C = 140;
+    let ring = `<svg width="280" height="280" viewBox="0 0 280 280">`;
+    FIFTHS.forEach((pc, k) => {
+      const a0 = (-105 + k * 30) * Math.PI / 180, a1 = a0 + Math.PI / 6, m = (a0 + a1) / 2, on = pc === r, push = on ? 6 : 0;
+      const cx = C + Math.cos(m) * push, cy = C + Math.sin(m) * push, c = col(pc);
+      const lx = cx + Math.cos(m) * (R0 + R1) / 2, ly = cy + Math.sin(m) * (R0 + R1) / 2;
+      const lbl = IS_ACC[pc] ? `<tspan x="${lx}" dy="-0.15em">${cap(n.sharp[pc])}</tspan><tspan x="${lx}" dy="1.1em" font-size="13">${cap(n.flat[pc])}</tspan>` : cap(n.sharp[pc]);
+      ring += `<g class="seg" data-pc="${pc}"><title>${IS_ACC[pc] ? cap(n.sharp[pc]) + " / " + cap(n.flat[pc]) : cap(n.sharp[pc])}</title>
+        <path d="${arcSeg(cx, cy, R0, R1, a0 + .018, a1 - .018)}" fill="${c}" opacity="${on ? 1 : r == null ? .8 : .55}" stroke="${on ? "#2b2620" : "none"}" stroke-width="2.5"/>
+        <text x="${lx}" y="${ly + (IS_ACC[pc] ? 0 : 6)}" text-anchor="middle" font-size="${IS_ACC[pc] ? 15 : 19}" font-weight="${on ? 700 : 600}" fill="${textOn(c)}" pointer-events="none">${lbl}</text></g>`;
+    });
+    ring += `<text x="${C}" y="${C - 4}" text-anchor="middle" font-size="24" font-weight="700" fill="#2b2620">${r == null ? "–" : keyLabel().replace(/<small>.*?<\/small>/, "").split(" ")[0]}</text>
+      <text x="${C}" y="${C + 20}" text-anchor="middle" font-size="12" fill="#7a6d5a">${t.kpRing}</text></svg>`;
+    const opt = k => `<option value="${k}"${state.scale === k ? " selected" : ""}>${t.sc[k] || t.md[k]}</option>`;
+    keypop.innerHTML = `${ring}
+      <select id="kpMode" aria-label="${t.kpGrpScale}">
+        <optgroup label="${t.kpGrpScale}">${["chrom", "ionian", "aeolian", "harmonic", "melodic"].map(opt).join("")}</optgroup>
+        <optgroup label="${t.kpGrpMode}">${MODES.filter(m => m !== "ionian" && m !== "aeolian").map(opt).join("")}</optgroup>
+      </select>
+      <div class="rel"><button data-rel="0" class="${keyRel ? "" : "on"}">${t.kpPar}</button><button data-rel="1" class="${keyRel ? "on" : ""}">${t.kpRel}</button></div>
+      <p class="hint">${keyRel ? t.kpRelHint : t.kpParHint}</p>`;
+    $("#kpMode").onchange = e => changeKeyMode(e.target.value);
+  }
+  function changeKeyMode(sc) {
+    const old = state.scale, r = state.root;
+    stopPlay();
+    state.scale = sc;
+    const o0 = REL_OFF(old), o1 = REL_OFF(sc);
+    if (r == null) { selectRoot(0); }
+    else if (keyRel && o0 != null && o1 != null && o0 !== o1) { state.spell = 0; selectRoot(r - o0 + o1); }
+    else { renderPanel(); placePanel(); }
+    updateKeyBtn(); renderKeyPop();
+  }
+  function placeKeyPop() {
+    const b = btnKey.getBoundingClientRect();
+    keypop.style.top = (b.bottom + 10) + "px";
+    keypop.style.left = Math.max(10, Math.min(window.innerWidth - 350, b.left)) + "px";
+  }
+  function toggleKeyPop(open) {
+    const show = open ?? keypop.hidden;
+    keypop.hidden = !show; btnKey.classList.toggle("open", show); btnKey.setAttribute("aria-expanded", show);
+    if (show) { renderKeyPop(); placeKeyPop(); }
+  }
+  btnKey.onclick = e => { e.stopPropagation(); toggleKeyPop(); };
+  keypop.addEventListener("click", e => {
+    e.stopPropagation();
+    const seg = e.target.closest(".seg"), rb = e.target.closest("[data-rel]");
+    if (seg) { const pc = +seg.dataset.pc; if (pc !== state.root) state.spell = 0; selectRoot(pc); updateKeyBtn(); renderKeyPop(); }
+    else if (rb) { keyRel = rb.dataset.rel === "1"; renderKeyPop(); }
+  });
+  document.addEventListener("click", e => { if (!keypop.hidden && !keypop.contains(e.target) && e.target !== btnKey) toggleKeyPop(false); });
+  window.addEventListener("keydown", e => { if (e.key === "Escape" && !keypop.hidden) toggleKeyPop(false); });
+  window.addEventListener("resize", () => { if (!keypop.hidden) placeKeyPop(); });
+  updateKeyBtn();
+
   $("#btnOverview").onclick = overview;
   $("#btnFollow").onclick = () => {
     state.follow = !state.follow;
