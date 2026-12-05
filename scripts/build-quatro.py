@@ -6,6 +6,8 @@ import io
 
 base = io.open('quatro.html', encoding='utf-8').read()
 photos = io.open('quatro-photos.html', encoding='utf-8').read()
+# 05.12.26: the dry bar storage photos, kept in the crew build too
+store = io.open('quatro-photos-store.html', encoding='utf-8').read()
 patch = io.open('quatro-patch.html', encoding='utf-8').read()
 # The Russian, German and Arabic catalogs (02.12.26), keyed by the English
 # text, go in the head so the page has them before its first render.
@@ -18,6 +20,6 @@ for l in ('ru', 'de', 'ar'):
 js = json.dumps(cat, ensure_ascii=False, separators=(',', ':'), sort_keys=True).replace('</', '<\\/')
 base = base.replace('</head>', '<script>window.QUATRO_I18N = ' + js + ';</script>\n</head>', 1)
 i = base.rindex('</body>')
-out = base[:i] + photos + patch + '\n' + base[i:]
+out = base[:i] + photos + store + patch + '\n' + base[i:]
 io.open('quatro-WORKING.html', 'w', encoding='utf-8').write(out)
 print('quatro-WORKING.html built: %d bytes' % len(out))

@@ -957,6 +957,28 @@ details.ph summary .ph-s { color: var(--ink-soft); font-weight: 400; }
 .ph-in { flex: 1; min-width: 0; max-width: 170px; font: inherit; font-size: 12.5px; padding: 4px 8px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; }
 .ph-x { border: 0; background: none; color: var(--ink-soft); font-size: 16px; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
 .ph-x.is-armed { background: #9E2B3B; color: #fff; font-size: 12px; }
+.dst { display: grid; gap: 14px; }
+@media (min-width: 720px) { .dst { grid-template-columns: 1fr 1fr; } }
+.dst-c { border: 1px solid var(--limestone-deep); border-radius: 12px; padding: 12px 14px; background: #fff; }
+.dst-h { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.dst-c .qgar { margin: 0; }
+.bb-steps { list-style: none; padding: 0; counter-reset: none; }
+.bb-st { margin: 0 0 16px; }
+.bb-sth { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; font-size: 15px; }
+.bb-n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; display: inline-grid; place-items: center; font-weight: 700; font-size: 14px; }
+.bb-st > p, .bb-sub { margin: 4px 0 8px; padding-inline-start: 38px; }
+.bb-sub li { margin: 3px 0; }
+.bb-rfw { margin-top: 10px; overflow-x: auto; }
+.bb-rf { width: 100%; border-collapse: collapse; font-size: 13px; }
+.bb-rf th { text-align: start; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); padding: 6px 6px 4px; font-weight: 600; }
+.bb-rf td { padding: 6px; border-top: 1px solid var(--limestone-deep); }
+.bb-rf td:first-child { white-space: nowrap; }
+@media (max-width: 719px) { .bb-rf { font-size: 12px; } .bb-rf td, .bb-rf th { padding: 5px 4px; } .bb-rf td:first-child { white-space: normal; } }
+.bb-rf td { vertical-align: top; }
+.bb-rf tr.bb-door td { border-top: 2px solid var(--limestone-deep); }
+.bb-sh { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.bb-ph { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: rgba(168,134,60,.14); color: var(--ink); margin-inline-end: 4px; }
+.bb-phs { margin-top: 8px; }
 .pk-back { font: inherit; font-size: 13px; padding: 8px 14px; min-height: 38px; border-radius: 10px; border: 1px solid var(--gold); background: #fff;
   color: var(--ink); cursor: pointer; margin-top: 4px; }
 .qdash { color: var(--ink-soft); font-style: italic; }
@@ -4895,14 +4917,17 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     { n: 4,
       where: { en: "Between the blender and the coffee machine", nl: "Tussen de blender en de koffiemachine" },
       span:  { en: "Right of the blender, left of the coffee machine. The soft drinks corner", nl: "Rechts van de blender, links van de koffiemachine. De hoek voor de frisdranken" },
+      /* 05.12.26: as the bar photographed and labelled it, back to front */
       items: [
-        [{ en: "The lemon box, with the tongs on the lid", nl: "De citroenbak, met de tang op het deksel" },
+        [{ en: "At the back: a tall glass of tonic stampers, and a coppa glass of short straws", nl: "Achteraan: een hoog glas met tonicstampers, en een coppaglas met korte rietjes" },
+         { en: "The stampers are for lemon and tonic.", nl: "De stampers zijn voor citroen en tonic." }],
+        [{ en: "The ginger box", nl: "De gemberbak" }],
+        [{ en: "The lemon box, lemons only, with the tongs on the lid", nl: "De citroenbak, alleen citroen, met de tang op het deksel" },
          { en: "Lemon half-moons for the soft drinks: the iced teas and the ginger ale only.",
            nl: "Halve citroenschijfjes voor de frisdranken: alleen de ice teas en de ginger ale." }],
-        [{ en: "A tall glass of stampers, for lemon and tonic", nl: "Een hoog glas met stampers, voor citroen en tonic" }],
-        [{ en: "A coppa glass of short straws", nl: "Een coppaglas met korte rietjes" }],
-        [{ en: "A black bowl with the bottle opener", nl: "Een zwarte kom met de flesopener" }],
-        [{ en: "A small container of mint, for the ginger ale", nl: "Een klein bakje munt, voor de ginger ale" }]
+        [{ en: "The mint box, marked MINT BAR", nl: "De muntbak, met MINT BAR erop" },
+         { en: "For the ginger ale.", nl: "Voor de ginger ale." }],
+        [{ en: "In front: the black bowl with the bottle opener. The caps go in the bowl.", nl: "Vooraan: de zwarte kom met de flesopener. De doppen gaan in de kom." }]
       ] }
   ];
 
@@ -5051,7 +5076,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      decoded when someone opens it. */
   document.addEventListener("toggle", function (e) {
     var d = e.target;
-    if (!d || !d.matches || !d.matches("details.isl-ph")) return;
+    if (!d || !d.matches || !d.matches("details.isl-ph[data-isl-ph]")) return;
     var n = d.getAttribute("data-isl-ph");
     ISLPH[n] = d.open;
     if (!d.open) return;
@@ -7611,6 +7636,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       et({ en: "Polar back bar chillers like FRA, right after it. The bottled drinks and the waters live here, each door top to bottom. FRA is mocktail liquids only.",
            nl: "Polar back bar chillers net als FRA, direct ernaast. De flesjes en het water staan hier, elke deur van boven naar onder. FRA is alleen voor mocktailvloeistoffen." }) +
       "</p>" + softFridgeHTML() + "</div>" +
+      '<div class="panel" id="q-dry"><h3>' + et({ en: "Dry bar storage", nl: "Droge barvoorraad" }) + "</h3><p>" +
+      et({ en: "Where the full crates and boxes wait until they go into the fridges, as photographed and labelled on 05.12.26. Tap a photo to open it.",
+           nl: "Waar de volle kratten en dozen wachten tot ze de koelingen in gaan, zoals gefotografeerd en benoemd op 05.12.26. Tik op een foto om hem te openen." }) +
+      "</p>" + dryStoreHTML() + "</div>" +
       '<div class="panel" id="q-milkfr"><h3>' + et({ en: "Fridge under the coffee machine", nl: "Koeling onder de koffiemachine" }) + "</h3><p>" +
       et({ en: "A normal fridge, underneath the coffee machine, right after FRC.",
            nl: "Een gewone koeling, onder de koffiemachine, direct na FRC." }) + "</p>" +
@@ -7945,6 +7974,72 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ["FRC3", [["top", "Bitter lemon", "royal-club-bitter-lemon"], ["middle", "Ginger beer", "ginger-beer-royal-bliss-20-cl"], ["bottom", "Fanta Orange", "fanta"]]]
   ];
   var SHELF_W = { top: { en: "Top", nl: "Boven" }, middle: { en: "Middle", nl: "Midden" }, bottom: { en: "Bottom", nl: "Onder" } };
+  /* The dry bar storage, as the bar photographed and labelled it on 05.12.26.
+     Where the full crates and boxes wait until they go into the fridges. */
+  var DRYST = [
+    { n: 1, where: { en: "Bar storage room 1, right of the cupboard", nl: "Barberging 1, rechts van de kast" },
+      items: [{ en: "Coca-Cola: the red crates in front, on the left", nl: "Coca-Cola: de rode kratten vooraan, links" },
+              { en: "Lipton iced teas: the blue crates in the middle", nl: "Lipton ice tea: de blauwe kratten in het midden" },
+              { en: "Coke Zero: the red crates on the right", nl: "Coke Zero: de rode kratten rechts" }] },
+    { n: 2, where: { en: "Bar storage room 1, next to them: the Fanta and Sprite stack, and the Spa", nl: "Barberging 1, ernaast: de stapel Fanta en Sprite, en de Spa" },
+      items: [{ en: "The stack of red crates: top 1 crate Sprite, middle 2 crates Fanta Orange, bottom 1 crate Fanta Cassis", nl: "De stapel rode kratten: boven 1 krat Sprite, midden 2 kratten Fanta Orange, onder 1 krat Fanta Cassis" },
+              { en: "Spa Blauw: the blue crate in front of the stack", nl: "Spa Blauw: het blauwe krat voor de stapel" },
+              { en: "Spa Rood: the blue crate in front of the Spa Blauw", nl: "Spa Rood: het blauwe krat voor de Spa Blauw" }] },
+    { n: 3, where: { en: "Bar storage room 1, the two stacks from the front", nl: "Barberging 1, de twee stapels van voren" },
+      items: [{ en: "Left stack, top: 2 crates bitter lemon (28 x 20 cl), with the Appelaere", nl: "Linker stapel, boven: 2 kratten bitter lemon (28 x 20 cl), met de Appelaere" },
+              { en: "Left stack, middle: 1 crate tonic", nl: "Linker stapel, midden: 1 krat tonic" },
+              { en: "Left stack, bottom: 1 crate ginger beer", nl: "Linker stapel, onder: 1 krat ginger beer" },
+              { en: "Right stack: the Sprite, Fanta Orange and Fanta Cassis from photo 2", nl: "Rechter stapel: de Sprite, Fanta Orange en Fanta Cassis van foto 2" }] },
+    { n: 4, where: { en: "Storage at the back of the bar", nl: "Berging achter de bar" },
+      items: [{ en: "Left: San Pellegrino sparkling, 75 cl. Always at least 8 boxes", nl: "Links: San Pellegrino bruisend, 75 cl. Altijd minstens 8 dozen" },
+              { en: "Right: Acqua Panna still, 75 cl. Always at least 10 boxes", nl: "Rechts: Acqua Panna plat, 75 cl. Altijd minstens 10 dozen" }] }
+  ];
+  /* Where each fridge shelf is refilled from: the photo, and the place on it */
+  var REFILL = {
+    "San Pellegrino 75 cl": [4, { en: "Back of the bar, left. At least 8 boxes", nl: "Achter de bar, links. Minstens 8 dozen" }],
+    "Acqua Panna":          [4, { en: "Back of the bar, right. At least 10 boxes", nl: "Achter de bar, rechts. Minstens 10 dozen" }],
+    "Sprite":               [2, { en: "Stack of red crates, top", nl: "Stapel rode kratten, boven" }],
+    "Appelaere":            [3, { en: "With the bitter lemon crates", nl: "Bij de kratten bitter lemon" }],
+    "Spa Blauw":            [2, { en: "Blue crate in front of the stack", nl: "Blauw krat voor de stapel" }],
+    "Spa Rood":             [2, { en: "Blue crate in front of the Spa Blauw", nl: "Blauw krat voor de Spa Blauw" }],
+    "Tonic":                [3, { en: "Left stack, middle", nl: "Linker stapel, midden" }],
+    "Coca-Cola":            [1, { en: "Red crates, left", nl: "Rode kratten, links" }],
+    "Iced tea peach":       [1, { en: "Lipton, blue crates in the middle", nl: "Lipton, blauwe kratten in het midden" }],
+    "Coke Zero":            [1, { en: "Red crates, right", nl: "Rode kratten, rechts" }],
+    "Iced tea sparkling":   [1, { en: "Lipton, blue crates in the middle", nl: "Lipton, blauwe kratten in het midden" }],
+    "Fanta Cassis":         [2, { en: "Stack of red crates, bottom", nl: "Stapel rode kratten, onder" }],
+    "Bitter lemon":         [3, { en: "Left stack, top 2 crates", nl: "Linker stapel, bovenste 2 kratten" }],
+    "Ginger beer":          [3, { en: "Left stack, bottom", nl: "Linker stapel, onder" }],
+    "Fanta Orange":         [2, { en: "Stack of red crates, middle 2", nl: "Stapel rode kratten, middelste 2" }]
+  };
+  var STPH = null, STOPEN = {};
+  function stPhoto(n) {
+    if (STPH === null) {
+      STPH = {};
+      try { var el = document.getElementById("qstore-photos"); if (el) STPH = JSON.parse(el.textContent) || {}; } catch (e) { STPH = {}; }
+    }
+    return STPH[String(n)] || "";
+  }
+  /* A photo opens in place; the picture is only read when it is opened */
+  function stPhotoHTML(n, label) {
+    var open = !!STOPEN[n], src = open ? stPhoto(n) : "";
+    return '<details class="isl-ph st-ph" data-stph="' + n + '"' + (open ? " open" : "") + "><summary>" + esc(label) + "</summary>" +
+      (open && !src ? '<p class="qdash">' + et({ en: "The photo is not in this copy of the file.", nl: "De foto zit niet in deze versie van het bestand." }) + "</p>"
+                    : '<img alt="' + esc(label) + '"' + (src ? ' src="' + src + '"' : "") + ">") + "</details>";
+  }
+  document.addEventListener("toggle", function (e) {
+    var d = e.target; if (!d || !d.getAttribute || d.getAttribute("data-stph") == null) return;
+    var n = d.getAttribute("data-stph"); STOPEN[n] = d.open;
+    if (d.open) { var im = d.querySelector("img"); if (im && !im.getAttribute("src")) { var src = stPhoto(n); if (src) im.src = src; } }
+  }, true);
+  function phLabel(n) { return tln("Photo {n}", "Foto {n}").replace("{n}", n); }
+  function dryStoreHTML() {
+    return '<div class="dst">' + DRYST.map(function (d) {
+      return '<div class="dst-c" id="q-dry-' + d.n + '"><div class="dst-h"><span class="isl-n">' + d.n + '</span><b>' + et(d.where) + "</b></div>" +
+        '<ul class="qgar">' + d.items.map(function (x) { return "<li>" + et(x) + "</li>"; }).join("") + "</ul>" +
+        stPhotoHTML(d.n, phLabel(d.n) + " \u00B7 " + tt(d.where)) + "</div>";
+    }).join("") + "</div>";
+  }
   function softFridgeHTML() {
     return '<div class="sf">' + SOFTFR.map(function (f) {
       return '<div class="sf-c" data-sfdoor="' + esc(f[0]) + '"><div class="sf-n">' + esc(f[0]) + "</div>" + f[1].map(function (x) {
@@ -7997,23 +8092,59 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       var cls = m[0] === "sig" ? ' class="bb-sig"' : m[0] === "ack" ? ' class="bb-ack"' : "";
       return "<p" + cls + ">" + esc(m[1]) + "</p>";
     }).join("");
+    /* 05.12.26: spelt out step by step, with where every refill comes from,
+       so nothing depends on guessing */
+    var step = function (n, title, body) {
+      return '<li class="bb-st"><div class="bb-sth"><span class="bb-n">' + n + "</span><b>" + et(title) + "</b></div>" + body + "</li>";
+    };
+    var refill = '<div class="bb-rfw"><table class="bb-rf"><thead><tr><th>' + et({ en: "Fridge", nl: "Koeling" }) + "</th><th>" +
+      et({ en: "Drink", nl: "Drankje" }) + "</th><th>" + et({ en: "Refill from", nl: "Bijvullen uit" }) + "</th></tr></thead><tbody>" +
+      SOFTFR.map(function (f) {
+        return f[1].map(function (x, k) {
+          var r = REFILL[x[1]];
+          return '<tr' + (k === 0 ? ' class="bb-door"' : "") + "><td><b>" + esc(f[0]) + '</b> <span class="bb-sh">' + et(SHELF_W[x[0]]) + "</span></td>" +
+            "<td>" + esc(x[1]) + "</td><td>" +
+            (r ? '<span class="bb-ph">' + esc(phLabel(r[0])) + "</span> " + et(r[1])
+               : '<span class="qdash">' + et({ en: "Not on the storage photos yet. Ask the bar.", nl: "Nog niet op de foto's van de berging. Vraag het de bar." }) + "</span>") +
+            "</td></tr>";
+        }).join("");
+      }).join("") + "</tbody></table></div>";
+    var photos = '<div class="bb-phs">' + DRYST.map(function (d) { return stPhotoHTML(d.n, phLabel(d.n) + " \u00B7 " + tt(d.where)); }).join("") + "</div>";
     return '<div class="bb" id="ops-bb">' +
       '<div class="bb-k">' + et({ en: "From 1 December \u00b7 tables 1 to 4", nl: "Vanaf 1 december \u00b7 tafels 1 t/m 4" }) + "</div>" +
       '<h3 class="bb-h">' + et({ en: "Hybrid bar-back", nl: "Hybride barback" }) + "</h3>" +
       '<p class="bb-p">' + tt({
-        en: "Whoever is on <b>tables 1 to 4</b> also does these three. <b>Not optional.</b> Not every glass is yours: the bar team still runs the bar on its own wherever it can.",
-        nl: "Wie op <b>tafels 1 t/m 4</b> staat, doet deze drie erbij. <b>Niet optioneel.</b> Niet elk glas is van jou: het barteam runt de bar waar het kan nog steeds zelf." }) + "</p>" +
-      '<ol class="bb-l">' +
-        "<li>" + et({ en: "Empty glasses off the counter, into the sink.", nl: "Lege glazen van de bar halen en in de spoelbak zetten." }) + "</li>" +
-        "<li>" + et({ en: "Polish glasses.", nl: "Glazen poleren." }) + "</li>" +
-        /* 01.12.26: stock is the soft drinks fridges, not the rail; the rail
-           is the bar's own job */
-        "<li>" + et({ en: "Refill the soft drinks fridges and do the inventory checks.", nl: "De frisdrankkoelingen bijvullen en de voorraad controleren." }) +
-          softFridgeHTML() +
+        en: "Whoever is on <b>tables 1 to 4</b> also does these four steps. <b>Not optional.</b> Not every glass is yours: the bar team still runs the bar on its own wherever it can.",
+        nl: "Wie op <b>tafels 1 t/m 4</b> staat, doet deze vier stappen erbij. <b>Niet optioneel.</b> Niet elk glas is van jou: het barteam runt de bar waar het kan nog steeds zelf." }) + "</p>" +
+      '<ol class="bb-l bb-steps">' +
+        step(1, { en: "Clear the counter", nl: "De bar leeghalen" },
+          "<p>" + et({ en: "Empty and finished glasses off the bar counter, straight into the sink. The sink is at the start of the bar, before island 1.",
+                       nl: "Lege en leeggedronken glazen van de bar halen, direct in de spoelbak. De spoelbak staat aan het begin van de bar, voor eiland 1." }) + "</p>") +
+        step(2, { en: "Polish glasses", nl: "Glazen poleren" },
+          "<p>" + et({ en: "Polish the clean glasses and put them back with the glassware, after island 3.",
+                       nl: "Poleer de schone glazen en zet ze terug bij het glaswerk, na eiland 3." }) + "</p>") +
+        step(3, { en: "Refill the soft drinks fridges, FRB and FRC", nl: "De frisdrankkoelingen bijvullen, FRB en FRC" },
+          '<ol class="bb-sub">' +
+            "<li>" + et({ en: "Go door by door, FRB1 to FRC3, each door top to bottom. Every drink has one shelf: it goes back on that shelf, nowhere else.",
+                          nl: "Ga deur voor deur, FRB1 tot FRC3, elke deur van boven naar onder. Elk drankje heeft een plank: het gaat terug op die plank, nergens anders." }) + "</li>" +
+            "<li>" + et({ en: "Take what is short from the dry bar storage. The table says where each drink comes from, and the photos show it.",
+                          nl: "Haal wat ontbreekt uit de droge barvoorraad. De tabel zegt waar elk drankje vandaan komt, en de foto's laten het zien." }) + "</li>" +
+            "<li>" + et({ en: "New bottles go behind the cold ones. The cold bottles stay in front, so a guest never gets a warm one and the oldest go first.",
+                          nl: "Nieuwe flesjes gaan achter de koude. De koude blijven vooraan, zodat een gast nooit een warme krijgt en de oudste het eerst op gaan." }) + "</li>" +
+          "</ol>" + softFridgeHTML() + refill + photos) +
+        step(4, { en: "Check the stock", nl: "De voorraad controleren" },
+          '<ol class="bb-sub">' +
+            "<li>" + et({ en: "Look at what is left in the dry bar storage. San Pellegrino 75 cl: always at least 8 boxes. Acqua Panna 75 cl: always at least 10 boxes.",
+                          nl: "Kijk wat er nog in de droge barvoorraad staat. San Pellegrino 75 cl: altijd minstens 8 dozen. Acqua Panna 75 cl: altijd minstens 10 dozen." }) + "</li>" +
+            "<li>" + et({ en: "Count the soft drinks and the water in Inventory, with the buttons below.",
+                          nl: "Tel de frisdranken en het water in Voorraad, met de knoppen hieronder." }) + "</li>" +
+            "<li>" + et({ en: "Anything below its minimum, or a crate that is nearly empty: tell the bar before you go back to the floor.",
+                          nl: "Iets onder het minimum, of een krat dat bijna leeg is: zeg het tegen de bar voor je terug de zaal in gaat." }) + "</li>" +
+          "</ol>" +
           '<div class="bb-go">' +
             '<button type="button" data-bbgo="soft">' + et({ en: "Inventory \u00b7 Soft drinks, 12 lines", nl: "Voorraad \u00b7 Frisdranken, 12 regels" }) + " &rarr;</button>" +
             '<button type="button" data-bbgo="water">' + et({ en: "Inventory \u00b7 Water", nl: "Voorraad \u00b7 Water" }) + " &rarr;</button>" +
-          "</div></li>" +
+          "</div>") +
       "</ol>" +
       '<details class="bb-m"><summary>' +
         et({ en: "The message from Channfair & Katy, in full", nl: "Het bericht van Channfair & Katy, volledig (in het Engels)" }) +
