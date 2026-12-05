@@ -1419,7 +1419,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                              note:"Open question: check Sligro for a dried strawberry line as a fallback when fresh is out of season." },
     "strawberry puree":    { t:"buy", shop:"Boiron, via Sligro 412540", pack:"1 kg, 9.56", home:"Frozen in the kitchen freezer at the baking station, thawed in FRA3 middle; squeeze bottle in FRA3 bottom",
                              warn:"Once decanted into a squeeze bottle it keeps 2 DAYS, not a week. Day dot it and bin it on day three." },
-    "foam drops":          { t:"buy", shop:"EKOPLAZA", pack:"Fee Foam, 250 g, 3.19", home:"Station 3 dry store; the open bottle in FRA3, bottom shelf",
+    "foam drops":          { t:"buy", shop:"No shop yet", pack:"Fee Foam, 250 g, 3.19 the last time", home:"Station 3 dry store; the open bottle in FRA3, bottom shelf",
                              note:"Plant foamer. No eggs are stocked, so this is the foam in every drink that calls for one." },
     "orange zest":         { t:"house", from:"Whole oranges, Sligro 676241, 18.30 per 15 kg", yield:"Cut to order", keeps:"Same day", home:"Cut from the whole oranges in the bar box, big kitchen fridge" },
     "orange juice":        { t:"buy", shop:"Sligro 780074", pack:"Hoogesteger, 2 L fresh, 7.65", home:"Fridge under the coffee machine, bottom shelf, 3 x 2 L; the open one on the rail" },
@@ -1432,7 +1432,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "cassis syrup":        { t:"buy", shop:"Boiron, via Sligro 148497", pack:"Coulis, 500 g, 7.19", home:"Frozen in the kitchen freezer at the baking station, thawed in FRA3 middle; squeeze bottle in FRA3 bottom",
                              warn:"STAINS. This squeeze bottle is dedicated for life and never rotated onto another product." },
     "fresh mint syrup":    { t:"house", from:"Made here: sugar syrup simmered with a box of fresh mint", yield:"Being measured, batch by batch", keeps:"1 week", home:"FRA3 top shelf, 4 x 700 ml squeeze bottles",
-                             note:"500 g sugar and 1.5 to 1.8 L boiling water, poured over 1 box of mint (200 g) in 2 pots, brought to a bubble, then 20 minutes on a low simmer. The steps are on Prep and FIFO." },
+                             note:"500 g sugar and 1.5 to 1.8 L boiling water, poured over 1 box of mint (200 g) in 2 pots, brought to a bubble, then 20 to 30 minutes on a low simmer. Strained, cooled, bottled and labelled. The steps are on Prep and FIFO." },
     "cranberry juice":     { t:"buy", shop:"Sligro 203732", pack:"Prominent, 6 x 1 L, 19.84", home:"Open cartons: FRA2, bottom shelf" },
     "grenadine":           { t:"buy", shop:"Sligro 508396", pack:"Monin Grenadine, 70 cl, price TBD", home:"DRY shelf 4, squeeze bottle in FRA3 top",
                              warn:"Now the 70 cl bottle. The 1 L one was 320 mm and fit no shelf in the cabinet, so check this one stands before moving it out of dry store. STAINS, dedicated squeeze bottle." },
@@ -2042,7 +2042,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ["Fruit and vegetables","Jalapenos","Sligro",10,U.P,0.59,"Seeds out as standard.","Jalapenos","Standaard zonder zaadjes."],
     ["Fruit and vegetables","Passion fruit, fresh","Sligro",4,U.P,0.665,"Garnish only, never juiced.","Passievrucht, vers","Alleen garnering, nooit uitgeperst."],
     ["Fruit and vegetables","Ginger","Sligro",null,U.KG,null,"In the ginger box by the sink, island 1.","Gember","In de gemberbak bij de spoelbak, eiland 1."],
-    ["Dry goods","Fee Foam or aquafaba","EKOPLAZA",1,U.B,3.19,"This is the foam. No eggs are stocked.","Fee Foam of aquafaba","Dit is de schuimer. Er liggen geen eieren op voorraad."],
+    ["Dry goods","Fee Foam or aquafaba","TBD",1,U.B,3.19,"This is the foam. No eggs are stocked.","Fee Foam of aquafaba","Dit is de schuimer. Er liggen geen eieren op voorraad."],
     ["Dry goods","Fine sea salt","TBD",1,U.PK,3.69,"Goes into the rosemary-lemon rim mix.","Fijn zeezout","Gaat in het rozemarijn-citroenzout voor de rand."],
     ["Dairy and creams","Alpro Barista oat milk","AH",10,U.L,2.79,"Coffee only. No mocktail uses it.","Alpro Barista havermelk","Alleen voor koffie. Geen enkele mocktail gebruikt het."],
     ["Dairy and creams","Coconut milk, Alpro Barista","Sligro",null,U.L,null,"Coffee.","Kokosmelk, Alpro Barista","Koffie."],
@@ -3478,7 +3478,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     [/Sappen/, "🧃"], [/Koffie/, "☕"], [/energie/i, "⚡"], [/Cocktails/, "🍹"],
     [/gereedschap/, "🍸"], [/Serveer/, "🍽️"], [/Disposables/, "🍴"], [/Kantoor/, "✏️"],
     [/Opberging/, "📦"], [/veiligheid/, "🧤"], [/Reinigings/, "🧽"], [/Wasmiddel/, "🧺"],
-    [/papier$/, "🧻"], [/Albert Heijn/, "🛒"], [/Oriental/, "🥢"], [/EKOPLAZA/i, "🌱"]
+    [/papier$/, "🧻"], [/Albert Heijn/, "🛒"], [/Oriental/, "🥢"]
   ];
   var ROW_EMO = [
     [/jalape/i, "🌶️"], [/aardbei|strawberr/i, "🍓"], [/limoen|lime/i, "🍋"], [/citroen|lemon/i, "🍋"],
@@ -5208,10 +5208,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      {en:"1 week refrigerated, for now",nl:"1 week gekoeld, voorlopig"},
      {en:"FRA3 top shelf.",nl:"FRA3 bovenste plank."},
      /* 05.12.26: the cooked syrup replaced by the owner's own method */
-     {en:"1. Put 500 g sugar in a 2 L pitcher and add 1.5 to 1.8 L boiling water. That is the sugar syrup. Set it aside.\n2. Take 1 unopened box of mint (200 g) from the big fridge, right side.\n3. Divide the mint over 2 big pots from the kitchen.\n4. Pour the sugar syrup into the two pots. Bring them up on heat 4 to 5 until it starts to bubble.\n5. Then simmer for 20 minutes on heat 2.",
-      nl:"1. Doe 500 g suiker in een kan van 2 L en giet er 1,5 tot 1,8 L kokend water bij. Dat is de suikersiroop. Zet hem apart.\n2. Pak 1 ongeopende bak munt (200 g) uit de grote koelkast, rechterkant.\n3. Verdeel de munt over 2 grote pannen uit de keuken.\n4. Giet de suikersiroop in de twee pannen. Breng ze op stand 4 tot 5 tot het begint te borrelen.\n5. Laat het daarna 20 minuten sudderen op stand 2."},
-     {en:"Your note stops at \"simmer for twenty minutes on 2 heat until\". Until what? And after that: strain the mint out, let it cool, then into the squeeze bottles?",
-      nl:"Je notitie stopt bij \"20 minuten sudderen op stand 2 tot\". Tot wat? En daarna: de munt eruit zeven, laten afkoelen, dan in de knijpflessen?"}],
+     {en:"1. Put 500 g sugar in a 2 L pitcher and add 1.5 to 1.8 L boiling water. That is the sugar syrup. Set it aside.\n2. Take 1 unopened box of mint (200 g) from the big fridge, right side.\n3. Divide the mint over 2 big pots from the kitchen.\n4. Pour the sugar syrup into the two pots. Bring them up on heat 4 to 5 until it starts to bubble.\n5. Then let it simmer on low heat (2) for 20 to 30 minutes.\n6. Strain the mint out and let the syrup cool.\n7. Pour it into the squeeze bottles and cover them with plastic.\n8. Write on each with permanent marker: MINT SYRUP and the use-by date, the weekday then the date, as the label standard says.",
+      nl:"1. Doe 500 g suiker in een kan van 2 L en giet er 1,5 tot 1,8 L kokend water bij. Dat is de suikersiroop. Zet hem apart.\n2. Pak 1 ongeopende bak munt (200 g) uit de grote koelkast, rechterkant.\n3. Verdeel de munt over 2 grote pannen uit de keuken.\n4. Giet de suikersiroop in de twee pannen. Breng ze op stand 4 tot 5 tot het begint te borrelen.\n5. Laat het daarna 20 tot 30 minuten sudderen op laag vuur (stand 2).\n6. Zeef de munt eruit en laat de siroop afkoelen.\n7. Giet hem in de knijpflessen en dek ze af met plastic.\n8. Schrijf op elke fles met permanent marker: MUNTSIROOP en de houdbaarheidsdatum, eerst de weekdag en dan de datum, zoals de labelstandaard zegt."},
+     ""],
     [{en:"Condensed milk, decanted",nl:"Gecondenseerde melk, afgetapt"},
      {en:"Squeeze bottle",nl:"Knijpfles"},
      {en:"7 days",nl:"7 dagen"},
@@ -7163,6 +7162,19 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   })();
 
   applyPrices();
+
+  /* 05.12.26: Ekoplaza is no longer a shop. Its one line, Fee Foam, waits
+     under No shop yet, with the price it cost last time, until a shop is
+     chosen. Once only, so a shop added later under that name stays. */
+  (function () {
+    var FLAG = "quatro-ekoplaza-gone-v1";
+    try { if (localStorage.getItem(FLAG)) return; } catch (x) { return; }
+    var moved = false;
+    ROWS.forEach(function (r) { if (r.supplier === "EKOPLAZA") { r.supplier = "TBD"; moved = true; } });
+    if (moved) persist();
+    if (SUPS && SUPS.indexOf("EKOPLAZA") !== -1) { SUPS = SUPS.filter(function (x) { return x !== "EKOPLAZA"; }); save(LS_SUPS, SUPS); }
+    try { localStorage.setItem(FLAG, "1"); } catch (x) {}
+  })();
 
   /* 25.11.26: AH was cut to three lines and Jumbo dropped. A saved line still
      set to buy at either, from a shop that no longer lists it, moves to the
