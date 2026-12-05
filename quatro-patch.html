@@ -991,6 +991,119 @@ details.ph summary .ph-s { color: var(--ink-soft); font-weight: 400; }
 .md-add { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 .md-add select { flex: 1; min-width: 0; min-height: 36px; font: inherit; font-size: 13px; border: 1px solid var(--gold-pale); border-radius: 10px; background: #fff; padding: 0 8px; }
 .md-go { font-size: 13px; padding: 0 12px; background: var(--ink); color: #fff; border-color: var(--ink); }
+/* ---- Reports (05.12.26) ---- */
+.rp .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.rp-lay { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 18px; align-items: start; }
+.rp-nav { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 120px; }
+.rp-nav button { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: start; font: inherit; font-size: 14px;
+  padding: 10px 12px; border-radius: 10px; border: 1px solid transparent; background: none; color: var(--ink); cursor: pointer; }
+.rp-nav button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.rp-nc { font-size: 12px; min-width: 22px; text-align: center; padding: 1px 6px; border-radius: 999px; background: var(--limestone-deep); color: var(--ink); }
+.rp-main { min-width: 0; }
+.rp-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.rp-tt h3 { font-family: 'Marcellus', Georgia, serif; font-weight: 400; font-size: 24px; margin: 0; }
+.rp-tsub { margin: 2px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+.rp-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rp-seg { display: inline-flex; border: 1px solid var(--gold-pale); border-radius: 10px; overflow: hidden; background: #fff; }
+.rp-seg button { font: inherit; font-size: 13px; padding: 0 12px; min-height: 38px; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.rp-seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.rp-fw { position: relative; display: inline-block; }
+.rp-tb, .rp-fb { font: inherit; font-size: 13px; min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--gold-pale); background: #fff; color: var(--ink);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.rp-fb.on { border-color: var(--ink); }
+.rp-cv { font-size: 10px; opacity: .6; }
+.rp-fn { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
+.rp-go { background: var(--ink); color: #fff; border-color: var(--ink); }
+.rp-lnk { font: inherit; font-size: 13px; background: none; border: 0; color: #3F4FB8; cursor: pointer; padding: 6px 4px; text-decoration: underline; text-underline-offset: 2px; }
+.rp-pop { position: absolute; z-index: 40; top: calc(100% + 6px); inset-inline-start: 0; min-width: 240px; max-width: 320px; max-height: 340px; overflow: auto;
+  background: #fff; border: 1px solid var(--gold-pale); border-radius: 12px; box-shadow: 0 12px 28px rgba(35, 31, 26, .16); padding: 6px; }
+.rp-tools .rp-pop { inset-inline-start: auto; inset-inline-end: 0; }
+.rp-mi { display: block; width: 100%; text-align: start; font: inherit; font-size: 14px; padding: 11px 12px; border: 0; background: none; border-radius: 8px; color: var(--ink); cursor: pointer; }
+.rp-mi:hover, .rp-mi:focus-visible { background: var(--limestone-deep); }
+.rp-mi.rp-del { color: #9E2B3B; }
+.rp-mi.rp-del.is-armed { background: #9E2B3B; color: #fff; }
+.rp-none { margin: 8px 10px; font-size: 13px; color: var(--ink-soft); }
+.rp-fs { width: 100%; box-sizing: border-box; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--gold-pale); border-radius: 8px; margin: 2px 0 6px; }
+.rp-o { display: flex; align-items: center; gap: 10px; padding: 8px 8px; border-radius: 8px; font-size: 14px; cursor: pointer; }
+.rp-o[hidden] { display: none; }
+.rp-o:hover { background: var(--limestone-deep); }
+.rp-o span { flex: 1; }
+.rp-o small { color: var(--ink-soft); }
+.rp-o input, .rp-ck input, .rp-cr input { width: 18px; height: 18px; accent-color: var(--ink); }
+.rp-views { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+.rp-lb { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.rp-vc { display: inline-flex; align-items: center; border: 1px solid var(--gold); border-radius: 999px; background: #fff; overflow: hidden; }
+.rp-vc button { font: inherit; font-size: 13px; border: 0; background: none; padding: 6px 4px 6px 12px; cursor: pointer; color: var(--ink); }
+.rp-vc .rp-vx { padding: 6px 10px; color: var(--ink-soft); }
+.rp-vc .rp-vx.is-armed { background: #9E2B3B; color: #fff; }
+.rp-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; }
+.rp-per select { font: inherit; font-size: 13px; min-height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--ink); background: #fff; color: var(--ink); }
+.rp-dt { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-soft); }
+.rp-dt input { font: inherit; font-size: 13px; min-height: 36px; padding: 0 8px; border: 1px solid var(--gold-pale); border-radius: 10px; background: #fff; }
+.rp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--gold-pale); border-radius: 12px 12px 0 0; background: #fff; border-bottom: 0; }
+.rp-sum { flex: 1 1 220px; font-size: 13px; font-weight: 600; }
+.rp-msg { font-size: 12.5px; color: #2F6B3A; }
+.rp-msg:empty { display: none; }
+.rp-save, .rp-colp, .rp-grp { border: 1px solid var(--gold-pale); border-top: 0; background: #fff; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rp-save input { flex: 1 1 200px; font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid var(--gold-pale); border-radius: 8px; min-height: 38px; }
+.rp-colp { display: block; max-width: 420px; }
+.rp-cr { display: flex; align-items: center; gap: 6px; padding: 4px 0; border-top: 1px dashed var(--limestone-deep); }
+.rp-cr[hidden] { display: none; }
+.rp-cr label { flex: 1; display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; min-height: 34px; }
+.rp-cr button { width: 34px; height: 30px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; cursor: pointer; font-size: 13px; }
+.rp-cr button:disabled { opacity: .3; }
+.rp-grp { background: #FBF9F5; }
+.rp-chip { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--gold-pale); border-radius: 999px; background: #fff; padding: 2px 4px 2px 10px; }
+.rp-chip select { font: inherit; font-size: 13px; border: 0; background: none; padding: 4px 2px; color: var(--ink); }
+.rp-chip button { font: inherit; font-size: 14px; border: 0; background: none; cursor: pointer; padding: 4px 8px; border-radius: 999px; color: var(--ink); }
+.rp-wrap { border: 1px solid var(--gold-pale); border-radius: 0 0 12px 12px; background: #fff; overflow: auto; max-height: 70vh; -webkit-overflow-scrolling: touch; }
+.rp-t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.rp-t th { position: sticky; top: 0; z-index: 2; background: var(--limestone-deep); text-align: start; font-weight: 600; padding: 0; white-space: nowrap; }
+.rp-t th button { font: inherit; font-weight: 600; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: none; border: 0; cursor: pointer;
+  padding: 11px 10px; display: inline-flex; gap: 6px; align-items: center; width: 100%; }
+.rp-t th.num button { justify-content: flex-end; }
+.rp-t th button.on { color: #3F4FB8; }
+.rp-sa { opacity: .55; font-size: 12px; }
+.rp-t td { padding: 9px 10px; border-top: 1px solid #eee6d8; vertical-align: top; white-space: nowrap; }
+.rp-t td.w { white-space: normal; min-width: 150px; }
+.rp-o.zero span, .rp-o.zero small { opacity: .5; }
+.rp-ph { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 6px; }
+.rp-ph b { font-size: 13px; }
+.rp-done { font: inherit; font-size: 13px; border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.rp-scrim { display: none; }
+.rp-t td.num, .rp-t th.num { text-align: end; white-space: nowrap; }
+.rp-t .rp-ck { width: 34px; padding: 8px 6px 8px 12px; text-align: center; }
+.rp-t th.rp-ck { padding: 11px 6px 11px 12px; }
+.rp-t tr.rp-r.on td { background: #F3F1FC; }
+.rp-t tr.rp-g td { background: #FBF9F5; padding-top: 10px; padding-bottom: 10px; }
+.rp-gn, .rp-gs { display: inline-block; margin-inline-start: 10px; font-size: 12px; color: var(--ink-soft); }
+.rp-gn { padding: 0 7px; border-radius: 999px; background: var(--limestone-deep); color: var(--ink); }
+.rp-t tfoot td { border-top: 2px solid var(--gold-pale); background: #FBF9F5; position: sticky; bottom: 0; }
+.rp-empty { border: 1px solid var(--gold-pale); border-radius: 0 0 12px 12px; background: #fff; text-align: center; padding: 48px 16px; }
+.rp-empty b { font-size: 16px; }
+.rp-empty p { margin: 6px 0 0; color: var(--ink-soft); font-size: 13px; }
+.rpp table.rp-t th { position: static; background: none; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 6px; border-bottom: 1px solid #e6dfd2; }
+.rpp table.rp-t td { padding: 5px 6px; border-bottom: 1px solid #e6dfd2; border-top: 0; }
+.rpp table.rp-t tfoot td { position: static; }
+@media (max-width: 899px) {
+  .rp-lay { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .rp-nav { flex-direction: row; overflow-x: auto; position: static; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+  .rp-nav button { flex: none; border-color: var(--gold-pale); background: #fff; }
+}
+@media (max-width: 719px) {
+  .rp-tt h3 { font-size: 21px; }
+  .rp-tools { width: 100%; }
+  .rp-tools .rp-fw { flex: 1 1 auto; }
+  .rp-tools .rp-tb { width: 100%; justify-content: center; }
+  /* on a phone a menu rises from the bottom, so it never runs off the side */
+  .rp-pop, .rp-tools .rp-pop { position: fixed; inset: auto 10px 10px 10px; top: auto; max-width: none; min-width: 0; max-height: 60vh; z-index: 60;
+    box-shadow: 0 -8px 30px rgba(35, 31, 26, .22); padding: 10px; }
+  .rp-bar .rp-tb { flex: 1 1 auto; justify-content: center; }
+  .rp-scrim { display: block; position: fixed; inset: 0; z-index: 55; background: rgba(35, 31, 26, .28); }
+  .rp-wrap { max-height: 64vh; }
+  .rp-t { font-size: 13px; }
+  .rp-t td { padding: 9px 8px; }
+}
 .dst { display: grid; gap: 14px; }
 @media (min-width: 720px) { .dst { grid-template-columns: 1fr 1fr; } }
 .dst-c { border: 1px solid var(--limestone-deep); border-radius: 12px; padding: 12px 14px; background: #fff; }
@@ -8523,6 +8636,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       if (CREW) bar.hidden = false;
       add(bar, "prices", { en: "Prices", nl: "Prijzen" }, "inventory");
       add(bar, "ops", { en: "Order of operations", nl: "Volgorde van werken" }, "prices");
+      if (!CREW) add(bar, "reports", { en: "Reports", nl: "Rapporten" }, "ops");
       if (!CREW) return;
       /* Crew build: drop every tab that is not theirs, and the mode switch
          with it, so there is one thing on screen and no way to get lost. */
@@ -8868,12 +8982,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       cmtCopy(t.closest("#cmt-copy")); e.preventDefault(); e.stopPropagation(); return;
     }
     if (t.closest("#cmt-dl")) {
-      var blob = new Blob([cmtAsText()], { type: "text/plain;charset=utf-8" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "quatro-comments-" + cmtStamp().replace(/\./g, "") + ".txt";
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      /* through the viewer's downloads in the artifact (05.12.26): a plain link does nothing there */
+      qSave("quatro-comments-" + cmtStamp().replace(/\./g, "") + ".txt", cmtAsText(), "text/plain;charset=utf-8");
       e.preventDefault(); e.stopPropagation();
       return;
     }
@@ -9376,7 +9486,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     document.body.classList.toggle("log-open", LOGV.open);
     document.body.classList.toggle("logprint", LOGV.print);
     if (sh) sh.innerHTML = LOGV.open ? lgHTML() : "";
-    if (pr) pr.innerHTML = LOGV.print ? lgPrintHTML() : "";
+    if (pr) pr.innerHTML = LOGV.print ? (LOGV.rp ? rpPrintHTML() : lgPrintHTML()) : "";
     var f = document.getElementById("log-fab");
     if (f) { f.setAttribute("aria-pressed", String(LOGV.open)); var l = f.querySelector(".lf-l"); if (l) l.textContent = tt({ en: "Lists", nl: "Lijsten" }); }
   }
@@ -9407,13 +9517,611 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     save(LS_OPENED, OPENED);
     lgRender();
   });
+  /* ==================================================================
+     REPORTS (05.12.26)
+     Everything the lists and histories hold, on one page, laid out the way
+     a time registration app lays out its reports: pick the report on the
+     left, the period and the filters on top, look at it flat or grouped,
+     choose and order the columns, tick lines to act on them, export CSV,
+     Excel or PDF, and save a set-up as a view. Made here and Opened are the
+     ingredients; Waste and Closing drinks carry what each drink cost.
+     ================================================================== */
+  var LS_RP = "quatro-reports-v1", LS_RPV = "quatro-report-views-v1";
+  var RP = load(LS_RP, null) || {};
+  (function () {
+    RP.type = RP.type || "made"; RP.period = RP.period || "this-month";
+    RP.f = RP.f || {}; RP.group = RP.group || {}; RP.sort = RP.sort || {}; RP.cols = RP.cols || {}; RP.off = RP.off || {};
+    RP.view = RP.view || "default"; RP.more = !!RP.more;
+  })();
+  var RPV = load(LS_RPV, {});
+  var RPSEL = {}, RPUI = { open: null, cols: false, saving: false, msg: "", q: {} };
+  function rpSave() { save(LS_RP, RP); }
+  var RPT = [
+    ["made",    { en: "Made here", nl: "Hier gemaakt" },       { en: "Batches made in the bar, from History on Prep and FIFO", nl: "Batches gemaakt in de bar, uit Geschiedenis op Prep en FIFO" }],
+    ["opened",  { en: "Opened", nl: "Geopend" },              { en: "Cartons and bottles opened, one for every Today on a day dot", nl: "Pakken en flessen geopend, één voor elke Vandaag op een dagsticker" }],
+    ["waste",   { en: "Waste", nl: "Waste" },                 { en: "Drinks on the waste list, with what each cost", nl: "Drankjes op de wastelijst, met wat elk kostte" }],
+    ["closing", { en: "Closing drinks", nl: "Sluitingsdrankjes" }, { en: "Drinks at closing, who for, paid or not", nl: "Drankjes bij sluiting, voor wie, betaald of niet" }]
+  ];
+  function rpTypeLabel(T) { for (var i = 0; i < RPT.length; i++) if (RPT[i][0] === T) return RPT[i][1]; return RPT[0][1]; }
+  var RPDK = { mocktail: { en: "Mocktail", nl: "Mocktail" }, soft: { en: "Soft drink", nl: "Frisdrank" }, hot: { en: "Hot drink", nl: "Warme drank" } };
+  var RPHOW = { today: { en: "Today tapped", nl: "Vandaag getikt" }, typed: { en: "Date typed", nl: "Datum getypt" }, hand: { en: "Added by hand", nl: "Met de hand toegevoegd" } };
+  var RPCOST = null;
+  function rpCost(name) {
+    RPCOST = RPCOST || {};
+    if (name in RPCOST) return RPCOST[name];
+    var v = null;
+    for (var i = 0; i < ONMENU.length; i++) { var d = byId[ONMENU[i]]; if (d && d.name === name) { var c = cpCalc(ONMENU[i]); v = c && c.tot > 0 ? Math.round(c.tot * 100) / 100 : null; } }
+    return (RPCOST[name] = v);
+  }
+  function rpLitres(q) {
+    var m = /(\d+(?:[.,]\d+)?)\s*(ml|l\b|liter|litre|л|لتر)/i.exec(q || "");
+    if (!m) return null;
+    var n = parseFloat(m[1].replace(",", ".")); if (/ml/i.test(m[2])) n /= 1000;
+    return n > 0 && n < 500 ? Math.round(n * 1000) / 1000 : null;
+  }
+  /* the lines of each report, before the period and the filters */
+  function rpRowsOf(T) {
+    var out = [];
+    if (T === "made") {
+      var pm = {}; PREP2.concat(PREP_OFF).forEach(function (r) { pm[prepId(r)] = r; });
+      Object.keys(PHIST).forEach(function (id) {
+        var h = phSort((PHIST[id] || []).slice());
+        h.forEach(function (x, i) {
+          var dd = phDate(x.d); if (!dd) return;
+          var nx = i > 0 ? phDate(h[i - 1].d) : null;
+          out.push({ key: "made:" + id + "|" + x.d, day: lgISO(dd), lineK: id, line: mdPrepName(id), kind: pm[id] ? kindOf(pm[id]) : "other",
+                     qty: x.q || "", litres: rpLitres(x.q), lasted: nx ? phDays(dd, nx) : null, status: nx ? "done" : "use" });
+        });
+      });
+    } else if (T === "opened") {
+      Object.keys(OPENED).forEach(function (id) {
+        var row = rowById(id.replace(/^inv-/, ""));
+        (OPENED[id] || []).forEach(function (x, i) {
+          var day = mdIso(x.d); if (!day) return;
+          out.push({ key: "opened:" + id + "|" + i, day: day, lineK: id, line: mdOpenName(id), cat: row ? row.cat || "" : "",
+                     how: x.h ? "hand" : x.t ? "typed" : "today", n: 1 });
+        });
+      });
+    } else {
+      (LOG[T] || []).forEach(function (e) {
+        out.push({ key: T + ":" + e.id, day: e.day, drink: e.drink || "", dkind: e.grp || "", reason: e.reason || "",
+                   who: e.reason === "guest" && e.table ? tt({ en: "Table ", nl: "Tafel " }) + e.table : (e.name || ""),
+                   note: e.note || "", paid: e.paid ? "1" : "0", cost: rpCost(e.drink) });
+      });
+    }
+    return out;
+  }
+  function rpMonth(iso) {
+    var d = lgDate(iso), loc = LANG === "nl" ? "nl-NL" : LANG === "en" ? "en-GB" : LANG;
+    try { return d.toLocaleDateString(loc, { month: "long", year: "numeric" }); } catch (e) { return iso.slice(0, 7); }
+  }
+  /* the columns: id, label, key (filter, group, sort), shown text, export value, number, total */
+  function rpCols(T) {
+    var C = [
+      { id: "date", l: { en: "Date", nl: "Datum" }, k: function (r) { return r.day; }, s: function (r) { return dotOf(lgDate(r.day)); }, x: "date" },
+      { id: "week", l: { en: "Week", nl: "Week" }, def: false, k: function (r) { var d = lgDate(r.day); return d.getFullYear() + "-" + ("0" + lgWeek(d)).slice(-2); },
+        s: function (r) { return tt({ en: "Week ", nl: "Week " }) + lgWeek(lgDate(r.day)); } },
+      { id: "month", l: { en: "Month", nl: "Maand" }, def: false, k: function (r) { return r.day.slice(0, 7); }, s: function (r) { return rpMonth(r.day); } }
+    ];
+    var add = function (a) { C = C.concat(a); };
+    if (T === "made") add([
+      { w: 1, id: "line", l: { en: "Line", nl: "Regel" }, k: function (r) { return r.lineK; }, s: function (r) { return r.line; } },
+      { id: "kind", l: { en: "Kind", nl: "Soort" }, k: function (r) { return r.kind; }, s: function (r) { return tt(rpKind(r.kind)); } },
+      { w: 1, id: "qty", l: { en: "How much, as written", nl: "Hoeveel, zoals opgeschreven" }, k: function (r) { return r.qty; }, s: function (r) { return r.qty; } },
+      { id: "litres", l: { en: "Litres", nl: "Liter" }, num: 1, k: function (r) { return r.litres == null ? -1 : r.litres; },
+        s: function (r) { return r.litres == null ? "" : dec(String(r.litres)); }, n: function (r) { return r.litres; }, sum: 1 },
+      { id: "lasted", l: { en: "Lasted, days", nl: "Ging mee, dagen" }, num: 1, k: function (r) { return r.lasted == null ? -1 : r.lasted; },
+        s: function (r) { return r.lasted == null ? "" : String(r.lasted); }, n: function (r) { return r.lasted; }, avg: 1 },
+      { id: "status", l: { en: "Status", nl: "Status" }, k: function (r) { return r.status; },
+        s: function (r) { return r.status === "use" ? tt({ en: "In use", nl: "In gebruik" }) : tt({ en: "Used up", nl: "Op" }); } }
+    ]);
+    else if (T === "opened") add([
+      { w: 1, id: "line", l: { en: "Line", nl: "Regel" }, k: function (r) { return r.lineK; }, s: function (r) { return r.line; } },
+      { id: "cat", l: { en: "Category", nl: "Categorie" }, k: function (r) { return r.cat; }, s: function (r) { return r.cat ? catLabel(r.cat) : ""; } },
+      { id: "n", l: { en: "Opened", nl: "Geopend" }, num: 1, k: function (r) { return r.n; }, s: function (r) { return String(r.n); }, n: function (r) { return r.n; }, sum: 1 },
+      { id: "how", l: { en: "Noted by", nl: "Genoteerd via" }, k: function (r) { return r.how; }, s: function (r) { return tt(RPHOW[r.how]); } }
+    ]);
+    else add([
+      { w: 1, id: "drink", l: { en: "Drink", nl: "Drankje" }, k: function (r) { return r.drink; }, s: function (r) { return r.drink; } },
+      { id: "dkind", l: { en: "Kind of drink", nl: "Soort drankje" }, k: function (r) { return r.dkind; }, s: function (r) { return RPDK[r.dkind] ? tt(RPDK[r.dkind]) : ""; } }
+    ].concat(T === "waste" ? [
+      { id: "reason", l: { en: "Whose mistake", nl: "Wiens fout" }, k: function (r) { return r.reason; }, s: function (r) { return LG_WHY[r.reason] ? tt(LG_WHY[r.reason]) : tt({ en: "Not noted", nl: "Niet genoteerd" }); } },
+      { id: "who", l: { en: "Who or table", nl: "Wie of tafel" }, k: function (r) { return r.who; }, s: function (r) { return r.who; } },
+      { w: 1, id: "note", l: { en: "Comment", nl: "Opmerking" }, k: function (r) { return r.note; }, s: function (r) { return r.note; } }
+    ] : [
+      { id: "who", l: { en: "For", nl: "Voor" }, k: function (r) { return r.who; }, s: function (r) { return r.who; } },
+      { id: "paid", l: { en: "Paid", nl: "Betaald" }, k: function (r) { return r.paid; }, s: function (r) { return r.paid === "1" ? tt({ en: "Paid", nl: "Betaald" }) : tt({ en: "Not paid", nl: "Niet betaald" }); } }
+    ]).concat([
+      { id: "cost", l: { en: "Cost", nl: "Kostprijs" }, num: 1, k: function (r) { return r.cost == null ? -1 : r.cost; },
+        s: function (r) { return r.cost == null ? "" : "€ " + n2(r.cost); }, n: function (r) { return r.cost; }, sum: 1, eur: 1 }
+    ]));
+    return C;
+  }
+  function rpKind(k) { var hit = PREP_KINDS.filter(function (x) { return x[0] === k; })[0]; return hit ? hit[1] : { en: "Other", nl: "Overig" }; }
+  function rpColMap(T) { var m = {}; rpCols(T).forEach(function (c) { m[c.id] = c; }); return m; }
+  function rpVis(T) {
+    var all = rpCols(T), ids = all.map(function (c) { return c.id; });
+    var order = (RP.cols[T] || []).filter(function (id) { return ids.indexOf(id) > -1; });
+    ids.forEach(function (id) { if (order.indexOf(id) === -1) order.push(id); });
+    var off = RP.off[T] || all.filter(function (c) { return c.def === false; }).map(function (c) { return c.id; });
+    var m = rpColMap(T);
+    return { order: order, off: off, shown: order.filter(function (id) { return off.indexOf(id) === -1; }).map(function (id) { return m[id]; }) };
+  }
+  var RPFILT = { made: [["line", "kind"], ["status"]], opened: [["line", "cat"], ["how"]],
+                 waste: [["drink", "reason", "who"], ["dkind"]], closing: [["drink", "who", "paid"], ["dkind"]] };
+  var RPGBY = { made: ["line", "kind", "status", "date", "week", "month"], opened: ["line", "cat", "how", "date", "week", "month"],
+                waste: ["drink", "reason", "who", "dkind", "date", "week", "month"], closing: ["drink", "who", "paid", "dkind", "date", "week", "month"] };
+  var RPPER = [["today", { en: "Today", nl: "Vandaag" }], ["yesterday", { en: "Yesterday", nl: "Gisteren" }],
+    ["this-week", { en: "This week", nl: "Deze week" }], ["last-week", { en: "Last week", nl: "Vorige week" }],
+    ["this-month", { en: "This month", nl: "Deze maand" }], ["last-month", { en: "Previous month", nl: "Vorige maand" }],
+    ["this-quarter", { en: "This quarter", nl: "Dit kwartaal" }], ["this-year", { en: "This year", nl: "Dit jaar" }],
+    ["all", { en: "Everything", nl: "Alles" }], ["custom", { en: "Pick the days…", nl: "Kies de dagen…" }]];
+  function rpPeriod() {
+    var t = lgDate(lgToday()), y = t.getFullYear(), m = t.getMonth(), P = RP.period, from, to;
+    if (P === "today") { from = t; to = t; }
+    else if (P === "yesterday") { from = new Date(t); from.setDate(t.getDate() - 1); to = from; }
+    else if (P === "this-week" || P === "last-week") { var wd = (t.getDay() + 6) % 7; from = new Date(t); from.setDate(t.getDate() - wd - (P === "last-week" ? 7 : 0)); to = new Date(from); to.setDate(from.getDate() + 6); }
+    else if (P === "this-month") { from = new Date(y, m, 1); to = new Date(y, m + 1, 0); }
+    else if (P === "last-month") { from = new Date(y, m - 1, 1); to = new Date(y, m, 0); }
+    else if (P === "this-quarter") { var q = Math.floor(m / 3) * 3; from = new Date(y, q, 1); to = new Date(y, q + 3, 0); }
+    else if (P === "this-year") { from = new Date(y, 0, 1); to = new Date(y, 11, 31); }
+    else if (P === "custom" && RP.from && RP.to) return RP.from <= RP.to ? { from: RP.from, to: RP.to } : { from: RP.to, to: RP.from };
+    else return null;
+    return { from: lgISO(from), to: lgISO(to) };
+  }
+  function rpPeriodText() {
+    var R = rpPeriod();
+    if (!R) return tt({ en: "Everything written down", nl: "Alles wat is opgeschreven" });
+    return dotOf(lgDate(R.from)) + (R.to !== R.from ? " – " + dotOf(lgDate(R.to)) : "");
+  }
+  function rpRows(T, noFilters) {
+    var R = rpPeriod(), f = RP.f[T] || {}, C = rpColMap(T);
+    return rpRowsOf(T).filter(function (r) {
+      if (R && (r.day < R.from || r.day > R.to)) return false;
+      if (noFilters) return true;
+      for (var id in f) if (f[id] && f[id].length && C[id] && f[id].indexOf(String(C[id].k(r))) === -1) return false;
+      return true;
+    });
+  }
+  function rpOrd(c, r) { return c.num || c.id === "date" || c.id === "week" || c.id === "month" ? c.k(r) : String(c.s(r)).toLowerCase(); }
+  function rpGroup(T) { var g = RP.group[T]; return g && rpColMap(T)[g.by] ? g : { by: RPGBY[T][0], d: 1 }; }
+  function rpSorted(T, rows) {
+    var C = rpColMap(T), s = RP.sort[T] || { c: "date", d: -1 }, c = C[s.c] || C.date;
+    var g = RP.view === "group" ? rpGroup(T) : null, gc = g && C[g.by];
+    var cmp = function (a, b) { return a < b ? -1 : a > b ? 1 : 0; };
+    return rows.slice().sort(function (a, b) {
+      if (gc) { var x = cmp(rpOrd(gc, a), rpOrd(gc, b)) * g.d; if (x) return x; }
+      return cmp(rpOrd(c, a), rpOrd(c, b)) * s.d || cmp(b.day, a.day);
+    });
+  }
+  /* totals per column; with units when they stand in a line of text */
+  function rpTotals(cols, rows, units) {
+    return cols.map(function (c) {
+      if (!c.sum && !c.avg) return null;
+      var v = rows.map(c.n).filter(function (x) { return x != null; });
+      if (!v.length) return null;
+      var t = v.reduce(function (a, b) { return a + b; }, 0);
+      if (c.avg) t = Math.round(t / v.length * 10) / 10; else t = Math.round(t * 100) / 100;
+      if (c.eur) return "€ " + n2(t);
+      var u = !units ? "" : c.id === "litres" ? " L" : c.id === "lasted" ? " " + (t === 1 ? tt({ en: "day", nl: "dag" }) : tt({ en: "days", nl: "dagen" })) : c.id === "n" ? " " + tt({ en: "opened", nl: "geopend" }) : "";
+      return (c.avg ? tt({ en: "avg. ", nl: "gem. " }) : "") + dec(String(t)) + u;
+    });
+  }
+  function rpFiltOpts(T, id) {
+    var c = rpColMap(T)[id], seen = {}, out = [], inP = {};
+    rpRows(T, true).forEach(function (r) { inP[r.key] = 1; });
+    rpRowsOf(T).forEach(function (r) { var k = String(c.k(r)); if (!(k in seen)) { seen[k] = out.length; out.push([k, c.s(r) || "—", 0]); } if (inP[r.key]) out[seen[k]][2]++; });
+    return out.sort(function (a, b) { return String(a[1]).toLowerCase() < String(b[1]).toLowerCase() ? -1 : 1; });
+  }
+  /* the table, on screen or in print: grouped when grouping, a total underneath */
+  function rpTableHTML(T, rows, cols, print) {
+    var g = RP.view === "group" ? rpGroup(T) : null, gc = g && rpColMap(T)[g.by], n = cols.length + (print ? 0 : 1);
+    var tick = function (keys, on, attr) { return print ? "" : '<td class="rp-ck"><input type="checkbox" ' + attr + (on ? " checked" : "") + ' aria-label="' + et({ en: "Select", nl: "Selecteren" }) + '"></td>'; };
+    var line = function (r) {
+      return '<tr class="rp-r' + (RPSEL[r.key] && !print ? " on" : "") + '">' + tick([r.key], RPSEL[r.key], 'data-rpsel="' + esc(r.key) + '"') +
+        cols.map(function (c) { return "<td" + (c.num ? ' class="num"' : c.w ? ' class="w"' : "") + ">" + esc(c.s(r)) + "</td>"; }).join("") + "</tr>";
+    };
+    var tot = function (rs, label, cls) {
+      var t = rpTotals(cols, rs);
+      return '<tr class="' + cls + '">' + (print ? "" : "<td></td>") + cols.map(function (c, i) {
+        if (i === 0) return "<td><b>" + esc(label) + "</b> · " + rs.length + "</td>";
+        return "<td" + (c.num ? ' class="num"' : "") + ">" + (t[i] ? "<b>" + esc(t[i]) + "</b>" : "") + "</td>";
+      }).join("") + "</tr>";
+    };
+    var sort = RP.sort[T] || { c: "date", d: -1 }, allOn = rows.length && rows.every(function (r) { return RPSEL[r.key]; });
+    var body = "";
+    if (gc) {
+      var groups = [], at = {};
+      rows.forEach(function (r) { var k = String(gc.k(r)); if (!(k in at)) { at[k] = groups.length; groups.push({ k: k, s: gc.s(r) || "—", rs: [] }); } groups[at[k]].rs.push(r); });
+      body = groups.map(function (G) {
+        var on = G.rs.every(function (r) { return RPSEL[r.key]; });
+        return '<tr class="rp-g">' + (print ? "" : '<td class="rp-ck"><input type="checkbox" data-rpselg="' + esc(G.rs.map(function (r) { return r.key; }).join("\n")) + '"' + (on ? " checked" : "") +
+          ' aria-label="' + et({ en: "Select this group", nl: "Deze groep selecteren" }) + '"></td>') +
+          '<td colspan="' + cols.length + '"><b>' + esc(G.s) + '</b><span class="rp-gn">' + G.rs.length + "</span>" +
+          rpTotals(cols, G.rs, true).filter(Boolean).map(function (x) { return '<span class="rp-gs">' + esc(x) + "</span>"; }).join("") + "</td></tr>" +
+          G.rs.map(line).join("");
+      }).join("");
+    } else body = rows.map(line).join("");
+    return '<table class="rp-t"><thead><tr>' +
+      (print ? "" : '<th class="rp-ck"><input type="checkbox" data-rpselall="1"' + (allOn ? " checked" : "") + ' aria-label="' + et({ en: "Select all", nl: "Alles selecteren" }) + '"></th>') +
+      cols.map(function (c) {
+        var on = sort.c === c.id;
+        return "<th" + (c.num ? ' class="num"' : "") + ">" + (print ? esc(tt(c.l)) :
+          '<button type="button" data-rpsort="' + c.id + '"' + (on ? ' class="on"' : "") + ">" + esc(tt(c.l)) +
+          '<span class="rp-sa" aria-hidden="true">' + (on ? (sort.d > 0 ? "↑" : "↓") : "↕") + "</span></button>") + "</th>";
+      }).join("") + "</tr></thead><tbody>" + body + "</tbody><tfoot>" + tot(rows, tt({ en: "Total", nl: "Totaal" }), "rp-tot") + "</tfoot></table>";
+  }
+  function rpPop(id, inner, title) {
+    if (RPUI.open !== id) return "";
+    return '<div class="rp-scrim" aria-hidden="true"></div><div class="rp-pop" data-rppop="' + id + '" role="dialog"' + (title ? ' aria-label="' + esc(title) + '"' : "") + ">" +
+      '<div class="rp-ph"><b>' + esc(title || "") + '</b><button type="button" class="rp-done" data-rpdone="1">' + et({ en: "Done", nl: "Klaar" }) + "</button></div>" + inner + "</div>";
+  }
+  function rpFilterHTML(T, id) {
+    var c = rpColMap(T)[id], sel = (RP.f[T] || {})[id] || [], opts = rpFiltOpts(T, id), q = RPUI.q[id] || "";
+    return '<div class="rp-fw"><button type="button" class="rp-fb' + (sel.length ? " on" : "") + '" data-rpopen="f:' + id + '" aria-expanded="' + (RPUI.open === "f:" + id) + '">' +
+      esc(tt(c.l)) + (sel.length ? ' <b class="rp-fn">' + sel.length + "</b>" : "") + '<span class="rp-cv" aria-hidden="true">▾</span></button>' +
+      rpPop("f:" + id, (opts.length > 7 ? '<input type="search" class="rp-fs" data-rpfs="' + id + '" value="' + esc(q) + '" placeholder="' + et({ en: "Search…", nl: "Zoeken…" }) + '">' : "") +
+        '<div class="rp-opts">' + (opts.length ? opts.map(function (o) {
+          var hide = q && String(o[1]).toLowerCase().indexOf(q.toLowerCase()) === -1;
+          return '<label class="rp-o' + (o[2] ? "" : " zero") + '"' + (hide ? " hidden" : "") + '><input type="checkbox" data-rpf="' + id + '" value="' + esc(o[0]) + '"' + (sel.indexOf(o[0]) > -1 ? " checked" : "") + ">" +
+            "<span>" + esc(o[1]) + '</span><small>' + o[2] + "</small></label>"; }).join("")
+          : '<p class="rp-none">' + et({ en: "Nothing to choose from yet.", nl: "Nog niets om uit te kiezen." }) + "</p>") + "</div>" +
+        (sel.length ? '<button type="button" class="rp-lnk" data-rpfclr="' + id + '">' + et({ en: "Clear", nl: "Wissen" }) + "</button>" : ""), tt(c.l)) + "</div>";
+  }
+  function rpHTML() {
+    RPCOST = null;
+    var T = RP.type, vis = rpVis(T), cols = vis.shown, rows = rpSorted(T, rpRows(T)), R = rpPeriod();
+    var keys = {}; rows.forEach(function (r) { keys[r.key] = 1; });
+    Object.keys(RPSEL).forEach(function (k) { if (!keys[k]) delete RPSEL[k]; });
+    var nSel = Object.keys(RPSEL).length, F = RPFILT[T], fsel = RP.f[T] || {};
+    var nf = Object.keys(fsel).filter(function (k) { return fsel[k] && fsel[k].length; }).length;
+    var tot = rpTotals(cols, rows, true), sum = rows.length === 1 ? tt({ en: "1 line", nl: "1 regel" }) : tln("{n} lines", "{n} regels").replace("{n}", rows.length);
+    cols.forEach(function (c, i) { if (tot[i]) sum += " · " + tot[i]; });
+    var views = Object.keys(RPV).map(function (k) { return RPV[k]; }).filter(function (v) { return v && v.name; }).sort(function (a, b) { return a.name < b.name ? -1 : 1; });
+    var actions = T === "waste" ? [["staff", LG_WHY.staff], ["guest", LG_WHY.guest]] : T === "closing" ? [["paid", { en: "Mark as paid", nl: "Als betaald markeren" }], ["unpaid", { en: "Mark as not paid", nl: "Als niet betaald markeren" }]] : [];
+    return '<section class="section rp">' +
+      '<div class="section-head"><div class="smallcaps">' + esc(ui("runsheet")) + "</div><h2>" + et({ en: "Reports", nl: "Rapporten" }) + "</h2></div>" +
+      '<div class="rp-lay"><nav class="rp-nav" aria-label="' + et({ en: "Reports", nl: "Rapporten" }) + '">' + RPT.map(function (x) {
+        return '<button type="button" data-rptype="' + x[0] + '" aria-pressed="' + (T === x[0]) + '">' + et(x[1]) + '<span class="rp-nc">' + rpRows(x[0], true).length + "</span></button>";
+      }).join("") + "</nav>" +
+      '<div class="rp-main">' +
+      '<div class="rp-top"><div class="rp-tt"><h3>' + et(rpTypeLabel(T)) + '</h3><p class="rp-tsub">' + et(RPT.filter(function (x) { return x[0] === T; })[0][2]) + "</p></div>" +
+      '<div class="rp-tools"><div class="rp-seg" role="group">' +
+        '<button type="button" data-rpview="default" aria-pressed="' + (RP.view !== "group") + '">☰ ' + et({ en: "Default", nl: "Standaard" }) + "</button>" +
+        '<button type="button" data-rpview="group" aria-pressed="' + (RP.view === "group") + '">≣ ' + et({ en: "Grouping", nl: "Groeperen" }) + "</button></div>" +
+      '<div class="rp-fw"><button type="button" class="rp-tb" data-rpopen="export" aria-expanded="' + (RPUI.open === "export") + '">' + et({ en: "Export", nl: "Exporteren" }) + ' <span class="rp-cv">▾</span></button>' +
+        rpPop("export", '<button type="button" class="rp-mi" data-rpexp="csv">' + et({ en: "Export as CSV", nl: "Exporteren als CSV" }) + "</button>" +
+          '<button type="button" class="rp-mi" data-rpexp="xlsx">' + et({ en: "Export as Excel", nl: "Exporteren als Excel" }) + "</button>" +
+          '<button type="button" class="rp-mi" data-rpexp="pdf">' + et({ en: "Export as PDF", nl: "Exporteren als pdf" }) + "</button>" +
+          '<button type="button" class="rp-mi" data-rpexp="all">' + et({ en: "Export (all four reports, Excel)", nl: "Exporteren (alle vier rapporten, Excel)" }) + "</button>", tt({ en: "Export", nl: "Exporteren" })) + "</div>" +
+      '<div class="rp-fw"><button type="button" class="rp-tb" data-rpopen="actions" aria-expanded="' + (RPUI.open === "actions") + '">' + et({ en: "Actions", nl: "Acties" }) +
+        (nSel ? ' <b class="rp-fn">' + nSel + "</b>" : "") + ' <span class="rp-cv">▾</span></button>' +
+        rpPop("actions", nSel ? actions.map(function (a) { return '<button type="button" class="rp-mi" data-rpact="' + a[0] + '">' + et(a[1]) + "</button>"; }).join("") +
+            '<button type="button" class="rp-mi rp-del" data-rpact="delete">' + esc(tln("Delete {n} selected", "{n} geselecteerde verwijderen").replace("{n}", nSel)) + "</button>"
+          : '<p class="rp-none">' + et({ en: "Tick lines in the table first.", nl: "Vink eerst regels in de tabel aan." }) + "</p>", tt({ en: "Actions", nl: "Acties" })) + "</div>" +
+      "</div></div>" +
+      (views.length ? '<div class="rp-views"><span class="rp-lb">' + et({ en: "Views", nl: "Weergaven" }) + "</span>" + views.map(function (v) {
+        return '<span class="rp-vc"><button type="button" data-rpvw="' + esc(v.id) + '">' + esc(v.name) + '</button><button type="button" class="rp-vx" data-rpvx="' + esc(v.id) + '" aria-label="' +
+          et({ en: "Delete this view", nl: "Deze weergave verwijderen" }) + '">&times;</button></span>'; }).join("") + "</div>" : "") +
+      '<div class="rp-filters"><label class="rp-per"><span class="sr">' + et({ en: "Period", nl: "Periode" }) + '</span><select data-rpper="1">' + RPPER.map(function (p) {
+        return '<option value="' + p[0] + '"' + (RP.period === p[0] ? " selected" : "") + ">" + et(p[1]) + "</option>"; }).join("") + "</select></label>" +
+      (RP.period === "custom" ? '<label class="rp-dt">' + et({ en: "From", nl: "Van" }) + ' <input type="date" data-rpfrom="1" value="' + esc(RP.from || "") + '"></label>' +
+        '<label class="rp-dt">' + et({ en: "To", nl: "Tot" }) + ' <input type="date" data-rpto="1" value="' + esc(RP.to || "") + '"></label>' : "") +
+      F[0].map(function (id) { return rpFilterHTML(T, id); }).join("") +
+      (RP.more ? F[1].map(function (id) { return rpFilterHTML(T, id); }).join("") : "") +
+      '<button type="button" class="rp-tb rp-more" data-rpmore="1">' + (RP.more ? "− " + et({ en: "Less filters", nl: "Minder filters" }) : "+ " + et({ en: "More filters", nl: "Meer filters" })) + "</button>" +
+      (nf ? '<button type="button" class="rp-lnk" data-rpclear="1">' + et({ en: "Clear filters", nl: "Filters wissen" }) + "</button>" : "") + "</div>" +
+      '<div class="rp-bar"><span class="rp-sum">' + esc(rpPeriodText()) + " · " + esc(sum) + "</span>" +
+        '<span class="rp-msg" aria-live="polite">' + esc(RPUI.msg) + "</span>" +
+        '<button type="button" class="rp-tb" data-rpcols="1" aria-expanded="' + RPUI.cols + '">▦ ' + et({ en: "Columns", nl: "Kolommen" }) + "</button>" +
+        '<button type="button" class="rp-tb" data-rpsavev="1">⤓ ' + et({ en: "Save as view", nl: "Opslaan als weergave" }) + "</button></div>" +
+      (RPUI.saving ? '<div class="rp-save"><input type="text" id="rp-vname" maxlength="40" placeholder="' + et({ en: "Name this view, e.g. Waste this month", nl: "Geef deze weergave een naam, bv. Waste deze maand" }) + '">' +
+        '<button type="button" class="rp-tb rp-go" data-rpvsave="1">' + et({ en: "Save", nl: "Opslaan" }) + '</button><button type="button" class="rp-lnk" data-rpvcancel="1">' + et({ en: "Cancel", nl: "Annuleren" }) + "</button></div>" : "") +
+      (RPUI.cols ? '<div class="rp-colp"><input type="search" class="rp-fs" data-rpcs="1" placeholder="' + et({ en: "Search…", nl: "Zoeken…" }) + '">' +
+        vis.order.map(function (id, i) { var c = rpColMap(T)[id];
+          return '<div class="rp-cr" data-rpcn="' + esc(tt(c.l).toLowerCase()) + '"><label><input type="checkbox" data-rpcol="' + id + '"' + (vis.off.indexOf(id) === -1 ? " checked" : "") + ">" + esc(tt(c.l)) + "</label>" +
+            '<button type="button" data-rpcmv="' + id + '|-1"' + (i === 0 ? " disabled" : "") + ' aria-label="' + et({ en: "Move up", nl: "Omhoog" }) + '">↑</button>' +
+            '<button type="button" data-rpcmv="' + id + '|1"' + (i === vis.order.length - 1 ? " disabled" : "") + ' aria-label="' + et({ en: "Move down", nl: "Omlaag" }) + '">↓</button></div>'; }).join("") +
+        '<button type="button" class="rp-lnk" data-rpcreset="1">' + et({ en: "Back to the standard columns", nl: "Terug naar de standaardkolommen" }) + "</button></div>" : "") +
+      (RP.view === "group" ? (function () { var g = rpGroup(T);
+        return '<div class="rp-grp"><span class="rp-lb">' + et({ en: "Grouped by", nl: "Gegroepeerd op" }) + '</span><span class="rp-chip"><select data-rpgby="1" aria-label="' + et({ en: "Group by", nl: "Groeperen op" }) + '">' +
+          RPGBY[T].map(function (id) { return '<option value="' + id + '"' + (g.by === id ? " selected" : "") + ">" + esc(tt(rpColMap(T)[id].l)) + "</option>"; }).join("") + "</select>" +
+          '<button type="button" data-rpgdir="1" aria-label="' + et({ en: "Turn the order round", nl: "Volgorde omdraaien" }) + '">' + (g.d > 0 ? "↑" : "↓") + "</button>" +
+          '<button type="button" data-rpview="default" aria-label="' + et({ en: "Stop grouping", nl: "Stoppen met groeperen" }) + '">&times;</button></span></div>'; })() : "") +
+      (rows.length ? '<div class="rp-wrap">' + rpTableHTML(T, rows, cols, false) + "</div>"
+        : '<div class="rp-empty"><b>' + et({ en: "No results", nl: "Geen resultaten" }) + "</b><p>" + (nf
+          ? et({ en: "Nothing matches these filters in this period.", nl: "Niets past bij deze filters in deze periode." })
+          : et({ en: "Nothing written down in this period yet.", nl: "In deze periode is nog niets opgeschreven." })) + "</p></div>") +
+      "</div></div></section>";
+  }
+  function rpRender() {
+    var s = document.querySelector("#root section.rp"); if (!s) return;
+    var w = s.querySelector(".rp-wrap"), sx = w ? w.scrollLeft : 0, sy = w ? w.scrollTop : 0, a = document.activeElement;
+    var keep = a && a.getAttribute && (a.getAttribute("data-rpfs") ? '[data-rpfs="' + a.getAttribute("data-rpfs") + '"]' : a.id === "rp-vname" ? "#rp-vname" : null), kv = keep && a.value;
+    var t = document.createElement("div"); t.innerHTML = rpHTML(); s.parentNode.replaceChild(t.firstChild, s);
+    var w2 = document.querySelector("#root section.rp .rp-wrap"); if (w2) { w2.scrollLeft = sx; w2.scrollTop = sy; }
+    if (keep) { var n = document.querySelector("#root section.rp " + keep); if (n) { n.value = kv; n.focus(); } }
+  }
+
+  /* ---- export ---- */
+  var QDL = null;
+  (function () {
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    window.claude.use("downloads").then(function (d) { QDL = d; }, function () {});
+  })();
+  /* One way to hand a file over: through the viewer's downloads when the app
+     runs as an artifact, a plain download link everywhere else. */
+  function qSave(name, data, mime) {
+    if (QDL) return QDL.save({ filename: name, data: data }).then(function () { return "saved"; }, function (e) { return (e && e.code) || "unavailable"; });
+    try {
+      var blob = data instanceof Blob ? data : new Blob([data], { type: mime || "application/octet-stream" }), a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      return Promise.resolve("link");
+    } catch (e) { return Promise.resolve("unavailable"); }
+  }
+  function rpSaid(r) {
+    RPUI.msg = r === "saved" || r === "link" ? tt({ en: "Exported.", nl: "Geëxporteerd." }) : r === "declined" ? tt({ en: "Not saved.", nl: "Niet bewaard." })
+      : r === "rate_limited" ? tt({ en: "One moment, then try again.", nl: "Even wachten, dan opnieuw proberen." })
+      : tt({ en: "Files can't be saved here. Open the app in a browser.", nl: "Bestanden kunnen hier niet bewaard worden. Open de app in een browser." });
+    rpRender();
+  }
+  /* a sheet: header, then a row per line; dates stay dates, numbers stay numbers */
+  function rpSheet(T, rows, cols) {
+    var out = [cols.map(function (c) { return tt(c.l); })];
+    rows.forEach(function (r) { out.push(cols.map(function (c) {
+      if (c.x === "date") return { date: r.day };
+      if (c.n) { var v = c.n(r); return v == null ? "" : v; }
+      return c.s(r);
+    })); });
+    return out;
+  }
+  function rpCSV(sheet) {
+    return "﻿" + sheet.map(function (row) { return row.map(function (v) {
+      if (v && v.date) v = v.date;
+      v = v == null ? "" : String(v);
+      return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+    }).join(","); }).join("\r\n") + "\r\n";
+  }
+  /* A small .xlsx writer: a zip (stored, not compressed) of the few XML
+     parts Excel, Numbers and Google Sheets need. */
+  var CRCT = null;
+  function crc32(u) {
+    if (!CRCT) { CRCT = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRCT[n] = c >>> 0; } }
+    var x = 0xFFFFFFFF; for (var i = 0; i < u.length; i++) x = CRCT[(x ^ u[i]) & 255] ^ (x >>> 8);
+    return (x ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(files) {
+    var enc = new TextEncoder(), parts = [], cd = [], off = 0;
+    var le = function (n, b) { var a = []; for (var i = 0; i < b; i++) a.push((n >>> (8 * i)) & 255); return a; };
+    files.forEach(function (f) {
+      var name = enc.encode(f[0]), data = typeof f[1] === "string" ? enc.encode(f[1]) : f[1], crc = crc32(data);
+      var head = [].concat(le(0x04034b50, 4), le(20, 2), le(0x0800, 2), le(0, 2), le(0, 2), le(0x21, 2), le(crc, 4), le(data.length, 4), le(data.length, 4), le(name.length, 2), le(0, 2));
+      parts.push(new Uint8Array(head), name, data);
+      cd.push(new Uint8Array([].concat(le(0x02014b50, 4), le(20, 2), le(20, 2), le(0x0800, 2), le(0, 2), le(0, 2), le(0x21, 2), le(crc, 4), le(data.length, 4), le(data.length, 4),
+        le(name.length, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 2), le(0, 4), le(off, 4))), name);
+      off += head.length + name.length + data.length;
+    });
+    var cdLen = cd.reduce(function (s, p) { return s + p.length; }, 0);
+    var end = new Uint8Array([].concat(le(0x06054b50, 4), le(0, 2), le(0, 2), le(files.length, 2), le(files.length, 2), le(cdLen, 4), le(off, 4), le(0, 2)));
+    var all = parts.concat(cd, [end]), len = all.reduce(function (s, p) { return s + p.length; }, 0), u = new Uint8Array(len), at = 0;
+    all.forEach(function (p) { u.set(p, at); at += p.length; });
+    return u;
+  }
+  function xEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ""); }
+  function xCol(i) { var s = ""; i++; while (i > 0) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+  function rpXLSX(sheets) {
+    var ws = sheets.map(function (sh, si) {
+      var w = (sh[1][0] || []).map(function (h, i) { var m = String(h).length; sh[1].forEach(function (r) { var v = r[i]; m = Math.max(m, v && v.date ? 10 : String(v == null ? "" : v).length); }); return Math.min(48, Math.max(8, m + 2)); });
+      return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>' +
+        "<cols>" + w.map(function (x, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + x + '" customWidth="1"/>'; }).join("") + "</cols><sheetData>" +
+        sh[1].map(function (row, ri) { return '<row r="' + (ri + 1) + '">' + row.map(function (v, ci) {
+          var ref = xCol(ci) + (ri + 1);
+          if (v && v.date) { var p = v.date.split("-"), serial = Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - Date.UTC(1899, 11, 30)) / 86400000); return '<c r="' + ref + '" s="2"><v>' + serial + "</v></c>"; }
+          if (typeof v === "number" && isFinite(v)) return '<c r="' + ref + '"' + (ri === 0 ? ' s="1"' : "") + "><v>" + v + "</v></c>";
+          if (v === "" || v == null) return "";
+          return '<c r="' + ref + '" t="inlineStr"' + (ri === 0 ? ' s="1"' : "") + "><is><t xml:space=\"preserve\">" + xEsc(v) + "</t></is></c>";
+        }).join("") + "</row>"; }).join("") + "</sheetData></worksheet>";
+    });
+    var names = sheets.map(function (sh, i) { return String(sh[0]).replace(/[\[\]:*?\/\\]/g, " ").slice(0, 31) || "Sheet" + (i + 1); });
+    var files = [
+      ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+        ws.map(function (x, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join("") + "</Types>"],
+      ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+      ["xl/workbook.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+        names.map(function (n, i) { return '<sheet name="' + xEsc(n) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join("") + "</sheets></workbook>"],
+      ["xl/_rels/workbook.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        ws.map(function (x, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join("") +
+        '<Relationship Id="rId' + (ws.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+      ["xl/styles.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<numFmts count="1"><numFmt numFmtId="164" formatCode="dd.mm.yy"/></numFmts>' +
+        '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+        '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+        '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+        '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+        '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+        '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>']
+    ];
+    ws.forEach(function (x, i) { files.push(["xl/worksheets/sheet" + (i + 1) + ".xml", x]); });
+    return zipStore(files);
+  }
+  function rpFileName(what, ext) {
+    var R = rpPeriod(), span = R ? R.from + (R.to !== R.from ? "_" + R.to : "") : lgToday();
+    return "quatro-" + what + "-" + span + "." + ext;
+  }
+  function rpExport(kind) {
+    var T = RP.type, cols = rpVis(T).shown, rows = rpSorted(T, rpRows(T));
+    RPUI.open = null;
+    if (kind === "pdf") {
+      LOGV.open = false; LOGV.print = true; LOGV.rp = true; lgRender(); window.scrollTo(0, 0);
+      setTimeout(function () { window.print(); }, 350);
+      return;
+    }
+    if (kind === "csv") { qSave(rpFileName(T, "csv"), rpCSV(rpSheet(T, rows, cols)), "text/csv;charset=utf-8").then(rpSaid); return; }
+    var sheets = kind === "all"
+      ? RPT.map(function (x) { var cs = rpCols(x[0]); return [tt(x[1]), rpSheet(x[0], rpSorted(x[0], rpRows(x[0], true)), cs)]; })
+      : [[tt(rpTypeLabel(T)), rpSheet(T, rows, cols)]];
+    var u = rpXLSX(sheets);
+    qSave(rpFileName(kind === "all" ? "reports" : T, "xlsx"), new Blob([u], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" })).then(rpSaid);
+  }
+  function rpPrintHTML() {
+    var T = RP.type, cols = rpVis(T).shown, rows = rpSorted(T, rpRows(T)), f = RP.f[T] || {}, C = rpColMap(T);
+    var fl = Object.keys(f).filter(function (k) { return f[k] && f[k].length && C[k]; }).map(function (k) {
+      var names = rpFiltOpts(T, k).filter(function (o) { return f[k].indexOf(o[0]) > -1; }).map(function (o) { return o[1]; });
+      return tt(C[k].l) + ": " + names.join(", "); });
+    return '<div class="bk-bar"><div class="bk-bt"><b>' + et({ en: "Reports", nl: "Rapporten" }) + " · " + et(rpTypeLabel(T)) + "</b><span>" + rows.length + " · " +
+      et({ en: "In the print screen, pick Save as PDF to keep a file.", nl: "Kies in het afdrukscherm Opslaan als pdf om een bestand te bewaren." }) + "</span></div>" +
+      '<button type="button" id="bk-print">' + et({ en: "Print", nl: "Afdrukken" }) + "</button>" +
+      '<button type="button" id="lg-pclose">' + et({ en: "Close", nl: "Sluiten" }) + "</button></div>" +
+      '<div class="lgp rpp"><h1>' + et(rpTypeLabel(T)) + '</h1><p class="lgp-sub">Quatro Amsterdam · ' + esc(rpPeriodText()) + "</p>" +
+      (fl.length ? '<p class="lgp-sub">' + esc(fl.join(" · ")) + "</p>" : "") +
+      (rows.length ? rpTableHTML(T, rows, cols, true) : '<p class="lg-none">' + et({ en: "No results", nl: "Geen resultaten" }) + "</p>") + "</div>";
+  }
+
+  /* ---- what the person does ---- */
+  function rpAct(kind) {
+    var T = RP.type, keys = Object.keys(RPSEL).filter(function (k) { return RPSEL[k] && k.indexOf(T + ":") === 0; });
+    if (!keys.length) return;
+    if (kind === "delete") {
+      if (T === "made") {
+        keys.forEach(function (k) { var p = k.slice(5).split("|"), h = PHIST[p[0]] || [];
+          for (var i = h.length - 1; i >= 0; i--) if (h[i].d === p[1]) h.splice(i, 1);
+          if (!h.length) delete PHIST[p[0]]; });
+        save(LS_PHIST, PHIST);
+      } else if (T === "opened") {
+        var by = {};
+        keys.forEach(function (k) { var p = k.slice(7).split("|"); (by[p[0]] = by[p[0]] || []).push(+p[1]); });
+        Object.keys(by).forEach(function (id) { var h = OPENED[id] || [];
+          by[id].sort(function (a, b) { return b - a; }).forEach(function (i) { h.splice(i, 1); });
+          if (!h.length) delete OPENED[id]; });
+        save(LS_OPENED, OPENED);
+      } else {
+        var L = LOG[T];
+        keys.forEach(function (k) { var id = k.slice(T.length + 1);
+          for (var i = 0; i < L.length; i++) if (L[i].id === id) { var e = L.splice(i, 1)[0]; lgGone(e); break; } });
+      }
+    } else if (T === "waste" || T === "closing") {
+      LOG[T].forEach(function (e) {
+        if (!RPSEL[T + ":" + e.id]) return;
+        if (T === "waste") { e.reason = kind; } else e.paid = kind === "paid";
+        lgPut(T, e);
+      });
+    }
+    RPSEL = {}; RPUI.open = null;
+    RPUI.msg = tt({ en: "Done.", nl: "Gedaan." });
+    rpRender();
+  }
+  function rpViewNow() {
+    var T = RP.type;
+    return { type: T, period: RP.period, from: RP.from || "", to: RP.to || "", f: JSON.parse(JSON.stringify(RP.f[T] || {})), view: RP.view,
+             group: RP.group[T] || null, sort: RP.sort[T] || null, cols: RP.cols[T] || null, off: RP.off[T] || null, more: RP.more };
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var inRp = t.closest("#root section.rp");
+    if (RPUI.open && (!inRp || (!t.closest(".rp-pop") && !t.closest("[data-rpopen]")))) {
+      RPUI.open = null; if (document.querySelector("#root section.rp")) rpRender();
+      if (!inRp) return;
+    }
+    if (!inRp) return;
+    var b, v;
+    if (t.closest("[data-rpdone]")) { RPUI.open = null; rpRender(); return; }
+    if ((b = t.closest("[data-rptype]"))) { RP.type = b.getAttribute("data-rptype"); RPSEL = {}; RPUI.msg = ""; RPUI.cols = false; rpSave(); rpRender(); return; }
+    if ((b = t.closest("[data-rpopen]"))) { v = b.getAttribute("data-rpopen"); RPUI.open = RPUI.open === v ? null : v; rpRender(); return; }
+    if ((b = t.closest("[data-rpview]"))) { RP.view = b.getAttribute("data-rpview"); rpSave(); rpRender(); return; }
+    if (t.closest("[data-rpgdir]")) { var g = rpGroup(RP.type); RP.group[RP.type] = { by: g.by, d: -g.d }; rpSave(); rpRender(); return; }
+    if ((b = t.closest("[data-rpsort]"))) { v = b.getAttribute("data-rpsort"); var s = RP.sort[RP.type] || { c: "date", d: -1 };
+      RP.sort[RP.type] = s.c === v ? { c: v, d: -s.d } : { c: v, d: v === "date" ? -1 : 1 }; rpSave(); rpRender(); return; }
+    if (t.closest("[data-rpmore]")) { RP.more = !RP.more; rpSave(); rpRender(); return; }
+    if (t.closest("[data-rpclear]")) { RP.f[RP.type] = {}; RPUI.q = {}; rpSave(); rpRender(); return; }
+    if ((b = t.closest("[data-rpfclr]"))) { (RP.f[RP.type] || {})[b.getAttribute("data-rpfclr")] = []; rpSave(); rpRender(); return; }
+    if ((b = t.closest("[data-rpexp]"))) { rpExport(b.getAttribute("data-rpexp")); return; }
+    if ((b = t.closest("[data-rpact]"))) {
+      v = b.getAttribute("data-rpact");
+      if (v === "delete" && !armed(b, tln("Tap again to delete {n}", "Tik nog eens om {n} te verwijderen").replace("{n}", Object.keys(RPSEL).length))) return;
+      rpAct(v); return;
+    }
+    if (t.closest("[data-rpcols]")) { RPUI.cols = !RPUI.cols; rpRender(); return; }
+    if ((b = t.closest("[data-rpcmv]"))) {
+      var p = b.getAttribute("data-rpcmv").split("|"), o = rpVis(RP.type).order, i = o.indexOf(p[0]), j = i + +p[1];
+      if (i > -1 && j >= 0 && j < o.length) { o.splice(j, 0, o.splice(i, 1)[0]); RP.cols[RP.type] = o; rpSave(); rpRender(); }
+      return;
+    }
+    if (t.closest("[data-rpcreset]")) { delete RP.cols[RP.type]; delete RP.off[RP.type]; rpSave(); rpRender(); return; }
+    if (t.closest("[data-rpsavev]")) { RPUI.saving = !RPUI.saving; rpRender(); var nm = document.getElementById("rp-vname"); if (nm) nm.focus(); return; }
+    if (t.closest("[data-rpvcancel]")) { RPUI.saving = false; rpRender(); return; }
+    if (t.closest("[data-rpvsave]")) {
+      var inp = document.getElementById("rp-vname"), name = inp && inp.value.trim();
+      if (!name) { if (inp) inp.focus(); return; }
+      var vw = rpViewNow(); vw.id = "v" + Date.now().toString(36); vw.name = name; vw.at = new Date().toISOString();
+      RPV[vw.id] = vw; save(LS_RPV, RPV); RPUI.saving = false; RPUI.msg = tt({ en: "View saved.", nl: "Weergave bewaard." }); rpRender(); return;
+    }
+    if ((b = t.closest("[data-rpvw]"))) {
+      var w = RPV[b.getAttribute("data-rpvw")]; if (!w) return;
+      RP.type = w.type || RP.type; RP.period = w.period || RP.period; RP.from = w.from || ""; RP.to = w.to || ""; RP.view = w.view || "default"; RP.more = !!w.more;
+      RP.f[RP.type] = w.f || {}; if (w.group) RP.group[RP.type] = w.group; if (w.sort) RP.sort[RP.type] = w.sort;
+      if (w.cols) RP.cols[RP.type] = w.cols; else delete RP.cols[RP.type];
+      if (w.off) RP.off[RP.type] = w.off; else delete RP.off[RP.type];
+      RPSEL = {}; RPUI.msg = ""; rpSave(); rpRender(); return;
+    }
+    if ((b = t.closest("[data-rpvx]"))) {
+      if (!armed(b, tt({ en: "Delete?", nl: "Verwijderen?" }))) return;
+      delete RPV[b.getAttribute("data-rpvx")]; save(LS_RPV, RPV); rpRender(); return;
+    }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || !t.closest || !t.closest("#root section.rp")) return;
+    var T = RP.type, v;
+    if (t.hasAttribute("data-rpper")) { RP.period = t.value; rpSave(); rpRender(); return; }
+    if (t.hasAttribute("data-rpfrom")) { RP.from = t.value; rpSave(); rpRender(); return; }
+    if (t.hasAttribute("data-rpto")) { RP.to = t.value; rpSave(); rpRender(); return; }
+    if (t.hasAttribute("data-rpgby")) { RP.group[T] = { by: t.value, d: rpGroup(T).d }; rpSave(); rpRender(); return; }
+    if ((v = t.getAttribute("data-rpf"))) {
+      var f = RP.f[T] = RP.f[T] || {}, a = f[v] = f[v] || [], i = a.indexOf(t.value);
+      if (t.checked && i === -1) a.push(t.value); if (!t.checked && i > -1) a.splice(i, 1);
+      rpSave(); rpRender(); return;
+    }
+    if ((v = t.getAttribute("data-rpcol"))) {
+      var vis = rpVis(T), off = vis.off.slice(), j = off.indexOf(v);
+      if (t.checked && j > -1) off.splice(j, 1); if (!t.checked && j === -1 && vis.shown.length > 1) off.push(v);
+      RP.off[T] = off; rpSave(); rpRender(); return;
+    }
+    if ((v = t.getAttribute("data-rpsel"))) { if (t.checked) RPSEL[v] = true; else delete RPSEL[v]; rpRender(); return; }
+    if (t.hasAttribute("data-rpselg")) { t.getAttribute("data-rpselg").split("\n").forEach(function (k) { if (t.checked) RPSEL[k] = true; else delete RPSEL[k]; }); rpRender(); return; }
+    if (t.hasAttribute("data-rpselall")) { rpSorted(T, rpRows(T)).forEach(function (r) { if (t.checked) RPSEL[r.key] = true; else delete RPSEL[r.key]; }); rpRender(); return; }
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!t || !t.getAttribute) return;
+    var id = t.getAttribute("data-rpfs");
+    if (id) {
+      RPUI.q[id] = t.value; var q = t.value.toLowerCase();
+      var box = t.closest(".rp-pop"); if (!box) return;
+      Array.prototype.forEach.call(box.querySelectorAll(".rp-o"), function (o) { o.hidden = q && o.textContent.toLowerCase().indexOf(q) === -1; });
+      return;
+    }
+    if (t.hasAttribute("data-rpcs")) {
+      var q2 = t.value.toLowerCase(), p = t.closest(".rp-colp");
+      Array.prototype.forEach.call(p.querySelectorAll(".rp-cr"), function (r) { r.hidden = q2 && r.getAttribute("data-rpcn").indexOf(q2) === -1; });
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && RPUI.open) { RPUI.open = null; rpRender(); }
+    if (e.key === "Enter" && e.target && e.target.id === "rp-vname") { e.preventDefault(); var b = document.querySelector("[data-rpvsave]"); if (b) b.click(); }
+  });
+  if (typeof TABS !== "undefined" && TABS) TABS.reports = rpHTML;
   function lgFind(id) { var L = LOG[LOGV.list]; for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
   document.addEventListener("click", function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
     if (t.closest("#log-fab")) { LOGV.open = !LOGV.open; LOGV.undo = null; lgRender(); return; }
     if (t.closest("#lg-close") || (t.id === "log-sheet")) { LOGV.open = false; LOGV.undo = null; lgRender(); return; }
-    if (t.closest("#lg-pclose")) { LOGV.print = false; lgRender(); return; }
+    if (t.closest("#lg-pclose")) { LOGV.print = false; LOGV.rp = false; lgRender(); return; }
     if (!t.closest("#log-sheet")) return;
     var b;
     if ((b = t.closest("[data-lglist]"))) { LOGV.list = b.getAttribute("data-lglist"); LOGV.undo = null; lgRender(); return; }
@@ -9461,7 +10169,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }
     if (t.closest("#lg-pdf")) {
       var rg = document.getElementById("lg-range"); if (rg) LOGV.range = rg.value;
-      LOGV.open = false; LOGV.print = true; lgRender(); window.scrollTo(0, 0);
+      LOGV.open = false; LOGV.print = true; LOGV.rp = false; lgRender(); window.scrollTo(0, 0);
       setTimeout(function () { window.print(); }, 350);
       return;
     }
@@ -9542,6 +10250,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-inv-counted-v1":   ["map", function (v) { CNT = v || {}; }, 1],
     "quatro-prep-hist-v1":     ["map", function (v) { PHIST = v || {}; }, 1],
     "quatro-opened-v1":        ["map", function (v) { OPENED = v || {}; }, 1],
+    "quatro-report-views-v1":  ["map", function (v) { RPV = v || {}; }, 1],
     "quatro-feat-parked-v1":   ["map", function (v) { FPARK = v || {}; }, 1]
   };
   var SYDB = null, SYSNAP = false, SYR = {}, SYQ = {}, SYFLY = {}, SYT = {}, SYWAIT = {}, SYWT = null, SYBADK = {}, SYCHG = false;
