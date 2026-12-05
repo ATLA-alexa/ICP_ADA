@@ -944,6 +944,19 @@ table.wide.ol-t { min-width: 0; }
 @media (max-width: 640px) { .qgar { columns: 1; } }
 /* prep table */
 .qmethod { font-size: 13px; line-height: 1.55; min-width: 240px; }
+.qmethod .qm-t { white-space: pre-line; }
+details.ph { margin-top: 8px; font-size: 12.5px; }
+details.ph summary { cursor: pointer; color: var(--gold); font-weight: 600; list-style-position: inside; }
+details.ph summary .ph-s { color: var(--ink-soft); font-weight: 400; }
+.ph-l { list-style: none; margin: 6px 0 0; padding: 0; }
+.ph-l li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 0; border-top: 1px dashed var(--limestone-deep); }
+.ph-d { font-weight: 600; white-space: nowrap; }
+.ph-life { color: var(--ink-soft); }
+.ph-life.now { color: #2F6B3A; font-weight: 600; }
+.ph-q { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 160px; }
+.ph-in { flex: 1; min-width: 0; max-width: 170px; font: inherit; font-size: 12.5px; padding: 4px 8px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; }
+.ph-x { border: 0; background: none; color: var(--ink-soft); font-size: 16px; cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+.ph-x.is-armed { background: #9E2B3B; color: #fff; font-size: 12px; }
 .qdash { color: var(--ink-soft); font-style: italic; }
 .qopen { color: #9E2B3B; font-weight: 500; }
 .isl-route { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 4px 0 4px;
@@ -1415,11 +1428,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                              note:"Seeds out as standard. Ask the guest before leaving them in." },
     "ginger beer":         { t:"buy", shop:"Sligro 155571", pack:"Royal Club, 6 x 1 L, 8.32", home:"FRA2 bottom tier, laid on their side",
                              note:"A 1 L bottle is 300 mm and will not stand under a 297 mm shelf. Lay it down, it is sealed." },
-    "mint":                { t:"buy", shop:"Sligro 185323", pack:"DeliHerbs, 200 g tub, 5.05", home:"Mint box, fridge under the coffee machine, bottom shelf above the 2 L orange juices, laid flat" },
+    "mint":                { t:"buy", shop:"Sligro 185323", pack:"DeliHerbs, 200 g tub, 5.05", home:"Unopened boxes: big fridge, right side. Open: mint box, fridge under the coffee machine, bottom shelf above the 2 L orange juices, laid flat" },
     "cassis syrup":        { t:"buy", shop:"Boiron, via Sligro 148497", pack:"Coulis, 500 g, 7.19", home:"Frozen in the kitchen freezer at the baking station, thawed in FRA3 middle; squeeze bottle in FRA3 bottom",
                              warn:"STAINS. This squeeze bottle is dedicated for life and never rotated onto another product." },
-    "fresh mint syrup":    { t:"house", from:"Jade's recipe, blanched mint and simple syrup", yield:"500 ml", keeps:"1 week", home:"FRA3 top shelf, 4 x 700 ml squeeze bottles",
-                             note:"Blanch 100 g mint 30 seconds, shock in ice water, pat dry, blend with 500 ml 1:1 syrup, strain fine." },
+    "fresh mint syrup":    { t:"house", from:"Made here: sugar syrup simmered with a box of fresh mint", yield:"Being measured, batch by batch", keeps:"1 week", home:"FRA3 top shelf, 4 x 700 ml squeeze bottles",
+                             note:"500 g sugar and 1.5 to 1.8 L boiling water, poured over 1 box of mint (200 g) in 2 pots, brought to a bubble, then 20 minutes on a low simmer. The steps are on Prep and FIFO." },
     "cranberry juice":     { t:"buy", shop:"Sligro 203732", pack:"Prominent, 6 x 1 L, 19.84", home:"Open cartons: FRA2, bottom shelf" },
     "grenadine":           { t:"buy", shop:"Sligro 508396", pack:"Monin Grenadine, 70 cl, price TBD", home:"DRY shelf 4, squeeze bottle in FRA3 top",
                              warn:"Now the 70 cl bottle. The 1 L one was 320 mm and fit no shelf in the cabinet, so check this one stands before moving it out of dry store. STAINS, dedicated squeeze bottle." },
@@ -5190,13 +5203,15 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       nl:"Bevroren in de vriezer bij het bakstation in de keuken, ontdooid in FRA3, middelste plank. Grote knijpfles tussen de condimentenhouders."},
      "",""],
     [{en:"Jade's homemade mint syrup",nl:"Zelfgemaakte muntsiroop van Jade"},
-     {en:"About 1.5 L a batch. Always 4 x 700 ml squeeze bottles in the fridge.",nl:"Ongeveer 1,5 L per batch. Altijd 4 knijpflessen van 700 ml in de koeling."},
-     {en:"About 2 months refrigerated",nl:"Ongeveer 2 maanden gekoeld"},
+     {en:"Being measured: write each batch in the history. Always 4 x 700 ml squeeze bottles in the fridge.",
+      nl:"Wordt gemeten: schrijf elke batch in de geschiedenis. Altijd 4 knijpflessen van 700 ml in de koeling."},
+     {en:"1 week refrigerated, for now",nl:"1 week gekoeld, voorlopig"},
      {en:"FRA3 top shelf.",nl:"FRA3 bovenste plank."},
-     {en:"The sugar is what pulls the flavour out of the mint, so this is a cooked syrup, not a blended one. 1 kg sugar, 500 g water, 100 g mint, all into the pot together. Lowest possible heat for 2 to 3 hours, never boiling. Cover it and leave it a further day. No blending, no straining. Stronger alternative: 500 g mint to 500 g sugar makes a natural syrup, much more intense, and more expensive.",
-      nl:"De suiker trekt de smaak uit de munt, dus dit is een gekookte siroop, geen geblende. 1 kg suiker, 500 g water, 100 g munt, alles samen in de pan. Op het laagst mogelijke vuur 2 tot 3 uur, nooit laten koken. Afdekken en nog een dag laten staan. Niet blenden, niet zeven. Sterker alternatief: 500 g munt op 500 g suiker geeft een natuurlijke siroop, veel intenser, en duurder."},
-     {en:"Your note says 1 kg sugar with 1.5 kg water in one breath and 500 g water in the next. Written here as 500 g. Confirm.",
-      nl:"Je notitie zegt in een adem 1 kg suiker met 1,5 kg water en daarna 500 g water. Hier staat 500 g. Graag bevestigen."}],
+     /* 05.12.26: the cooked syrup replaced by the owner's own method */
+     {en:"1. Put 500 g sugar in a 2 L pitcher and add 1.5 to 1.8 L boiling water. That is the sugar syrup. Set it aside.\n2. Take 1 unopened box of mint (200 g) from the big fridge, right side.\n3. Divide the mint over 2 big pots from the kitchen.\n4. Pour the sugar syrup into the two pots. Bring them up on heat 4 to 5 until it starts to bubble.\n5. Then simmer for 20 minutes on heat 2.",
+      nl:"1. Doe 500 g suiker in een kan van 2 L en giet er 1,5 tot 1,8 L kokend water bij. Dat is de suikersiroop. Zet hem apart.\n2. Pak 1 ongeopende bak munt (200 g) uit de grote koelkast, rechterkant.\n3. Verdeel de munt over 2 grote pannen uit de keuken.\n4. Giet de suikersiroop in de twee pannen. Breng ze op stand 4 tot 5 tot het begint te borrelen.\n5. Laat het daarna 20 minuten sudderen op stand 2."},
+     {en:"Your note stops at \"simmer for twenty minutes on 2 heat until\". Until what? And after that: strain the mint out, let it cool, then into the squeeze bottles?",
+      nl:"Je notitie stopt bij \"20 minuten sudderen op stand 2 tot\". Tot wat? En daarna: de munt eruit zeven, laten afkoelen, dan in de knijpflessen?"}],
     [{en:"Condensed milk, decanted",nl:"Gecondenseerde melk, afgetapt"},
      {en:"Squeeze bottle",nl:"Knijpfles"},
      {en:"7 days",nl:"7 dagen"},
@@ -5440,6 +5455,104 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
 
   function madeCell(id, keeps) { return dateCell(id, keeps, null, "made"); }
 
+  /* ---- Batch history (05.12.26) -------------------------------------
+     Every time a prep line is made, its date goes on a list, newest first,
+     with how much came out if someone writes it. The days from one batch to
+     the next say how long a batch lasts, which is what decides how much to
+     make. Kept online with the day dots. */
+  var LS_PHIST = "quatro-prep-hist-v1";
+  var PHIST = load(LS_PHIST, {});
+  function phDate(d) { var r = useBy(d, ""); return r && r.made ? r.made : null; }
+  function phSort(h) { h.sort(function (a, b) { return (phDate(b.d) || 0) - (phDate(a.d) || 0); }); return h; }
+  /* The day dot already on a line is its first batch */
+  (function () {
+    var add = false;
+    Object.keys(MADE).forEach(function (k) {
+      if (k.indexOf("prep-") === 0 && !PHIST[k] && phDate(MADE[k])) { PHIST[k] = [{ d: String(MADE[k]), at: "", s: 1 }]; add = true; }
+    });
+    if (add) save(LS_PHIST, PHIST);
+  })();
+  function phRecord(id, d) {
+    if (String(id).indexOf("prep-") !== 0 || !phDate(d)) return;
+    d = String(d).replace(/\D/g, "");
+    var h = PHIST[id] = PHIST[id] || [], top = h[0], now = new Date();
+    if (h.some(function (x) { return x.d === d; })) return;
+    /* the same batch, its date corrected a moment after it was set */
+    if (top && !top.s && top.at && now - new Date(top.at) < 15 * 60000) { top.d = d; top.at = now.toISOString(); }
+    else h.push({ d: d, at: now.toISOString() });
+    phSort(h);
+    save(LS_PHIST, PHIST);
+  }
+  /* whole calendar days, so a batch made this morning is not "1 day" old by the afternoon */
+  function phDays(a, b) {
+    var x = new Date(a.getFullYear(), a.getMonth(), a.getDate()), y = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((y - x) / 86400000);
+  }
+  function phHTML(id) {
+    var h = PHIST[id];
+    if (!h || !h.length) return "";
+    phSort(h);
+    var lasted = [];
+    for (var i = 1; i < h.length; i++) { var a = phDate(h[i].d), b = phDate(h[i - 1].d); if (a && b) lasted.push(phDays(a, b)); }
+    var avg = lasted.length ? Math.round(lasted.reduce(function (x, y) { return x + y; }, 0) / lasted.length * 10) / 10 : null;
+    var sum = h.length === 1 ? tln("1 batch", "1 batch") : tln("{n} batches", "{n} batches").replace("{n}", h.length);
+    if (lasted.length) sum += " \u00B7 " + (lasted[0] === 1 ? tt({ en: "the last one lasted 1 day", nl: "de vorige ging 1 dag mee" })
+                                             : tln("the last one lasted {n} days", "de vorige ging {n} dagen mee").replace("{n}", lasted[0]));
+    if (lasted.length > 1) sum += " \u00B7 " + tln("on average {n} days", "gemiddeld {n} dagen").replace("{n}", dec(String(avg)));
+    return '<details class="ph"' + (PHOPEN[id] ? " open" : "") + ' data-ph="' + esc(id) + '"><summary>' +
+      et({ en: "History", nl: "Geschiedenis" }) + ': <span class="ph-s">' + esc(sum) + "</span></summary>" +
+      '<ol class="ph-l">' + h.map(function (x, i) {
+        var dd = phDate(x.d), next = i > 0 ? phDate(h[i - 1].d) : null, life;
+        if (!dd) return "";
+        if (next) { var ln = phDays(dd, next); life = ln === 1 ? tt({ en: "lasted 1 day", nl: "ging 1 dag mee" }) : tln("lasted {n} days", "ging {n} dagen mee").replace("{n}", ln); }
+        else { var n = phDays(dd, new Date()); life = n <= 0 ? tt({ en: "in use, made today", nl: "in gebruik, vandaag gemaakt" })
+                                                     : n === 1 ? tt({ en: "in use, made yesterday", nl: "in gebruik, gisteren gemaakt" })
+                                                     : tln("in use, {n} days so far", "in gebruik, al {n} dagen").replace("{n}", n); }
+        var key = esc(id + "|" + x.d);
+        return '<li><span class="ph-d">' + esc(dotOf(dd)) + '</span> <span class="ph-life' + (next ? "" : " now") + '">' + esc(life) + "</span>" +
+          '<span class="ph-q"><input type="text" class="ph-in" data-phq="' + key + '" value="' + esc(x.q || "") + '" placeholder="' +
+            et({ en: "How much? e.g. 1.8 L", nl: "Hoeveel? bv. 1,8 L" }) + '" aria-label="' + et({ en: "How much this batch made", nl: "Hoeveel deze batch opleverde" }) + '">' +
+          '<button type="button" class="ph-x" data-phdel="' + key + '" aria-label="' + et({ en: "Remove this batch", nl: "Deze batch weghalen" }) + '">&times;</button></span></li>';
+      }).join("") + "</ol></details>";
+  }
+  var PHOPEN = {};
+  document.addEventListener("toggle", function (e) {
+    var d = e.target; if (!d || !d.getAttribute || d.getAttribute("data-ph") == null) return;
+    PHOPEN[d.getAttribute("data-ph")] = d.open;
+  }, true);
+  function phFind(key) {
+    var cut = key.lastIndexOf("|"), id = key.slice(0, cut), d = key.slice(cut + 1), h = PHIST[id] || [];
+    for (var i = 0; i < h.length; i++) if (h[i].d === d) return { id: id, h: h, i: i };
+    return null;
+  }
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!t || !t.getAttribute || t.getAttribute("data-phq") == null) return;
+    var f = phFind(t.getAttribute("data-phq")); if (!f) return;
+    var v = t.value.trim();
+    if (v) f.h[f.i].q = v; else delete f.h[f.i].q;
+    save(LS_PHIST, PHIST);
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-phdel]");
+    if (!b) return;
+    if (!armed(b, tt({ en: "Remove?", nl: "Weg?" }))) return;
+    var f = phFind(b.getAttribute("data-phdel")); if (!f) return;
+    f.h.splice(f.i, 1);
+    if (!f.h.length) delete PHIST[f.id];
+    save(LS_PHIST, PHIST);
+    var y = window.scrollY || 0; render(); window.scrollTo(0, y);
+  });
+  /* The newest batch's size, read as litres, for the cost per drink */
+  function phLitres(id) {
+    var h = PHIST[id]; if (!h) return null;
+    phSort(h);
+    for (var i = 0; i < h.length; i++) {
+      var m = /(\d+(?:[.,]\d+)?)\s*(ml|l\b|liter|litre|л|لتر)/i.exec(h[i].q || "");
+      if (m) { var n = parseFloat(m[1].replace(",", ".")); if (/ml/i.test(m[2])) n /= 1000; if (n > 0 && n < 50) return n; }
+    }
+    return null;
+  }
+
   function paintMk(i) {
     var wrap = i.parentNode, out = wrap && wrap.querySelector(".mk-out");
     if (!out) return;
@@ -5454,6 +5567,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     save(LS_MADE, MADE);
     /* Repaint only this cell's readout, so the caret stays put. */
     paintMk(i);
+    if (String(i.dataset.made).indexOf("prep-") === 0 && /^\d{6}$/.test(i.value) && phDate(i.value)) phLater(i.dataset.made);
   });
 
   /* One tap for the common case: the container is being opened right now. */
@@ -5466,7 +5580,21 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     MADE[b.dataset.today] = i.value;
     save(LS_MADE, MADE);
     paintMk(i);
+    if (String(b.dataset.today).indexOf("prep-") === 0) { phRecord(b.dataset.today, i.value); phPaint(b.dataset.today); }
   });
+  /* A typed date counts once the field is left, so 0512 on the way to 051226 is not a batch */
+  var PHT = {};
+  function phLater(id) { clearTimeout(PHT[id]); PHT[id] = setTimeout(function () { delete PHT[id]; phRecord(id, MADE[id]); phPaint(id); }, 1500); }
+  function phPaint(id) {
+    var cells = document.querySelectorAll('#root [data-made="' + CSS.escape(id) + '"]');
+    for (var i = 0; i < cells.length; i++) {
+      var td = cells[i].closest("td"); if (!td) continue;
+      var old = td.querySelector("details.ph"), t = document.createElement("div");
+      t.innerHTML = phHTML(id);
+      if (old) { if (t.firstChild) old.parentNode.replaceChild(t.firstChild, old); else old.parentNode.removeChild(old); }
+      else if (t.firstChild) td.appendChild(t.firstChild);
+    }
+  }
 
   /* Settled shelf lives, the summary panel under the prep table. */
   var SHELF = [
@@ -5474,8 +5602,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      {en:"8 days refrigerated once opened. Lime, lemon, strawberry, passionfruit alike. Not 3 weeks.",
       nl:"8 dagen gekoeld na openen. Limoen, citroen, aardbei en passievrucht net zo goed. Geen 3 weken."}],
     [{en:"Jade's mint syrup:",nl:"De muntsiroop van Jade:"},
-     {en:"about 2 months refrigerated. It is high sugar.",
-      nl:"ongeveer 2 maanden gekoeld. Hij is hoog in suiker."}],
+     {en:"1 week refrigerated, for now. The new recipe is a light syrup (500 g sugar to 1.5 to 1.8 L water), not the old high-sugar one, so the old 2 months no longer holds.",
+      nl:"1 week gekoeld, voorlopig. Het nieuwe recept is een lichte siroop (500 g suiker op 1,5 tot 1,8 L water), niet meer de oude met veel suiker, dus de oude 2 maanden gelden niet meer."}],
     [{en:"Coconut cream, decanted:",nl:"Kokosroom, afgetapt:"},{en:"3 days, as on Kara's label.",nl:"3 dagen, zoals op het etiket van Kara."}],
     [{en:"Hibiscus:",nl:"Hibiscus:"},
      {en:"48 hours, and that one is not negotiable.",nl:"48 uur, en daar valt niet over te praten."}]
@@ -5789,8 +5917,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                 et({ en: "Back to Order of operations", nl: "Terug naar Volgorde van werken" }) + "</button>" : "") +
           "</td><td>" + esc(pf(r, 1)) + "</td>" +
           "<td>" + esc(pf(r, 2)) + "</td><td>" + esc(pf(r, 3)) + "</td>" +
-          "<td>" + madeCell(id, (PREPED[prepId(r)] && PREPED[prepId(r)]["keeps_" + LANG] != null) ? PREPED[prepId(r)]["keeps_" + LANG] : r[2]) + "</td>" +
-          '<td class="qmethod">' + (pf(r, 4) ? esc(pf(r, 4))
+          "<td>" + madeCell(id, (PREPED[prepId(r)] && PREPED[prepId(r)]["keeps_" + LANG] != null) ? PREPED[prepId(r)]["keeps_" + LANG] : r[2]) + phHTML(id) + "</td>" +
+          '<td class="qmethod">' + (pf(r, 4) ? '<span class="qm-t">' + esc(pf(r, 4)) + "</span>"
             : '<span class="qdash">' + et({ en: "Nothing to batch", nl: "Niets voor te bereiden" }) + "</span>") +
           (pf(r, 5) ? '<div class="qflag">' + esc(pf(r, 5)) + "</div>" : "") +
           noteBox(id, { en: "Note for " + tt(r[0]) + ".", nl: "Notitie voor " + tt(r[0]) + "." }) +
@@ -8905,7 +9033,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-inv-cols-gone-v1": ["val", function (v) { COLS_GONE = v || []; }, 0],
     "quatro-units-v1":         ["val", function (v) { UNITLIST = v; }, 0],
     "quatro-recount-v1":       ["val", null, 0],
-    "quatro-inv-counted-v1":   ["map", function (v) { CNT = v || {}; }, 1]
+    "quatro-inv-counted-v1":   ["map", function (v) { CNT = v || {}; }, 1],
+    "quatro-prep-hist-v1":     ["map", function (v) { PHIST = v || {}; }, 1]
   };
   var SYDB = null, SYSNAP = false, SYR = {}, SYQ = {}, SYFLY = {}, SYT = {}, SYWAIT = {}, SYWT = null, SYBADK = {}, SYCHG = false;
   var SYM = load("quatro-sync-v1", {}), SYB = load("quatro-sync-base-v1", {});
@@ -9091,8 +9220,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       basis: tln("Made here: 10 g dried hibiscus per 2.5 L pitcher", "Hier gemaakt: 10 g gedroogde hibiscus per kan van 2,5 L") };
     if (k === "bpt") return { ml: bp == null ? null : bp * 10 / 2500,
       basis: tln("Made here: up to 10 g dried butterfly pea per 2.5 L", "Hier gemaakt: tot 10 g gedroogde vlindererwt per 2,5 L") };
-    return { ml: mint == null ? null : (mint * 100 + sugKg) / 1500,
-      basis: tln("Made here: 100 g mint and 1 kg sugar make about 1.5 L", "Hier gemaakt: 100 g munt en 1 kg suiker geven ongeveer 1,5 L") };
+    /* 05.12.26: 1 box of mint (200 g) and 500 g sugar; the batch size is the
+       one last written in the history, 1.8 L until someone measures one */
+    var yl = phLitres("prep-jade-s-homemade-mint-syrup"), L = yl || 1.8;
+    return { ml: mint == null ? null : (mint * 200 + sugKg * 0.5) / (L * 1000),
+      basis: tln("Made here: 1 box of mint (200 g) and 500 g sugar make {y} L", "Hier gemaakt: 1 bak munt (200 g) en 500 g suiker geven {y} L").replace("{y}", dec(String(L))) +
+        (yl ? "" : " " + tln("(estimate, until a batch is measured)", "(schatting, tot er een batch gemeten is)")) };
   }
   function cpAmt(q, u) { return (u === "pcs" ? dec(String(q)) : dec(String(Math.round(q * 10) / 10))) + " " + (u === "pcs" ? tln("lime", "limoen") : u); }
   function cpLine(b) {
