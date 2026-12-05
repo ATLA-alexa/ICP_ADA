@@ -243,7 +243,7 @@ tr.inv-r:hover .iv-grip, .iv-grip:focus { opacity: .85; }
    the way a Notion table does, and the name stays pinned on the left so you
    always know which line you are reading across. */
 @media (min-width: 720px) {
-  .inv-t th.c-item, .inv-t td.c-item { position: sticky; left: 0; z-index: 1; background: #fff;
+  .inv-t th.c-item, .inv-t td.c-item { position: sticky; inset-inline-start: 0; z-index: 1; background: #fff;
     box-shadow: inset -1px 0 0 var(--limestone-deep); }
   .inv-t th.c-item { background: var(--limestone-deep); z-index: 2; }
   .inv-t tr.par td.c-item { background: #FBF9F5; }
@@ -255,7 +255,7 @@ tr.inv-r:hover .iv-grip, .iv-grip:focus { opacity: .85; }
      layout lives on an inner span, pinned left so it stays in view while the
      table scrolls sideways. */
   .inv-t tr.inv-cat td { display: table-cell; }
-  .inv-t tr.inv-cat .cat-in { position: sticky; left: 10px; display: inline-flex; align-items: baseline;
+  .inv-t tr.inv-cat .cat-in { position: sticky; inset-inline-start: 10px; display: inline-flex; align-items: baseline;
     gap: 10px; max-width: 740px; }
   .inv-t tr.inv-cat .cat-r { margin-left: 14px; }
   /* Room for each field on one or two lines, so a row is a row and not a
@@ -386,6 +386,22 @@ tr.inv-new td { padding: 2px 10px; border-bottom: 1px solid var(--limestone-deep
 .iv-cd { flex: 1 1 100%; font-size: 12px; line-height: 1.4; color: var(--ink-soft); padding: 0 0 2px; padding-inline-start: 82px; margin-top: -6px; }
 .iv-hm-d { font-size: 12px; line-height: 1.45; color: var(--ink-soft); padding: 0 10px 8px; max-width: 280px; }
 /* ---- counting: the card, the colours, one by one ---- */
+/* 05.12.26: the Inventory table on a phone, a box of its own */
+.iv-pg, .iv-swipe { display: none; }
+@media (max-width: 719px) {
+  body.iv-cols .iv-swipe { display: block; font-size: 12px; color: var(--ink-soft); margin: 4px 0 6px; }
+  body.iv-cols .iv-wrap { max-height: var(--ivbox, 70vh); overflow: auto; -webkit-overflow-scrolling: touch; }
+  body.iv-cols .iv-wrap table.inv-t thead th, body.iv-cols .iv-wrap table.inv-t thead th[data-col] { position: sticky; top: 0; z-index: 3; background: var(--limestone-deep); }
+  body.iv-cols .iv-wrap table.inv-t thead th.c-item[data-col] { inset-inline-start: 0; z-index: 5; }
+  body.iv-cols .iv-wrap table.inv-t thead th.pin[data-col] { z-index: 4; }
+  body.iv-cols .iv-pg { display: flex; gap: 6px; margin-top: 6px; }
+  body.iv-cols .iv-pg button { width: 34px; height: 30px; border-radius: 8px; border: 1px solid var(--gold); background: #fff; color: var(--ink);
+    font-size: 12px; line-height: 1; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  body.iv-cols .iv-pg button:disabled { opacity: .3; }
+  /* drawn here so the heading's own text stays just its name */
+  body.iv-cols .iv-pg button[data-ivpg="-1"]::before { content: "\25C0"; }
+  body.iv-cols .iv-pg button[data-ivpg="1"]::before { content: "\25B6"; }
+}
 .cnt-card { margin: 10px 0 16px; padding: 14px 16px 12px; border-radius: 16px; border: 1px solid var(--gold-pale);
   background: linear-gradient(135deg, #FFF6E2 0%, #F2F7EC 100%); box-shadow: 0 2px 10px rgba(60,45,10,.06); }
 .cnt-card.all { background: linear-gradient(135deg, #E6F4E8 0%, #F5FBF1 100%); border-color: #A9D2B0; }
@@ -1315,12 +1331,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   /* Columns on a phone (04.12.26): the full table, swiped sideways inside its
      frame, the name pinned on the left, as on a wider screen */
   body.iv-cols .inv-t td.c-item { min-width: 250px; }
-  body.iv-cols .inv-t th.c-item, body.iv-cols .inv-t td.c-item { position: sticky; left: 0; z-index: 1; background: #fff;
+  body.iv-cols .inv-t th.c-item, body.iv-cols .inv-t td.c-item { position: sticky; inset-inline-start: 0; z-index: 1; background: #fff;
     box-shadow: inset -1px 0 0 var(--limestone-deep); }
   body.iv-cols .inv-t th.c-item { background: var(--limestone-deep); z-index: 2; }
   body.iv-cols .inv-t tr.par td.c-item { background: #FBF9F5; }
   body.iv-cols .inv-t tr.inv-cat td { display: table-cell; }
-  body.iv-cols .inv-t tr.inv-cat .cat-in { position: sticky; left: 10px; display: inline-flex; align-items: baseline;
+  body.iv-cols .inv-t tr.inv-cat .cat-in { position: sticky; inset-inline-start: 10px; display: inline-flex; align-items: baseline;
     gap: 10px; max-width: 740px; }
   body.iv-cols .inv-t tr.inv-cat .cat-r { margin-left: 14px; }
   body.iv-cols .inv-t td.c-have, body.iv-cols .inv-t td.c-need, body.iv-cols .inv-t td.c-buy { white-space: nowrap; }
@@ -1338,7 +1354,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   body.iv-cols .inv-t tr.par td.pin { background: #FBF9F5; }
   body.iv-cols .inv-t .pin-last { box-shadow: inset -1px 0 0 var(--gold-pale); }
   body.iv-cols .inv-t .iv-ed .ed-t { display: none; }
-  body.iv-cols .inv-t td.c-item { min-width: 170px; }
+  body.iv-cols .inv-t td.c-item { min-width: 150px; }
 }
 .iv-lay { display: none; }
 @media (max-width: 719px) {
@@ -2947,17 +2963,59 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     try { localStorage.setItem("quatro-inv-layout-v1", IVLAY); } catch (x) {}
     ivLay(); render();
   });
+  /* On a phone the table is its own box, as tall as the screen under the
+     bar: the headings stick to its top and the names to its left, so a
+     column always says what it is. Where it was scrolled to survives a redraw. */
+  var IVBOX = { x: 0, y: 0 };
+  function ivBox() {
+    var w = document.querySelector("#root .iv-wrap");
+    if (!w) return;
+    var bar = document.querySelector(".topbar"), bh = bar ? Math.max(0, bar.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty("--ivbox", Math.max(320, Math.round(window.innerHeight - bh - 12)) + "px");
+    if (w.__ivb) return;
+    w.__ivb = true;
+    w.scrollLeft = IVBOX.x; w.scrollTop = IVBOX.y;
+    ivPgState(w);
+    w.addEventListener("scroll", function () { IVBOX.x = w.scrollLeft; IVBOX.y = w.scrollTop; ivPgState(w); }, { passive: true });
+  }
+  function ivPgState(w) {
+    var a = document.querySelectorAll("#root [data-ivpg]");
+    for (var i = 0; i < a.length; i++) {
+      var d = +a[i].getAttribute("data-ivpg");
+      var max = w.scrollWidth - w.clientWidth, rtl = document.documentElement.dir === "rtl";
+      var lo = rtl ? -max : 0, hi = rtl ? 0 : max;
+      a[i].disabled = max <= 2 || (d < 0 ? w.scrollLeft <= lo + 2 : w.scrollLeft >= hi - 2);
+    }
+  }
+  /* One screen of columns at a time; the name column stays where it is */
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("#root [data-ivpg]");
+    if (!b) return;
+    e.stopPropagation(); e.preventDefault();
+    var w = b.closest(".iv-wrap"); if (!w) return;
+    var it = w.querySelector("thead th.c-item"), step = Math.max(120, w.clientWidth - (it ? it.offsetWidth : 0) - 16);
+    w.scrollBy({ left: +b.getAttribute("data-ivpg") * step, behavior: "smooth" });
+  }, true);
+  function ivBoxOn() {
+    var w = document.querySelector("#root .iv-wrap");
+    return !!(w && getComputedStyle(w).overflowY !== "visible" && w.scrollHeight > w.clientHeight + 2);
+  }
   function ivPinLayout() {
+    ivBox();
     var t = document.querySelector("#root table.inv-t");
     if (!t) return;
     var ths = t.querySelectorAll("thead th.pin"), i, j;
     if (!ths.length) return;
     var wide = window.innerWidth >= 720 || document.body.classList.contains("iv-cols");
     var item = t.querySelector("thead th.c-item"), left = item ? item.offsetWidth : 0;
+    var rtl = document.documentElement.dir === "rtl";
     for (i = 0; i < ths.length; i++) {
       var id = ths[i].getAttribute("data-col");
       var cells = [ths[i]].concat([].slice.call(t.querySelectorAll('td.pin[data-k="' + CSS.escape(id) + '"]')));
-      for (j = 0; j < cells.length; j++) cells[j].style.left = wide ? left + "px" : "";
+      for (j = 0; j < cells.length; j++) {
+        cells[j].style.left = wide && !rtl ? left + "px" : "";
+        cells[j].style.right = wide && rtl ? left + "px" : "";
+      }
       left += ths[i].offsetWidth;
     }
   }
@@ -4072,7 +4130,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '<div class="iv-lay"><span class="smallcaps">' + et({ en: "On this phone", nl: "Op deze telefoon" }) + "</span>" +
         '<button type="button" data-ivlay="cols" aria-pressed="' + (IVLAY === "cols") + '">' + et({ en: "Columns", nl: "Kolommen" }) + "</button>" +
         '<button type="button" data-ivlay="cards" aria-pressed="' + (IVLAY === "cards") + '">' + et({ en: "Cards", nl: "Kaarten" }) + "</button></div>" +
-      '<div class="tablewrap"><table class="inv-t' + (sortC ? " sorted" : "") + '"><thead><tr>' +
+      '<p class="iv-swipe">' + et({ en: "Swipe the table sideways, or tap \u25C0 \u25B6 under Ingredient. The headings stay on top while you scroll down.",
+                                   nl: "Veeg de tabel opzij, of tik op \u25C0 \u25B6 onder Ingredient. De koppen blijven bovenaan terwijl je naar beneden scrolt." }) + "</p>" +
+      '<div class="tablewrap iv-wrap"><table class="inv-t' + (sortC ? " sorted" : "") + '"><thead><tr>' +
       cols.map(function (c) {
         var sd = sortC && sortC.id === c.id ? SORT.dir : 0;
         return '<th data-col="' + esc(c.id) + '" class="c-' + (c.custom ? "x" : esc(c.id)) +
@@ -4080,6 +4140,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           (c.fit ? " fit" : "") + (sd ? " sorted" : "") + '" aria-haspopup="menu"' + (sd ? ' aria-sort="' + (sd === 1 ? "ascending" : "descending") + '"' : "") +
           (colDesc(c) ? ' title="' + esc(colDesc(c)) + '"' : "") + ">" +
           esc(colName(c)) + (sd ? '<span class="th-s">' + (sd === 1 ? "&uarr;" : "&darr;") + "</span>" : "") +
+          (c.id === "item" ? '<span class="iv-pg"><button type="button" data-ivpg="-1" aria-label="' + et({ en: "Columns to the left", nl: "Kolommen naar links" }) + '"></button>' +
+            '<button type="button" data-ivpg="1" aria-label="' + et({ en: "Columns to the right", nl: "Kolommen naar rechts" }) + '"></button></span>' : "") +
           '<span class="th-m" aria-hidden="true"></span></th>';
       }).join("") +
       '<th class="c-plus"><button type="button" id="iv-col-plus" title="' +
@@ -4389,10 +4451,17 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ASX = x < r.left + 40 ? -10 : x > r.right - 40 ? 10 : 0;
     if (ASX && !ASRAF) ASRAF = requestAnimationFrame(stepScroll);
   }
+  var ASB = null;
   function autoScroll(y) {
     var bar = document.querySelector(".topbar");
     var top = (bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0) + 48;
     var bot = window.innerHeight - 48;
+    ASB = null;
+    if (DRAG && DRAG.kind === "row" && ivBoxOn()) {
+      ASB = document.querySelector("#root .iv-wrap");
+      var br = ASB.getBoundingClientRect(), hd = ASB.querySelector("thead");
+      top = Math.max(top, br.top + (hd ? hd.offsetHeight : 0) + 40); bot = Math.min(bot, br.bottom - 40);
+    }
     ASY = y < top ? -Math.ceil((top - y) / 3) : y > bot ? Math.ceil((y - bot) / 3) : 0;
     /* the Columns list scrolls only while part of it is out of sight */
     var cl = DRAG && DRAG.kind === "pcol" && document.querySelector("#root .iv-cl.shown");
@@ -4405,7 +4474,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function stepScroll() {
     ASRAF = 0;
     if (!DRAG || !DRAG.on || !(ASY || ASX)) return;
-    if (ASY) window.scrollBy(0, Math.max(-24, Math.min(24, ASY)));
+    if (ASY) { if (ASB) ASB.scrollTop += Math.max(-24, Math.min(24, ASY)); else window.scrollBy(0, Math.max(-24, Math.min(24, ASY))); }
     if (ASX && ASW) ASW.scrollLeft += ASX;
     dragOver(DRAG.lx, DRAG.ly);
     ASRAF = requestAnimationFrame(stepScroll);
@@ -4473,6 +4542,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }
     var col = g.getAttribute("data-col");
     if (col === "item") return;
+    /* 05.12.26: on a touch screen a heading is for swiping and tapping;
+       columns are moved in the Columns list there */
+    if (col && e.pointerType === "touch") return;
     if (!col && SORT) return;          /* a sorted list has no order of its own to drag in */
     DRAG = { kind: col ? "col" : "row", id: col || g.getAttribute("data-grip"), el: g,
              x0: e.clientX, y0: e.clientY, lx: e.clientX, ly: e.clientY, on: false, pid: e.pointerId, tgt: null };
@@ -8063,7 +8135,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       var band = document.querySelector('#root tr.inv-cat[data-fold="' + CSS.escape(key) + '"]');
       if (!band) return;
       var bar = document.querySelector(".topbar"), off = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
-      window.scrollTo({ top: band.getBoundingClientRect().top + window.scrollY - off - 6 });
+      if (ivBoxOn()) {
+        var w = document.querySelector("#root .iv-wrap"), hd = w.querySelector("thead");
+        window.scrollTo({ top: w.getBoundingClientRect().top + window.scrollY - off - 6 });
+        w.scrollTop += band.getBoundingClientRect().top - w.getBoundingClientRect().top - (hd ? hd.offsetHeight : 0);
+      } else window.scrollTo({ top: band.getBoundingClientRect().top + window.scrollY - off - 6 });
       band.classList.add("iv-flash");
       setTimeout(function () { band.classList.remove("iv-flash"); }, 2600);
     }, 80);
