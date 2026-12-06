@@ -45,6 +45,50 @@
   #keypop .rel button { flex: 1; }
   #keypop .hint { margin: 10px 2px 0; font-size: 13.5px; line-height: 1.4; color: var(--muted); min-height: 38px; }
   #keypop .hint b { color: var(--ink); }
+  /* ---------- Instrument dock: piano roll, chord lane, keyboard ---------- */
+  :root { --dock-h: 0px; }
+  #info { bottom: calc(var(--dock-h) + 16px); }
+  #dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 12; color: #ece6f2;
+    background: linear-gradient(180deg, #1d1a24, #121017); border-top: 1px solid #3a3446; box-shadow: 0 -10px 30px rgba(20,10,30,.35);
+    padding: 8px 14px 6px; user-select: none; -webkit-user-select: none; }
+  #dock[hidden] { display: none; }
+  #dock button { background: #262230; color: #ece6f2; border-color: #4a4358; min-height: 32px; padding: 5px 11px; font-size: 13.5px; }
+  #dock button:hover { background: #312b3e; }
+  #dock button.on { background: #5aa2e6; border-color: #5aa2e6; color: #0f1a26; }
+  #dock .dhead { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  #dock .dhead .lbl { font-size: 11px; letter-spacing: .1em; color: #a89fb8; margin-left: 4px; }
+  #dock .dhead .sp { flex: 1; }
+  #dock button.play { width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; background: #f2a024; border-color: #f2a024; color: #1d1a24; font-size: 17px; }
+  #dock button.play:hover { background: #ffb43e; }
+  #dock button small { color: #a89fb8; letter-spacing: .08em; font-size: 10.5px; margin-right: 5px; }
+  #dock .rollwrap { overflow-x: auto; overflow-y: hidden; border-radius: 10px; background: #15131b; border: 1px solid #3a3446; }
+  #dock .rollwrap svg { display: block; cursor: crosshair; }
+  #dock .kbwrap { display: flex; justify-content: center; padding-top: 6px; }
+  #dock .kbwrap svg { cursor: pointer; }
+  #dock .dhint { margin: 4px 2px 0; font-size: 12px; color: #a89fb8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #bpmPop, #chordMenu { position: fixed; z-index: 40; background: #22202b; border: 1px solid #4a4358; border-radius: 16px; padding: 12px 14px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.45); color: #ece6f2; font-size: 14px; }
+  #bpmPop[hidden], #chordMenu[hidden] { display: none; }
+  #bpmPop { width: 270px; }
+  #bpmPop .row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+  #bpmPop input[type=number] { width: 100%; text-align: center; font: inherit; font-size: 20px; font-weight: 600; padding: 6px; border-radius: 10px; border: 1px solid #4a4358; background: #15131b; color: #fff; }
+  #bpmPop input[type=range] { width: 100%; accent-color: #5aa2e6; }
+  #bpmPop hr { border: 0; border-top: 1px solid #3a3446; margin: 10px 0; }
+  #bpmPop .sw { display: flex; align-items: center; justify-content: space-between; }
+  #bpmPop .seg2 { display: flex; gap: 6px; }
+  #bpmPop .seg2 button, #bpmPop .row button { background: #262230; color: #ece6f2; border-color: #4a4358; min-height: 30px; padding: 4px 12px; }
+  #bpmPop .seg2 button.on { background: #5aa2e6; border-color: #5aa2e6; color: #0f1a26; }
+  #bpmPop .off { opacity: .4; pointer-events: none; }
+  #bpmPop label.tg { position: relative; width: 44px; height: 24px; flex: none; }
+  #bpmPop label.tg input { opacity: 0; width: 0; height: 0; }
+  #bpmPop label.tg span { position: absolute; inset: 0; border-radius: 99px; background: #4a4358; transition: background .15s; cursor: pointer; }
+  #bpmPop label.tg span::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  #bpmPop label.tg input:checked + span { background: #5aa2e6; }
+  #bpmPop label.tg input:checked + span::after { transform: translateX(20px); }
+  #chordMenu { display: grid; grid-template-columns: repeat(4, auto); gap: 6px; padding: 10px; }
+  #chordMenu button { min-height: 0; padding: 6px 10px; border-radius: 10px; border: 0; font-weight: 700; font-size: 15px; line-height: 1.1; }
+  #chordMenu button small { display: block; font-weight: 500; font-size: 11px; opacity: .85; }
+  #chordMenu button.clr { background: #3a3446; color: #ece6f2; }
   /* ---------- Toolbar ---------- */
   #toolbar {
     position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 20;
@@ -330,6 +374,7 @@
   </div>
   <div class="sep"></div>
   <button id="btnKey" aria-haspopup="dialog" aria-expanded="false"></button>
+  <button id="btnDock" data-t="dockBtn"></button>
   <div class="sep"></div>
   <div class="grp">
     <label data-t="interval"></label>
@@ -349,6 +394,9 @@
 </div>
 
 <div id="keypop" role="dialog" aria-label="Key" hidden></div>
+<div id="dock" hidden></div>
+<div id="bpmPop" hidden></div>
+<div id="chordMenu" hidden></div>
 
 <div id="viewport">
   <div id="paper"></div>
@@ -637,7 +685,7 @@
       ivTitle: "Intervalle", ivSub: k => `Der Abstand zwischen zwei Tönen, hier ab <b>${k}</b>. Zeile anklicken, um das Intervall auf der Säule zu zeigen und zu hören, oder mit „Zwei Töne“ selbst zwei Töne wählen.`,
       thSemi: "Halbtöne", thIv: "Intervall", thEx: "Beispiel", thQ: "Art", thModes: "Vorhanden in (ab Grundton)", thFn: "Aufgabe in der Harmonielehre",
       mdShort: { ionian: "Ion", dorian: "Dor", phrygian: "Phr", lydian: "Lyd", mixolydian: "Mix", aeolian: "Äol", locrian: "Lok" },
-      kpKey: "TONART", kpNone: "wählen", kpShort: { chrom: "chrom.", ionian: "Dur", aeolian: "Moll", harmonic: "harm. Moll", melodic: "mel. Moll", dorian: "dor", phrygian: "phr", lydian: "lyd", mixolydian: "mix", locrian: "lok" }, kpRing: "Quintenzirkel", kpGrpScale: "Tonleitern", kpGrpMode: "Kirchentonarten", kpPar: "Parallel", kpRel: "Relativ", kpParHint: "<b>Parallel:</b> Grundton bleibt, die Tonart wechselt (H-Dur → H-Phrygisch).", kpRelHint: "<b>Relativ:</b> Die Töne bleiben, der Grundton wandert (h-Moll → Fis-Phrygisch: gleiche Töne wie D-Dur).",
+      dockBtn: "🎹 Instrument", dkHideKb: "Klaviatur ausblenden", dkShowKb: "Klaviatur zeigen", dkShow: "ZEIGE", dkMel: "Melodie", dkChd: "Akkorde", dkCol: "FARBEN", dkColKs: "Klangsäule", dkColDeg: "Stufen", dkPreset: "VORLAGE", dkArp: "Arpeggio", dkScale: "Tonleiter", dkClear: "Leeren", dkLoop: "Schleife", dkStart: "Zum Anfang", dkPlay: "Abspielen / Pause (Leertaste)", dkSwing: "Swing", dkHalf: "1/2 Schlag", dkQuarter: "1/4 Schlag", dkSwHint: "50 % = gerade · 67 % = Triolen-Swing · 75 % = punktiert", dkNone: "kein Akkord", dkChrom: "Chromatisch gewählt: Das Raster zeigt Dur.", dkHint: "Raster anklicken = Note setzen · ziehen = länger · Note anklicken = löschen · Akkordleiste anklicken = Akkord wählen · Zahlen links = Stufen der Tonart · Leertaste = Play/Pause", kpKey: "TONART", kpNone: "wählen", kpShort: { chrom: "chrom.", ionian: "Dur", aeolian: "Moll", harmonic: "harm. Moll", melodic: "mel. Moll", dorian: "dor", phrygian: "phr", lydian: "lyd", mixolydian: "mix", locrian: "lok" }, kpRing: "Quintenzirkel", kpGrpScale: "Tonleitern", kpGrpMode: "Kirchentonarten", kpPar: "Parallel", kpRel: "Relativ", kpParHint: "<b>Parallel:</b> Grundton bleibt, die Tonart wechselt (H-Dur → H-Phrygisch).", kpRelHint: "<b>Relativ:</b> Die Töne bleiben, der Grundton wandert (h-Moll → Fis-Phrygisch: gleiche Töne wie D-Dur).",
       infoPair0: "<b>Zwei Töne:</b> Klicke den ersten Ton auf der Säule oder in der Tonleiter an.",
       infoPair1: n => `Erster Ton: <b>${n}</b> – jetzt den zweiten Ton anklicken.`,
       infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · ${s} Halbt${s === 1 ? "on" : "öne"} · ein dritter Klick beginnt ein neues Intervall.`,
@@ -706,7 +754,7 @@
       ivTitle: "Intervals", ivSub: k => `The distance between two notes, here from <b>${k}</b>. Click a row to see and hear it on the column, or use “Two notes” to pick two notes yourself.`,
       thSemi: "Half steps", thIv: "Interval", thEx: "Example", thQ: "Quality", thModes: "Found in (from the root)", thFn: "Job in harmony",
       mdShort: { ionian: "Ion", dorian: "Dor", phrygian: "Phr", lydian: "Lyd", mixolydian: "Mix", aeolian: "Aeo", locrian: "Loc" },
-      kpKey: "KEY", kpNone: "choose", kpShort: { chrom: "chrom.", ionian: "maj", aeolian: "min", harmonic: "harm. min", melodic: "mel. min", dorian: "dor", phrygian: "phr", lydian: "lyd", mixolydian: "mix", locrian: "loc" }, kpRing: "Circle of fifths", kpGrpScale: "Scales", kpGrpMode: "Church modes", kpPar: "Parallel", kpRel: "Relative", kpParHint: "<b>Parallel:</b> the root stays, the mode changes (B major → B Phrygian).", kpRelHint: "<b>Relative:</b> the notes stay, the root moves (B minor → F♯ Phrygian: same notes as D major).",
+      dockBtn: "🎹 Instrument", dkHideKb: "Hide keyboard", dkShowKb: "Show keyboard", dkShow: "SHOW", dkMel: "Melody", dkChd: "Chords", dkCol: "COLOURS", dkColKs: "Klangsäule", dkColDeg: "Degrees", dkPreset: "PRESET", dkArp: "Arpeggio", dkScale: "Scale", dkClear: "Clear", dkLoop: "Loop", dkStart: "To start", dkPlay: "Play / pause (space)", dkSwing: "Swing", dkHalf: "1/2 beat", dkQuarter: "1/4 beat", dkSwHint: "50 % = straight · 67 % = triplet swing · 75 % = dotted", dkNone: "no chord", dkChrom: "Chromatic selected: the grid shows major.", dkHint: "Click the grid = add a note · drag = longer · click a note = delete · click the chord lane = choose a chord · numbers on the left = scale degrees · space = play/pause", kpKey: "KEY", kpNone: "choose", kpShort: { chrom: "chrom.", ionian: "maj", aeolian: "min", harmonic: "harm. min", melodic: "mel. min", dorian: "dor", phrygian: "phr", lydian: "lyd", mixolydian: "mix", locrian: "loc" }, kpRing: "Circle of fifths", kpGrpScale: "Scales", kpGrpMode: "Church modes", kpPar: "Parallel", kpRel: "Relative", kpParHint: "<b>Parallel:</b> the root stays, the mode changes (B major → B Phrygian).", kpRelHint: "<b>Relative:</b> the notes stay, the root moves (B minor → F♯ Phrygian: same notes as D major).",
       infoPair0: "<b>Two notes:</b> click the first note on the column or in the scale.",
       infoPair1: n => `First note: <b>${n}</b> – now click the second note.`,
       infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · ${s} half step${s === 1 ? "" : "s"} · a third click starts a new interval.`,
@@ -776,7 +824,7 @@
       ivTitle: "Интервалы", ivSub: k => `Расстояние между двумя нотами, здесь от <b>${k}</b>. Нажмите на строку, чтобы увидеть и услышать интервал на колонне, или выберите две ноты сами кнопкой «Две ноты».`,
       thSemi: "Полутоны", thIv: "Интервал", thEx: "Пример", thQ: "Вид", thModes: "Есть в ладах (от тоники)", thFn: "Роль в гармонии",
       mdShort: { ionian: "Ион", dorian: "Дор", phrygian: "Фриг", lydian: "Лид", mixolydian: "Микс", aeolian: "Эол", locrian: "Лок" },
-      kpKey: "ТОНАЛЬНОСТЬ", kpNone: "выбрать", kpShort: { chrom: "хром.", ionian: "мажор", aeolian: "минор", harmonic: "гарм. минор", melodic: "мел. минор", dorian: "дор", phrygian: "фриг", lydian: "лид", mixolydian: "микс", locrian: "лок" }, kpRing: "Квинтовый круг", kpGrpScale: "Гаммы", kpGrpMode: "Церковные лады", kpPar: "Одноимённо", kpRel: "Параллельно", kpParHint: "<b>Одноимённо:</b> тоника остаётся, меняется лад (си мажор → си фригийский).", kpRelHint: "<b>Параллельно:</b> ноты остаются, тоника сдвигается (си минор → фа♯ фригийский: те же ноты, что ре мажор).",
+      dockBtn: "🎹 Инструмент", dkHideKb: "Скрыть клавиатуру", dkShowKb: "Показать клавиатуру", dkShow: "ПОКАЗ", dkMel: "Мелодия", dkChd: "Аккорды", dkCol: "ЦВЕТА", dkColKs: "Klangsäule", dkColDeg: "Ступени", dkPreset: "ШАБЛОН", dkArp: "Арпеджио", dkScale: "Гамма", dkClear: "Очистить", dkLoop: "Повтор", dkStart: "В начало", dkPlay: "Играть / пауза (пробел)", dkSwing: "Свинг", dkHalf: "1/2 доли", dkQuarter: "1/4 доли", dkSwHint: "50 % = ровно · 67 % = триольный свинг · 75 % = пунктир", dkNone: "без аккорда", dkChrom: "Выбрана хроматическая гамма: сетка показывает мажор.", dkHint: "Клик по сетке = нота · тянуть = длиннее · клик по ноте = удалить · клик по ленте аккордов = выбрать аккорд · цифры слева = ступени лада · пробел = играть/пауза", kpKey: "ТОНАЛЬНОСТЬ", kpNone: "выбрать", kpShort: { chrom: "хром.", ionian: "мажор", aeolian: "минор", harmonic: "гарм. минор", melodic: "мел. минор", dorian: "дор", phrygian: "фриг", lydian: "лид", mixolydian: "микс", locrian: "лок" }, kpRing: "Квинтовый круг", kpGrpScale: "Гаммы", kpGrpMode: "Церковные лады", kpPar: "Одноимённо", kpRel: "Параллельно", kpParHint: "<b>Одноимённо:</b> тоника остаётся, меняется лад (си мажор → си фригийский).", kpRelHint: "<b>Параллельно:</b> ноты остаются, тоника сдвигается (си минор → фа♯ фригийский: те же ноты, что ре мажор).",
       infoPair0: "<b>Две ноты:</b> нажмите первую ноту на колонне или в гамме.",
       infoPair1: n => `Первая нота: <b>${n}</b> – теперь нажмите вторую.`,
       infoPair2: (a, b, nm, s) => `<b>${a} → ${b}</b>: <b>${nm}</b> · полутонов: ${s} · третье нажатие начинает новый интервал.`,
@@ -841,7 +889,7 @@
   try { const l = localStorage.getItem("klangsaeule-lang"); if (["de", "en", "ru"].includes(l)) state.lang = l; } catch (e) {}
 
   const $ = s => document.querySelector(s);
-  var keyReady = false;
+  var keyReady = false, rollReady = false;
   const viewport = $("#viewport"), world = $("#world"), svg = $("#column");
   const panel = $("#panel"), intro = $("#intro"), paper = $("#paper"), info = $("#info");
   const L = () => T[state.lang];
@@ -1181,6 +1229,7 @@
 
   function renderPanel() {
     if (keyReady) { updateKeyBtn(); if (!keypop.hidden) renderKeyPop(); }
+    if (rollReady && !dock.hidden) renderDockSoon();
     renderModes();
     renderMoods();
     renderIntervals();
@@ -1309,7 +1358,7 @@
   }
   function fit(r, pad = 40) {
     const vw = viewport.clientWidth - ($("#editor").classList.contains("open") ? $("#editor").offsetWidth : 0);
-    const vh = viewport.clientHeight - INFO_H;
+    const dk = document.getElementById("dock"), vh = viewport.clientHeight - INFO_H - (dk && !dk.hidden ? dk.offsetHeight : 0);
     const s = clamp(Math.min((vw - 2 * pad) / r.w, (vh - 2 * pad) / r.h), MIN_S, MAX_S);
     return { s, x: vw / 2 - (r.x + r.w / 2) * s, y: vh / 2 - (r.y + r.h / 2) * s };
   }
@@ -1769,7 +1818,7 @@
       case "Escape": overview(); break;
       case "ArrowRight": case "ArrowUp": e.preventDefault(); selectRoot(state.root == null ? 0 : state.root + 1); break;
       case "ArrowLeft": case "ArrowDown": e.preventDefault(); selectRoot(state.root == null ? 0 : state.root - 1); break;
-      case " ": e.preventDefault(); playScale(); break;
+      case " ": e.preventDefault(); if (!$("#dock").hidden) rollToggle(); else playScale(); break;
       case "+": case "=": zoomCenter(1.35); break;
       case "-": case "_": zoomCenter(1 / 1.35); break;
       case "h": case "H": setMode("ht"); break;
@@ -1780,6 +1829,349 @@
       case "m": case "M": if (state.root != null) { state.scale = state.scale === "aeolian" ? "chrom" : "aeolian"; renderPanel(); placePanel(); } break;
     }
   });
+
+  /* =========================================================
+     Instrument dock: piano roll (melody), chord lane, keyboard, BPM + swing.
+     Rows are scale degrees, so a melody follows any key or mode you pick.
+     ========================================================= */
+  const DEG_COL = ["#9B4DCA", "#C24FB6", "#E0533F", "#E08A35", "#CDB63C", "#6DBE45", "#3DB6BE"];   // degree numbers 1–7
+  const dock = $("#dock"), bpmPop = $("#bpmPop"), chordMenu = $("#chordMenu");
+  const RSTEPS = 64, SLOT = 8, CW = 22, RH = 15, LBL = 66, K_LO = -3, K_HI = 7, LANE = 30;
+  const mod7 = k => ((k % 7) + 7) % 7;
+  function arpNotes(chords) {
+    const out = [];
+    chords.forEach((c, i) => {
+      if (c == null) return;
+      if (i === chords.length - 1) { out.push({ s: i * SLOT, k: 7, len: SLOT }); return; }
+      const b = c + 4 <= K_HI ? c : c - 7;
+      [b, b + 2, b + 4, b + 2].forEach((k, j) => out.push({ s: i * SLOT + j * 2, k, len: 2 }));
+    });
+    return out;
+  }
+  function scaleNotes() {
+    const out = [];
+    for (let r = 0; r < 4; r++) for (let j = 0; j < 8; j++) out.push({ s: r * 16 + j * 2, k: r % 2 ? 7 - j : j, len: 2 });
+    return out;
+  }
+  const ROLL_DEF = () => { const chords = [0, 0, 3, 3, 4, 4, 0, 0]; return { bpm: 100, swing: false, swAmt: 67, swUnit: 8, show: "melody", colors: "ks", loop: true, kb: true, chords, notes: arpNotes(chords) }; };
+  let R;
+  try { R = Object.assign(ROLL_DEF(), JSON.parse(localStorage.getItem("klangsaeule-roll") || "{}")); } catch (e) { R = ROLL_DEF(); }
+  const saveRoll = () => { try { localStorage.setItem("klangsaeule-roll", JSON.stringify(R)); } catch (e) {} };
+  const rp = { playing: false, pos: 0, next: 0, nextT: 0, timer: 0, raf: 0, sched: [], cur: -1 };
+
+  /* key helpers */
+  const rScale = () => state.scale === "chrom" ? "ionian" : state.scale;
+  const rSteps = () => STEPS[rScale()].slice(0, 7);
+  const rRoot = () => state.root == null ? 0 : state.root;
+  const semiOf = k => rRoot() + rSteps()[mod7(k)] + 12 * Math.floor(k / 7);
+  function nameOf(k) {
+    const sp = scaleSpelling(rRoot(), STEPS[rScale()], true, state.spell || 0);
+    return cap(sp.map[rSteps()[mod7(k)]].replace(/['’′,]+$/g, ""));
+  }
+  function chordOf(c) {
+    const a = semiOf(c + 2) - semiOf(c), b = semiOf(c + 4) - semiOf(c);
+    const q = a === 4 && b === 8 ? "+" : a === 4 ? "M" : b === 6 ? "o" : "m";
+    const ro = ["I", "II", "III", "IV", "V", "VI", "VII"][c];
+    const rn = q === "M" ? ro : q === "+" ? ro + "+" : q === "m" ? ro.toLowerCase() : ro.toLowerCase() + "°";
+    const nm = nameOf(c), suf = { M: "", m: "m", o: "°", "+": "+" }[q];
+    const label = state.lang === "de" ? (q === "M" || q === "+" ? nm + (q === "+" ? "+" : "") : nm.toLowerCase() + (q === "o" ? "°" : "")) : nm + suf;
+    return { rn, label, semis: [c, c + 2, c + 4].map(k => semiOf(k) - 12) };
+  }
+  const noteCol = k => R.colors === "deg" ? DEG_COL[mod7(k)] : col(semiOf(k));
+  const chordCol = c => R.colors === "deg" ? DEG_COL[c] : col(semiOf(c));
+
+  /* sound */
+  function voice(semi, at, dur, vol) {
+    if (!state.sound) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = Math.max(at, actx.currentTime), f = 261.63 * Math.pow(2, semi / 12), g = actx.createGain();
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.012);
+      g.gain.setTargetAtTime(vol * 0.55, t + 0.05, 0.25); g.gain.setTargetAtTime(0.0001, t + Math.max(0.06, dur), 0.07);
+      g.connect(actx.destination);
+      [[1, "triangle", 1], [2, "sine", 0.22], [3, "sine", 0.06]].forEach(([m, type, amp]) => {
+        const o = actx.createOscillator(), og = actx.createGain();
+        o.type = type; o.frequency.value = f * m; og.gain.value = amp;
+        o.connect(og).connect(g); o.start(t); o.stop(t + dur + 0.6);
+      });
+    } catch (e) {}
+  }
+  const ctxNow = () => { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); return actx.currentTime; };
+
+  /* timing: 16th-note steps, swing warps the second half of each 1/2- or 1/4-beat pair */
+  const sd = () => 60 / R.bpm / 4;
+  function swingOff(s) {
+    if (!R.swing) return 0;
+    const P = R.swUnit === 8 ? 4 : 2, x = (s % P) / P, w = R.swAmt / 100;
+    return ((x < .5 ? x * w / .5 : w + (x - .5) * (1 - w) / .5) - x) * P;
+  }
+  function playStep(s, t) {
+    const d = sd();
+    R.notes.forEach(n => { if (n.s === s) voice(semiOf(n.k), t, Math.max(0.08, (n.len + swingOff(s + n.len) - swingOff(s)) * d * 0.95), 0.19); });
+    if (s % SLOT === 0) { const c = R.chords[s / SLOT]; if (c != null) chordOf(c).semis.forEach(x => voice(x, t, SLOT * d * 0.95, 0.07)); }
+  }
+  function tick() {
+    const now = ctxNow();
+    while (rp.nextT < now + 0.12) {
+      if (rp.next >= RSTEPS) {
+        if (!R.loop) { if (now > rp.nextT) { rollStop(); rp.pos = 0; renderDockSoon(); } return; }
+        rp.next = 0;
+      }
+      const t = rp.nextT + swingOff(rp.next) * sd();
+      playStep(rp.next, t); rp.sched.push({ t, s: rp.next });
+      rp.next++; rp.nextT += sd();
+    }
+    rp.sched = rp.sched.filter(e => e.t > now - 2);
+  }
+  function frame() {
+    if (!rp.playing) return;
+    const now = actx.currentTime;
+    let ev = null;
+    for (const e of rp.sched) if (e.t <= now && (!ev || e.t >= ev.t)) ev = e;
+    if (ev) {
+      rp.pos = ev.s;
+      const frac = Math.min(1, (now - ev.t) / sd());
+      moveHead(ev.s + frac);
+      if (ev.s !== rp.cur) { rp.cur = ev.s; markNow(); }
+    }
+    rp.raf = requestAnimationFrame(frame);
+  }
+  function rollPlay() {
+    if (rp.playing) return;
+    stopPlay();
+    rp.playing = true; rp.next = rp.pos; rp.nextT = ctxNow() + 0.06; rp.sched = []; rp.cur = -1;
+    tick(); rp.timer = setInterval(tick, 25); rp.raf = requestAnimationFrame(frame);
+    updateDockHead();
+  }
+  function rollStop() {
+    rp.playing = false; clearInterval(rp.timer); cancelAnimationFrame(rp.raf);
+    updateDockHead();
+  }
+  function rollToggle() { rp.playing ? rollStop() : rollPlay(); }
+
+  /* drawing */
+  const rowY = k => (K_HI - k) * RH;
+  const ROLL_H = (K_HI - K_LO + 1) * RH;
+  function rollSvg() {
+    const W = LBL + RSTEPS * CW, H = ROLL_H + LANE + 18;
+    let g = `<svg id="rollSvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="inherit">`;
+    for (let k = K_HI; k >= K_LO; k--) {
+      const y = rowY(k), c = R.colors === "deg" ? DEG_COL[mod7(k)] : col(semiOf(k));
+      g += `<rect x="${LBL}" y="${y}" width="${RSTEPS * CW}" height="${RH}" fill="${c}" opacity="${mod7(k) === 0 ? .22 : .11}"/>`;
+      g += `<g class="rl" data-k="${k}" style="cursor:pointer"><rect x="0" y="${y}" width="${LBL - 2}" height="${RH}" fill="transparent"/>
+        <text x="16" y="${y + RH - 3.5}" font-size="13" font-weight="800" fill="${DEG_COL[mod7(k)]}" text-anchor="middle">${mod7(k) + 1}</text>
+        <text x="30" y="${y + RH - 3.5}" font-size="12.5" font-weight="600" fill="#d9d2e3">${nameOf(k)}</text></g>`;
+    }
+    for (let s = 0; s <= RSTEPS; s++) {
+      const x = LBL + s * CW, w = s % 16 === 0 ? 1.6 : s % 4 === 0 ? .8 : .35;
+      g += `<line x1="${x}" y1="0" x2="${x}" y2="${ROLL_H}" stroke="#fff" stroke-opacity="${s % 16 === 0 ? .5 : s % 4 === 0 ? .2 : .07}" stroke-width="${w}"/>`;
+    }
+    R.notes.forEach((n, i) => {
+      if (n.k < K_LO || n.k > K_HI) return;
+      const c = noteCol(n.k);
+      g += `<rect class="nt" data-i="${i}" x="${LBL + n.s * CW + 1.5}" y="${rowY(n.k) + 1.5}" width="${n.len * CW - 3}" height="${RH - 3}" rx="4" fill="${c}" stroke="${mix(c, "#ffffff", .5)}" stroke-width="1.2"/>`;
+    });
+    const ly = ROLL_H + 2;
+    R.chords.forEach((c, i) => {
+      const x = LBL + i * SLOT * CW;
+      if (c == null) { g += `<rect class="ch" data-slot="${i}" x="${x + 2}" y="${ly}" width="${SLOT * CW - 4}" height="${LANE - 4}" rx="6" fill="#2a2633" stroke="#4a4358" stroke-dasharray="4 3"/><text x="${x + SLOT * CW / 2}" y="${ly + 18}" font-size="13" fill="#7f7690" text-anchor="middle" pointer-events="none">+</text>`; return; }
+      const ch = chordOf(c), cc = chordCol(c);
+      g += `<rect class="ch" data-slot="${i}" x="${x + 2}" y="${ly}" width="${SLOT * CW - 4}" height="${LANE - 4}" rx="6" fill="${cc}"/>
+        <text x="${x + SLOT * CW / 2}" y="${ly + 19}" font-size="16" font-weight="700" fill="${textOn(cc)}" text-anchor="middle" pointer-events="none" font-family="Georgia, serif">${ch.rn}</text>
+        <text x="${x + SLOT * CW / 2}" y="${ly + LANE + 12}" font-size="12" fill="#cfc6d8" text-anchor="middle" pointer-events="none">${ch.label}</text>`;
+    });
+    g += `<rect id="laneCur" x="0" y="${ly - 1}" width="${SLOT * CW - 2}" height="${LANE - 2}" rx="7" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"/>`;
+    g += `<line id="rollHead" x1="0" y1="0" x2="0" y2="${ROLL_H + LANE}" stroke="#fff" stroke-width="2" opacity=".9"/></svg>`;
+    return g;
+  }
+  const KB_LO = -12, KB_HI = 24, WK = 30, WH = 92, BK = 19, BH = 56;
+  function kbSvg() {
+    const whites = []; for (let s = KB_LO; s <= KB_HI; s++) if (!IS_ACC[((s % 12) + 12) % 12]) whites.push(s);
+    const W = whites.length * WK + 2;
+    let w = "", b = "";
+    whites.forEach((s, i) => {
+      w += `<g class="key" data-s="${s}"><rect id="kk${s}" x="${i * WK + 1}" y="1" width="${WK - 2}" height="${WH}" rx="4" fill="#f4f1ea" stroke="#1b1822"/>
+        ${((s % 12) + 12) % 12 === 0 ? `<text x="${i * WK + 5}" y="${WH - 5}" font-size="9" fill="#9a93a6">C${4 + Math.floor(s / 12)}</text>` : ""}<g id="kd${s}"></g></g>`;
+      const nb = s + 1;
+      if (nb <= KB_HI && IS_ACC[((nb % 12) + 12) % 12]) {
+        const x = (i + 1) * WK + 1 - BK / 2;
+        b += `<g class="key" data-s="${nb}"><rect id="kk${nb}" x="${x}" y="1" width="${BK}" height="${BH}" rx="3" fill="#1b1822" stroke="#000"/><g id="kd${nb}"></g></g>`;
+      }
+    });
+    return `<svg id="kbSvg" width="${W}" height="${WH + 4}" viewBox="0 0 ${W} ${WH + 4}">${w}${b}</svg>`;
+  }
+  function keyGeom(s) {
+    const r = $("#kk" + s); return r ? { x: +r.getAttribute("x"), w: +r.getAttribute("width"), h: +r.getAttribute("height"), black: IS_ACC[((s % 12) + 12) % 12] } : null;
+  }
+  function activeAt(step) {
+    const out = new Map();
+    if (R.show === "melody") R.notes.forEach(n => { if (step >= n.s && step < n.s + n.len) out.set(semiOf(n.k), { c: noteCol(n.k), k: n.k }); });
+    else { const c = R.chords[Math.floor(step / SLOT)]; if (c != null) chordOf(c).semis.forEach((x, j) => out.set(x, { c: R.colors === "deg" ? DEG_COL[mod7(c + 2 * j)] : col(x), k: c + 2 * j })); }
+    return out;
+  }
+  let lit = [];
+  function markNow() {
+    const step = rp.playing ? rp.cur : rp.pos;
+    lit.forEach(s => { const r = $("#kk" + s), d = $("#kd" + s); if (r) r.setAttribute("fill", IS_ACC[((s % 12) + 12) % 12] ? "#1b1822" : "#f4f1ea"); if (d) d.innerHTML = ""; });
+    lit = [];
+    activeAt(step).forEach((v, s) => {
+      const gk = keyGeom(s); if (!gk) return;
+      $("#kk" + s).setAttribute("fill", gk.black ? mix(v.c, "#000000", .15) : mix(v.c, "#ffffff", .25));
+      const cy = gk.h - 12, cx = gk.x + gk.w / 2;
+      $("#kd" + s).innerHTML = `<circle cx="${cx}" cy="${cy}" r="${gk.black ? 8 : 10}" fill="${v.c}" stroke="#fff" stroke-width="1.5"/><text x="${cx}" y="${cy + 3.5}" font-size="${gk.black ? 7.5 : 9.5}" font-weight="700" text-anchor="middle" fill="${textOn(v.c)}">${nameOf(v.k)}</text>`;
+      lit.push(s);
+    });
+    const lc = $("#laneCur"); if (lc) { lc.setAttribute("x", LBL + Math.floor(step / SLOT) * SLOT * CW + 1); lc.setAttribute("opacity", R.chords[Math.floor(step / SLOT)] != null ? 1 : 0); }
+  }
+  function moveHead(pos) {
+    const h = $("#rollHead"); if (!h) return;
+    const x = LBL + pos * CW; h.setAttribute("x1", x); h.setAttribute("x2", x);
+    const wrap = dock.querySelector(".rollwrap");
+    if (rp.playing && wrap && (x < wrap.scrollLeft + LBL || x > wrap.scrollLeft + wrap.clientWidth - 40)) wrap.scrollLeft = Math.max(0, x - LBL - 20);
+  }
+  function headHTML() {
+    const t = L(), seg = (key, val, label) => `<button data-set="${key}" data-val="${val}" class="${String(R[key]) === String(val) ? "on" : ""}">${label}</button>`;
+    return `<button class="play" data-act="play" title="${t.dkPlay}">${rp.playing ? "❚❚" : "▶"}</button>
+      <button data-act="start" title="${t.dkStart}">⏮</button>
+      <button data-act="loop" class="${R.loop ? "on" : ""}" title="${t.dkLoop}">🔁</button>
+      <button data-act="key">${keyLabel()}</button>
+      <button data-act="bpm"><small>BPM</small>${R.bpm}${R.swing ? ` · ${t.dkSwing} ${R.swAmt}%` : ""}</button>
+      <span class="lbl">${t.dkPreset}</span><button data-act="arp">${t.dkArp}</button><button data-act="scale">${t.dkScale}</button><button data-act="clear">${t.dkClear}</button>
+      <span class="lbl">${t.dkCol}</span>${seg("colors", "ks", t.dkColKs)}${seg("colors", "deg", t.dkColDeg)}
+      <span class="sp"></span>
+      <span class="lbl">${t.dkShow}</span>${seg("show", "melody", t.dkMel)}${seg("show", "chords", t.dkChd)}
+      <button data-act="kb">${R.kb ? "⌄ " + t.dkHideKb : "⌃ " + t.dkShowKb}</button>`;
+  }
+  function updateDockHead() { const h = dock.querySelector(".dhead"); if (h) h.innerHTML = headHTML(); }
+  function renderDock() {
+    if (dock.hidden) return;
+    const t = L(), sl = dock.querySelector(".rollwrap") ? dock.querySelector(".rollwrap").scrollLeft : 0;
+    dock.innerHTML = `<div class="dhead">${headHTML()}</div>
+      <div class="rollwrap">${rollSvg()}</div>
+      ${R.kb ? `<div class="kbwrap">${kbSvg()}</div>` : ""}
+      <p class="dhint">${state.scale === "chrom" ? t.dkChrom + " " : ""}${t.dkHint}</p>`;
+    dock.querySelector(".rollwrap").scrollLeft = sl;
+    moveHead(rp.pos); markNow(); dockSize();
+    if (!bpmPop.hidden) renderBpm();
+  }
+  let dockT = 0;
+  const renderDockSoon = () => { cancelAnimationFrame(dockT); dockT = requestAnimationFrame(renderDock); };
+  function dockSize() {
+    document.documentElement.style.setProperty("--dock-h", (dock.hidden ? 0 : dock.offsetHeight) + "px");
+  }
+  function toggleDock(open) {
+    const show = open ?? dock.hidden;
+    dock.hidden = !show; $("#btnDock").classList.toggle("on", show);
+    if (show) renderDock(); else { rollStop(); bpmPop.hidden = true; chordMenu.hidden = true; }
+    dockSize(); R.open = show; saveRoll();
+  }
+
+  /* BPM + swing popover */
+  function renderBpm() {
+    const t = L();
+    bpmPop.innerHTML = `<div class="row"><button data-b="-1">−</button><input id="bpmIn" type="number" min="30" max="260" value="${R.bpm}"><button data-b="1">+</button></div>
+      <input id="bpmRange" type="range" min="30" max="260" value="${R.bpm}">
+      <hr><div class="sw"><span>${t.dkSwing} ${R.swing ? R.swAmt + "%" : ""}</span><label class="tg"><input id="swOn" type="checkbox"${R.swing ? " checked" : ""}><span></span></label></div>
+      <div class="${R.swing ? "" : "off"}"><div class="seg2" style="margin:10px 0 6px">
+        <button data-u="8" class="${R.swUnit === 8 ? "on" : ""}">${t.dkHalf}</button><button data-u="16" class="${R.swUnit === 16 ? "on" : ""}">${t.dkQuarter}</button></div>
+        <input id="swAmt" type="range" min="50" max="75" value="${R.swAmt}"><div style="font-size:12px;color:#a89fb8">${t.dkSwHint}</div></div>`;
+  }
+  function placeBpm() {
+    const b = dock.querySelector('[data-act="bpm"]'); if (!b) return;
+    const r = b.getBoundingClientRect();
+    bpmPop.style.left = Math.min(window.innerWidth - 290, r.left) + "px";
+    bpmPop.style.top = Math.max(70, r.top - bpmPop.offsetHeight - 8) + "px";
+  }
+  const setBpm = v => { R.bpm = clamp(Math.round(+v || 100), 30, 260); saveRoll(); updateDockHead(); };
+  bpmPop.addEventListener("input", e => {
+    if (e.target.id === "bpmIn" || e.target.id === "bpmRange") { setBpm(e.target.value); const o = e.target.id === "bpmIn" ? $("#bpmRange") : $("#bpmIn"); o.value = R.bpm; }
+    else if (e.target.id === "swAmt") { R.swAmt = +e.target.value; saveRoll(); updateDockHead(); bpmPop.querySelector(".sw span").textContent = `${L().dkSwing} ${R.swAmt}%`; }
+  });
+  bpmPop.addEventListener("change", e => { if (e.target.id === "swOn") { R.swing = e.target.checked; saveRoll(); renderBpm(); updateDockHead(); } });
+  bpmPop.addEventListener("click", e => {
+    e.stopPropagation();
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.b) { setBpm(R.bpm + +b.dataset.b); renderBpm(); }
+    if (b.dataset.u) { R.swUnit = +b.dataset.u; saveRoll(); renderBpm(); }
+  });
+
+  /* chord menu */
+  function openChordMenu(slot, x, y) {
+    const t = L(); chordMenu.dataset.t = Date.now();
+    chordMenu.innerHTML = [0, 1, 2, 3, 4, 5, 6].map(c => { const ch = chordOf(c), cc = chordCol(c); return `<button data-c="${c}" style="background:${cc};color:${textOn(cc)}">${ch.rn}<small>${ch.label}</small></button>`; }).join("")
+      + `<button class="clr" data-c="-1">–<small>${t.dkNone}</small></button>`;
+    chordMenu.dataset.slot = slot; chordMenu.hidden = false;
+    chordMenu.style.left = Math.min(window.innerWidth - chordMenu.offsetWidth - 10, x) + "px";
+    chordMenu.style.top = Math.max(70, y - chordMenu.offsetHeight - 10) + "px";
+  }
+  chordMenu.addEventListener("click", e => {
+    e.stopPropagation();
+    const b = e.target.closest("[data-c]"); if (!b) return;
+    const c = +b.dataset.c, slot = +chordMenu.dataset.slot;
+    R.chords[slot] = c < 0 ? null : c; saveRoll(); chordMenu.hidden = true;
+    if (c >= 0) { const t0 = ctxNow(); chordOf(c).semis.forEach(x => voice(x, t0, 0.9, 0.1)); }
+    renderDock();
+  });
+
+  /* dock interaction */
+  dock.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    e.stopPropagation();
+    if (b.dataset.set) { R[b.dataset.set] = b.dataset.val; saveRoll(); renderDock(); return; }
+    switch (b.dataset.act) {
+      case "play": rollToggle(); break;
+      case "start": rp.pos = 0; if (rp.playing) { rollStop(); rollPlay(); } else { moveHead(0); markNow(); } dock.querySelector(".rollwrap").scrollLeft = 0; break;
+      case "loop": R.loop = !R.loop; saveRoll(); updateDockHead(); break;
+      case "key": toggleKeyPop(); break;
+      case "bpm": if (bpmPop.hidden) { renderBpm(); bpmPop.hidden = false; placeBpm(); } else bpmPop.hidden = true; break;
+      case "arp": R.notes = arpNotes(R.chords); saveRoll(); renderDock(); break;
+      case "scale": R.notes = scaleNotes(); saveRoll(); renderDock(); break;
+      case "clear": R.notes = []; saveRoll(); renderDock(); break;
+      case "kb": R.kb = !R.kb; saveRoll(); renderDock(); break;
+    }
+  });
+  let ndrag = null;
+  dock.addEventListener("pointerdown", e => {
+    const svgR = e.target.closest("#rollSvg"), key = e.target.closest(".key");
+    if (key) { const s = +key.dataset.s; voice(s, ctxNow(), 0.8, 0.2); return; }
+    if (!svgR) return;
+    const r = svgR.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const rl = e.target.closest(".rl");
+    if (rl) { voice(semiOf(+rl.dataset.k), ctxNow(), 0.6, 0.2); return; }
+    const step = Math.floor((x - LBL) / CW); if (step < 0 || step >= RSTEPS) return;
+    if (y > ROLL_H) { if (y < ROLL_H + LANE) openChordMenu(Math.floor(step / SLOT), e.clientX - 60, e.clientY); return; }
+    const k = K_HI - Math.floor(y / RH);
+    const hit = R.notes.findIndex(n => n.k === k && step >= n.s && step < n.s + n.len);
+    if (hit >= 0) { ndrag = { del: hit, moved: false }; return; }
+    R.notes.push({ s: step, k, len: 1 }); ndrag = { i: R.notes.length - 1, s0: step };
+    voice(semiOf(k), ctxNow(), 0.35, 0.2);
+    svgR.setPointerCapture(e.pointerId);
+    renderRollOnly();
+  });
+  dock.addEventListener("pointermove", e => {
+    if (!ndrag || ndrag.i == null) { if (ndrag) ndrag.moved = true; return; }
+    const svgR = $("#rollSvg"), r = svgR.getBoundingClientRect();
+    const step = clamp(Math.floor((e.clientX - r.left - LBL) / CW), ndrag.s0, RSTEPS - 1);
+    const n = R.notes[ndrag.i], len = step - ndrag.s0 + 1;
+    if (n.len !== len) { n.len = len; renderRollOnly(); }
+  });
+  window.addEventListener("pointerup", () => {
+    if (!ndrag) return;
+    if (ndrag.del != null && !ndrag.moved) { R.notes.splice(ndrag.del, 1); renderRollOnly(); }
+    ndrag = null; saveRoll();
+  });
+  function renderRollOnly() {
+    const w = dock.querySelector(".rollwrap"); if (!w) return;
+    const sl = w.scrollLeft; w.innerHTML = rollSvg(); w.scrollLeft = sl; moveHead(rp.pos); markNow();
+  }
+  document.addEventListener("click", e => {
+    if (!bpmPop.hidden && !bpmPop.contains(e.target)) bpmPop.hidden = true;
+    if (!chordMenu.hidden && !chordMenu.contains(e.target) && Date.now() - +chordMenu.dataset.t > 400) chordMenu.hidden = true;
+  });
+  window.addEventListener("resize", () => { dockSize(); if (!bpmPop.hidden) placeBpm(); });
+  $("#btnDock").onclick = e => { e.stopPropagation(); toggleDock(); };
+  rollReady = true;
+  if (R.open) toggleDock(true);
 
   /* Start */
   applyTexts();
