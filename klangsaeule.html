@@ -186,6 +186,16 @@
   #dlg .cand.sug { box-shadow: inset 0 0 0 2px #f2a024; }
   #dlg .cand small { opacity: .75; margin-left: 4px; }
   #dlg .csep { flex-basis: 100%; height: 0; }
+  #dlg .diag { margin-top: 8px; padding: 10px 12px; border: 1px dashed rgba(160,82,29,.55); border-radius: 12px; background: #fff6e6; }
+  #dlg .diag pre { margin: 4px 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; max-height: 120px; overflow: auto; }
+  #dlg .diag small { display: block; color: var(--muted); font-size: 12px; }
+  #dlg .trks { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  #dlg .trk { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; background: #fffdf7; }
+  #dlg .trk:has(input:checked) { background: #fff3d8; border-color: #f2a024; }
+  #dlg .trk input { margin-top: 4px; accent-color: #b86e00; }
+  #dlg .trk em { font-style: normal; font-size: 11.5px; color: #b86e00; font-weight: 700; margin-left: 8px; }
+  #dlg .trk small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  #dlg .trk .pv { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
   #toast { position: fixed; left: 50%; bottom: calc(var(--dock-h) + 18px); transform: translateX(-50%); z-index: 60; max-width: min(680px, calc(100vw - 32px));
     background: #2b2620; color: #fffaf0; padding: 10px 16px; border-radius: 12px; font-size: 14px; line-height: 1.4; box-shadow: 0 10px 30px rgba(0,0,0,.3); cursor: pointer; }
   #toast[hidden] { display: none; }
@@ -2223,6 +2233,11 @@
       pasteHint: "Hier einfügen: Text aus „Kopieren“ (auch aus einem anderen Song), Hooktheory-Daten (JSON), Akkorde wie <b>i VII VI V7</b> oder <b>Am G F E7</b> (Takte mit |, Punkt = Akkord halten) oder eine Melodie in Stufen <b>1 2 3 5:2</b> oder Tönen <b>C4 D4 E4 G4:2</b> (:2 = 2 Schläge, r = Pause, - = halten).",
       pmReplace: "ersetzen", pmAppend: "hinten anhängen", pasteGo: "Einfügen", cancel: "Abbrechen", close: "Schließen",
       pasteNone: "Nichts erkannt. Beispiele: „vi IV I V“, „Am | F | C | G“, „1 2 3 1 | 3 4 5:2“.",
+      pasteGot: "Angekommen ist:", pasteTypes: "Formate in der Zwischenablage", pasteEmpty: "(nichts – die Zwischenablage war leer)", copyDiag: "📋 Details kopieren",
+      diagHint: "Schick mir diese Details als Kommentar, dann baue ich genau dieses Format ein. Steht oben etwas ganz anderes als deine Melodie, hat Hooktheory nichts in die Zwischenablage gelegt.",
+      diagCopied: "Details kopiert – füg sie in einen Kommentar ein.", diagSel: "Details markiert – kopier sie mit ⌘C / Strg+C.",
+      emptyT: "Noch keine Töne und Akkorde in diesem Song.", emptyH1: "Klick ins Raster (Töne) oder in die Akkordleiste (Akkorde) –",
+      emptyH2: "oder hol sie dir: „Einfügen ▾“ (z. B. aus Hooktheory) oder „⬆ Noten importieren“ im Song-Menü.",
       pasteOk: (c, n) => `Eingefügt: ${c} Akkorde, ${n} Töne.`, pasteAllQ: "Achtung: „Alles“ in der Ansicht „Alle Abschnitte“ ersetzt den ganzen Song.",
       hkWarn: "Hooktheory ist von hier aus gesperrt, ihr Kopierformat konnte ich deshalb nicht testen. Wenn etwas nicht erkannt wird, schick mir den eingefügten Text.",
       statsH: "SONG STATS", stKey: n => `Tonart · ${n}`, stTempo: "Tempo", stMeter: "Takt", stGenre: "Genre", stRange: "Melodie-Umfang", stMood: "Stimmung", stChord: "Häufigster Akkord",
@@ -2243,6 +2258,12 @@
       saving: "Speichere …", savedArt: "Gespeichert.", savedLocal: "In diesem Browser gespeichert.", saveErr: "Speichern ging nicht.", saveConflict: "Jemand anderes hat inzwischen gespeichert. Lade die Seite neu und speichere noch einmal – deine Songs bleiben in diesem Browser erhalten.", readOnly: "Nur Ansicht: Du darfst dieses Artifact nicht speichern.",
       importBtn: "⬆ Noten importieren", importHint: "MusicXML (.mxl, .musicxml) oder MIDI (.mid). In MuseScore: Datei → Exportieren → MusicXML.",
       pdfNo: "Eine PDF ist nur ein Bild der Noten – der Browser kann daraus keine Töne lesen. Besser: In MuseScore „Datei → Exportieren → MusicXML (.mxl)“ und diese Datei hier importieren. Für PDFs ohne MuseScore-Datei gibt es Notenerkennung (OMR), zum Beispiel das kostenlose Programm Audiveris: Es macht aus einer PDF eine MusicXML-Datei.",
+      pickMel: "Welche Spur ist die Melodie?", pickMelHint: "MIDI-Dateien sagen nicht, welche Stimme die Melodie ist. Vorgewählt ist meine Vermutung – die ersten Töne helfen beim Wiedererkennen.",
+      trackN: n => `Spur ${n}`, chanN: n => `Kanal ${n}`, bestGuess: "Vorschlag", importGo: "Importieren",
+      gm: { piano: "Klavier", guitar: "Gitarre", bass: "Bass", strings: "Streicher", voice: "Gesang", brass: "Blechbläser", wind: "Holzbläser" },
+      trkInfo: (n, r, ch) => `${n} Töne · ${r}${ch ? " · mit Akkorden" : ""}`,
+      impMidi: "MIDI enthält keine Akkordsymbole und keine Abschnitte: Die Akkorde sind geschätzt (bitte prüfen), teilen kannst du mit „✂ Abschnitt teilen“ im Abschnittsmenü. MusicXML behält beides.",
+      split: "✂ Abschnitt teilen …", splitQ: n => `Ab welchem Takt beginnt der neue Abschnitt? (2–${n})`,
       impOk: (t, s, b) => `„${t}“ importiert: ${s} Abschnitt${s === 1 ? "" : "e"}, ${b} Takte.`, impEst: "Wo die Noten keine Akkordsymbole haben, sind die Akkorde automatisch geschätzt – bitte prüfen.", impErr: "Diese Datei konnte ich nicht lesen.", impMatch: t => `Zugeordnet zu „${t}“ aus deiner Liste.`,
       newSongQ: "Titel des neuen Songs:",
       infoTitle: "Song-Infos & SONG STATS", fTitle: "Titel", fArtist: "Interpret / Komponist", fGenre: "Genre", fMood: "Stimmung (Tags)", fTempo: "Tempo (BPM)", fNote: "Notiz",
@@ -2266,6 +2287,11 @@
       pasteHint: "Paste here: text from “Copy” (also from another song), Hooktheory data (JSON), chords like <b>i VII VI V7</b> or <b>Am G F E7</b> (bars with |, dot = hold the chord) or a melody as degrees <b>1 2 3 5:2</b> or notes <b>C4 D4 E4 G4:2</b> (:2 = 2 beats, r = rest, - = hold).",
       pmReplace: "replace", pmAppend: "append at the end", pasteGo: "Paste", cancel: "Cancel", close: "Close",
       pasteNone: "Nothing recognised. Examples: “vi IV I V”, “Am | F | C | G”, “1 2 3 1 | 3 4 5:2”.",
+      pasteGot: "What arrived:", pasteTypes: "Clipboard formats", pasteEmpty: "(nothing – the clipboard was empty)", copyDiag: "📋 Copy details",
+      diagHint: "Send me these details in a comment and I'll add exactly this format. If the box above shows something other than your melody, Hooktheory didn't put anything on the clipboard.",
+      diagCopied: "Details copied – paste them into a comment.", diagSel: "Details selected – copy them with ⌘C / Ctrl+C.",
+      emptyT: "No notes or chords in this song yet.", emptyH1: "Click the grid (notes) or the chord lane (chords) –",
+      emptyH2: "or bring them in: “Paste ▾” (e.g. from Hooktheory) or “⬆ Import sheet music” in the song menu.",
       pasteOk: (c, n) => `Pasted: ${c} chords, ${n} notes.`, pasteAllQ: "Note: “All” in the “All sections” view replaces the whole song.",
       hkWarn: "Hooktheory is blocked from here, so I couldn't test their copy format. If something isn't recognised, send me the pasted text.",
       statsH: "SONG STATS", stKey: n => `Key · ${n}`, stTempo: "Tempo", stMeter: "Meter", stGenre: "Genre", stRange: "Melody range", stMood: "Mood", stChord: "Most used chord",
@@ -2286,6 +2312,12 @@
       saving: "Saving …", savedArt: "Saved.", savedLocal: "Saved in this browser.", saveErr: "Couldn't save.", saveConflict: "Someone else saved in the meantime. Reload the page and save again – your songs stay in this browser.", readOnly: "View only: you can't save this artifact.",
       importBtn: "⬆ Import sheet music", importHint: "MusicXML (.mxl, .musicxml) or MIDI (.mid). In MuseScore: File → Export → MusicXML.",
       pdfNo: "A PDF is only a picture of the music – the browser can't read notes from it. Better: in MuseScore use “File → Export → MusicXML (.mxl)” and import that file here. For PDFs without a MuseScore file there is optical music recognition (OMR), e.g. the free program Audiveris: it turns a PDF into a MusicXML file.",
+      pickMel: "Which track is the melody?", pickMelHint: "MIDI files don't say which part is the melody. My best guess is selected – the first notes help you recognise it.",
+      trackN: n => `Track ${n}`, chanN: n => `Channel ${n}`, bestGuess: "best guess", importGo: "Import",
+      gm: { piano: "Piano", guitar: "Guitar", bass: "Bass", strings: "Strings", voice: "Voice", brass: "Brass", wind: "Woodwinds" },
+      trkInfo: (n, r, ch) => `${n} notes · ${r}${ch ? " · with chords" : ""}`,
+      impMidi: "MIDI has no chord symbols and no sections: the chords are estimated (please check them), and you can split the song with “✂ Split section” in the section menu. MusicXML keeps both.",
+      split: "✂ Split section …", splitQ: n => `At which bar does the new section start? (2–${n})`,
       impOk: (t, s, b) => `Imported “${t}”: ${s} section${s === 1 ? "" : "s"}, ${b} bars.`, impEst: "Where the score has no chord symbols, the chords are estimated automatically – please check them.", impErr: "I couldn't read this file.", impMatch: t => `Matched to “${t}” from your list.`,
       newSongQ: "Title of the new song:",
       infoTitle: "Song info & SONG STATS", fTitle: "Title", fArtist: "Artist / composer", fGenre: "Genre", fMood: "Mood (tags)", fTempo: "Tempo (BPM)", fNote: "Note",
@@ -2309,6 +2341,11 @@
       pasteHint: "Вставь сюда: текст из «Копировать» (и из другой песни), данные Hooktheory (JSON), аккорды вида <b>i VII VI V7</b> или <b>Am G F E7</b> (такты через |, точка = держать аккорд) или мелодию ступенями <b>1 2 3 5:2</b> или нотами <b>C4 D4 E4 G4:2</b> (:2 = 2 доли, r = пауза, - = держать).",
       pmReplace: "заменить", pmAppend: "добавить в конец", pasteGo: "Вставить", cancel: "Отмена", close: "Закрыть",
       pasteNone: "Ничего не распознано. Примеры: «vi IV I V», «Am | F | C | G», «1 2 3 1 | 3 4 5:2».",
+      pasteGot: "Что пришло:", pasteTypes: "Форматы в буфере обмена", pasteEmpty: "(ничего – буфер обмена был пуст)", copyDiag: "📋 Скопировать детали",
+      diagHint: "Пришли мне эти детали комментарием, и я добавлю именно этот формат. Если выше что-то совсем другое, а не твоя мелодия, значит Hooktheory ничего не положил в буфер обмена.",
+      diagCopied: "Детали скопированы – вставь их в комментарий.", diagSel: "Детали выделены – скопируй их через ⌘C / Ctrl+C.",
+      emptyT: "В этой песне пока нет ни нот, ни аккордов.", emptyH1: "Щёлкни по сетке (ноты) или по полосе аккордов (аккорды) –",
+      emptyH2: "или добавь их: «Вставить ▾» (например, из Hooktheory) или «⬆ Импорт нот» в меню песни.",
       pasteOk: (c, n) => `Вставлено: аккордов ${c}, нот ${n}.`, pasteAllQ: "Внимание: «Всё» в режиме «Все части» заменяет всю песню.",
       hkWarn: "Hooktheory отсюда недоступен, поэтому их формат копирования не проверен. Если что-то не распознаётся, пришли мне вставленный текст.",
       statsH: "SONG STATS", stKey: n => `Тональность · ${n}`, stTempo: "Темп", stMeter: "Размер", stGenre: "Жанр", stRange: "Диапазон мелодии", stMood: "Настроение", stChord: "Частый аккорд",
@@ -2329,6 +2366,12 @@
       saving: "Сохраняю …", savedArt: "Сохранено.", savedLocal: "Сохранено в этом браузере.", saveErr: "Не удалось сохранить.", saveConflict: "Кто-то уже сохранил. Перезагрузи страницу и сохрани ещё раз – твои песни останутся в этом браузере.", readOnly: "Только просмотр: сохранять нельзя.",
       importBtn: "⬆ Импорт нот", importHint: "MusicXML (.mxl, .musicxml) или MIDI (.mid). В MuseScore: Файл → Экспорт → MusicXML.",
       pdfNo: "PDF – это только картинка нот, браузер не может прочитать из неё звуки. Лучше: в MuseScore «Файл → Экспорт → MusicXML (.mxl)» и импортировать этот файл здесь. Для PDF без файла MuseScore есть распознавание нот (OMR), например бесплатная программа Audiveris: она делает из PDF файл MusicXML.",
+      pickMel: "Какая дорожка — мелодия?", pickMelHint: "В MIDI-файле не указано, какая партия — мелодия. Выбрана моя догадка – первые ноты помогут её узнать.",
+      trackN: n => `Дорожка ${n}`, chanN: n => `Канал ${n}`, bestGuess: "предложение", importGo: "Импортировать",
+      gm: { piano: "Фортепиано", guitar: "Гитара", bass: "Бас", strings: "Струнные", voice: "Голос", brass: "Медные", wind: "Деревянные" },
+      trkInfo: (n, r, ch) => `${n} нот · ${r}${ch ? " · с аккордами" : ""}`,
+      impMidi: "В MIDI нет ни буквенных аккордов, ни частей: аккорды подобраны автоматически (проверьте их), а разделить песню можно через «✂ Разделить часть» в меню части. MusicXML сохраняет и то, и другое.",
+      split: "✂ Разделить часть …", splitQ: n => `С какого такта начинается новая часть? (2–${n})`,
       impOk: (t, s, b) => `«${t}» импортировано: частей ${s}, тактов ${b}.`, impEst: "Где в нотах нет буквенных аккордов, аккорды подобраны автоматически – проверь их.", impErr: "Не удалось прочитать этот файл.", impMatch: t => `Привязано к «${t}» из твоего списка.`,
       newSongQ: "Название новой песни:",
       infoTitle: "О песне и SONG STATS", fTitle: "Название", fArtist: "Исполнитель / композитор", fGenre: "Жанр", fMood: "Настроение (теги)", fTempo: "Темп (BPM)", fNote: "Заметка",
@@ -2523,10 +2566,31 @@
   }
   const DS_Q = { "4,7": ["M"], "3,7": ["m"], "3,6": ["o"], "4,8": ["+"], "2,7": ["sus2"], "5,7": ["sus4"], "7": ["5"], "4,7,10": ["M", "7"], "4,7,11": ["M", "maj7"], "3,7,10": ["m", "7"],
     "3,6,10": ["o", "7"], "3,6,9": ["o", "o7"], "3,7,11": ["m", "maj7"], "4,7,9": ["M", "6"], "3,7,9": ["m", "6"], "5,7,10": ["sus4", "7"], "4,8,10": ["+", "7"], "4,7,14": ["M", "add9"], "3,7,14": ["m", "add9"] };
+  const isNoteObj = x => !!x && typeof x === "object" && !Array.isArray(x) && ("sd" in x || "scaleDegree" in x || "scale_degree" in x || ("pitch_class" in x && "onset" in x));
+  const isChordObj = x => !!x && typeof x === "object" && !Array.isArray(x) && (("root" in x && ("type" in x || "beat" in x || "duration" in x)) || "root_pitch_class" in x);
+  function findHook(o) {                                                // Hooktheory data may nest the melody and the chords anywhere: look for them
+    let box = null; const out = { melody: null, chords: null, keys: null, meters: null, tempos: null };
+    const walk = (x, d) => {
+      if (box || !x || typeof x !== "object" || d > 8) return;
+      if (Array.isArray(x)) {
+        const real = x.filter(y => !(y && (y.isRest || y.is_rest)));
+        if (!out.melody && real.length && real.every(isNoteObj)) { out.melody = x; return; }
+        if (!out.chords && real.length && real.every(isChordObj)) { out.chords = x; return; }
+        x.forEach(y => walk(y, d + 1)); return;
+      }
+      if ((x.annotations && typeof x.annotations === "object") || Array.isArray(x.melody) || Array.isArray(x.chords) || Array.isArray(x.harmony)) { box = x; return; }
+      if (!out.keys && (Array.isArray(x.keys) || (x.key && typeof x.key === "object"))) out.keys = Array.isArray(x.keys) ? x.keys : [x.key];
+      if (!out.meters && (Array.isArray(x.meters) || (x.meter && typeof x.meter === "object"))) out.meters = Array.isArray(x.meters) ? x.meters : [x.meter];
+      if (!out.tempos && Array.isArray(x.tempos)) out.tempos = x.tempos;
+      Object.values(x).forEach(y => walk(y, d + 1));
+    };
+    walk(o, 0);
+    if (box) return box.annotations && typeof box.annotations === "object" ? box.annotations : box;
+    return out.melody || out.chords ? { melody: out.melody || [], chords: out.chords || [], keys: out.keys, meters: out.meters, tempos: out.tempos } : null;
+  }
   function fromHookJSON(o, sec) {
     if (!o || typeof o !== "object") return null;
-    if (o.annotations && typeof o.annotations === "object") o = o.annotations;
-    else if (!o.melody && !o.chords && !o.harmony) { const v = Object.values(o).find(x => x && typeof x === "object" && (x.annotations || x.melody || x.harmony || x.chords)); return v ? fromHookJSON(v, sec) : null; }
+    o = findHook(o); if (!o) return null;
     let key = Object.assign({}, sec.key);
     const k0 = Array.isArray(o.keys) ? o.keys[0] : o.key;
     if (k0 && typeof k0 === "object") {
@@ -2538,8 +2602,12 @@
     if (m0 && typeof m0 === "object") { const n = +(m0.numBeats || m0.beats_per_bar || 0), d = +(m0.beatUnit || m0.beat_unit || 4); if (n > 0) meter = [clamp(Math.round(n), 1, 32), [2, 4, 8, 16].includes(d) ? d : 4]; }
     const s0 = newSec(sec.name, key, meter, 1), per = 16 / meter[1];
     s0.kSrc = "hook";
+    const mel = Array.isArray(o.melody) ? o.melody : [], chd = Array.isArray(o.chords) ? o.chords : Array.isArray(o.harmony) ? o.harmony : [];
+    const bt = x => +(x.beat != null ? x.beat : x.startBeat != null ? x.startBeat : x.start != null ? x.start : NaN), du = x => +(x.duration != null ? x.duration : x.dur != null ? x.dur : x.length != null ? x.length : 1);
+    const beats = mel.concat(chd).filter(x => x && typeof x === "object" && !("onset" in x)).map(bt).filter(Number.isFinite);
+    const base = beats.length ? Math.min(1, ...beats) : 1;               // Hooktheory counts beats from 1; a copied piece may count from 0
     let end = 0;
-    (Array.isArray(o.melody) ? o.melody : []).forEach(n => {
+    mel.forEach(n => {
       if (!n || n.isRest || n.is_rest) return;
       let s, len, z;
       if ("onset" in n) {
@@ -2547,8 +2615,8 @@
         if (!Number.isFinite(+n.pitch_class)) return;
         z = degOf(key, 12 * (+n.octave || 0) + +n.pitch_class);
       } else {
-        const m = String(n.sd != null ? n.sd : "").match(/^([b#♭♯s]*)([1-7])$/); if (!m) return;
-        s = Math.round((+n.beat - 1) * per); len = Math.max(1, Math.round(+n.duration * per));
+        const m = String(n.sd != null ? n.sd : n.scaleDegree != null ? n.scaleDegree : n.scale_degree != null ? n.scale_degree : "").trim().match(/^([b#♭♯s]*)([1-7])$/); if (!m) return;
+        s = Math.round((bt(n) - base) * per); len = Math.max(1, Math.round(du(n) * per));
         const a = (m[1].match(/[#♯s]/g) || []).length - (m[1].match(/[b♭]/g) || []).length;
         z = { k: +m[2] - 1 + 7 * (+n.octave || 0), a: clamp(a, -1, 1) };
       }
@@ -2556,7 +2624,7 @@
       const nn = { s, k: z.k, len }; if (z.a) nn.a = z.a;
       s0.notes.push(nn); end = Math.max(end, s + len);
     });
-    (Array.isArray(o.chords) ? o.chords : Array.isArray(o.harmony) ? o.harmony : []).forEach(c => {
+    chd.forEach(c => {
       if (!c || c.isRest || c.is_rest) return;
       let ch;
       if ("onset" in c) {
@@ -2566,7 +2634,7 @@
         if (d.a) ch.a = d.a; if (x) ch.x = x; if (+c.inversion) ch.inv = clamp(Math.round(+c.inversion), 1, 3);
       } else {
         const d = mod7((+c.root || 1) - 1), type = +c.type || 5;
-        ch = { s: Math.round((+c.beat - 1) * per), len: Math.max(1, Math.round(+c.duration * per)), d };
+        ch = { s: Math.round((bt(c) - base) * per), len: Math.max(1, Math.round(du(c) * per)), d };
         if (type >= 7) ch.x = "7";
         if (+c.inversion) ch.inv = clamp(Math.round(+c.inversion), 1, type >= 7 ? 3 : 2);
         const sus = Array.isArray(c.suspensions) ? c.suspensions.map(Number) : [], adds = Array.isArray(c.adds) ? c.adds.map(Number) : [];
@@ -2584,7 +2652,9 @@
       s0.chords.push(normChord(key, ch)); end = Math.max(end, ch.s + ch.len);
     });
     if (!s0.notes.length && !s0.chords.length) return null;
-    if (+o.num_beats > 0) end = Math.max(end, Math.round(+o.num_beats * per));
+    const P0 = spb(s0), first = Math.min(...s0.notes.map(n => n.s), ...s0.chords.map(c => c.s)), shift = Math.floor(first / P0) * P0;
+    if (shift > 0) { s0.notes.forEach(n => { n.s -= shift; }); s0.chords.forEach(c => { c.s -= shift; }); end -= shift; }   // a piece copied from mid-song starts in bar 1
+    if (+o.num_beats > 0) end = Math.max(end, Math.round(+o.num_beats * per) - shift);
     s0.bars = clamp(Math.ceil(end / spb(s0)), 1, 512);
     s0.chords.sort((a, b) => a.s - b.s);
     const tm = Array.isArray(o.tempos) && o.tempos[0] ? +o.tempos[0].bpm : null;
@@ -2596,12 +2666,13 @@
     text = String(text || "");
     const km = text.match(/KS1\s*(\{.*\})\s*$/m);
     if (km) { try { const d = JSON.parse(km[1]); if (d && Array.isArray(d.sections) && d.sections.length) return { sections: d.sections.slice(0, 64).map(cleanSec), bpm: d.bpm, tsrc: d.tsrc, kind: d.kind, own: true }; } catch (e) {} }
-    const tr = text.trim();
-    if (/^[\[{]/.test(tr)) {
-      let o = null;
-      try { o = JSON.parse(tr); } catch (e) { const i = tr.indexOf("{"), j = tr.lastIndexOf("}"); if (i >= 0 && j > i) { try { o = JSON.parse(tr.slice(i, j + 1)); } catch (e2) { o = null; } } }
-      if (o) { const p = fromHookJSON(Array.isArray(o) ? o[0] : o, sec); if (p) return p; }
+    const tr = text.trim(), tryJ = x => { try { return JSON.parse(x); } catch (e) { return null; } };
+    let o = /^[\[{]/.test(tr) ? tryJ(tr) : null;
+    if (!o && /"(sd|scaleDegree|beat|onset|root|melody|notes|chords|harmony|annotations)"\s*:/.test(tr)) { const i = tr.search(/[\[{]/), j = Math.max(tr.lastIndexOf("}"), tr.lastIndexOf("]")); if (i >= 0 && j > i) o = tryJ(tr.slice(i, j + 1)); }
+    if (!o && /^[A-Za-z0-9+/=_-]{24,}$/.test(tr)) {                       // JSON wrapped in base64
+      try { const d = new TextDecoder().decode(Uint8Array.from(atob(tr.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))).trim(); if (/^[\[{]/.test(d)) o = tryJ(d); } catch (e) {}
     }
+    if (o && typeof o === "object") { const p = fromHookJSON(o, sec); if (p) return p; }
     const groups = []; let cur = null;
     const start = (name, key, meter) => { cur = { sec: newSec(name || sec.name, key || sec.key, meter || meterOf(sec), 1), mel: [], chd: [] }; groups.push(cur); };
     const asBars = l => l.includes("|") ? l : l.trim().split(/\s+/).join(" | ");
@@ -2614,8 +2685,9 @@
       if (lab) { (/^(chord|akkord|аккорд|harmon)/i.test(lab[1]) ? cur.chd : cur.mel).push(lab[3]); return; }
       if (/^(song stats|key|tempo|meter|genre|mood|melody range|most used chord)\b/i.test(l) || /BPM\s*$/.test(l)) return;
       const asC = parseChordText(l, cur.sec), asM = parseMelodyText(l, cur.sec);
-      const useC = kind === "chd" ? asC.ok > 0 : kind === "mel" ? false : asC.ok > 0 && asC.ok >= asM.ok;
-      if (useC) cur.chd.push(asBars(l)); else if (kind !== "chd" && asM.ok > 0) cur.mel.push(l);
+      const okC = asC.ok > 0 && asC.ok >= asC.bad, okM = asM.ok > 0 && asM.ok >= asM.bad;   // a line must be mostly readable, not two lucky digits in a sentence
+      const useC = kind === "chd" ? okC : kind === "mel" ? false : okC && asC.ok >= asM.ok;
+      if (useC) cur.chd.push(asBars(l)); else if (kind !== "chd" && okM) cur.mel.push(l);
     });
     const out = [];
     groups.forEach(g => {
@@ -2660,23 +2732,46 @@
     afterStruct();
     return { c: hasC ? chords.length : 0, n: hasN ? notes.length : 0 };
   }
+  function htmlText(h) { try { const d = new DOMParser().parseFromString(h, "text/html"); return (d.body && (d.body.innerText || d.body.textContent)) || ""; } catch (e) { return ""; } }
   function openPaste(kind, prefill) {
-    const t = LS(), what = kind === "mel" ? t.cpMel : kind === "chd" ? t.cpChd : t.cpAll;
+    const t = LS(), what = kind === "mel" ? t.cpMel : kind === "chd" ? t.cpChd : t.cpAll, flav = [];
     showDlg(`<h3>${esc(t.pasteWhat(what))}</h3><p class="hint">${t.pasteHint}</p>
       <textarea id="pasteTa" spellcheck="false" placeholder="i VII VI V7&#10;1 2 3 1 | 3 4 5:2"></textarea>
       <div class="pm"><label><input type="radio" name="pm" value="replace" checked> ${t.pmReplace}</label><label><input type="radio" name="pm" value="append"> ${t.pmAppend}</label></div>
       ${kind === "all" && curView() < 0 && secs().length > 1 ? `<p class="hint">${t.pasteAllQ}</p>` : ""}
-      <p class="hint sm">${t.hkWarn}</p><div class="msg" id="pasteMsg" aria-live="polite"></div>
+      <p class="hint sm">${t.hkWarn}</p><div class="msg" id="pasteMsg" aria-live="polite"></div><div id="pasteDiag"></div>
       <div class="acts"><button data-dlg="close">${t.cancel}</button><button class="primary" data-dlg="ok">${t.pasteGo}</button></div>`,
       { onOk: () => {
         const mode = (dlg.querySelector("input[name=pm]:checked") || {}).value || "replace", v = curView();
         const sec = v >= 0 ? secs()[v] : segAt(segs(), rp.pos).sec;
-        const p = parseAny($("#pasteTa").value, kind, sec);
-        if (!p || !p.sections.some(x => (kind !== "chd" && x.notes.length) || (kind !== "mel" && x.chords.length))) { $("#pasteMsg").textContent = t.pasteNone; return; }
+        const good = q => q && q.sections.some(x => (kind !== "chd" && x.notes.length) || (kind !== "mel" && x.chords.length));
+        const raw = $("#pasteTa").value, tries = [raw];
+        flav.forEach(f => { tries.push(f.v); if (/html/i.test(f.ty)) tries.push(htmlText(f.v)); });
+        let p = null;
+        for (const x of tries) { if (!x || !x.trim()) continue; const q = parseAny(x, kind, sec); if (good(q)) { p = q; break; } }
+        if (!p) { $("#pasteMsg").textContent = t.pasteNone; showPasteDiag(raw, flav); return; }
         const r = applyPaste(p, kind, mode); closeDlg(); toastMsg(t.pasteOk(r.c, r.n));
-      } });
+      }, on: { diag: () => {
+        const d = $("#diagTa"); if (!d) return; d.focus(); d.select();
+        const sel = () => { $("#pasteMsg").textContent = t.diagSel; };
+        try { navigator.clipboard.writeText(d.value).then(() => { $("#pasteMsg").textContent = t.diagCopied; }, sel); } catch (e) { sel(); }
+      } } });
     const ta = $("#pasteTa"); if (prefill) ta.value = prefill;
+    ta.addEventListener("paste", e => {                                 // keep the other formats too (HTML, an app's own format): one of them may be the readable one
+      const dt = e.clipboardData; flav.length = 0; if (!dt) return;
+      flav.types = [...dt.types];
+      flav.types.forEach(ty => { if (ty === "Files" || ty === "text/plain") return; try { const x = dt.getData(ty); if (x) flav.push({ ty, v: String(x).slice(0, 200000) }); } catch (er) {} });
+    });
     setTimeout(() => ta.focus(), 30);
+  }
+  function showPasteDiag(raw, flav) {
+    const t = LS(), box = $("#pasteDiag"); if (!box) return;
+    const types = (flav.types && flav.types.length ? flav.types : ["text/plain"]).join(", "), r = raw.trim();
+    const snip = r ? r.slice(0, 240) + (r.length > 240 ? " …" : "") : t.pasteEmpty;
+    const bundle = [`Klangsäule paste · types: ${types}`, "--- text/plain ---", raw.slice(0, 4000)].concat(...flav.map(f => [`--- ${f.ty} ---`, f.v.slice(0, 4000)])).join("\n");
+    box.innerHTML = `<div class="diag"><b>${esc(t.pasteGot)}</b><pre>${esc(snip)}</pre><small>${esc(t.pasteTypes)}: ${esc(types)}</small>
+      <p class="hint sm">${esc(t.diagHint)}</p><textarea id="diagTa" class="sm" readonly spellcheck="false">${esc(bundle)}</textarea>
+      <div class="acts left"><button data-dlg="diag">${esc(t.copyDiag)}</button></div></div>`;
   }
 
   /* copy: readable lines (they paste back too) + one exact "KS1" line */
@@ -2848,18 +2943,24 @@
     for (let r = 0; r < 12; r++) { const hh = h.map((_, i) => h[(i + r) % 12]), a = corr(hh, MJ), b = corr(hh, MN); if (a > best.v) best = { r, minor: false, v: a }; if (b > best.v) best = { r, minor: true, v: b }; }
     return best;
   }
+  const MEL_RE = /melod|vocal|voice|lead|sing|soprano|gesang|stimme|голос|мелод|вокал|сопрано/;
+  const INSTR_RE = /^(acoustic |electric |grand |bright )?(piano|klavier|voice|vocals?|stimme|gesang|guitar|gitarre|bass|drums?|drumset|strings?|flute|violin|viola|cello|organ|synth|lead|melod(y|ie)|track|spur|untitled|unbenannt|sequence|staff|choir|chor)\b/i;
+  function monoRatio(ns) {                                              // share of onsets that start one note only: 1 for a melody line, low for block chords
+    const on = new Map(); ns.forEach(n => { const k = Math.round(n.q * 96); on.set(k, (on.get(k) || 0) + 1); });
+    let m = 0; on.forEach(c => { if (c === 1) m++; }); return on.size ? m / on.size : 0;
+  }
   function parseMidi(u8, fname) {
     const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
     if (u8.length < 14 || dv.getUint32(0) !== 0x4d546864) throw new Error("MIDI");
-    const ntr = dv.getUint16(10), div = dv.getUint16(12);
+    const fmt = dv.getUint16(8), ntr = dv.getUint16(10), div = dv.getUint16(12);
     if (!div || div & 0x8000) throw new Error("MIDI");
     const dec = b => { try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch (e) { return new TextDecoder("windows-1252").decode(b); } };
-    const tracks = [], tempo = [], ts = [], ks = [], marks = [];
-    let p = 8 + dv.getUint32(4), title = "";
+    const groups = [], tempo = [], ts = [], ks = [], marks = [], names = [];
+    let p = 8 + dv.getUint32(4), t0name = "", t0notes = 0, tn = 0;
     for (let t = 0; t < ntr && p + 8 <= u8.length; t++) {
       if (dv.getUint32(p) !== 0x4d54726b) break;
-      const end = Math.min(u8.length, p + 8 + dv.getUint32(p + 4)), notes = [], on = {};
-      let i = p + 8, tick = 0, run = 0, name = "";
+      const end = Math.min(u8.length, p + 8 + dv.getUint32(p + 4)), G = {}, prog = {}, on = {};
+      let i = p + 8, tick = 0, run = 0, name = "", inst = "", cnt = 0;
       const vlq = () => { let v = 0, b; do { b = u8[i++]; v = v * 128 + (b & 0x7f); } while (b & 0x80 && i < end); return v; };
       while (i < end) {
         tick += vlq();
@@ -2869,9 +2970,10 @@
           const ty = u8[i++], l = vlq(), d = u8.subarray(i, i + l); i += l;
           if (ty === 0x51 && l === 3) tempo.push({ tick, us: (d[0] << 16) | (d[1] << 8) | d[2] });
           else if (ty === 0x58 && l >= 2) ts.push({ tick, n: d[0], d: Math.pow(2, d[1]) });
-          else if (ty === 0x59 && l >= 2) ks.push({ tick, sf: d[0] > 127 ? d[0] - 256 : d[0], mi: d[1] });
+          else if (ty === 0x59 && l >= 2) ks.push({ tick, sf: d[0] > 127 ? d[0] - 256 : d[0], mi: d[1], trk: t });
           else if (ty === 0x06 || ty === 0x07) marks.push({ tick, text: dec(d).trim() });
-          else if (ty === 0x03) name = dec(d).trim();
+          else if (ty === 0x03 && !name) name = dec(d).trim();
+          else if (ty === 0x04 && !inst) inst = dec(d).trim();
           continue;
         }
         if (st === 0xf0 || st === 0xf7) { i += vlq(); continue; }
@@ -2879,20 +2981,42 @@
         if (hi === 0x80 || hi === 0x90) {
           const nn = u8[i++], vel = u8[i++], id = ch * 128 + nn;
           if (hi === 0x90 && vel > 0) (on[id] = on[id] || []).push(tick);
-          else { const a = on[id]; if (a && a.length) { const t0 = a.shift(); if (ch !== 9 && tick > t0) notes.push({ q: t0 / div, dur: (tick - t0) / div, p: nn - 60, letter: null }); } }
-        } else if (hi === 0xc0 || hi === 0xd0) i += 1;
+          else { const a = on[id]; if (a && a.length) { const t0 = a.shift(); if (ch !== 9 && tick > t0) { (G[ch] = G[ch] || []).push({ q: t0 / div, dur: (tick - t0) / div, p: nn - 60, letter: null }); cnt++; } } }
+        } else if (hi === 0xc0) { if (prog[ch] == null) prog[ch] = u8[i]; i += 1; }
+        else if (hi === 0xd0) i += 1;
         else i += 2;
       }
-      if (t === 0 && name) title = name;
-      if (notes.length) tracks.push({ notes, name: name.toLowerCase() });
+      if (t === 0) { t0name = name; t0notes = cnt; }
+      names.push(name.toLowerCase());
+      const chs = Object.keys(G);
+      if (chs.length) tn++;
+      chs.forEach(ch => groups.push({ notes: G[ch].sort((a, b) => a.q - b.q || b.p - a.p), name: [name, inst].filter(Boolean).join(" · "), prog: prog[ch] == null ? -1 : prog[ch], trk: t, tn, ch: +ch, chs: chs.length }));
       p = end;
     }
-    if (!tracks.length) throw new Error("MIDI");
-    const all = [].concat(...tracks.map(t => t.notes)), avg = t => t.notes.reduce((a, n) => a + n.p, 0) / t.notes.length;
-    const mt = tracks.find(t => /melod|vocal|voice|lead|sing|soprano|голос|мелод/.test(t.name)) || tracks.filter(t => t.notes.length >= 8).sort((a, b) => avg(b) - avg(a))[0] || tracks[0];
-    const endQ = Math.max(...all.map(n => n.q + n.dur)), tsl = ts.length ? ts.sort((a, b) => a.tick - b.tick) : [{ tick: 0, n: 4, d: 4 }];
+    if (!groups.length) throw new Error("MIDI");
+    groups.forEach(g => { if (g.prog < 0) { const o = groups.find(x => x.ch === g.ch && x.prog >= 0); if (o) g.prog = o.prog; } });   // tracks sharing a channel share its sound
+    // which line is the melody: a name like "Voice", a voice sound (General MIDI 52–54), one note at a time, and high
+    const maxN = Math.max(...groups.map(g => g.notes.length));
+    groups.forEach(g => {
+      const ns = g.notes; g.avg = ns.reduce((a, n) => a + n.p, 0) / ns.length; g.mono = monoRatio(ns);
+      g.vox = g.prog >= 52 && g.prog <= 54; g.named = MEL_RE.test(g.name.toLowerCase());
+      g.score = g.avg + 18 * g.mono + (g.named ? 18 : 0) + (g.vox ? 12 : 0) - (ns.length < Math.min(8, maxN) || ns.length < 0.15 * maxN ? 100 : 0);
+    });
+    const cands = groups.slice().sort((a, b) => b.score - a.score), mt = cands[0];
+    const all = [].concat(...groups.map(g => g.notes)), endQ = Math.max(...all.map(n => n.q + n.dur));
+    const tsl = ts.length ? ts.sort((a, b) => a.tick - b.tick) : [{ tick: 0, n: 4, d: 4 }];
+    // key signature: every track may carry its own; take the melody's (or the first track's), unless another fits the notes better
+    const fitKs = sf => { const set = new Set([0, 2, 4, 5, 7, 9, 11].map(x => mod12(x + 7 * sf))); return all.reduce((a, n) => a + (set.has(mod12(n.p)) ? 0 : n.dur), 0); };
+    const firstKs = new Map(); ks.slice().sort((a, b) => a.tick - b.tick).forEach(k => { if (!firstKs.has(k.trk)) firstKs.set(k.trk, k); });
+    const mtTrk = mt.trk;
+    let ktr = null;
+    if (firstKs.size) {
+      ktr = firstKs.has(mtTrk) ? mtTrk : [...firstKs.keys()][0];
+      firstKs.forEach((k, tr) => { if (fitKs(k.sf) < fitKs(firstKs.get(ktr).sf) - 1e-6) ktr = tr; });
+    }
+    const kl = ktr == null ? [] : ks.filter(k => k.trk === ktr).sort((a, b) => a.tick - b.tick);
     let f0 = 0, mode0 = null;
-    if (ks.length) { ks.sort((a, b) => a.tick - b.tick); f0 = clamp(ks[0].sf, -7, 7); mode0 = ks[0].mi ? "minor" : null; }
+    if (kl.length) { f0 = clamp(kl[0].sf, -7, 7); mode0 = kl[0].mi ? "minor" : null; }
     else { const k = ksKey(all), P = k.minor ? mod12(k.r + 3) : k.r, idx = FIFTHS.indexOf(P); f0 = idx > 6 ? idx - 12 : idx; mode0 = k.minor ? "minor" : "ionian"; }
     const bars = []; let q = 0, ti = 0;
     while (q < endQ - 1e-3 && bars.length < 3000) {
@@ -2901,18 +3025,31 @@
       bars.push({ q0: q, len: n * 4 / d, num: n, den: d, fifths: f0, mode: mode0, mark: null, dbl: false, pickup: false });
       q += n * 4 / d;
     }
+    // MuseScore writes a pickup as a short time signature of its own (1/4, then 4/4), and the short last bar too: no meter changes
+    if (bars.length > 1 && bars[0].len < bars[1].len - 1e-3 && (bars[0].num !== bars[1].num || bars[0].den !== bars[1].den)) Object.assign(bars[0], { num: bars[1].num, den: bars[1].den, pickup: true });
+    const bl = bars[bars.length - 1], bp = bars[bars.length - 2];
+    if (bars.length > 2 && bl.len < bp.len - 1e-3 && (bl.num !== bp.num || bl.den !== bp.den)) Object.assign(bl, { num: bp.num, den: bp.den });
     const barAt = x => { let i = bars.length - 1; while (i > 0 && bars[i].q0 > x + 1e-3) i--; return i; };
-    ks.slice(1).forEach(k => { for (let j = barAt(k.tick / div); j < bars.length; j++) { bars[j].fifths = clamp(k.sf, -7, 7); bars[j].mode = k.mi ? "minor" : null; } });
+    kl.slice(1).forEach(k => { for (let j = barAt(k.tick / div); j < bars.length; j++) { bars[j].fifths = clamp(k.sf, -7, 7); bars[j].mode = k.mi ? "minor" : null; } });
     marks.forEach(m => { const i = barAt(m.tick / div); if (m.text && bars[i] && !bars[i].mark) bars[i].mark = (secWord(m.text) || m.text).slice(0, 30); });
-    const bpm = tempo.length ? Math.round(60e6 / tempo.sort((a, b) => a.tick - b.tick)[0].us) : null;
-    return { title: title || String(fname || "").replace(/\.[^.]+$/, ""), composer: "", bpm, bars, mel: mt.notes, all, harm: [], trans: 0 };
+    // tempo: the one that lasts longest (a file may start with a default 120 and set the real tempo right after)
+    let bpm = null;
+    if (tempo.length) {
+      tempo.sort((a, b) => a.tick - b.tick);
+      const w = new Map();
+      tempo.forEach((x, j) => { const nx = tempo[j + 1], len = (nx ? nx.tick : Math.max(endQ * div, x.tick + 1)) - x.tick, b = Math.round(60e6 / x.us); w.set(b, (w.get(b) || 0) + len); });
+      bpm = [...w.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    }
+    const title = t0name && (fmt === 0 || !t0notes) && !INSTR_RE.test(t0name) && names.filter(n => n === t0name.toLowerCase()).length < 2 ? t0name : "";
+    return { title: title || String(fname || "").replace(/\.[^.]+$/, ""), composer: "", bpm, bars, mel: mt.notes, all, harm: [], trans: 0, midi: true,
+      cands: cands.filter(g => g.score > -50) };
   }
   function skyline(notes) {                                             // the top line: highest note at each onset, inner voices dropped
     const out = [];
     notes.slice().sort((a, b) => a.q - b.q || b.p - a.p).forEach(n => {
       const last = out[out.length - 1];
       if (last && Math.abs(last.q - n.q) < 1e-3) return;
-      if (last && last.q + last.dur > n.q + 1e-3) { if (last.p > n.p) return; last.dur = n.q - last.q; }
+      if (last && last.q + last.dur > n.q + 1e-3) { if (last.p > n.p && last.q + last.dur - n.q > 0.2) return; last.dur = n.q - last.q; }   // a short overlap is legato, not an inner voice
       out.push(Object.assign({}, n));
     });
     return out;
@@ -2939,7 +3076,7 @@
         const a = b.q0 + h * w0, e = a + w0, w = new Array(12).fill(0);
         let tot = 0, low = null;
         notes.forEach(n => { const ov = Math.min(n.q + n.dur, e) - Math.max(n.q, a); if (ov > 1e-3) { w[mod12(n.p)] += ov; tot += ov; if (!low || n.p < low.p) low = n; } });
-        if (!tot) continue;
+        if (!tot || w.filter(v => v > 0.1 * tot).length < 2) continue;    // one pitch alone is no chord
         let best = null, bs = 0.1 * tot;
         for (let r = 0; r < 12; r++) for (const [qq, tp] of TPL) {
           let s = 0;
@@ -2973,11 +3110,16 @@
     let est = false;
     const mel = skyline(src.mel.length ? src.mel : src.all), harm = src.harm || [], bnd = [];
     bars.forEach((b, i) => { const a = bars[i - 1]; if (!i || b.mark || a.dbl || b.fifths !== a.fifths || b.mode !== a.mode || b.num !== a.num || b.den !== a.den) bnd.push(i); });
+    if (bnd[1] === 1 && bars[0].pickup && !bars[0].mark && bars[1].fifths === bars[0].fifths && bars[1].mode === bars[0].mode && bars[1].num === bars[0].num && bars[1].den === bars[0].den) {
+      bnd.splice(1, 1); bars[0].mark = bars[1].mark;                    // a pickup belongs to the section that follows it
+    }
     const out = bnd.slice(0, 64).map((b0, j) => {
       const b1 = j + 1 < bnd.length ? bnd[j + 1] : bars.length, B = bars.slice(b0, b1), f = B[0];
       const q0 = f.q0, q1 = B[B.length - 1].q0 + B[B.length - 1].len, inS = n => n.q >= q0 - 1e-3 && n.q < q1 - 1e-3;
-      const mN = mel.filter(inS), hN = harm.filter(inS);
-      const raw = hN.length ? harmRaw(hN, q1) : estimateChords(src.all.filter(n => n.q < q1 && n.q + n.dur > q0), B);
+      const mN = mel.filter(inS), prevH = harm.filter(h => h.q < q0 - 1e-3).pop();
+      let hN = harm.filter(inS);
+      if (prevH && !prevH.none && (!hN.length || hN[0].q > q0 + 1e-3)) hN = [Object.assign({}, prevH, { q: q0 })].concat(hN);   // the chord before the section still sounds
+      const raw = hN.length ? harmRaw(hN, q1) : harm.length ? [] : estimateChords(src.all.filter(n => n.q < q1 && n.q + n.dur > q0), B);
       if (!hN.length && raw.length) est = true;
       const P0 = mod12(f.fifths * 7 + (src.trans || 0)), md = f.mode || "";
       let r = P0, sc = "ionian";
@@ -2991,9 +3133,13 @@
       const toStep = q => { let i = B.length - 1; while (i > 0 && B[i].q0 > q + 1e-3) i--; const b = B[i]; return i * P + (b.pickup ? P - Math.round(b.len * 4) : 0) + Math.round((q - b.q0) * 4); };
       mN.forEach(x => {
         const s = toStep(x.q); if (s < 0 || s >= n) return;
-        const d = degOf(sec.key, x.p, x.letter), z = { s, k: d.k, len: clamp(Math.round(x.dur * 4), 1, n - s) };
+        const d = degOf(sec.key, x.p, x.letter), z = { s, k: d.k, len: clamp(toStep(x.q + x.dur) - s, 1, n - s) };
         if (d.a) z.a = d.a; sec.notes.push(z);
       });
+      // one note per step (a grace note and its main note can round to the same 16th), none reaching into the next
+      sec.notes.sort((a, b) => a.s - b.s || b.len - a.len);
+      sec.notes = sec.notes.filter((z, j, A) => !j || A[j - 1].s !== z.s);
+      sec.notes.forEach((z, j, A) => { if (A[j + 1]) z.len = Math.max(1, Math.min(z.len, A[j + 1].s - z.s)); });
       raw.forEach(c => {
         const s = toStep(c.q); if (s < 0 || s >= n) return;
         const e = Math.min(n, toStep(c.q + c.dur)), d = degOf(sec.key, c.pc, c.letter), ch = { s, len: Math.max(1, e - s), d: mod7(d.k), q: c.qual };
@@ -3031,9 +3177,11 @@
   async function importFile(f, target) {
     const t = LS();
     try {
-      const src = await readMusicFile(f), sections = buildSections(src);
+      const src = await readMusicFile(f);
+      if (src.cands && src.cands.length > 1) { const g = await chooseMelody(src.cands, src.bars.length ? src.bars[0].fifths : 0); if (!g) return; src.mel = g.notes; }
+      const sections = buildSections(src);
       let id = target || "", matched = null;
-      if (!id || !(SONGS[id] || LIBMAP[id])) { matched = matchLib(src.title || f.name); id = matched ? matched.id : "U" + Date.now().toString(36); }
+      if (!id || !(SONGS[id] || LIBMAP[id])) { matched = matchLib(src.title) || matchLib(String(f.name || "").replace(/\.[^.]+$/, "")); id = matched ? matched.id : "U" + Date.now().toString(36); }
       if (SONGS[id]) undoSt.push({ id, j: JSON.stringify(SONGS[id]), v: R.view });
       const e = LIBMAP[id], old = SONGS[id];
       const s = blankSong(id, (e && e.t) || src.title, (e && e.a) || src.composer);
@@ -3043,11 +3191,27 @@
       SONGS[id] = s; touch(s);
       openSong(id);
       R.view = sections.length > 1 ? -1 : 0; saveR(); syncKeyToView(); renderDock();
-      toastMsg(t.impOk(songTitle(s), sections.length, sections.reduce((a, x) => a + x.bars, 0)) + (sections.est ? " " + t.impEst : "") + (matched ? " " + t.impMatch(matched.t) : ""), 9000);
+      toastMsg(t.impOk(songTitle(s), sections.length, sections.reduce((a, x) => a + x.bars, 0)) + (src.midi && !src.bars.some(b => b.mark) ? " " + t.impMidi : sections.est ? " " + t.impEst : "") + (matched ? " " + t.impMatch(matched.t) : ""), 9000);
     } catch (err) {
       if (err && err.pdf) showDlg(`<h3>PDF</h3><p class="hint">${esc(t.pdfNo)}</p><div class="acts"><button class="primary" data-dlg="close">${t.close}</button></div>`);
       else toastMsg(`${t.impErr} ${t.importHint}${err && err.message ? ` (${err.message})` : ""}`, 9000);
     }
+  }
+  const GM_FAM = [[0, 7, "piano"], [24, 31, "guitar"], [32, 39, "bass"], [40, 51, "strings"], [52, 54, "voice"], [56, 63, "brass"], [64, 79, "wind"]];
+  function chooseMelody(cands, fifths) {                                // MIDI does not say which track is the melody: ask, with the best guess selected
+    return new Promise(res => {
+      const t = LS(), nm = p => cap(N()[fifths < 0 ? "flat" : "sharp"][mod12(p)]) + (4 + Math.floor(p / 12)), list = cands.slice(0, 8);
+      const rows = list.map((g, i) => {
+        const fam = GM_FAM.find(([a, b]) => g.prog >= a && g.prog <= b), lo = Math.min(...g.notes.map(n => n.p)), hi = Math.max(...g.notes.map(n => n.p));
+        const lbl = [g.name || t.trackN(g.tn), g.chs > 1 ? t.chanN(g.ch + 1) : "", fam ? t.gm[fam[2]] : ""].filter(Boolean).join(" · ");
+        const pv = skyline(g.notes).slice(0, 12).map(n => nm(n.p)).join(" ");
+        return `<label class="trk"><input type="radio" name="mtrk" value="${i}"${i ? "" : " checked"}><span><b>${esc(lbl)}</b>${i ? "" : `<em>${esc(t.bestGuess)}</em>`}
+          <small>${esc(t.trkInfo(g.notes.length, nm(lo) + " – " + nm(hi), g.mono < 0.6))}</small><small class="pv">${esc(pv)} …</small></span></label>`;
+      }).join("");
+      showDlg(`<h3>${esc(t.pickMel)}</h3><p class="hint">${esc(t.pickMelHint)}</p><div class="trks">${rows}</div>
+        <div class="acts"><button data-dlg="cancel">${t.cancel}</button><button class="primary" data-dlg="ok">${esc(t.importGo)}</button></div>`,
+        { onOk: () => { const r = dlg.querySelector("input[name=mtrk]:checked"), g = list[r ? +r.value : 0]; closeDlg(); res(g); }, on: { cancel: () => { closeDlg(); res(null); } } });
+    });
   }
   function pickFile(target) { fileIn.dataset.target = target || ""; fileIn.value = ""; fileIn.click(); }
 
@@ -3537,6 +3701,11 @@
         <text x="${x + w / 2}" y="${ly + 18}" font-size="${fitFont(rn, w, 16)}" font-weight="700" fill="${textOn(cc)}" text-anchor="middle" pointer-events="none" font-family="Georgia, serif">${esc(rn)}</text>
         <text x="${x + w / 2}" y="${ly + LANE + 10}" font-size="${fitFont(nm, w, 12)}" fill="#cfc6d8" text-anchor="middle" pointer-events="none">${esc(nm)}</text>`;
     }));
+    if (sg.every(q => !q.sec.notes.length && !q.sec.chords.length)) {    // an empty song says so, and where notes and chords come from
+      const ts = LS(), y0 = top + Math.max(18, RHt / 2 - 14);
+      g += `<g pointer-events="none" font-size="13"><text x="${LBL + 14}" y="${y0}" font-weight="700" fill="#ece6f2">${esc(ts.emptyT)}</text>
+        <text x="${LBL + 14}" y="${y0 + 20}" fill="#cfc6d8">${esc(ts.emptyH1)}</text><text x="${LBL + 14}" y="${y0 + 38}" fill="#cfc6d8">${esc(ts.emptyH2)}</text></g>`;
+    }
     g += `<rect id="laneCur" x="0" y="${ly - 1}" width="10" height="${LANE - 2}" rx="7" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"/>
       <line id="rollHead" x1="0" y1="0" x2="0" y2="${ly + LANE - 4}" stroke="#fff" stroke-width="2" opacity=".9"/></svg>`;
     return g;
@@ -3855,7 +4024,7 @@
   function secMenuHTML(i) {
     const t = LS(), ss = secs(), sec = ss[i], m = meterOf(sec).join("/");
     return `<div class="mh">${esc(sec.name)}</div>
-      <button class="mi" data-sm="rename">${t.rename}</button>
+      <button class="mi" data-sm="rename">${t.rename}</button><button class="mi" data-sm="split"${sec.bars < 2 ? " disabled" : ""}>${t.split}</button>
       <div class="mh">${t.bars}: ${sec.bars}</div><div class="row">${[-4, -1, 1, 4].map(d => `<button data-sm="bars" data-v="${d}">${d > 0 ? "+" + d : "−" + -d}</button>`).join("")}</div>
       <div class="mh">${t.meter}</div><div class="row">${METERS.map(([a, b]) => `<button data-sm="meter" data-v="${a}/${b}" class="${m === a + "/" + b ? "on" : ""}">${a}/${b}</button>`).join("")}</div>
       <div class="mh">${t.presets}</div>
@@ -3876,6 +4045,20 @@
       case "rename": askText(t.namePrompt, sec.name, n => { snap(); sec.name = n.slice(0, 40); afterStruct(); }); break;
       case "bars": snap(); sec.bars = clamp(sec.bars + +v, 1, 512); trimSec(sec); afterStruct(); break;
       case "meter": snap(); sec.meter = v.split("/").map(Number); trimSec(sec); afterStruct(); break;
+      case "split":                                                     // the new section starts at bar b (bars counted from 1 in this section)
+        if (sec.bars < 2) return;
+        askText(t.splitQ(sec.bars), String(Math.floor(sec.bars / 2) + 1), v2 => {
+          const b = parseInt(String(v2).replace(/[^\d]/g, ""), 10);
+          if (!(b >= 2 && b <= sec.bars)) { toastMsg(t.splitQ(sec.bars)); return; }
+          snap();
+          const cut = (b - 1) * spb(sec), c = cleanSec(JSON.parse(JSON.stringify(sec)));
+          delete c.src; c.name = uniqueName(sec.name); c.bars = sec.bars - b + 1;
+          c.notes = sec.notes.filter(x => x.s >= cut).map(x => Object.assign({}, x, { s: x.s - cut }));
+          c.chords = sec.chords.filter(x => x.s + x.len > cut).map(x => { const s0 = Math.max(x.s, cut); return Object.assign({}, x, { s: s0 - cut, len: x.s + x.len - s0 }); });
+          sec.bars = b - 1; trimSec(sec);
+          ss.splice(i + 1, 0, c); R.view = i + 1; saveR(); afterStruct();
+        });
+        break;
       case "dup": { snap(); const c = cleanSec(JSON.parse(JSON.stringify(sec))); c.name = uniqueName(sec.name); delete c.src; ss.splice(i + 1, 0, c); R.view = i + 1; saveR(); afterStruct(); break; }
       case "move": { const j = i + +v; if (j < 0 || j >= ss.length) return; snap(); [ss[i], ss[j]] = [ss[j], ss[i]]; R.view = j; saveR(); afterStruct(); break; }
       case "del":
