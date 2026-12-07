@@ -149,6 +149,8 @@
   #lib footer { border-top: 1px solid var(--line); padding: 10px 16px 12px; }
   #lib footer .row { display: flex; flex-wrap: wrap; gap: 6px; }
   #libStatus { font-size: 13px; font-weight: 600; color: #a0521d; margin-top: 4px; }
+  #lib .cloud { font-size: 12.5px; line-height: 1.35; margin: 0 0 8px; color: #4f6b24; }
+  #lib .cloud[data-st=off], #lib .cloud[data-st=err], #lib .cloud[data-st=slow], #lib .cloud[data-st=retry] { color: #a0521d; font-weight: 600; }
   #libStatus:empty { display: none; }
   @media (max-width: 560px) {
     #lib .lrow { grid-template-columns: minmax(0, 1fr); }
@@ -2304,7 +2306,12 @@
       genres: { pop: "Pop", rock: "Rock", musical: "Musical (TV)", film: "Filmmusik", tv: "Serienmusik", game: "Spielemusik", classical: "Klassik", folk: "Volkslied", sov: "Sowjetisches Lied", jazz: "Jazz", latin: "Latin", dance: "Dance / Electronic", rnb: "R&B / Hip-Hop", soul: "Soul / Funk / Disco", xmas: "Weihnachten", march: "Hymne / Marsch", ex: "Übung", swing: "Electro-Swing", chanson: "Chanson", estrada: "Estrada", country: "Country", triphop: "Trip-Hop", afro: "Afrobeats" },
       open: "▶ Öffnen", hookTip: "Auf Hooktheory suchen (Websuche in neuem Tab)", infoTip: "Song-Infos, Kirchentonarten, Hooktheory-Stats einfügen", impTip: "Noten (MusicXML / MIDI) für diesen Song importieren",
       yourSheet: "Deine Noten", orig: "Original", trans: "transkribiert", thKey: "Tonart deiner Noten", thStats: "Tempo · Takt · Genre",
-      saveArt: "💾 Für alle speichern", saveHint: "Alles wird automatisch in diesem Browser gespeichert. „Für alle speichern“ schreibt Songs und Transkriptionen in dieses Artifact.",
+      saveArt: "💾 Für alle speichern", saveHint: "„Für alle speichern“ schreibt deine Songs zusätzlich in die Seite selbst – für alle, die sie öffnen.",
+      cloudOk: "☁ Automatisch in deinem Claude-Konto gesichert – Updates und andere Geräte verlieren nichts.", cloudSaving: "☁ Speichere in deinem Claude-Konto …", cloudWait: "☁ Verbinde mit deinem Claude-Konto …",
+      cloudSlow: "☁ Dein Claude-Konto antwortet noch nicht – bis dahin bleibt alles in diesem Browser.", cloudRetry: "☁ Konto gerade nicht erreichbar – ich versuche es gleich noch einmal.",
+      cloudOff: "Nur in diesem Browser gespeichert – ein Update kann das löschen. Tippe „💾 Für alle speichern“, um alles in die Seite zu schreiben.",
+      cloudErr: m => `⚠ Speichern im Claude-Konto ging nicht (${m}). Deine Songs sind in diesem Browser – tippe „💾 Für alle speichern“.`, cloudFull: "Speicher voll",
+      cloudGot: n => `☁ ${n} ${n === 1 ? "Song" : "Songs"} aus deinem Claude-Konto geladen.`, cloudPut: n => `☁ ${n} ${n === 1 ? "Song" : "Songs"} in deinem Claude-Konto gesichert.`,
       saving: "Speichere …", savedArt: "Gespeichert.", savedLocal: "In diesem Browser gespeichert.", saveErr: "Speichern ging nicht.", saveConflict: "Jemand anderes hat inzwischen gespeichert. Lade die Seite neu und speichere noch einmal – deine Songs bleiben in diesem Browser erhalten.", readOnly: "Nur Ansicht: Du darfst dieses Artifact nicht speichern.",
       importBtn: "⬆ Noten importieren", importHint: "MusicXML (.mxl, .musicxml) oder MIDI (.mid). In MuseScore: Datei → Exportieren → MusicXML.",
       pdfNo: "Eine PDF ist nur ein Bild der Noten – der Browser kann daraus keine Töne lesen. Besser: In MuseScore „Datei → Exportieren → MusicXML (.mxl)“ und diese Datei hier importieren. Für PDFs ohne MuseScore-Datei gibt es Notenerkennung (OMR), zum Beispiel das kostenlose Programm Audiveris: Es macht aus einer PDF eine MusicXML-Datei.",
@@ -2366,7 +2373,12 @@
       genres: { pop: "Pop", rock: "Rock", musical: "Musical (TV)", film: "Film score", tv: "TV score", game: "Game music", classical: "Classical", folk: "Folk song", sov: "Soviet song", jazz: "Jazz", latin: "Latin", dance: "Dance / electronic", rnb: "R&B / hip-hop", soul: "Soul / funk / disco", xmas: "Christmas", march: "Anthem / march", ex: "Exercise", swing: "Electro swing", chanson: "Chanson", estrada: "Estrada", country: "Country", triphop: "Trip hop", afro: "Afrobeats" },
       open: "▶ Open", hookTip: "Search on Hooktheory (web search in a new tab)", infoTip: "Song info, church modes, paste Hooktheory stats", impTip: "Import sheet music (MusicXML / MIDI) for this song",
       yourSheet: "Your sheet", orig: "Original", trans: "transcribed", thKey: "Key of your sheet", thStats: "Tempo · meter · genre",
-      saveArt: "💾 Save for everyone", saveHint: "Everything is saved in this browser automatically. “Save for everyone” writes songs and transcriptions into this artifact.",
+      saveArt: "💾 Save for everyone", saveHint: "“Save for everyone” also writes your songs into the page itself, for everyone who opens it.",
+      cloudOk: "☁ Saved to your Claude account automatically – updates and other devices lose nothing.", cloudSaving: "☁ Saving to your Claude account …", cloudWait: "☁ Connecting to your Claude account …",
+      cloudSlow: "☁ Your Claude account isn’t answering yet – until then everything stays in this browser.", cloudRetry: "☁ Account not reachable right now – trying again shortly.",
+      cloudOff: "Saved in this browser only – an update can erase it. Tap “💾 Save for everyone” to write everything into the page.",
+      cloudErr: m => `⚠ Couldn’t save to your Claude account (${m}). Your songs are in this browser – tap “💾 Save for everyone”.`, cloudFull: "storage full",
+      cloudGot: n => `☁ Loaded ${n} ${n === 1 ? "song" : "songs"} from your Claude account.`, cloudPut: n => `☁ Saved ${n} ${n === 1 ? "song" : "songs"} to your Claude account.`,
       saving: "Saving …", savedArt: "Saved.", savedLocal: "Saved in this browser.", saveErr: "Couldn't save.", saveConflict: "Someone else saved in the meantime. Reload the page and save again – your songs stay in this browser.", readOnly: "View only: you can't save this artifact.",
       importBtn: "⬆ Import sheet music", importHint: "MusicXML (.mxl, .musicxml) or MIDI (.mid). In MuseScore: File → Export → MusicXML.",
       pdfNo: "A PDF is only a picture of the music – the browser can't read notes from it. Better: in MuseScore use “File → Export → MusicXML (.mxl)” and import that file here. For PDFs without a MuseScore file there is optical music recognition (OMR), e.g. the free program Audiveris: it turns a PDF into a MusicXML file.",
@@ -2428,7 +2440,12 @@
       genres: { pop: "Поп", rock: "Рок", musical: "Мюзикл (ТВ)", film: "Музыка к фильму", tv: "Музыка к сериалу", game: "Музыка из игр", classical: "Классика", folk: "Народная песня", sov: "Советская песня", jazz: "Джаз", latin: "Латино", dance: "Танцевальная / электроника", rnb: "R&B / хип-хоп", soul: "Соул / фанк / диско", xmas: "Рождество", march: "Гимн / марш", ex: "Упражнение", swing: "Электросвинг", chanson: "Шансон", estrada: "Эстрада", country: "Кантри", triphop: "Трип-хоп", afro: "Афробит" },
       open: "▶ Открыть", hookTip: "Найти на Hooktheory (поиск в новой вкладке)", infoTip: "О песне, церковные лады, вставить статистику Hooktheory", impTip: "Импорт нот (MusicXML / MIDI) для этой песни",
       yourSheet: "Твои ноты", orig: "Оригинал", trans: "с транскрипцией", thKey: "Тональность твоих нот", thStats: "Темп · размер · жанр",
-      saveArt: "💾 Сохранить для всех", saveHint: "Всё автоматически сохраняется в этом браузере. «Сохранить для всех» записывает песни и транскрипции в этот артефакт.",
+      saveArt: "💾 Сохранить для всех", saveHint: "«Сохранить для всех» дополнительно записывает песни в саму страницу – для всех, кто её откроет.",
+      cloudOk: "☁ Автоматически сохраняется в твоём аккаунте Claude – обновления и другие устройства ничего не потеряют.", cloudSaving: "☁ Сохраняю в аккаунте Claude …", cloudWait: "☁ Подключаюсь к аккаунту Claude …",
+      cloudSlow: "☁ Аккаунт Claude пока не отвечает – до тех пор всё остаётся в этом браузере.", cloudRetry: "☁ Аккаунт сейчас недоступен – скоро попробую снова.",
+      cloudOff: "Сохранено только в этом браузере – обновление может это стереть. Нажми «💾 Сохранить для всех», чтобы записать всё в страницу.",
+      cloudErr: m => `⚠ Не удалось сохранить в аккаунте Claude (${m}). Песни есть в этом браузере – нажми «💾 Сохранить для всех».`, cloudFull: "хранилище заполнено",
+      cloudGot: n => `☁ Загружено из аккаунта Claude: ${n} ${n % 10 === 1 && n % 100 !== 11 ? "песня" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "песни" : "песен"}.`, cloudPut: n => `☁ Сохранено в аккаунте Claude: ${n} ${n % 10 === 1 && n % 100 !== 11 ? "песня" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "песни" : "песен"}.`,
       saving: "Сохраняю …", savedArt: "Сохранено.", savedLocal: "Сохранено в этом браузере.", saveErr: "Не удалось сохранить.", saveConflict: "Кто-то уже сохранил. Перезагрузи страницу и сохрани ещё раз – твои песни останутся в этом браузере.", readOnly: "Только просмотр: сохранять нельзя.",
       importBtn: "⬆ Импорт нот", importHint: "MusicXML (.mxl, .musicxml) или MIDI (.mid). В MuseScore: Файл → Экспорт → MusicXML.",
       pdfNo: "PDF – это только картинка нот, браузер не может прочитать из неё звуки. Лучше: в MuseScore «Файл → Экспорт → MusicXML (.mxl)» и импортировать этот файл здесь. Для PDF без файла MuseScore есть распознавание нот (OMR), например бесплатная программа Audiveris: она делает из PDF файл MusicXML.",
@@ -3553,8 +3570,175 @@
     return out;
   }
   let persistT = 0;
-  function persist() { clearTimeout(persistT); persistT = setTimeout(() => { try { localStorage.setItem(SONG_KEY, JSON.stringify(songsForSave())); } catch (e) {} }, 300); }
+  function saveLocal() { try { localStorage.setItem(SONG_KEY, JSON.stringify(songsForSave())); } catch (e) {} }
+  function persist() { clearTimeout(persistT); persistT = setTimeout(saveLocal, 300); cloudSoon(); }
   function touch(s) { (s || song()).u = Date.now(); persist(); }
+
+  /* ---------- cloud: every song also goes to the viewer's own Claude account (db, the private data/users/<id>/), so an update or another device keeps it.
+     One document per song; notes and accompaniment as flat number lists; a long song is split into parts ("<key>@<u>@1", "@2" …) named after their version
+     and written before the main document, so a reader always gets one whole version, even while a newer one is being written or was cut off.
+     The newest copy of each song wins (u); nothing is written before the account has answered for sure, and an older copy here never replaces a newer one there.
+     Coming back to the page reads the account again, so what another device saved arrives before anything here is changed. */
+  const CLOUD = { col: null, st: "wait", why: "", ready: false, busy: false, t: 0, last: 0, cache: 0, U: {}, N: {}, bad: {}, junk: new Set(), first: true, put: new Set(), warned: false };
+  const PART = 90000;   // characters per stored part: a document holds at most 256 KiB
+  const cloudKey = id => String(id).replace(/[^A-Za-z0-9_-]/g, c => "~" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+  const dbCode = e => String((e && e.code) || (e && e.message) || e || "");
+  const dbGone = c => /^(not_granted|capability_disabled|capability_removed|revoked)$/.test(c);
+  function packSong(s) {
+    const o = Object.assign({}, s, { sections: s.sections.map(x => {
+      const y = Object.assign({}, x), nf = [];
+      (x.notes || []).forEach(n => nf.push(n.s, n.k, n.len, n.a || 0)); y.nf = nf; delete y.notes;
+      if (x.acc) { const af = []; x.acc.forEach(z => af.push(z.s, z.p, z.len)); y.af = af; delete y.acc; }
+      return y;
+    }) });
+    delete o.u;
+    return JSON.stringify(o).replace(/[^\x00-\x7e]/g, c => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));   // plain ASCII: length = bytes
+  }
+  function unpackSong(j) {
+    const o = JSON.parse(j);
+    if (o && Array.isArray(o.sections)) o.sections.forEach(x => {
+      if (!x || typeof x !== "object") return;
+      if (Array.isArray(x.nf)) { const v = x.nf; x.notes = []; for (let i = 0; i + 3 < v.length; i += 4) x.notes.push({ s: v[i], k: v[i + 1], len: v[i + 2], a: v[i + 3] }); delete x.nf; }
+      if (Array.isArray(x.af)) { const v = x.af; x.acc = []; for (let i = 0; i + 2 < v.length; i += 3) x.acc.push({ s: v[i], p: v[i + 1], len: v[i + 2] }); delete x.af; }
+    });
+    return o;
+  }
+  function cloudText() {
+    const t = LS(), st = CLOUD.st;
+    return st === "ok" ? t.cloudOk : st === "saving" ? t.cloudSaving : st === "wait" ? t.cloudWait : st === "slow" ? t.cloudSlow : st === "retry" ? t.cloudRetry : st === "err" ? t.cloudErr(CLOUD.why) : t.cloudOff;
+  }
+  function cloudState(st, why) {
+    CLOUD.st = st; if (why != null) CLOUD.why = why;
+    const el = document.getElementById("libCloud"); if (el) { el.textContent = cloudText(); el.dataset.st = st; }
+  }
+  async function cloudInit() {
+    let db = null, uid = null;
+    try {
+      if (window.claude && typeof window.claude.use === "function") {
+        const [d, u] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+        db = d; uid = u ? await u.id() : null;
+      }
+    } catch (e) { db = null; }
+    if (!db || !uid) { cloudState("off"); return; }
+    try { CLOUD.col = db.doc("data/users/" + uid + "/klangsaeule").collection("songs"); } catch (e) { cloudState("off"); return; }
+    cloudRead();
+  }
+  async function cloudRead() {
+    const slow = setTimeout(() => { if (!CLOUD.ready) cloudState("slow"); }, 10000);
+    let snap = null, c = "";
+    for (let i = 0; i < 2 && !snap; i++) {
+      try { snap = await CLOUD.col.get(); }
+      catch (e) { c = dbCode(e); if (c !== "unavailable" || i) break; await new Promise(r => setTimeout(r, 700 + Math.random() * 1300)); }
+    }
+    clearTimeout(slow);
+    if (!snap) {
+      if (dbGone(c)) cloudState("off");
+      else if (c === "unavailable" || c === "resource_exhausted") { cloudState("retry"); setTimeout(cloudRead, 30000); }
+      else cloudState("err", c || "?");
+      return;
+    }
+    const got = cloudMerge(snap.docs || []);   // only newer copies come in, so even an unconfirmed answer is safe to take
+    if (got) toastMsg(LS().cloudGot(got), 4500);
+    if (snap.metadata && snap.metadata.fromCache) {   // not confirmed by the account yet: write nothing, ask again
+      CLOUD.cache++; cloudState(CLOUD.cache > 3 ? "retry" : "slow"); setTimeout(cloudRead, CLOUD.cache > 3 ? 30000 : 3000); return;
+    }
+    CLOUD.ready = true; CLOUD.last = Date.now(); cloudState("ok");
+    cloudSync();
+  }
+  async function cloudRefresh() {   // back on the page: take what another device saved in the meantime
+    if (!CLOUD.ready || Date.now() - CLOUD.last < 20000) return;
+    if (CLOUD.busy) { setTimeout(cloudRefresh, 2000); return; }
+    CLOUD.busy = true; CLOUD.last = Date.now();
+    let got = 0;
+    try { const snap = await CLOUD.col.get(); if (!(snap.metadata && snap.metadata.fromCache)) got = cloudMerge(snap.docs || []); } catch (e) {}
+    finally { CLOUD.busy = false; }
+    if (got) toastMsg(LS().cloudGot(got), 4500);
+    cloudSoon(0);
+  }
+  function cloudMerge(docs) {
+    const main = {}, parts = {}, pk = [];
+    docs.forEach(d => {
+      const b = d && d.exists !== false && typeof d.data === "function" ? d.data() : null;
+      if (!b || typeof b.id !== "string" || !b.id) return;
+      if (+b.i > 0) { parts[b.id + "@" + b.i + "@" + b.u] = b.j; pk.push([d.id, b.id, num(b.u, 0)]); } else main[b.id] = b;
+    });
+    let got = 0, cur = false;
+    Object.keys(main).forEach(id => {
+      const b = main[id], u = num(b.u, 0), n = b.del ? 1 : clamp(Math.round(num(b.n, 1)), 1, 999);
+      CLOUD.U[id] = u; CLOUD.N[id] = n;
+      const lu = SONGS[id] ? num(SONGS[id].u, 0) : num(TOMB[id], 0);
+      if (u < lu) return;   // ours is newer: it gets written
+      let j = null;
+      if (!b.del) { j = typeof b.j === "string" ? b.j : null; for (let i = 1; i < n && j != null; i++) { const p = parts[id + "@" + i + "@" + b.u]; j = typeof p === "string" ? j + p : null; } }
+      if (u === lu) { if (!b.del && j == null) CLOUD.U[id] = 0; return; }   // our own version: if the account's copy is missing a part, write it again
+      if (b.del) { if (id === "sketch") return; TOMB[id] = u; if (SONGS[id]) { delete SONGS[id]; got++; cur = cur || R.song === id; } return; }
+      let s = null;
+      if (j != null) { try { s = cleanSong(Object.assign(unpackSong(j), { id })); } catch (e) { s = null; } }
+      if (!s) return;   // newer but not readable (yet): keep ours here, and never write the older copy over it
+      s.u = u; SONGS[id] = s; delete TOMB[id]; got++; cur = cur || R.song === id;
+    });
+    pk.forEach(([k, id, u]) => { if (main[id] && u < num(main[id].u, 0)) CLOUD.junk.add(k); });   // parts of a version that has since been replaced
+    if (got) {
+      saveLocal();
+      if (cur) {
+        if (!SONGS[R.song]) { R.song = LIBMAP[R.song] ? R.song : "sketch"; if (!SONGS[R.song]) SONGS[R.song] = LIBMAP[R.song] ? songFromLib(LIBMAP[R.song]) : blankSong("sketch", "", "", { r: 0, sc: "ionian" }); }
+        R.view = SONGS[R.song].sections.length > 1 ? -1 : 0; saveR();
+        rollStop(); wantCenter = true; if (!dock.hidden) { syncKeyToView(); renderDock(); }
+      }
+      if (libEl.classList.contains("open")) renderLib();
+    }
+    return got;
+  }
+  function cloudSoon(ms) { if (!CLOUD.ready) return; clearTimeout(CLOUD.t); CLOUD.t = setTimeout(cloudSync, ms == null ? 1000 : ms); }
+  async function cloudPut(id, x) {
+    const u = num(x.u, 0), key = cloudKey(id), ou = num(CLOUD.U[id], 0), on = CLOUD.N[id] || 1, doc = k => CLOUD.col.doc(k);
+    let n = 1;
+    if (x.del) await doc(key).set({ id, u, del: true });
+    else {
+      const j = packSong(x); n = Math.max(1, Math.ceil(j.length / PART));
+      for (let i = 1; i < n; i++) await doc(key + "@" + u + "@" + i).set({ id, u, i, j: j.slice(i * PART, (i + 1) * PART) });
+      await doc(key).set({ id, u, n, j: j.slice(0, PART) });
+    }
+    CLOUD.U[id] = u; CLOUD.N[id] = n;
+    if (ou && ou !== u) for (let i = 1; i < on; i++) CLOUD.junk.add(key + "@" + ou + "@" + i);   // the replaced version's parts go once the new one is complete
+  }
+  async function cloudSync() {
+    if (!CLOUD.ready || CLOUD.busy) return;
+    CLOUD.busy = true; clearTimeout(CLOUD.t);
+    let wait = 0, all = {};
+    try {
+      for (let round = 0; round < 30 && !wait; round++) {
+        all = songsForSave();
+        const ids = Object.keys(all).filter(id => num(all[id].u, 0) > num(CLOUD.U[id], 0) && !CLOUD.bad[id + "@" + all[id].u]);
+        if (!ids.length) break;
+        cloudState("saving");
+        for (const id of ids) {
+          const x = all[id];
+          let c = "";
+          for (let tries = 0; tries < 2; tries++) {   // a passing outage: try once more after a short pause
+            try { await cloudPut(id, x); c = ""; if (CLOUD.first) CLOUD.put.add(id); break; }
+            catch (e) { c = dbCode(e); if (c !== "unavailable" || tries) break; await new Promise(r => setTimeout(r, 600 + Math.random() * 1400)); }
+          }
+          if (!c) continue;
+          if (dbGone(c)) { CLOUD.ready = false; cloudState("off"); return; }
+          if (c === "unavailable" || c === "resource_exhausted") { wait = c === "unavailable" ? 15000 : 30000; break; }
+          CLOUD.bad[id + "@" + x.u] = 1; CLOUD.why = c === "quota_exceeded" ? LS().cloudFull : c || "?";
+          if (!CLOUD.warned) { CLOUD.warned = true; toastMsg(LS().cloudErr(CLOUD.why), 7000); }
+        }
+      }
+      if (!wait) for (const k of [...CLOUD.junk]) { try { await CLOUD.col.doc(k).delete(); } catch (e) {} CLOUD.junk.delete(k); }
+    } finally { CLOUD.busy = false; }
+    if (wait) { cloudState("retry"); clearTimeout(CLOUD.t); CLOUD.t = setTimeout(cloudSync, wait); return; }
+    all = songsForSave();
+    cloudState(Object.keys(all).some(id => CLOUD.bad[id + "@" + all[id].u]) ? "err" : "ok");
+    if (CLOUD.first) { CLOUD.first = false; if (CLOUD.put.size) toastMsg(LS().cloudPut(CLOUD.put.size), 4500); }
+    if (Object.keys(all).some(id => num(all[id].u, 0) > num(CLOUD.U[id], 0) && !CLOUD.bad[id + "@" + all[id].u])) cloudSoon();   // changed while writing
+  }
+  const flushAll = () => { clearTimeout(persistT); saveLocal(); if (CLOUD.ready) cloudSync(); };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushAll(); else cloudRefresh(); });
+  window.addEventListener("pagehide", flushAll);
+  window.addEventListener("focus", () => cloudRefresh());
+  window.addEventListener("pageshow", e => { if (e.persisted) cloudRefresh(); });
 
   const R_DEF = { colors: "ks", show: "melody", lmel: true, lacc: true, loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0 };
   let R0 = {};
@@ -4611,7 +4795,7 @@
       <div class="fl">${kss.map(f => chip(`data-ks="${f}"`, ksLabel(f), LF.ks === f, t.ksName(f))).join("")}${chip('data-ks="none"', esc(t.fNoKs), LF.ks === "none")}</div>
       <div class="fl">${["M", "m", "h", "D"].map(m => chip(`data-md="${m}"`, esc(L().sc[MD_SC[m]] || L().md[MD_SC[m]]) + " ✦", LF.md === m, t.src.claude)).join("")}</div>
       <div id="libList" class="llist"></div>
-      <footer><div class="row"><button class="primary" data-lib="save">${esc(t.saveArt)}</button><button data-lib="import" title="${esc(t.importHint)}">${esc(t.importBtn)}</button><button data-lib="new">${esc(t.newSong)}</button></div>
+      <footer><div id="libCloud" class="cloud" data-st="${CLOUD.st}">${esc(cloudText())}</div><div class="row"><button class="primary" data-lib="save">${esc(t.saveArt)}</button><button data-lib="import" title="${esc(t.importHint)}">${esc(t.importBtn)}</button><button data-lib="new">${esc(t.newSong)}</button></div>
         <div id="libStatus" aria-live="polite"></div></footer>`;
     renderLibList();
   }
@@ -4742,8 +4926,8 @@
   /* ---------- saving all songs into the artifact ---------- */
   async function publishSongs() {
     const t = LS(), say = m => { const el = $("#libStatus"); if (el && libEl.classList.contains("open")) el.textContent = m; else toastMsg(m); };
-    persist();
-    if (!artifactApi) { say(t.savedLocal); return; }
+    persist(); if (CLOUD.ready) cloudSync();
+    if (!artifactApi) { say(CLOUD.ready ? t.cloudOk : t.savedLocal); return; }
     say(t.saving);
     const data = { colors: saved.colors.slice(), lang: saved.lang, songs: songsForSave() };
     try { await artifactApi.publish(buildDoc(data)); saved = Object.assign({}, saved, { songs: data.songs }); say(t.savedArt); }
@@ -4764,6 +4948,7 @@
     const row = e.target.closest && e.target.closest(".lrow");
     importFile(f, row ? row.dataset.id : !dock.hidden && dock.contains(e.target) && R.song !== "sketch" ? R.song : "");
   });
+  cloudInit();   // songs from and to the viewer's Claude account
 
   rollReady = true;
   if (R.open) toggleDock(true);
