@@ -282,6 +282,31 @@
   #chordcard .cxstaff .clef { font-size: 96px; font-family: "Bravura", "Noto Music", "Apple Symbols", "Segoe UI Symbol", serif; }
   #chordcard .cxstaff .acc { font-size: 30px; font-family: "Noto Music", "Apple Symbols", "Segoe UI Symbol", serif; }
   #chordcard .cxstaff .sl { font-size: 20px; fill: #5a4e3e; }
+  /* ---------- Über den Song ---------- */
+  #dlg .ab section { margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(90,70,40,.15); }
+  #dlg .ab h4 { font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 4px 0 8px; }
+  #dlg .ab p { margin: 6px 0; font-size: 14.5px; line-height: 1.45; }
+  #dlg .ab .abk { font-size: 22px; }
+  #dlg .ab .abg { font-size: 12px; color: var(--muted); font-weight: 400; }
+  #dlg .ab .abn { display: inline-block; min-width: 1.7em; text-align: center; padding: 2px 6px; margin: 2px 2px; border-radius: 8px; font-weight: 700; }
+  #dlg .ab .abrow { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 2px 0 6px; }
+  #dlg .ab .abrow.wrap { flex-wrap: wrap; overflow: visible; }
+  #dlg .ab .abar { color: var(--muted); font-weight: 700; }
+  #dlg .ab .abc { display: inline-flex; flex-direction: column; align-items: center; min-width: 56px; padding: 6px 10px; border-radius: 12px; border: 0; font: inherit; cursor: pointer; flex: none; }
+  #dlg .ab .abc b { font-size: 17px; }
+  #dlg .ab .abc small { font-size: 12px; opacity: .9; }
+  #dlg .ab .abc i { font-style: normal; font-size: 11.5px; opacity: .85; }
+  #dlg .ab .abtop { display: grid; gap: 10px; }
+  #dlg .ab .abtop > div { display: flex; gap: 12px; align-items: center; }
+  #dlg .ab .abtop p { margin: 0; }
+  #dlg .ab .abloop, #dlg .ab .abpop { margin: 8px 0 12px; padding: 8px 10px; border-radius: 12px; background: rgba(140,115,70,.07); }
+  #dlg .ab .abpop.on { background: rgba(240,160,32,.18); }
+  #dlg .ab .abin { font-size: 12px; font-weight: 700; color: #8a5200; }
+  #dlg .ab .abpat { font-size: 14.5px; }
+  #dlg .ab .abs { margin-bottom: 0; }
+  #dlg .ab .abul { margin: 2px 0 4px; padding-left: 1.2em; font-size: 14px; }
+  #dlg .ab .abp { font-size: 13px; padding: 3px 10px; }
+  #dlg .ab .abso { font-size: 13px; padding: 4px 10px; }
   /* ---------- Toolbar ---------- */
   #toolbar {
     position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 20;
@@ -5008,7 +5033,7 @@
       <div class="l1"><b>${esc(title)}</b>${artist ? `<span class="ar">${esc(artist)}</span>` : ""}${s && hasData(s) ? `<span class="trb">✎ ${esc(t.trans)}</span>` : ""}</div>
       <div class="l2">${libKeyChips(id)}${sets}</div>
       ${stats ? `<div class="l3">${stats}</div>` : ""}
-      <div class="la"><button data-la="open" title="${esc(t.open)}">▶</button><a href="${esc(hookUrl(title, artist))}" target="_blank" rel="noopener" title="${esc(t.hookTip)}">🔎</a><button data-la="info" title="${esc(t.infoTip)}">✎</button><button data-la="imp" title="${esc(t.impTip)}">⬆</button></div>
+      <div class="la"><button data-la="open" title="${esc(t.open)}">▶</button><a href="${esc(hookUrl(title, artist))}" target="_blank" rel="noopener" title="${esc(t.hookTip)}">🔎</a><button data-la="about" title="${esc(ABT().tip)}">📖</button><button data-la="info" title="${esc(t.infoTip)}">✎</button><button data-la="imp" title="${esc(t.impTip)}">⬆</button></div>
     </div>`;
   }
   function libMatch(id) {
@@ -5063,6 +5088,7 @@
     else if (ds.md) { LF.md = LF.md === ds.md ? "" : ds.md; renderLib(); }
     else if (id && ds.la === "open") { openSong(id); if (window.innerWidth < 1100) toggleLib(false); }
     else if (id && ds.la === "info") openInfo(id);
+    else if (id && ds.la === "about") openAbout(id);
     else if (id && ds.la === "imp") pickFile(id);
   });
   libEl.addEventListener("input", e => { if (e.target.id === "libQ") { LF.q = e.target.value; renderLibList(); } });
@@ -5131,12 +5157,15 @@
       const l = lines[i];
       for (const [k, re] of LBL) {
         const m = l.match(re); if (!m) continue;
-        let v = l.slice(m[0].length).trim();
+        let v = l.slice(m[0].length).trim(); if (!/[0-9A-Za-zÀ-ÿА-яЁё]/.test(v)) v = "";   // "About the Key𝄞" → the key is on the next line
         if (!v && i + 1 < lines.length && !isLbl(lines[i + 1])) v = lines[++i];
         if (v && !out[k]) out[k] = v.slice(0, 120);
         break;
       }
     }
+    const pop = lines.find(l => /most popular/i.test(l)); if (pop) out.pop = pop.slice(0, 200);   // Hooktheory's "About the Key"
+    const ix = lines.findIndex(l => /most important chords?/i.test(l));
+    if (ix >= 0) { let v = lines[ix].replace(/most important chords?\s*:?/i, " ").replace(/^[\s→>–-]+/, "").trim(); if (!v && ix > 0) v = lines[ix - 1].replace(/^[\s→>–-]+/, "").trim(); if (v) out.imp = v.slice(0, 60); }
     return out;
   }
   function applyHook(id) {
@@ -5193,6 +5222,222 @@
     importFile(f, row ? row.dataset.id : !dock.hidden && dock.contains(e.target) && R.song !== "sketch" ? R.song : "");
   });
   cloudInit();   // songs from and to the viewer's Claude account
+
+  /* ---------- "Über den Song": the key, its most important chords, the song's progressions and what they do ---------- */
+  const AB_T = {
+    de: { btn: "Über den Song", tip: "Über den Song: Tonart, wichtigste Akkorde, Akkordfolgen und was sie tun",
+      s1: "① Über die Tonart", s2: "② Die 3 wichtigsten Akkorde", s3: "③ Akkordfolgen im Song – und was sie tun", s4: k => `④ Akkorde von ${k} (und wie oft der Song sie spielt)`,
+      s5: k => `⑤ Beliebte Akkordfolgen in ${k}`, s6: k => `⑥ ${k} in anderen Songs deiner Bibliothek`,
+      sig: "Vorzeichen", scale: "Tonleiter", mood: "Stimmung", rel: "Paralleltonart (gleiche Vorzeichen)", par: "Variante (gleicher Grundton)",
+      libRank: (n, k, r, all, rm, allm, minor) => `In deiner Bibliothek: ${n} ${n === 1 ? "Song" : "Songs"} in ${k} – Platz ${r} von ${all} Tonarten, Platz ${rm} unter den ${minor ? "Moll" : "Dur"}-Tonarten (${allm}).`,
+      popHook: "Weltweit (Hooktheory)", popHint: "Wie beliebt die Tonart weltweit ist: Kopiere auf Hooktheory den Abschnitt „About the Key“ in ✎ → Hooktheory-Feld, dann steht er hier.",
+      unknownKey: "Die Tonart dieses Songs ist noch unbekannt. Öffne ✎ und wähle sie, oder importiere die Noten.",
+      share: p => `${p} % des Songs`, impHook: "Hooktheory sagt", noChords: "Noch keine Akkorde im Song. Füge sie in der Rolle ein oder kopiere sie aus Hookpad (Einfügen).",
+      guess: "✦ Vermutung von Claude, nicht geprüft", inSecs: "in", times: n => `${n}× hintereinander`, steps: "Schritt für Schritt", isPat: "Das ist die bekannte Folge", hasPat: "Darin steckt die bekannte Folge",
+      endV: "Endet mit Spannung – deshalb will die Folge von vorn beginnen.", endI: "Endet zu Hause – die Folge kommt zur Ruhe.",
+      play: "▶ Abspielen", inSong: "✓ im Song", ex: "z. B.", none: "Keine weiteren Songs in dieser Tonart.", open: "▶ Song öffnen", tap: "Tippe einen Akkord an, um ihn zu hören.",
+      fnApplied: x => `Zwischendominante – zieht zur ${x}`, fnOut: "Farbe von außerhalb der Tonart" },
+    en: { btn: "About the song", tip: "About the song: key, most important chords, progressions and what they do",
+      s1: "① About the key", s2: "② The 3 most important chords", s3: "③ Chord progressions in the song – and what they do", s4: k => `④ Chords of ${k} (and how often the song plays them)`,
+      s5: k => `⑤ Popular progressions in ${k}`, s6: k => `⑥ ${k} in other songs of your library`,
+      sig: "Key signature", scale: "Scale", mood: "Mood", rel: "Relative key (same signature)", par: "Parallel key (same root)",
+      libRank: (n, k, r, all, rm, allm, minor) => `In your library: ${n} ${n === 1 ? "song" : "songs"} in ${k} – #${r} of ${all} keys, #${rm} among ${minor ? "minor" : "major"} keys (${allm}).`,
+      popHook: "Worldwide (Hooktheory)", popHint: "How popular the key is worldwide: copy the “About the Key” part on Hooktheory into ✎ → Hooktheory box, and it shows up here.",
+      unknownKey: "This song's key isn't known yet. Open ✎ and pick it, or import the sheet music.",
+      share: p => `${p}% of the song`, impHook: "Hooktheory says", noChords: "No chords in the song yet. Add them in the roll or copy them from Hookpad (paste).",
+      guess: "✦ Claude's guess, not checked", inSecs: "in", times: n => `${n}× in a row`, steps: "Step by step", isPat: "This is the well-known progression", hasPat: "It contains the well-known progression",
+      endV: "Ends on tension – that's why it wants to start again.", endI: "Ends at home – the progression comes to rest.",
+      play: "▶ Play", inSong: "✓ in the song", ex: "e.g.", none: "No other songs in this key.", open: "▶ Open song", tap: "Tap a chord to hear it.",
+      fnApplied: x => `secondary dominant – pulls to ${x}`, fnOut: "a colour from outside the key" },
+    ru: { btn: "О песне", tip: "О песне: тональность, главные аккорды, последовательности и что они делают",
+      s1: "① О тональности", s2: "② 3 главных аккорда", s3: "③ Последовательности аккордов в песне – и что они делают", s4: k => `④ Аккорды ${k} (и как часто они звучат в песне)`,
+      s5: k => `⑤ Популярные последовательности в ${k}`, s6: k => `⑥ ${k} в других песнях твоей библиотеки`,
+      sig: "Ключевые знаки", scale: "Гамма", mood: "Настроение", rel: "Параллельная тональность (те же знаки)", par: "Одноимённая тональность (та же тоника)",
+      libRank: (n, k, r, all, rm, allm, minor) => `В твоей библиотеке: ${n} ${n % 10 === 1 && n % 100 !== 11 ? "песня" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "песни" : "песен"} в ${k} – место ${r} из ${all} тональностей, место ${rm} среди ${minor ? "минорных" : "мажорных"} (${allm}).`,
+      popHook: "В мире (Hooktheory)", popHint: "Насколько тональность популярна в мире: скопируй на Hooktheory раздел «About the Key» в ✎ → поле Hooktheory, и он появится здесь.",
+      unknownKey: "Тональность песни пока неизвестна. Открой ✎ и выбери её или импортируй ноты.",
+      share: p => `${p} % песни`, impHook: "Hooktheory пишет", noChords: "В песне пока нет аккордов. Добавь их в нотах или скопируй из Hookpad (вставить).",
+      guess: "✦ догадка Claude, не проверено", inSecs: "в", times: n => `${n}× подряд`, steps: "Шаг за шагом", isPat: "Это известная последовательность", hasPat: "В ней есть известная последовательность",
+      endV: "Заканчивается напряжением – поэтому хочется начать сначала.", endI: "Заканчивается дома – последовательность успокаивается.",
+      play: "▶ Играть", inSong: "✓ в песне", ex: "напр.", none: "Других песен в этой тональности нет.", open: "▶ Открыть песню", tap: "Нажми аккорд, чтобы услышать.",
+      fnApplied: x => `побочная доминанта – тянет к ${x}`, fnOut: "краска извне тональности" }
+  };
+  const ABT = () => AB_T[state.lang] || AB_T.de;
+  /* what each chord does, by its Roman numeral in a minor (m) or major (M) key */
+  const AB_FN = {
+    m: { i: ["Zuhause, Ruhe (Tonika)", "home, rest (tonic)", "дом, покой (тоника)"], "ii°": ["gespannt, führt zur V", "tense, leads to V", "напряжённо, ведёт к V"],
+      III: ["hell, ein Lichtblick (Dur-Parallele)", "bright, a ray of light (relative major)", "светло, просвет (параллельный мажор)"],
+      iv: ["Sehnsucht, weg von zu Hause (Subdominante)", "longing, moving away from home (subdominant)", "тоска, уход из дома (субдоминанта)"],
+      IV: ["hell, dorische Farbe", "bright, Dorian colour", "светло, дорийская краска"], v: ["weich, sanfter Zug zurück (Moll-Dominante)", "soft, gentle pull home (minor dominant)", "мягко, слабое тяготение домой (минорная доминанта)"],
+      V: ["starke Spannung, will zur i (Dominante)", "strong tension, wants i (dominant)", "сильное напряжение, хочет к i (доминанта)"], VI: ["warm, episch, schwebend", "warm, epic, floating", "тепло, эпично, парит"],
+      VII: ["ein Schritt unter Zuhause, rockig", "one step below home, rock feel", "шаг ниже дома, роково"], "vii°": ["sehr gespannt, will zur i", "very tense, wants i", "очень напряжённо, хочет к i"],
+      "♭II": ["dunkel, dramatisch (Neapolitaner)", "dark, dramatic (Neapolitan)", "мрачно, драматично (неаполитанский)"] },
+    M: { I: ["Zuhause, Ruhe (Tonika)", "home, rest (tonic)", "дом, покой (тоника)"], ii: ["weich, bereitet die V vor", "soft, prepares V", "мягко, готовит V"],
+      iii: ["schwebend, zwischen hell und dunkel", "floating, between bright and dark", "парит, между светом и тенью"],
+      IV: ["öffnet sich, weg von zu Hause (Subdominante)", "opens up, moves away from home (subdominant)", "раскрывается, уход из дома (субдоминанта)"],
+      V: ["Spannung, will zur I (Dominante)", "tension, wants I (dominant)", "напряжение, хочет к I (доминанта)"], vi: ["die traurige Seite von Zuhause", "the sad side of home", "грустная сторона дома"],
+      "vii°": ["sehr gespannt, will zur I", "very tense, wants I", "очень напряжённо, хочет к I"], "♭VII": ["rockig, aus Moll geborgt", "rock feel, borrowed from minor", "роково, взят из минора"],
+      iv: ["plötzlich wehmütig, aus Moll geborgt", "suddenly wistful, borrowed from minor", "вдруг грустно, взят из минора"], "♭VI": ["episch, filmisch, aus Moll geborgt", "epic, cinematic, borrowed from minor", "эпично, кинематографично, из минора"],
+      "♭III": ["kräftig, rockig, aus Moll geborgt", "strong, rock feel, borrowed from minor", "мощно, роково, из минора"], II: ["hell, zieht zur V (Doppeldominante)", "bright, pulls to V (secondary dominant)", "светло, тянет к V (двойная доминанта)"] }
+  };
+  /* well-known progressions: family, Roman numerals, name, what it does (de, en, ru), an example */
+  const AB_PAT = [
+    ["M", "I V vi IV", ["Die 4-Akkorde-Pop-Folge", "The four-chord pop progression", "Поп-последовательность из 4 аккордов"], ["Zuhause → Spannung → traurige Seite → Aufbruch. Vertraut und hymnisch – das Rückgrat unzähliger Pop-Songs.", "Home → tension → sad side → setting off. Familiar and anthemic – the backbone of countless pop songs.", "Дом → напряжение → грусть → порыв. Знакомо и гимново – основа бесчисленных поп-песен."], "Let It Be (The Beatles)"],
+    ["M", "vi IV I V", ["Moll-Variante der Pop-Folge", "The minor-start pop progression", "Поп-последовательность с минора"], ["Beginnt auf der traurigen Seite und wird zum Ende hin heller – nachdenklich, aber hoffnungsvoll.", "Starts on the sad side and gets brighter towards the end – thoughtful but hopeful.", "Начинается с грусти и светлеет к концу – задумчиво, но с надеждой."], ""],
+    ["M", "I vi IV V", ["50er-Jahre-Folge (Doo-Wop)", "The '50s progression (doo-wop)", "Последовательность 50-х (ду-воп)"], ["Ein Kreis von Zuhause über weich-traurig und offen zur Spannung und zurück – nostalgisch, romantisch.", "A circle from home through soft-sad and open to tension and back – nostalgic, romantic.", "Круг от дома через мягкую грусть и раскрытие к напряжению и обратно – ностальгично, романтично."], "Stand by Me (Ben E. King)"],
+    ["M", "I IV V", ["Drei-Akkorde-Grundgerüst", "The three-chord backbone", "Три главных аккорда"], ["Zuhause, weg, Spannung, zurück: die einfachste vollständige Geschichte – Rock'n'Roll, Blues, Volkslieder.", "Home, away, tension, back: the simplest complete story – rock'n'roll, blues, folk songs.", "Дом, уход, напряжение, возврат: самая простая полная история – рок-н-ролл, блюз, народные песни."], ""],
+    ["M", "ii V I", ["II–V–I (Jazz-Kadenz)", "ii–V–I (jazz cadence)", "II–V–I (джазовый каданс)"], ["Vorbereitung, Spannung, Ankunft: der stärkste Weg nach Hause – das Herz des Jazz.", "Preparation, tension, arrival: the strongest way home – the heart of jazz.", "Подготовка, напряжение, прибытие: самый сильный путь домой – сердце джаза."], ""],
+    ["M", "IV V iii vi", ["Royal Road (J-Pop)", "Royal Road (J-pop)", "Royal Road (J-pop)"], ["Steigt auf, landet aber nicht zu Hause, sondern im Traurigen – sehnsüchtig, dramatisch.", "Rises, but lands on the sad side instead of home – yearning, dramatic.", "Поднимается, но приходит не домой, а в грусть – тоскливо, драматично."], ""],
+    ["M", "I ♭VII IV", ["Mixolydische Rock-Folge", "Mixolydian rock progression", "Миксолидийская рок-последовательность"], ["Umgeht die Dominante – offen, lässig, rockig.", "Skips the dominant – open, laid-back, rock.", "Обходит доминанту – открыто, расслабленно, роково."], ""],
+    ["M", "I V vi iii IV I IV V", ["Pachelbel-Kanon", "Pachelbel's Canon", "Канон Пахельбеля"], ["Der Bass steigt Schritt für Schritt hinab – feierlich und warm, Hochzeiten und Balladen.", "The bass walks down step by step – solemn and warm, weddings and ballads.", "Бас спускается шаг за шагом – торжественно и тепло, свадьбы и баллады."], "Canon in D (Pachelbel)"],
+    ["m", "i VII VI V", ["Andalusische Kadenz", "Andalusian cadence", "Андалузский каданс"], ["Steigt Stufe für Stufe hinab bis zur Spannung der V – dramatisch, spanisch, unausweichlich.", "Walks down step by step to the tension of V – dramatic, Spanish, inevitable.", "Спускается ступень за ступенью к напряжению V – драматично, по-испански, неотвратимо."], "Hit the Road Jack (Ray Charles)"],
+    ["m", "i VI III VII", ["Epische Moll-Pop-Folge", "Epic minor pop progression", "Эпическая минорная поп-последовательность"], ["Von dunkel über warm zu hell und wieder zurück – kraftvoll, hymnisch, melancholisch.", "From dark through warm to bright and back – powerful, anthemic, melancholic.", "От тёмного через тёплое к светлому и обратно – мощно, гимново, меланхолично."], "Zombie (The Cranberries)"],
+    ["m", "i iv v", ["Moll-Kadenz (natürlich)", "Minor cadence (natural)", "Минорный каданс (натуральный)"], ["Zuhause, Sehnsucht, sanfter Rückweg – traurig, ohne große Spannung.", "Home, longing, a gentle way back – sad, without much tension.", "Дом, тоска, мягкий путь назад – грустно, без сильного напряжения."], ""],
+    ["m", "i iv V", ["Moll-Kadenz (harmonisch)", "Minor cadence (harmonic)", "Минорный каданс (гармонический)"], ["Wie die natürliche, aber die Dur-V zieht stark nach Hause – klassisch, dramatisch.", "Like the natural one, but the major V pulls hard towards home – classical, dramatic.", "Как натуральный, но мажорная V сильно тянет домой – классично, драматично."], ""],
+    ["m", "ii° V i", ["Moll-II–V–I", "Minor ii–V–i", "Минорный II–V–I"], ["Gespannte Vorbereitung, starke Spannung, dunkle Ankunft – Jazz in Moll, Film noir.", "Tense preparation, strong tension, dark arrival – minor jazz, film noir.", "Напряжённая подготовка, сильное напряжение, тёмное прибытие – минорный джаз, нуар."], ""],
+    ["m", "i VII VI VII", ["Moll-Rock-Pendel", "Minor rock pendulum", "Минорный рок-маятник"], ["Pendelt zwischen den Nachbarn unter der i – treibend, ruhelos.", "Swings between the neighbours below i – driving, restless.", "Качается между соседями ниже i – напористо, беспокойно."], "All Along the Watchtower"],
+    ["m", "i iv VII III", ["Moll-Quintfall", "Minor circle of fifths", "Минорный квинтовый круг"], ["Fällt in Quinten bis zur Dur-Parallele – warm und fließend.", "Falls in fifths to the relative major – warm and flowing.", "Идёт по квинтам к параллельному мажору – тепло и плавно."], ""],
+    ["m", "iv VII III VI ii° V i", ["Quintfall-Kette", "Circle-of-fifths chain", "Цепочка по квинтовому кругу"], ["Jeder Akkord fällt eine Quinte zum nächsten – fließt unaufhaltsam nach Hause.", "Each chord falls a fifth to the next – flows unstoppably home.", "Каждый аккорд падает на квинту к следующему – неудержимо течёт домой."], "Autumn Leaves"],
+    ["m", "i VI VII", ["Heroischer Moll-Aufstieg", "Heroic minor rise", "Героический минорный подъём"], ["Steigt über VI und VII wieder nach Hause – heroisch, Filmmusik.", "Climbs through VI and VII back home – heroic, film music.", "Поднимается через VI и VII домой – героично, музыка к фильмам."], ""]
+  ];
+  const AB_REF = { M: [0, 2, 4, 5, 7, 9, 11], m: [0, 2, 3, 5, 7, 8, 10] }, AB_MOUT = { 1: [1, "♭"], 4: [2, "♯"], 6: [3, "♯"], 9: [5, "♯"], 11: [6, ""] };
+  const abFam = key => { const q = diatQ(key, 0); return q === "M" || q === "+" ? "M" : "m"; };
+  const abRef = (key, fam) => ({ r: mod12(key.r), sc: fam === "m" ? "aeolian" : "ionian", sp: key.sp || 0 });
+  /* a chord as a Roman numeral against the plain major or natural minor of its key (triad level, so V7 and V count together) */
+  function abLabel(key, c) {
+    if (c.ap != null) return chordRN(key, Object.assign({}, c, { x: null, inv: 0 }));
+    const ci = chordInfo(key, c), fam = abFam(key), ref = AB_REF[fam], rel = mod12(ci.root - tonicSemi(key));
+    let d = ref.indexOf(rel), acc = "";
+    if (d < 0) { if (fam === "m") [d, acc] = AB_MOUT[rel]; else { d = ref.indexOf(mod12(rel + 1)); acc = "♭"; } }
+    const q = ci.q, R = ROMAN[d];
+    let s = acc + (q === "m" || q === "o" ? R.toLowerCase() : R);
+    if (q === "o") s += "°"; else if (q === "+") s += "+"; else if (q === "sus2" || q === "sus4" || q === "5") s += q;
+    return s;
+  }
+  /* a Roman numeral (i, V7, ♭VII, ii°, iiø7 …) → a chord in the plain major / natural minor on this key's root */
+  function abChord(key, fam, rn) {
+    const m = String(rn).match(/^([♭b♯#]?)(VII|VI|V|IV|III|II|I|vii|vi|v|iv|iii|ii|i)(°|ø|o|\+)?(maj7|7)?/); if (!m) return null;
+    const up = m[2].toUpperCase(), d = ROMAN.indexOf(up), ref = AB_REF[fam], lower = m[2] !== up;
+    let rel = ref[d] + (/[♭b]/.test(m[1]) ? -1 : /[♯#]/.test(m[1]) ? 1 : 0);
+    if (fam === "m" && d === 6 && !m[1] && (m[3] === "°" || m[3] === "o")) rel = 11;   // vii° in minor: the leading-tone chord
+    const q = m[3] === "°" || m[3] === "o" || m[3] === "ø" ? "o" : m[3] === "+" ? "+" : lower ? "m" : "M";
+    const c = { s: 0, len: 4, d, q }, a = rel - ref[d]; if (a) c.a = a;
+    if (m[3] === "ø" || m[4] === "7") c.x = "7"; else if (m[4] === "maj7") c.x = "maj7";
+    return c;
+  }
+  const abFn = (fam, l) => {
+    const i = { de: 0, en: 1, ru: 2 }[state.lang] || 0, t = ABT();
+    if (/^V.*\//.test(l)) return t.fnApplied(l.split("/")[1]);
+    const base = l.replace(/(sus2|sus4|5)$/, ""), f = AB_FN[fam][base];
+    return f ? f[i] + (base !== l ? ` (${l.slice(base.length)})` : "") : t.fnOut;
+  };
+  const abCyc = (a, b) => a.length === b.length && a.some((_, k) => b.every((x, i) => x === a[(i + k) % a.length]));
+  const abHas = (loop, pat) => pat.length <= loop.length && loop.some((_, k) => pat.every((x, i) => x === loop[(i + k) % loop.length]));
+  function abMainKey(s) {
+    const w = []; allSegs(s).forEach(g => { const k = w.find(x => sameKey(x.key, g.sec.key)); if (k) k.n += g.n; else w.push({ key: g.sec.key, n: g.n }); });
+    return w.sort((a, b) => b.n - a.n)[0].key;
+  }
+  /* the key of any library entry: her own data, else Hooktheory's key, else the sheet music / Claude's guess */
+  function abKeyOf(id) {
+    const s = SONGS[id], e = LIBMAP[id];
+    if (s && (hasData(s) || !e)) return { key: abMainKey(s), guess: false };
+    const hk = s && s.ov && s.ov.key ? parseKeyText(s.ov.key.v) : null; if (hk) return { key: hk, guess: false };
+    const k = e ? sugKey(e) : null; return k ? { key: k, guess: true } : null;
+  }
+  let abQ = [];
+  const abPlayBtn = (seq, label, cls, style) => `<button class="${cls || "abp"}" data-dlg="abplay" data-q="${abQ.push(seq) - 1}"${style ? ` style="${style}"` : ""}>${label}</button>`;
+  function abChip(key, c, label, extra) {
+    const ci = chordInfo(key, c), bg = col(mod12(ci.root));
+    return abPlayBtn([[key, c]], `<b>${esc(label)}</b><small>${esc(chordName(key, c))}</small>${extra || ""}`, "abc", `background:${bg};color:${textOn(bg)}`);
+  }
+  function abPlay(seq) {
+    try { const t0 = ctxNow() + 0.03; seq.forEach(([key, c], i) => { const v = chordVoice(key, c), at = t0 + i * 0.8; voice(v.bass, at, 0.75, 0.08); v.up.forEach(x => voice(x, at, 0.75, 0.085)); }); } catch (err) {}
+  }
+  function openAbout(id) {
+    const t = ABT(), lt = LS(), e = LIBMAP[id], s = SONGS[id], lang = { de: 0, en: 1, ru: 2 }[state.lang] || 0;
+    abQ = [];
+    const title = (s && s.t) || (e && e.t) || (s ? songTitle(s) : ""), artist = (s && s.a) || (e && e.a) || "", ov = (s && s.ov) || {};
+    const kk = abKeyOf(id), main = kk && kk.key;
+    let h = `<div class="ab"><h3>📖 ${esc(t.btn)}</h3><p class="hint"><b>${esc(title)}</b>${artist ? " – " + esc(artist) : ""}</p>`;
+    if (!main) { h += `<p>${esc(t.unknownKey)}</p>`; showDlg(h + `<div class="acts"><button data-dlg="close">${esc(lt.close)}</button></div></div>`, {}); return; }
+    const fam = abFam(main), ref = abRef(main, fam), K = shortKey(main), guess = kk.guess ? ` <small class="abg">${esc(t.guess)}</small>` : "";
+    // ① the key
+    const f = fifthsOf(main), notes = [0, 1, 2, 3, 4, 5, 6].map(d => { const p = kSemi(main, d), bg = col(mod12(p)); return `<span class="abn" style="background:${bg};color:${textOn(bg)}">${esc(letterName(main, d, p))}</span>`; }).join("");
+    const relK = fam === "m" ? { r: mod12(f * 7), sc: "ionian", sp: main.sp || 0 } : { r: mod12(f * 7 + 9), sc: "aeolian", sp: main.sp || 0 }, parK = { r: mod12(main.r), sc: fam === "m" ? "ionian" : "aeolian", sp: main.sp || 0 };
+    const cnt = [], addK = k => { const x = cnt.find(o => sameKey(o.key, k)); if (x) x.n++; else cnt.push({ key: k, n: 1 }); };
+    const ids = Object.keys(SONGS).filter(i => i !== "sketch" && !LIBMAP[i]).concat(LIB.map(x => x.id)), same = [];
+    ids.forEach(i => { const o = abKeyOf(i); if (!o) return; addK(o.key); if (sameKey(o.key, main) && i !== id) same.push([i, o.guess]); });
+    cnt.sort((a, b) => b.n - a.n);
+    const me = cnt.find(o => sameKey(o.key, main)) || { n: 0 }, famC = cnt.filter(o => abFam(o.key) === fam);
+    h += `<section><h4>${t.s1}</h4><p class="abk"><b>𝄞 ${esc(fullKey(main))}</b>${guess}</p>
+      <p><b>${t.mood}:</b> ${esc(lt.moodMode[okSc(main.sc)] || "")} · <b>${t.sig}:</b> ${esc(lt.ksName(f))}</p>
+      <p><b>${t.scale}:</b> ${notes}</p><p><b>${t.rel}:</b> ${esc(shortKey(relK))} · <b>${t.par}:</b> ${esc(shortKey(parK))}</p>
+      ${ov.pop ? `<p><b>${t.popHook}:</b> ${esc(ov.pop.v)}</p>` : `<p class="hint">${esc(t.popHint)}</p>`}
+      <p>${esc(t.libRank(me.n, K, cnt.indexOf(me) + 1, cnt.length, famC.indexOf(me) + 1, famC.length, fam === "m"))}</p></section>`;
+    // the song's chords: weights and loops per section
+    const w = new Map(), loops = []; let total = 0, claude = false;
+    if (s && hasData(s)) allSegs(s).forEach(g => {
+      const ch = g.sec.chords.slice().sort((a, b) => a.s - b.s); if (!ch.length) return;
+      if (g.sec.src === "claude") claude = true;
+      const seq = [];
+      ch.forEach(c => { const l = abLabel(g.sec.key, c), o = w.get(l) || { n: 0, key: g.sec.key, c }; o.n += c.len; w.set(l, o); total += c.len; if (!seq.length || seq[seq.length - 1].l !== l) seq.push({ l, c, key: g.sec.key }); });
+      if (seq.length > 1 && seq[0].l === seq[seq.length - 1].l) seq.pop();
+      let p = seq.length; for (let q = 1; q <= seq.length / 2; q++) if (seq.every((x, i) => x.l === seq[i % q].l)) { p = q; break; }
+      const loop = seq.slice(0, Math.min(p, 8)), lid = fullKey(g.sec.key) + "|" + loop.map(x => x.l).join(" ");
+      const ex = loops.find(x => x.id === lid);
+      if (ex) { if (!ex.secs.includes(g.sec.name)) ex.secs.push(g.sec.name); } else loops.push({ id: lid, key: g.sec.key, loop, more: p > 8, secs: [g.sec.name], reps: Math.floor(seq.length / p) });
+    });
+    else if (e && e.ch) {   // only the loop Claude wrote into the list
+      claude = true;
+      const loop = e.ch.trim().split(/\s+/).map(rn => { const c = abChord(ref, fam, rn); return c && { l: abLabel(ref, c), c, key: ref }; }).filter(Boolean);
+      loop.forEach(x => { const o = w.get(x.l) || { n: 0, key: ref, c: x.c }; o.n += 1; w.set(x.l, o); total += 1; });
+      if (loop.length) loops.push({ id: "lib", key: ref, loop, more: false, secs: [], reps: 1 });
+    }
+    // ② the three most important chords
+    const top = [...w.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 3);
+    h += `<section><h4>${t.s2}</h4>`;
+    if (top.length) h += `<div class="abtop">${top.map(([l, o]) => `<div>${abChip(o.key, o.c, l)}<p><b>${esc(abFn(abFam(o.key), l))}</b><br><small>${t.share(Math.round(100 * o.n / total))}</small></p></div>`).join("")}</div>`;
+    else h += `<p class="hint">${esc(t.noChords)}</p>`;
+    if (ov.imp) h += `<p class="hint">${esc(t.impHook)}: <b>${esc(ov.imp.v)}</b></p>`;
+    if (claude && top.length) h += `<p class="hint">${esc(t.guess)}</p>`;
+    h += `</section>`;
+    // ③ the song's progressions and what they do
+    h += `<section><h4>${t.s3}</h4>`;
+    if (!loops.length) h += `<p class="hint">${esc(t.noChords)}</p>`;
+    loops.forEach(L0 => {
+      const labs = L0.loop.map(x => x.l), fm = abFam(L0.key), pats = AB_PAT.filter(p => p[0] === fm).map(p => ({ p, rn: p[1].split(" ").map(r => abLabel(abRef(L0.key, fm), abChord(abRef(L0.key, fm), fm, r))) }));
+      const same = pats.find(x => abCyc(labs, x.rn)), has = same ? null : pats.filter(x => x.rn.length >= 3).find(x => abHas(labs, x.rn)), last = labs[labs.length - 1];
+      const seq = L0.loop.map(x => [x.key, x.c]);
+      h += `<div class="abloop"><p><b>${L0.secs.length ? esc(L0.secs.join(", ")) : ""}</b>${sameKey(L0.key, main) ? "" : ` · ${esc(shortKey(L0.key))}`}${L0.reps > 1 ? ` · ${esc(t.times(L0.reps))}` : ""} ${abPlayBtn(seq, t.play)}</p>
+        <div class="abrow">${L0.loop.map((x, i) => (i ? `<span class="abar">→</span>` : "") + abChip(x.key, x.c, x.l)).join("")}${L0.more ? `<span class="abar">…</span>` : ""}</div>`;
+      if (same || has) { const P = (same || has).p; h += `<p class="abpat">★ ${esc(same ? t.isPat : t.hasPat)}: <b>${esc(P[2][lang])}</b> – ${esc(P[3][lang])}</p>`; }
+      h += `<p class="abs"><b>${t.steps}:</b></p><ul class="abul">${L0.loop.map(x => `<li><b>${esc(x.l)}</b> = ${esc(abFn(fm, x.l))}</li>`).join("")}</ul>`;
+      if (labs.length > 1) h += `<p class="hint">${esc(/^(V|vii°)/.test(last) ? t.endV : /^(i|I)$/.test(last) ? t.endI : "")}</p>`;
+      h += `</div>`;
+    });
+    h += `</section>`;
+    // ④ chords of the key, with how often the song uses them
+    const diat = (fam === "m" ? "i ii° III iv v VI VII V" : "I ii iii IV V vi vii° ♭VII").split(" ");
+    h += `<section><h4>${t.s4(esc(K))}</h4><p class="hint">${esc(t.tap)}</p><div class="abrow wrap">${diat.map(rn => {
+      const c = abChord(ref, fam, rn), l = abLabel(ref, c), o = w.get(l);
+      return abChip(ref, c, l, `<i>${o ? Math.round(100 * o.n / total) + " %" : "–"}</i>`);
+    }).join("")}</div></section>`;
+    // ⑤ popular progressions in this key
+    const songLoops = loops.map(L0 => L0.loop.map(x => x.l));
+    h += `<section><h4>${t.s5(esc(K))}</h4>${AB_PAT.filter(p => p[0] === fam).map(p => {
+      const cs = p[1].split(" ").map(r => abChord(ref, fam, r)), labs = cs.map(c => abLabel(ref, c)), inS = songLoops.some(L1 => abCyc(L1, labs) || abHas(L1, labs));
+      return `<div class="abpop${inS ? " on" : ""}"><p><b>${esc(p[2][lang])}</b>${inS ? ` <span class="abin">${esc(t.inSong)}</span>` : ""} ${abPlayBtn(cs.map(c => [ref, c]), "▶")}</p>
+        <div class="abrow">${cs.map((c, i) => (i ? `<span class="abar">→</span>` : "") + abChip(ref, c, labs[i])).join("")}</div>
+        <p class="hint">${esc(p[3][lang])}${p[4] ? ` ${esc(t.ex)} ${esc(p[4])}` : ""}</p></div>`;
+    }).join("")}</section>`;
+    // ⑥ the same key in her other songs
+    same.sort((a, b) => a[1] - b[1]);
+    h += `<section><h4>${t.s6(esc(K))}</h4>${same.length ? `<div class="abrow wrap">${same.slice(0, 24).map(([i, g]) => {
+      const x = SONGS[i] || {}, y = LIBMAP[i] || {}; return `<button class="abso" data-dlg="abgo" data-id="${esc(i)}">${esc(x.t || y.t || songTitle(x))}${g ? " ✦" : ""}</button>`; }).join("")}</div>${same.length > 24 ? `<p class="hint">+${same.length - 24}</p>` : ""}` : `<p class="hint">${esc(t.none)}</p>`}</section>`;
+    h += `<div class="acts"><button data-dlg="close">${esc(lt.close)}</button><button class="primary" data-dlg="abopen">${esc(t.open)}</button></div></div>`;
+    showDlg(h, { on: { abplay: b => abPlay(abQ[+b.dataset.q] || []), abgo: b => { openAbout(b.dataset.id); const bx = dlg.querySelector(".box"); if (bx) bx.scrollTop = 0; },
+      abopen: () => { closeDlg(); openSong(id); if (window.innerWidth < 1100) toggleLib(false); } } });
+  }
 
   rollReady = true;
   if (R.open) toggleDock(true);
