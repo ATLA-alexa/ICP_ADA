@@ -199,6 +199,31 @@
   #toast { position: fixed; left: 50%; bottom: calc(var(--dock-h) + 18px); transform: translateX(-50%); z-index: 60; max-width: min(680px, calc(100vw - 32px));
     background: #2b2620; color: #fffaf0; padding: 10px 16px; border-radius: 12px; font-size: 14px; line-height: 1.4; box-shadow: 0 10px 30px rgba(0,0,0,.3); cursor: pointer; }
   #toast[hidden] { display: none; }
+  /* ---------- roll: sticky row labels, touch, squeezing; the dock on phones ---------- */
+  #dock { max-height: calc(100vh - var(--bar-h)); max-height: calc(100dvh - var(--bar-h)); overflow-y: auto; touch-action: manipulation; }
+  #dock .rollwrap { touch-action: pan-x pan-y; overscroll-behavior-x: contain; -webkit-touch-callout: none; }
+  #dock .rollin { display: flex; width: max-content; }
+  #dock #rollLbl { position: sticky; left: 0; z-index: 2; flex: none; display: block; }
+  #dock .dhead { flex-wrap: wrap; row-gap: 6px; overflow-x: visible; }          /* every control stays reachable on a narrow screen */
+  #dock .dhead .grp { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+  #dock button { white-space: nowrap; }
+  @media (max-width: 720px) {
+    #dock { padding: 6px 8px 4px; }
+    #dock .dsong { flex-wrap: wrap; row-gap: 5px; }
+    #dock .dsong > .lbl { display: none; }
+    #dock .dsong .tabs { order: 9; flex: 1 0 100%; }
+    #dock .dsong .ttl { max-width: 50vw; }
+    #dock .dhead, #dock .dhead .grp { gap: 5px; }
+    #dock .dhead .sp { display: none; }
+    #dock .dhead .lbl { margin-left: 2px; letter-spacing: .06em; }
+    #dock button { min-height: 30px; padding: 4px 9px; font-size: 13px; }
+    #dock button.play { width: 36px; height: 36px; }
+    #dock .dhint { white-space: normal; line-height: 1.35; }
+  }
+  @media (max-height: 520px) {
+    #dock .rollwrap { max-height: none; }
+    #dock .dstats, #dock .dhint { display: none; }
+  }
   /* ---------- Toolbar ---------- */
   #toolbar {
     position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 20;
@@ -2244,7 +2269,10 @@
       src: { calc: "berechnet aus der Transkription", claude: "Vorschlag von Claude – ungeprüft", hook: "aus Hooktheory eingefügt", sheet: "aus deinen Noten (Import)", you: "von dir eingetragen" },
       moodMode: { ionian: "Hell", aeolian: "Melancholisch", harmonic: "Dramatisch", melodic: "Elegant", phrygdom: "Exotisch", dorian: "Cool", phrygian: "Dunkel", lydian: "Verträumt", mixolydian: "Locker", locrian: "Unheimlich" },
       moodSlow: "Ruhig", moodFast: "Energisch", moodSwing: "Groovy", moodChrom: "Überraschend",
-      hint: "Raster anklicken = Ton · ziehen = länger · Ton anklicken = löschen · ⇧+Klick = ♯/♭ · Akkordleiste anklicken = Akkord · Zahlen links = Stufen der Abschnitt-Tonart · Leertaste = Play/Pause · ✦ = Vorschlag von Claude",
+      hint: "Raster anklicken = Ton · ziehen = länger · Ton anklicken = löschen · ⇧+Klick = ♯/♭ · Akkordleiste anklicken = Akkord · Zahlen links = Stufen der Abschnitt-Tonart · Strg+Mausrad = Breite · Leertaste = Play/Pause · ✦ = Vorschlag von Claude",
+      hintTouch: "Tippen = Ton · gedrückt halten, dann ziehen = länger · Ton antippen = löschen · Akkordleiste antippen = Akkord · zwei Finger = Breite (zusammendrücken = ganzer Song) · Zahlen links = Stufen der Abschnitt-Tonart · ✦ = Vorschlag von Claude",
+      fit: "⤢ Einpassen", fitTip: "Ganzen Song bzw. Abschnitt in die Breite einpassen (an/aus) – oder mit zwei Fingern zusammendrücken", zoomIn: "Breiter (Strg + Mausrad)", zoomOut: "Schmaler (Strg + Mausrad)",
+      colKsTip: "Farbe nach Tonhöhe, wie auf der Klangsäule: jeder Ton behält seine Säulenfarbe, in jeder Tonart", colDegTip: "Farbe nach Stufe 1–7 der Abschnitt-Tonart, wie bei Hooktheory: die 1 ist immer lila",
       zoom: "Breite", statsBtn: "Stats", undo: "Rückgängig (Strg+Z)", loop: "Akkord-Loop",
       cm: { quality: "Art", diat: "leitereigen", maj: "Dur", min: "Moll", dim: "verm.", aug: "überm.", sev: "Zusatz", inv: "Umkehrung", inv0: "Grundst.", root: "Grundton", sec: "Zwischendominante", len: "Länge", beat1: "1 Schlag", beat2: "2 Schläge", half: "½ Takt", bar1: "1 Takt", bar2: "2 Takte", del: "Akkord löschen" },
       libTitle: "Meine Songs",
@@ -2298,7 +2326,10 @@
       src: { calc: "computed from the transcription", claude: "Claude's suggestion – unverified", hook: "pasted from Hooktheory", sheet: "from your sheet (import)", you: "entered by you" },
       moodMode: { ionian: "Bright", aeolian: "Melancholic", harmonic: "Dramatic", melodic: "Elegant", phrygdom: "Exotic", dorian: "Cool", phrygian: "Dark", lydian: "Dreamy", mixolydian: "Laid-back", locrian: "Eerie" },
       moodSlow: "Calm", moodFast: "Energetic", moodSwing: "Groovy", moodChrom: "Unexpected",
-      hint: "Click the grid = note · drag = longer · click a note = delete · ⇧+click = ♯/♭ · click the chord lane = chord · numbers = degrees of the section's key · space = play/pause · ✦ = Claude's suggestion",
+      hint: "Click the grid = note · drag = longer · click a note = delete · ⇧+click = ♯/♭ · click the chord lane = chord · numbers = degrees of the section's key · Ctrl+wheel = width · space = play/pause · ✦ = Claude's suggestion",
+      hintTouch: "Tap = note · hold, then drag = longer · tap a note = delete · tap the chord lane = chord · two fingers = width (pinch = whole song) · numbers = degrees of the section's key · ✦ = Claude's suggestion",
+      fit: "⤢ Fit", fitTip: "Fit the whole song or section into the width (on/off) – or pinch with two fingers", zoomIn: "Wider (Ctrl + wheel)", zoomOut: "Narrower (Ctrl + wheel)",
+      colKsTip: "Colour by pitch, as on the Klangsäule: every note keeps its column colour in every key", colDegTip: "Colour by scale degree 1–7 of the section's key, as on Hooktheory: 1 is always purple",
       zoom: "Width", statsBtn: "Stats", undo: "Undo (Ctrl+Z)", loop: "Chord loop",
       cm: { quality: "Quality", diat: "diatonic", maj: "major", min: "minor", dim: "dim", aug: "aug", sev: "Add", inv: "Inversion", inv0: "root", root: "Root", sec: "Secondary dominant", len: "Length", beat1: "1 beat", beat2: "2 beats", half: "½ bar", bar1: "1 bar", bar2: "2 bars", del: "Delete chord" },
       libTitle: "My songs",
@@ -2352,7 +2383,10 @@
       src: { calc: "вычислено по транскрипции", claude: "предложение Claude – не проверено", hook: "вставлено из Hooktheory", sheet: "из твоих нот (импорт)", you: "введено тобой" },
       moodMode: { ionian: "Светло", aeolian: "Меланхолично", harmonic: "Драматично", melodic: "Изящно", phrygdom: "Экзотично", dorian: "Круто", phrygian: "Мрачно", lydian: "Мечтательно", mixolydian: "Расслабленно", locrian: "Жутко" },
       moodSlow: "Спокойно", moodFast: "Энергично", moodSwing: "Грув", moodChrom: "Неожиданно",
-      hint: "Клик по сетке = нота · тянуть = длиннее · клик по ноте = удалить · ⇧+клик = ♯/♭ · клик по полосе аккордов = аккорд · цифры = ступени тональности части · пробел = старт/пауза · ✦ = предложение Claude",
+      hint: "Клик по сетке = нота · тянуть = длиннее · клик по ноте = удалить · ⇧+клик = ♯/♭ · клик по полосе аккордов = аккорд · цифры = ступени тональности части · Ctrl+колесо = ширина · пробел = старт/пауза · ✦ = предложение Claude",
+      hintTouch: "Касание = нота · удерживать, потом тянуть = длиннее · коснуться ноты = удалить · коснуться полосы аккордов = аккорд · два пальца = ширина (свести = вся песня) · цифры = ступени тональности части · ✦ = предложение Claude",
+      fit: "⤢ Вместить", fitTip: "Вместить всю песню или часть по ширине (вкл/выкл) – или свести двумя пальцами", zoomIn: "Шире (Ctrl + колесо)", zoomOut: "Уже (Ctrl + колесо)",
+      colKsTip: "Цвет по высоте звука, как на Klangsäule: у каждой ноты свой цвет колонны в любой тональности", colDegTip: "Цвет по ступени 1–7 тональности части, как в Hooktheory: 1 всегда фиолетовая",
       zoom: "Ширина", statsBtn: "Stats", undo: "Отменить (Ctrl+Z)", loop: "Цикл аккордов",
       cm: { quality: "Вид", diat: "диатон.", maj: "мажор", min: "минор", dim: "ум.", aug: "ув.", sev: "Добавка", inv: "Обращение", inv0: "основной", root: "Основной тон", sec: "Побочная доминанта", len: "Длина", beat1: "1 доля", beat2: "2 доли", half: "½ такта", bar1: "1 такт", bar2: "2 такта", del: "Удалить аккорд" },
       libTitle: "Мои песни",
@@ -3458,12 +3492,13 @@
   function persist() { clearTimeout(persistT); persistT = setTimeout(() => { try { localStorage.setItem(SONG_KEY, JSON.stringify(songsForSave())); } catch (e) {} }, 300); }
   function touch(s) { (s || song()).u = Date.now(); persist(); }
 
-  const R_DEF = { colors: "ks", show: "melody", loop: true, kb: true, open: false, cw: 22, stats: true, song: "sketch", view: 0 };
+  const R_DEF = { colors: "ks", show: "melody", loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0 };
   let R0 = {};
   try { R0 = JSON.parse(localStorage.getItem(R_KEY) || "{}") || {}; } catch (e) { R0 = {}; }
   const R = Object.assign({}, R_DEF);
   Object.keys(R_DEF).forEach(k => { if (R0[k] != null && typeof R0[k] === typeof R_DEF[k]) R[k] = R0[k]; });
-  R.cw = clamp(R.cw, 6, 44);
+  const CW_MIN = 0.5, CW_MAX = 44;                                     // width of a 16th in px: 0.5 squeezes a long song onto a phone
+  R.cw = clamp(+R.cw || R_DEF.cw, CW_MIN, CW_MAX);
   function saveR() { try { localStorage.setItem(R_KEY, JSON.stringify(R)); } catch (e) {} }
 
   const SONGS = loadSongs();
@@ -3642,7 +3677,7 @@
 
   /* ---------- piano roll ---------- */
   const RH = 15, LBL = 66, LANE = 30, RUL = 18;
-  let geo = null;
+  let geo = null, ndrag = null;                                         // ndrag: a note being drawn longer, or a press on a note
   const fitFont = (s, w, max) => Math.max(8, Math.min(max, Math.floor((w - 6) / Math.max(1, String(s).length * 0.62))));
   function rowsRange(sg) {
     let lo = Infinity, hi = -Infinity;
@@ -3650,56 +3685,78 @@
     if (lo === Infinity) { lo = 0; hi = 7; }
     return { lo: Math.min(lo - 1, -1), hi: Math.max(hi + 1, 8) };
   }
+  const fmt = v => Math.round(v * 100) / 100;                          // fractional widths: short numbers in the SVG
+  const rollWrap = () => dock.querySelector(".rollwrap");
+  function rollW() { const w = rollWrap(); return w && w.clientWidth ? w.clientWidth : Math.max(200, dock.clientWidth - (innerWidth <= 720 ? 18 : 30)); }
+  const fitCW = tot => clamp(Math.floor((rollW() - LBL - 6) / Math.max(1, tot) * 100) / 100, CW_MIN, CW_MAX);
   function rollSvg() {
-    const sg = segs(), tot = total(sg), CW = R.cw, { lo, hi } = rowsRange(sg);
-    const top = RUL, RHt = (hi - lo + 1) * RH, ly = top + RHt + 2, W = LBL + tot * CW + 2, H = ly + LANE + 16, lk = sg[0].sec.key, oneKey = sg.every(q => sameKey(q.sec.key, lk));
+    const sg = segs(), tot = total(sg), CW = R.fit ? fitCW(tot) : R.cw, { lo, hi } = rowsRange(sg);
+    const top = RUL, RHt = (hi - lo + 1) * RH, ly = top + RHt + 2, W = Math.ceil(LBL + tot * CW + 2), H = ly + LANE + 16, lk = sg[0].sec.key, oneKey = sg.every(q => sameKey(q.sec.key, lk));
     geo = { lo, hi, top, ly, CW, tot, sg };
-    const rowY = k => top + (hi - k) * RH;
+    const rowY = k => top + (hi - k) * RH, X = s => fmt(LBL + s * CW), deg = R.colors === "deg";
     let g = `<svg id="rollSvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="inherit"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="#000" opacity=".32"/></pattern></defs>
       <rect x="0" y="0" width="${W}" height="${RUL}" fill="#1d1a24"/>`;
+    // row bands: in Klangsäule colours every section uses its own key, so after a key change the rows match the notes again
+    const bands = deg || oneKey ? [{ x0: 0, n: tot, sec: sg[0].sec }] : sg;
     for (let k = hi; k >= lo; k--) {
-      const y = rowY(k), c = R.colors === "deg" ? DEG_COL[mod7(k)] : col(kSemi(lk, k));
-      g += `<rect x="${LBL}" y="${y}" width="${tot * CW}" height="${RH}" fill="${c}" opacity="${mod7(k) === 0 ? .22 : .11}"/>
-        <g class="rl" data-k="${k}" style="cursor:pointer"><rect x="0" y="${y}" width="${LBL - 2}" height="${RH}" fill="transparent"/>
+      const y = rowY(k), op = mod7(k) === 0 ? .22 : .11;
+      bands.forEach(q => { g += `<rect x="${X(q.x0)}" y="${y}" width="${fmt(q.n * CW)}" height="${RH}" fill="${deg ? DEG_COL[mod7(k)] : col(kSemi(q.sec.key, k))}" opacity="${op}"/>`; });
+    }
+    // the row labels live in their own SVG that stays at the left edge while the roll scrolls
+    let lab = `<svg id="rollLbl" width="${LBL}" height="${H}" viewBox="0 0 ${LBL} ${H}" font-family="inherit" style="margin-right:-${LBL}px"><rect x="0" y="0" width="${LBL}" height="${H}" fill="#15131b"/><rect x="0" y="0" width="${LBL}" height="${RUL}" fill="#1d1a24"/>`;
+    for (let k = hi; k >= lo; k--) {
+      const y = rowY(k);
+      lab += `<g class="rl" data-k="${k}" style="cursor:pointer"><rect x="0" y="${y}" width="${LBL - 2}" height="${RH}" fill="transparent"/>
         <text x="16" y="${y + RH - 3.5}" font-size="13" font-weight="800" fill="${DEG_COL[mod7(k)]}" text-anchor="middle">${mod7(k) + 1}</text>
         ${oneKey ? `<text x="30" y="${y + RH - 3.5}" font-size="12.5" font-weight="600" fill="#d9d2e3">${esc(degName(lk, k, 0))}</text>` : ""}</g>`;
     }
+    lab += `<line x1="${LBL - .5}" y1="${RUL}" x2="${LBL - .5}" y2="${ly + LANE - 4}" stroke="#3a3446"/></svg>`;
     let bar = 0;
     sg.forEach((q, si) => {
       const sec = q.sec, P = spb(sec), B = beatLen(sec), x0 = LBL + q.x0 * CW;
       for (let s = 0; s <= q.n; s++) {
         if (s === q.n && si < sg.length - 1) continue;
         const isBar = s % P === 0, isBeat = s % B === 0;
-        if (!isBar && !isBeat && CW < 10) continue;
-        const x = LBL + (q.x0 + s) * CW;
-        g += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top + RHt}" stroke="#fff" stroke-opacity="${isBar ? .5 : isBeat ? .2 : .07}" stroke-width="${isBar ? 1.6 : isBeat ? .8 : .35}"/>`;
+        if (!isBar && (CW < 10 && (!isBeat || B * CW < 6))) continue;        // squeezed: bar lines only
+        const x = X(q.x0 + s);
+        g += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top + RHt}" stroke="#fff" stroke-opacity="${isBar ? (P * CW < 16 ? .3 : .5) : isBeat ? .2 : .07}" stroke-width="${isBar ? (P * CW < 16 ? 1 : 1.6) : isBeat ? .8 : .35}"/>`;
+      }
+      const every = [1, 2, 4, 8, 16, 32, 64].find(m => m * P * CW >= 24) || 128;    // bar numbers that never overlap
+      const numAt = b => (bar + b) % every === 0;
+      let busyTo = -1;                                                     // the section name keeps its room free of bar numbers
+      if (sg.length > 1) {
+        const kc = si && !sameKey(sg[si - 1].sec.key, sec.key), lx = x0 + (numAt(0) ? 26 : 5), room = x0 + q.n * CW - lx - 4;
+        const full = sec.name + (kc || !si ? " · " + shortKey(sec.key) : ""), cw7 = 7;
+        let txt = full.length * cw7 <= room ? full : sec.name.length * cw7 <= room ? sec.name : "";
+        if (!txt && room >= cw7 * 3) txt = sec.name.slice(0, Math.floor(room / cw7) - 1) + "…";
+        g += `<line x1="${fmt(x0)}" y1="0" x2="${fmt(x0)}" y2="${ly + LANE}" stroke="#f2a024" stroke-width="2"/>`;
+        if (txt) { g += `<text x="${fmt(lx)}" y="13" font-size="11.5" font-weight="700" fill="#f2a024">${esc(txt)}</text>`; busyTo = lx + txt.length * cw7 + 4; }
       }
       for (let b = 0; b < sec.bars; b++) {
-        if (P * CW < 22 && b % 4) continue;
-        g += `<text x="${LBL + (q.x0 + b * P) * CW + 3}" y="13" font-size="11" fill="#a89fb8">${bar + b + 1}</text>`;
+        if (!numAt(b)) continue;
+        const x = x0 + b * P * CW + 3;
+        if (b && x < busyTo) continue;
+        g += `<text x="${fmt(x)}" y="13" font-size="11" fill="#a89fb8">${bar + b + 1}</text>`;
       }
       bar += sec.bars;
-      if (sg.length > 1) {
-        const kc = si && !sameKey(sg[si - 1].sec.key, sec.key);
-        g += `<line x1="${x0}" y1="0" x2="${x0}" y2="${ly + LANE}" stroke="#f2a024" stroke-width="2"/>
-          <text x="${x0 + 26}" y="13" font-size="11.5" font-weight="700" fill="#f2a024">${esc(sec.name)}${kc || !si ? " · " + esc(shortKey(sec.key)) : ""}</text>`;
-      }
     });
+    const gap = CW >= 8 ? 3 : CW >= 3 ? 1.5 : .5;
     sg.forEach(q => q.sec.notes.forEach(n => {
       if (n.k < lo || n.k > hi) return;
-      const x = LBL + (q.x0 + n.s) * CW, w = Math.max(3, Math.min(n.len, q.n - n.s) * CW - 3), y = rowY(n.k);
-      const c = R.colors === "deg" ? DEG_COL[mod7(n.k)] : col(kSemi(q.sec.key, n.k, n.a));
-      g += `<rect x="${x + 1.5}" y="${y + 1.5}" width="${w}" height="${RH - 3}" rx="4" fill="${c}" stroke="${mix(c, "#ffffff", .5)}" stroke-width="1.2"/>`;
-      if (n.a) g += `<rect x="${x + 1.5}" y="${y + 1.5}" width="${w}" height="${RH - 3}" rx="4" fill="url(#hatch)"/><text x="${x + 4}" y="${y + RH - 4}" font-size="10" font-weight="800" fill="${textOn(c)}" pointer-events="none">${n.a > 0 ? "♯" : "♭"}</text>`;
+      const x = LBL + (q.x0 + n.s) * CW + gap / 2, w = Math.max(1.5, Math.min(n.len, q.n - n.s) * CW - gap), y = rowY(n.k), rx = fmt(Math.min(4, w / 2));
+      const c = deg ? DEG_COL[mod7(n.k)] : col(kSemi(q.sec.key, n.k, n.a)), held = ndrag && ndrag.n === n && ndrag.touch;
+      g += `<rect x="${fmt(x)}" y="${y + 1.5}" width="${fmt(w)}" height="${RH - 3}" rx="${rx}" fill="${c}" stroke="${held ? "#fff" : mix(c, "#ffffff", .5)}" stroke-width="${held ? 2.4 : w < 6 ? .6 : 1.2}"/>`;
+      if (n.a) g += `<rect x="${fmt(x)}" y="${y + 1.5}" width="${fmt(w)}" height="${RH - 3}" rx="${rx}" fill="url(#hatch)"/>${w >= 9 ? `<text x="${fmt(x + 2.5)}" y="${y + RH - 4}" font-size="10" font-weight="800" fill="${textOn(c)}" pointer-events="none">${n.a > 0 ? "♯" : "♭"}</text>` : ""}`;
     }));
-    g += `<rect x="${LBL}" y="${ly}" width="${tot * CW}" height="${LANE - 4}" rx="6" fill="#1f1c27"/>`;
+    g += `<rect x="${LBL}" y="${ly}" width="${fmt(tot * CW)}" height="${LANE - 4}" rx="6" fill="#1f1c27"/>`;
+    const cgap = CW >= 4 ? 4 : 1, fits = (s, w) => String(s).length * 8 * .62 + 3 <= w;   // 8 px is the smallest chord text
     sg.forEach(q => q.sec.chords.forEach(c => {
       if (c.s >= q.n) return;
       const key = q.sec.key, x = LBL + (q.x0 + c.s) * CW, w = Math.min(c.len, q.n - c.s) * CW, ci = chordInfo(key, c);
-      const cc = R.colors === "deg" ? DEG_COL[mod7(ci.ld)] : col(ci.root), rn = chordRN(key, c), nm = chordName(key, c);
-      g += `<rect x="${x + 2}" y="${ly}" width="${Math.max(4, w - 4)}" height="${LANE - 4}" rx="6" fill="${cc}"/>${isDiat(key, c) ? "" : `<rect x="${x + 2}" y="${ly}" width="${Math.max(4, w - 4)}" height="${LANE - 4}" rx="6" fill="url(#hatch)"/>`}
-        <text x="${x + w / 2}" y="${ly + 18}" font-size="${fitFont(rn, w, 16)}" font-weight="700" fill="${textOn(cc)}" text-anchor="middle" pointer-events="none" font-family="Georgia, serif">${esc(rn)}</text>
-        <text x="${x + w / 2}" y="${ly + LANE + 10}" font-size="${fitFont(nm, w, 12)}" fill="#cfc6d8" text-anchor="middle" pointer-events="none">${esc(nm)}</text>`;
+      const cc = deg ? DEG_COL[mod7(ci.ld)] : col(ci.root), rn = chordRN(key, c), nm = chordName(key, c), bw = fmt(Math.max(1.5, w - cgap)), rx = fmt(Math.min(6, bw / 2)), bx = fmt(x + cgap / 2);
+      g += `<rect x="${bx}" y="${ly}" width="${bw}" height="${LANE - 4}" rx="${rx}" fill="${cc}"/>${isDiat(key, c) ? "" : `<rect x="${bx}" y="${ly}" width="${bw}" height="${LANE - 4}" rx="${rx}" fill="url(#hatch)"/>`}`;
+      if (fits(rn, w)) g += `<text x="${fmt(x + w / 2)}" y="${ly + 18}" font-size="${fitFont(rn, w, 16)}" font-weight="700" fill="${textOn(cc)}" text-anchor="middle" pointer-events="none" font-family="Georgia, serif">${esc(rn)}</text>`;
+      if (fits(nm, w)) g += `<text x="${fmt(x + w / 2)}" y="${ly + LANE + 10}" font-size="${fitFont(nm, w, 12)}" fill="#cfc6d8" text-anchor="middle" pointer-events="none">${esc(nm)}</text>`;
     }));
     if (sg.every(q => !q.sec.notes.length && !q.sec.chords.length)) {    // an empty song says so, and where notes and chords come from
       const ts = LS(), y0 = top + Math.max(18, RHt / 2 - 14);
@@ -3708,7 +3765,7 @@
     }
     g += `<rect id="laneCur" x="0" y="${ly - 1}" width="10" height="${LANE - 2}" rx="7" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"/>
       <line id="rollHead" x1="0" y1="0" x2="0" y2="${ly + LANE - 4}" stroke="#fff" stroke-width="2" opacity=".9"/></svg>`;
-    return g;
+    return `<div class="rollin">${lab}${g}</div>`;
   }
   const KB_LO = -12, KB_HI = 24, WK = 30, WH = 92, BK = 19, BH = 56;
   function kbSvg() {
@@ -3815,18 +3872,18 @@
     return h + `<span class="sp"></span><button data-act="stats" class="${R.stats ? "on" : ""}">${t.statsBtn}</button>`;
   }
   function headHTML() {
-    const t = L(), ts = LS(), s = song(), seg = (k, v, l) => `<button data-set="${k}" data-val="${v}" class="${String(R[k]) === String(v) ? "on" : ""}">${l}</button>`;
-    return `<button class="play" data-act="play" title="${t.dkPlay}">${rp.playing ? "❚❚" : "▶"}</button>
+    const t = L(), ts = LS(), s = song(), seg = (k, v, l, tip) => `<button data-set="${k}" data-val="${v}" class="${String(R[k]) === String(v) ? "on" : ""}"${tip ? ` title="${esc(tip)}"` : ""}>${l}</button>`;
+    return `<span class="grp"><button class="play" data-act="play" title="${t.dkPlay}">${rp.playing ? "❚❚" : "▶"}</button>
       <button data-act="start" title="${t.dkStart}">⏮</button>
       <button data-act="loop" class="${R.loop ? "on" : ""}" title="${t.dkLoop}">🔁</button>
-      <button data-act="undo" title="${esc(ts.undo)}"${undoSt.length ? "" : " disabled"}>↶</button>
-      <button data-act="key">${keyLabel()}</button>
-      <button data-act="bpm"><small>BPM</small>${s.bpm}${s.swing ? ` · ${t.dkSwing} ${s.swAmt}%` : ""}</button>
-      <button data-act="copy">${ts.copy} ▾</button><button data-act="paste">${ts.paste} ▾</button>
-      <span class="lbl">${t.dkCol}</span>${seg("colors", "ks", t.dkColKs)}${seg("colors", "deg", t.dkColDeg)}
-      <span class="lbl">${ts.zoom}</span><button data-act="zout">−</button><button data-act="zin">+</button>
+      <button data-act="undo" title="${esc(ts.undo)}"${undoSt.length ? "" : " disabled"}>↶</button></span>
+      <span class="grp"><button data-act="key">${keyLabel()}</button>
+      <button data-act="bpm"><small>BPM</small>${s.bpm}${s.swing ? ` · ${t.dkSwing} ${s.swAmt}%` : ""}</button></span>
+      <span class="grp"><button data-act="copy">${ts.copy} ▾</button><button data-act="paste">${ts.paste} ▾</button></span>
+      <span class="grp"><span class="lbl">${t.dkCol}</span>${seg("colors", "ks", t.dkColKs, ts.colKsTip)}${seg("colors", "deg", t.dkColDeg, ts.colDegTip)}</span>
+      <span class="grp"><span class="lbl">${ts.zoom}</span><button data-act="zout" title="${esc(ts.zoomOut)}">−</button><button data-act="zfit" class="${R.fit ? "on" : ""}" title="${esc(ts.fitTip)}">${ts.fit}</button><button data-act="zin" title="${esc(ts.zoomIn)}">+</button></span>
       <span class="sp"></span>
-      <span class="lbl">${t.dkShow}</span>${seg("show", "melody", t.dkMel)}${seg("show", "chords", t.dkChd)}
+      <span class="grp"><span class="lbl">${t.dkShow}</span>${seg("show", "melody", t.dkMel)}${seg("show", "chords", t.dkChd)}</span>
       <button data-act="kb">${R.kb ? "⌄ " + t.dkHideKb : "⌃ " + t.dkShowKb}</button>`;
   }
   function updateDockHead() { const h = dock.querySelector(".dhead"); if (h) h.innerHTML = headHTML(); }
@@ -3839,13 +3896,16 @@
       ${R.stats ? `<div class="dstats">${statsHTML()}</div>` : ""}
       <div class="rollwrap">${rollSvg()}</div>
       ${R.kb ? `<div class="kbwrap">${kbSvg()}</div>` : ""}
-      <p class="dhint">${LS().hint}</p>`;
-    const w = dock.querySelector(".rollwrap"); w.scrollLeft = sl; w.scrollTop = st;
+      <p class="dhint">${coarse() ? LS().hintTouch : LS().hint}</p>`;
+    const w = dock.querySelector(".rollwrap");
+    if (R.fit) w.innerHTML = rollSvg();
+    w.scrollLeft = sl; w.scrollTop = st;
     moveHead(rp.pos); markNow(); dockSize();
     if (!bpmPop.hidden) renderBpm();
   }
   let dockT = 0;
   const renderDockSoon = () => { cancelAnimationFrame(dockT); dockT = requestAnimationFrame(renderDock); };
+  const coarse = () => !!(window.matchMedia && matchMedia("(pointer: coarse)").matches);
   function renderRollOnly() {
     const w = dock.querySelector(".rollwrap"); if (!w) return;
     const sl = w.scrollLeft, st = w.scrollTop; rp.sg = segs(); w.innerHTML = rollSvg(); w.scrollLeft = sl; w.scrollTop = st; moveHead(rp.pos); markNow();
@@ -4139,8 +4199,9 @@
       case "bpm": if (bpmPop.hidden) { renderBpm(); bpmPop.hidden = false; placeBpm(); } else bpmPop.hidden = true; break;
       case "copy": openMenu(copyMenuHTML(), b, { type: "copy" }); break;
       case "paste": openMenu(pasteMenuHTML(), b, { type: "paste" }); break;
-      case "zin": R.cw = Math.min(44, Math.round(R.cw * 1.25)); saveR(); renderDock(); break;
-      case "zout": R.cw = Math.max(6, Math.round(R.cw / 1.25)); saveR(); renderDock(); break;
+      case "zin": zoomStep(1.25); break;
+      case "zout": zoomStep(0.8); break;
+      case "zfit": setFit(!R.fit); break;
       case "kb": R.kb = !R.kb; saveR(); renderDock(); break;
       case "lib": toggleLib(true); break;
       case "songmenu": openMenu(songMenuHTML(), b, { type: "song" }); break;
@@ -4149,33 +4210,59 @@
       case "stats": R.stats = !R.stats; saveR(); renderDock(); break;
     }
   });
-  let ndrag = null;
-  dock.addEventListener("pointerdown", e => {
-    const key = e.target.closest(".key");
-    if (key) { voice(+key.dataset.s, ctxNow(), 0.8, 0.2); return; }
-    const svgR = e.target.closest("#rollSvg"); if (!svgR || !geo || e.button > 0) return;
-    const r = svgR.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    const rl = e.target.closest(".rl");
+  /* Editing the roll. Mouse: press = note, drag = longer, press a note = delete (as before).
+     Touch and pen: a finger that moves is scrolling, so nothing changes until it lifts without moving (a tap);
+     holding still for a moment starts a note that the finger then draws longer; two fingers zoom. */
+  let tap = null, holdT = 0, rpinch = null, gz = null;
+  const SLOP = 10, HOLD_MS = 420;
+  function cancelTap() { clearTimeout(holdT); tap = null; }
+  function rollAct(target, cx, cy, how, shift, pid) {                 // how: "mouse" | "tap" | "hold"
+    if (!geo) return;
+    const rl = target && target.closest ? target.closest(".rl") : null;
     if (rl) { voice(kSemi(geo.sg[0].sec.key, +rl.dataset.k), ctxNow(), 0.6, 0.2); return; }
+    const svgR = $("#rollSvg"); if (!svgR || (target && target.closest && target.closest("#rollLbl"))) return;
+    const r = svgR.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
     const step = Math.floor((x - LBL) / geo.CW); if (step < 0 || step >= geo.tot) return;
     if (y < geo.top) { seek(step); return; }
     const g = segAt(geo.sg, step), ls = step - g.x0, sec = g.sec;
-    if (y >= geo.ly - 2) { if (y < geo.ly + LANE + 14) chordClick(g, ls, e.clientX, e.clientY); return; }
-    const k = geo.hi - Math.floor((y - geo.top) / RH);
+    if (y >= geo.ly - 2) { if (y < geo.ly + LANE + 14) chordClick(g, ls, cx, cy); return; }
+    const k = geo.hi - Math.floor((y - geo.top) / RH); if (k < geo.lo) return;
     const hit = sec.notes.findIndex(n => n.k === k && ls >= n.s && ls < n.s + n.len);
     if (hit >= 0) {
+      const n = sec.notes[hit];
       snap();
-      if (e.shiftKey) { const n = sec.notes[hit]; n.a = n.a === 1 ? -1 : n.a === -1 ? 0 : 1; if (!n.a) delete n.a; voice(kSemi(sec.key, n.k, n.a), ctxNow(), 0.35, 0.2); afterEdit(sec); return; }
-      ndrag = { del: hit, sec, x: e.clientX, y: e.clientY, moved: false }; return;
+      if (shift) { n.a = n.a === 1 ? -1 : n.a === -1 ? 0 : 1; if (!n.a) delete n.a; voice(kSemi(sec.key, n.k, n.a), ctxNow(), 0.35, 0.2); afterEdit(sec); return; }
+      if (how === "tap") { sec.notes.splice(hit, 1); afterEdit(sec); return; }
+      if (how === "hold") { ndrag = { n, sec, s0: n.s, g, last: null, touch: true, len0: n.len }; voice(kSemi(sec.key, n.k, n.a), ctxNow(), 0.35, 0.2); renderRollOnly(); return; }
+      ndrag = { del: hit, sec, x: cx, y: cy, moved: false }; return;
     }
     snap();
     const n = { s: ls, k, len: Math.min(2, g.n - ls) };
-    sec.notes.push(n); ndrag = { n, sec, s0: ls, g, last: ls };
+    sec.notes.push(n);
     voice(kSemi(sec.key, k), ctxNow(), 0.35, 0.2);
-    try { svgR.setPointerCapture(e.pointerId); } catch (err) {}
+    if (how === "tap") { afterEdit(sec); return; }
+    ndrag = { n, sec, s0: ls, g, last: ls, touch: how === "hold" };
+    if (how === "mouse") { try { svgR.setPointerCapture(pid); } catch (err) {} }
     renderRollOnly();
+  }
+  function endDrag(cancelled) {
+    if (!ndrag) return;
+    const d = ndrag; ndrag = null;
+    if (d.del != null) { if (!d.moved && !cancelled) { d.sec.notes.splice(d.del, 1); afterEdit(d.sec); } else undoSt.pop(); return; }
+    if (d.len0 === d.n.len) { undoSt.pop(); renderRollOnly(); return; }   // held a note but did not change it: nothing to undo
+    afterEdit(d.sec);
+  }
+  dock.addEventListener("pointerdown", e => {
+    const key = e.target.closest(".key");
+    if (key) { voice(+key.dataset.s, ctxNow(), 0.8, 0.2); return; }
+    if (!geo || !e.target.closest(".rollwrap") || e.button > 0) return;
+    if (e.pointerType === "mouse") { rollAct(e.target, e.clientX, e.clientY, "mouse", e.shiftKey, e.pointerId); return; }
+    if (tap || rpinch || ndrag) { cancelTap(); return; }                // a second finger: zooming, not a tap
+    tap = { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.target };
+    holdT = setTimeout(() => { const t = tap; if (!t) return; cancelTap(); rollAct(t.t, t.x, t.y, "hold", false, t.id); }, HOLD_MS);
   });
   dock.addEventListener("pointermove", e => {
+    if (tap && e.pointerId === tap.id && Math.abs(e.clientX - tap.x) + Math.abs(e.clientY - tap.y) > SLOP) cancelTap();   // it is a scroll
     if (!ndrag) return;
     if (!ndrag.n) { if (Math.abs(e.clientX - ndrag.x) + Math.abs(e.clientY - ndrag.y) > 5) ndrag.moved = true; return; }
     const svgR = $("#rollSvg"); if (!svgR || !geo) return;
@@ -4185,12 +4272,80 @@
     const len = clamp(step - ndrag.s0 + 1, 1, ndrag.g.n - ndrag.s0);
     if (ndrag.n.len !== len) { ndrag.n.len = len; renderRollOnly(); }
   });
-  window.addEventListener("pointerup", () => {
-    if (!ndrag) return;
-    const d = ndrag; ndrag = null;
-    if (d.del != null) { if (!d.moved) { d.sec.notes.splice(d.del, 1); afterEdit(d.sec); } else undoSt.pop(); return; }
-    afterEdit(d.sec);
+  window.addEventListener("pointerup", e => {
+    if (tap && e.pointerId === tap.id) { const t = tap; cancelTap(); rollAct(t.t, t.x, t.y, "tap", false, t.id); return; }
+    endDrag(false);
   });
+  window.addEventListener("pointercancel", e => { if (tap && e.pointerId === tap.id) cancelTap(); endDrag(true); });
+  dock.addEventListener("contextmenu", e => { if (e.target.closest(".rollwrap")) e.preventDefault(); });   // a long press is a note, not a menu
+
+  /* Zoom: −/+ and ⤢ (fit the song or section into the width), two-finger pinch, Ctrl + wheel and trackpad pinch.
+     The step under the fingers (or the pointer, or the middle of the view) stays where it is. */
+  let zq = null, zoomRaf = 0, saveRT = 0;
+  const saveRSoon = () => { clearTimeout(saveRT); saveRT = setTimeout(saveR, 300); };
+  const curCW = () => zq ? zq.cw : geo ? geo.CW : R.cw;
+  function zoomTo(cw, at, ax) {
+    zq = { cw: clamp(cw, CW_MIN, CW_MAX), at, ax };
+    if (zoomRaf) return;
+    zoomRaf = requestAnimationFrame(() => {
+      zoomRaf = 0; const q = zq; zq = null; const w = rollWrap(); if (!q || !w) return;
+      const wasFit = R.fit; R.fit = false; R.cw = Math.round(q.cw * 100) / 100;
+      w.innerHTML = rollSvg(); rp.sg = geo.sg;
+      w.scrollLeft = Math.max(0, LBL + q.at * geo.CW - q.ax);
+      moveHead(rp.pos); markNow(); saveRSoon();
+      if (wasFit) updateDockHead();
+    });
+  }
+  function zoomStep(f) { const w = rollWrap(); if (!w || !geo) return; const ax = Math.max(LBL, w.clientWidth / 2); zoomTo(curCW() * f, (w.scrollLeft + ax - LBL) / geo.CW, ax); }
+  function setFit(on) {
+    R.fit = on; saveR(); updateDockHead();
+    const w = rollWrap(); if (!w) return;
+    const at = geo ? (w.scrollLeft + w.clientWidth / 2 - LBL) / geo.CW : 0;
+    renderRollOnly();
+    w.scrollLeft = on ? 0 : Math.max(0, LBL + at * geo.CW - w.clientWidth / 2);
+  }
+  const tdist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1;
+  // Touch events keep going to the element a finger first touched, even after a redraw has removed it from the page,
+  // so the listeners for a touch go onto that element itself.
+  const touched = new Set();
+  function onTouchMove(e) {
+    if (rpinch) {
+      e.preventDefault();
+      if (e.touches.length >= 2) { const w = rollWrap(); if (!w) return; const r = w.getBoundingClientRect(), a = e.touches[0], b = e.touches[1]; zoomTo(rpinch.cw0 * tdist(a, b) / rpinch.d0, rpinch.at, (a.clientX + b.clientX) / 2 - r.left); }
+      return;
+    }
+    if (ndrag && ndrag.touch) e.preventDefault();                       // drawing a note longer: the roll must not scroll away
+  }
+  function onTouchEnd(e) {
+    if (rpinch && e.touches.length < 2) { rpinch = null; saveR(); }
+    if (e.touches.length) return;
+    touched.forEach(t => { t.removeEventListener("touchmove", onTouchMove); t.removeEventListener("touchend", onTouchEnd); t.removeEventListener("touchcancel", onTouchEnd); });
+    touched.clear();
+  }
+  dock.addEventListener("touchstart", e => {
+    if (!e.target.closest || !e.target.closest(".rollwrap")) return;
+    const t = e.target;
+    if (!touched.has(t)) { touched.add(t); t.addEventListener("touchmove", onTouchMove, { passive: false }); t.addEventListener("touchend", onTouchEnd); t.addEventListener("touchcancel", onTouchEnd); }
+    if (e.touches.length < 2 || !geo) return;
+    e.preventDefault(); cancelTap(); if (ndrag && ndrag.touch) endDrag(true);
+    const w = rollWrap(), r = w.getBoundingClientRect(), a = e.touches[0], b = e.touches[1], ax = (a.clientX + b.clientX) / 2 - r.left;
+    rpinch = { d0: tdist(a, b), cw0: curCW(), at: (w.scrollLeft + ax - LBL) / geo.CW }; gz = null;
+  }, { passive: false });
+  dock.addEventListener("wheel", e => {
+    if (!e.ctrlKey || !geo || !e.target.closest(".rollwrap")) return;    // Ctrl + wheel, and a trackpad pinch in most browsers
+    e.preventDefault();
+    const w = rollWrap(), ax = e.clientX - w.getBoundingClientRect().left, dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+    zoomTo(curCW() * Math.exp(-dy * 0.0025), (w.scrollLeft + ax - LBL) / geo.CW, ax);
+  }, { passive: false });
+  // Safari: a trackpad pinch arrives as gesture events; on iPhone and iPad the touch events above do the work
+  dock.addEventListener("gesturestart", e => {
+    if (!geo || !e.target.closest || !e.target.closest(".rollwrap")) return;
+    e.preventDefault(); if (rpinch) return;
+    const w = rollWrap(), r = w.getBoundingClientRect(), ax = (e.clientX || r.left + w.clientWidth / 2) - r.left;
+    gz = { cw0: curCW(), at: (w.scrollLeft + ax - LBL) / geo.CW, ax };
+  });
+  dock.addEventListener("gesturechange", e => { if (!gz) return; e.preventDefault(); if (!rpinch) zoomTo(gz.cw0 * e.scale, gz.at, gz.ax); });
+  dock.addEventListener("gestureend", e => { if (gz) { e.preventDefault(); gz = null; saveR(); } });
   document.addEventListener("click", e => {
     if (!bpmPop.hidden && !bpmPop.contains(e.target)) bpmPop.hidden = true;
     if (!dmenu.hidden && !dmenu.contains(e.target) && Date.now() - +dmenu.dataset.t > 300) closeMenu();
@@ -4210,7 +4365,11 @@
     const txt = e.clipboardData.getData("text/plain"); if (!txt || !txt.trim()) return;
     e.preventDefault(); openPaste("all", txt);
   });
-  window.addEventListener("resize", () => { dockSize(); if (!bpmPop.hidden) placeBpm(); if (!dmenu.hidden) closeMenu(); });
+  let fitT = 0;
+  window.addEventListener("resize", () => {
+    dockSize(); if (!bpmPop.hidden) placeBpm(); if (!dmenu.hidden) closeMenu();
+    if (R.fit && !dock.hidden) { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(() => { renderRollOnly(); dockSize(); }); }
+  });
   $("#btnDock").onclick = e => { e.stopPropagation(); toggleDock(); };
   function onLang() { if (libEl.classList.contains("open")) renderLib(); if (!dlg.hidden) closeDlg(); }
 
