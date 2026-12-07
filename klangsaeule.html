@@ -190,9 +190,17 @@
   #dlg .diag pre { margin: 4px 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; max-height: 120px; overflow: auto; }
   #dlg .diag small { display: block; color: var(--muted); font-size: 12px; }
   #dlg .trks { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
-  #dlg .trk { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; background: #fffdf7; }
-  #dlg .trk:has(input:checked) { background: #fff3d8; border-color: #f2a024; }
+  #dlg .trk { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf7; }
+  #dlg .trk:has(input[type=radio]:checked) { background: #fff3d8; border-color: #f2a024; }
+  #dlg .trk .tm { display: flex; gap: 10px; align-items: flex-start; flex: 1 1 250px; min-width: 0; cursor: pointer; }
   #dlg .trk input { margin-top: 4px; accent-color: #b86e00; }
+  #dlg .trk .ta, #dlg .trk .tmel { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 11px 4px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: #fff; }
+  #dlg .trk .ta { cursor: pointer; color: var(--muted); }
+  #dlg .trk .ta input { margin: 0; accent-color: #4f8a2b; width: 16px; height: 16px; }
+  #dlg .trk .ta:has(input:checked) { background: #eef6e4; border-color: #8dbe62; color: var(--ink); }
+  #dlg .trk .tmel { display: none; background: #fff3d8; border-color: #f2a024; color: #8a5200; padding-left: 11px; }
+  #dlg .trk:has(input[type=radio]:checked) .ta { display: none; }
+  #dlg .trk:has(input[type=radio]:checked) .tmel { display: inline-flex; }
   #dlg .trk em { font-style: normal; font-size: 11.5px; color: #b86e00; font-weight: 700; margin-left: 8px; }
   #dlg .trk small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
   #dlg .trk .pv { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
@@ -204,6 +212,9 @@
   #dock .rollwrap { touch-action: pan-x pan-y; overscroll-behavior-x: contain; -webkit-touch-callout: none; }
   #dock .rollin { display: flex; width: max-content; }
   #dock #rollLbl { position: sticky; left: 0; z-index: 2; flex: none; display: block; }
+  #dock .rollin.rtop { position: sticky; top: 0; z-index: 3; }           /* bar numbers stay at the top, chords at the bottom, while the rows scroll */
+  #dock .rollin.rbot { position: sticky; bottom: 0; z-index: 3; }
+  #dock .rollin .rcorner { position: sticky; left: 0; z-index: 1; flex: none; }
   #dock .dhead { flex-wrap: wrap; row-gap: 6px; overflow-x: visible; }          /* every control stays reachable on a narrow screen */
   #dock .dhead .grp { display: inline-flex; align-items: center; gap: 8px; flex: none; }
   #dock button { white-space: nowrap; }
@@ -220,8 +231,15 @@
     #dock button.play { width: 36px; height: 36px; }
     #dock .dhint { white-space: normal; line-height: 1.35; }
   }
+  #dock .kbi { display: none; }
+  @media (max-width: 480px), (max-height: 520px) {                      /* a phone: fewer toolbar rows, more room for the roll */
+    #dock .dhead .grp.lyrs > .lbl, #dock .dhead .grp.zm > .lbl, #dock .kbt { display: none; }
+    #dock .kbi { display: inline; }
+    #dock .dhead .grp { gap: 4px; }
+    #dock .grp.zm [data-act=zout], #dock .grp.zm [data-act=zin] { padding-left: 8px; padding-right: 8px; }
+  }
   @media (max-height: 520px) {
-    #dock .rollwrap { max-height: none; }
+    #dock .rollwrap { max-height: max(150px, calc(100vh - var(--bar-h) - 56px)); max-height: max(150px, calc(100dvh - var(--bar-h) - 56px)); }   /* scrolls by itself, so the ruler and the chords stay in view; a strip of the dock stays visible to scroll it */
     #dock .dstats, #dock .dhint { display: none; }
   }
   /* ---------- Toolbar ---------- */
@@ -2273,7 +2291,11 @@
       hintTouch: "Tippen = Ton · gedrückt halten, dann ziehen = länger · Ton antippen = löschen · Akkordleiste antippen = Akkord · zwei Finger = Breite (zusammendrücken = ganzer Song) · Zahlen links = Stufen der Abschnitt-Tonart · ✦ = Vorschlag von Claude",
       fit: "⤢ Einpassen", fitTip: "Ganzen Song bzw. Abschnitt in die Breite einpassen (an/aus) – oder mit zwei Fingern zusammendrücken", zoomIn: "Breiter (Strg + Mausrad)", zoomOut: "Schmaler (Strg + Mausrad)",
       colKsTip: "Farbe nach Tonhöhe, wie auf der Klangsäule: jeder Ton behält seine Säulenfarbe, in jeder Tonart", colDegTip: "Farbe nach Stufe 1–7 der Abschnitt-Tonart, wie bei Hooktheory: die 1 ist immer lila",
-      zoom: "Breite", statsBtn: "Stats", undo: "Rückgängig (Strg+Z)", loop: "Akkord-Loop",
+      zoom: "BREITE", statsBtn: "Stats", undo: "Rückgängig (Strg+Z)", loop: "Akkord-Loop",
+      layers: "SPUREN", lMel: "♪ Melodie", lAcc: "♬ Begleitung", kbShows: "KLAVIATUR", accShort: "Begleitung", clearAcc: "Begleitung entfernen",
+      lMelTip: "Melodie ein- oder ausblenden – auf dem Bildschirm und beim Abspielen",
+      lAccTip: "Begleitung aus der importierten Datei ein- oder ausblenden – auf dem Bildschirm und beim Abspielen. Solange sie spielt, schweigen die Akkordblöcke.",
+      melHidden: "Die Melodie ist ausgeblendet – unter „Spuren“ einblenden, um sie zu bearbeiten.",
       cm: { quality: "Art", diat: "leitereigen", maj: "Dur", min: "Moll", dim: "verm.", aug: "überm.", sev: "Zusatz", inv: "Umkehrung", inv0: "Grundst.", root: "Grundton", sec: "Zwischendominante", len: "Länge", beat1: "1 Schlag", beat2: "2 Schläge", half: "½ Takt", bar1: "1 Takt", bar2: "2 Takte", del: "Akkord löschen" },
       libTitle: "Meine Songs",
       libSub: (n, x) => `${n} Songs aus deinen MuseScore-Sets, Doppelte zusammengefasst. Die Vorzeichen zeigen, in welcher Tonart deine Noten stehen. ✦ = Vorschlag von Claude (Modus, Tempo, Takt, Akkord-Loop) – ungeprüft, denn Hooktheory ist von hier aus gesperrt. ${x} Song${x === 1 ? "" : "s"} mit Transkription.`,
@@ -2286,7 +2308,8 @@
       saving: "Speichere …", savedArt: "Gespeichert.", savedLocal: "In diesem Browser gespeichert.", saveErr: "Speichern ging nicht.", saveConflict: "Jemand anderes hat inzwischen gespeichert. Lade die Seite neu und speichere noch einmal – deine Songs bleiben in diesem Browser erhalten.", readOnly: "Nur Ansicht: Du darfst dieses Artifact nicht speichern.",
       importBtn: "⬆ Noten importieren", importHint: "MusicXML (.mxl, .musicxml) oder MIDI (.mid). In MuseScore: Datei → Exportieren → MusicXML.",
       pdfNo: "Eine PDF ist nur ein Bild der Noten – der Browser kann daraus keine Töne lesen. Besser: In MuseScore „Datei → Exportieren → MusicXML (.mxl)“ und diese Datei hier importieren. Für PDFs ohne MuseScore-Datei gibt es Notenerkennung (OMR), zum Beispiel das kostenlose Programm Audiveris: Es macht aus einer PDF eine MusicXML-Datei.",
-      pickMel: "Welche Spur ist die Melodie?", pickMelHint: "MIDI-Dateien sagen nicht, welche Stimme die Melodie ist. Vorgewählt ist meine Vermutung – die ersten Töne helfen beim Wiedererkennen.",
+      pickMel: "Welche Spur ist die Melodie?", pickMelHint: "MIDI-Dateien sagen nicht, welche Stimme die Melodie ist. Vorgewählt ist meine Vermutung – die ersten Töne helfen beim Wiedererkennen. Spuren mit Häkchen bei „Begleitung“ kommen als eigene Spur mit, die du im Instrument ein- und ausblenden kannst.",
+      melTag: "Melodie", accChk: "Begleitung", impAcc: n => `Begleitung: ${n} Töne – unter „Spuren“ ein- und ausblenden.`,
       trackN: n => `Spur ${n}`, chanN: n => `Kanal ${n}`, bestGuess: "Vorschlag", importGo: "Importieren",
       gm: { piano: "Klavier", guitar: "Gitarre", bass: "Bass", strings: "Streicher", voice: "Gesang", brass: "Blechbläser", wind: "Holzbläser" },
       trkInfo: (n, r, ch) => `${n} Töne · ${r}${ch ? " · mit Akkorden" : ""}`,
@@ -2330,7 +2353,11 @@
       hintTouch: "Tap = note · hold, then drag = longer · tap a note = delete · tap the chord lane = chord · two fingers = width (pinch = whole song) · numbers = degrees of the section's key · ✦ = Claude's suggestion",
       fit: "⤢ Fit", fitTip: "Fit the whole song or section into the width (on/off) – or pinch with two fingers", zoomIn: "Wider (Ctrl + wheel)", zoomOut: "Narrower (Ctrl + wheel)",
       colKsTip: "Colour by pitch, as on the Klangsäule: every note keeps its column colour in every key", colDegTip: "Colour by scale degree 1–7 of the section's key, as on Hooktheory: 1 is always purple",
-      zoom: "Width", statsBtn: "Stats", undo: "Undo (Ctrl+Z)", loop: "Chord loop",
+      zoom: "WIDTH", statsBtn: "Stats", undo: "Undo (Ctrl+Z)", loop: "Chord loop",
+      layers: "TRACKS", lMel: "♪ Melody", lAcc: "♬ Accompaniment", kbShows: "KEYBOARD", accShort: "Accomp.", clearAcc: "Remove accompaniment",
+      lMelTip: "Show or hide the melody – on screen and in playback",
+      lAccTip: "Show or hide the accompaniment from the imported file – on screen and in playback. While it plays, the chord blocks stay silent.",
+      melHidden: "The melody is hidden – show it under “Tracks” to edit it.",
       cm: { quality: "Quality", diat: "diatonic", maj: "major", min: "minor", dim: "dim", aug: "aug", sev: "Add", inv: "Inversion", inv0: "root", root: "Root", sec: "Secondary dominant", len: "Length", beat1: "1 beat", beat2: "2 beats", half: "½ bar", bar1: "1 bar", bar2: "2 bars", del: "Delete chord" },
       libTitle: "My songs",
       libSub: (n, x) => `${n} songs from your MuseScore sets, duplicates merged. The key signatures show which key your sheet is in. ✦ = Claude's suggestion (mode, tempo, meter, chord loop) – unverified, because Hooktheory is blocked from here. ${x} song${x === 1 ? "" : "s"} transcribed.`,
@@ -2343,7 +2370,8 @@
       saving: "Saving …", savedArt: "Saved.", savedLocal: "Saved in this browser.", saveErr: "Couldn't save.", saveConflict: "Someone else saved in the meantime. Reload the page and save again – your songs stay in this browser.", readOnly: "View only: you can't save this artifact.",
       importBtn: "⬆ Import sheet music", importHint: "MusicXML (.mxl, .musicxml) or MIDI (.mid). In MuseScore: File → Export → MusicXML.",
       pdfNo: "A PDF is only a picture of the music – the browser can't read notes from it. Better: in MuseScore use “File → Export → MusicXML (.mxl)” and import that file here. For PDFs without a MuseScore file there is optical music recognition (OMR), e.g. the free program Audiveris: it turns a PDF into a MusicXML file.",
-      pickMel: "Which track is the melody?", pickMelHint: "MIDI files don't say which part is the melody. My best guess is selected – the first notes help you recognise it.",
+      pickMel: "Which track is the melody?", pickMelHint: "MIDI files don't say which part is the melody. My best guess is selected – the first notes help you recognise it. Tracks ticked as “Accompaniment” come along as a track of their own that you can show or hide in the instrument.",
+      melTag: "Melody", accChk: "Accompaniment", impAcc: n => `Accompaniment: ${n} notes – show or hide it under “Tracks”.`,
       trackN: n => `Track ${n}`, chanN: n => `Channel ${n}`, bestGuess: "best guess", importGo: "Import",
       gm: { piano: "Piano", guitar: "Guitar", bass: "Bass", strings: "Strings", voice: "Voice", brass: "Brass", wind: "Woodwinds" },
       trkInfo: (n, r, ch) => `${n} notes · ${r}${ch ? " · with chords" : ""}`,
@@ -2387,7 +2415,11 @@
       hintTouch: "Касание = нота · удерживать, потом тянуть = длиннее · коснуться ноты = удалить · коснуться полосы аккордов = аккорд · два пальца = ширина (свести = вся песня) · цифры = ступени тональности части · ✦ = предложение Claude",
       fit: "⤢ Вместить", fitTip: "Вместить всю песню или часть по ширине (вкл/выкл) – или свести двумя пальцами", zoomIn: "Шире (Ctrl + колесо)", zoomOut: "Уже (Ctrl + колесо)",
       colKsTip: "Цвет по высоте звука, как на Klangsäule: у каждой ноты свой цвет колонны в любой тональности", colDegTip: "Цвет по ступени 1–7 тональности части, как в Hooktheory: 1 всегда фиолетовая",
-      zoom: "Ширина", statsBtn: "Stats", undo: "Отменить (Ctrl+Z)", loop: "Цикл аккордов",
+      zoom: "ШИРИНА", statsBtn: "Stats", undo: "Отменить (Ctrl+Z)", loop: "Цикл аккордов",
+      layers: "ДОРОЖКИ", lMel: "♪ Мелодия", lAcc: "♬ Аккомпанемент", kbShows: "КЛАВИАТУРА", accShort: "Аккомп.", clearAcc: "Удалить аккомпанемент",
+      lMelTip: "Показать или скрыть мелодию – на экране и при воспроизведении",
+      lAccTip: "Показать или скрыть аккомпанемент из импортированного файла – на экране и при воспроизведении. Пока он звучит, блоки аккордов молчат.",
+      melHidden: "Мелодия скрыта – включи её в «Дорожках», чтобы редактировать.",
       cm: { quality: "Вид", diat: "диатон.", maj: "мажор", min: "минор", dim: "ум.", aug: "ув.", sev: "Добавка", inv: "Обращение", inv0: "основной", root: "Основной тон", sec: "Побочная доминанта", len: "Длина", beat1: "1 доля", beat2: "2 доли", half: "½ такта", bar1: "1 такт", bar2: "2 такта", del: "Удалить аккорд" },
       libTitle: "Мои песни",
       libSub: (n, x) => `${n} песен из твоих наборов MuseScore, повторы объединены. Ключевые знаки показывают тональность твоих нот. ✦ = предложение Claude (лад, темп, размер, цикл аккордов) – не проверено, потому что Hooktheory отсюда недоступен. С транскрипцией: ${x}.`,
@@ -2400,7 +2432,8 @@
       saving: "Сохраняю …", savedArt: "Сохранено.", savedLocal: "Сохранено в этом браузере.", saveErr: "Не удалось сохранить.", saveConflict: "Кто-то уже сохранил. Перезагрузи страницу и сохрани ещё раз – твои песни останутся в этом браузере.", readOnly: "Только просмотр: сохранять нельзя.",
       importBtn: "⬆ Импорт нот", importHint: "MusicXML (.mxl, .musicxml) или MIDI (.mid). В MuseScore: Файл → Экспорт → MusicXML.",
       pdfNo: "PDF – это только картинка нот, браузер не может прочитать из неё звуки. Лучше: в MuseScore «Файл → Экспорт → MusicXML (.mxl)» и импортировать этот файл здесь. Для PDF без файла MuseScore есть распознавание нот (OMR), например бесплатная программа Audiveris: она делает из PDF файл MusicXML.",
-      pickMel: "Какая дорожка — мелодия?", pickMelHint: "В MIDI-файле не указано, какая партия — мелодия. Выбрана моя догадка – первые ноты помогут её узнать.",
+      pickMel: "Какая дорожка — мелодия?", pickMelHint: "В MIDI-файле не указано, какая партия — мелодия. Выбрана моя догадка – первые ноты помогут её узнать. Дорожки с галочкой «Аккомпанемент» придут отдельной дорожкой, которую можно показать или скрыть в инструменте.",
+      melTag: "Мелодия", accChk: "Аккомпанемент", impAcc: n => `Аккомпанемент: нот ${n} – показать или скрыть в «Дорожках».`,
       trackN: n => `Дорожка ${n}`, chanN: n => `Канал ${n}`, bestGuess: "предложение", importGo: "Импортировать",
       gm: { piano: "Фортепиано", guitar: "Гитара", bass: "Бас", strings: "Струнные", voice: "Голос", brass: "Медные", wind: "Деревянные" },
       trkInfo: (n, r, ch) => `${n} нот · ${r}${ch ? " · с аккордами" : ""}`,
@@ -3075,8 +3108,7 @@
       bpm = [...w.entries()].sort((a, b) => b[1] - a[1])[0][0];
     }
     const title = t0name && (fmt === 0 || !t0notes) && !INSTR_RE.test(t0name) && names.filter(n => n === t0name.toLowerCase()).length < 2 ? t0name : "";
-    return { title: title || String(fname || "").replace(/\.[^.]+$/, ""), composer: "", bpm, bars, mel: mt.notes, all, harm: [], trans: 0, midi: true,
-      cands: cands.filter(g => g.score > -50) };
+    return { title: title || String(fname || "").replace(/\.[^.]+$/, ""), composer: "", bpm, bars, mel: mt.notes, all, harm: [], trans: 0, midi: true, cands };
   }
   function skyline(notes) {                                             // the top line: highest note at each onset, inner voices dropped
     const out = [];
@@ -3084,7 +3116,7 @@
       const last = out[out.length - 1];
       if (last && Math.abs(last.q - n.q) < 1e-3) return;
       if (last && last.q + last.dur > n.q + 1e-3) { if (last.p > n.p && last.q + last.dur - n.q > 0.2) return; last.dur = n.q - last.q; }   // a short overlap is legato, not an inner voice
-      out.push(Object.assign({}, n));
+      out.push(Object.assign({}, n, { o: n }));                         // o: the note it came from, so the voices left out can become accompaniment
     });
     return out;
   }
@@ -3142,7 +3174,10 @@
   function buildSections(src) {
     const bars = src.bars; if (!bars.length) throw new Error("empty");
     let est = false;
-    const mel = skyline(src.mel.length ? src.mel : src.all), harm = src.harm || [], bnd = [];
+    const melSrc = src.mel.length ? src.mel : src.all, mel = skyline(melSrc), harm = src.harm || [], bnd = [];
+    // accompaniment: the other tracks (MIDI: the ones ticked in the chooser; MusicXML: every other part) and the voices under the melody's top line
+    const inMel = new Set(melSrc), used = new Set(mel.map(n => n.o));
+    const accSrc = (src.acc || src.all.filter(n => !inMel.has(n))).concat(melSrc.filter(n => !used.has(n)));
     bars.forEach((b, i) => { const a = bars[i - 1]; if (!i || b.mark || a.dbl || b.fifths !== a.fifths || b.mode !== a.mode || b.num !== a.num || b.den !== a.den) bnd.push(i); });
     if (bnd[1] === 1 && bars[0].pickup && !bars[0].mark && bars[1].fifths === bars[0].fifths && bars[1].mode === bars[0].mode && bars[1].num === bars[0].num && bars[1].den === bars[0].den) {
       bnd.splice(1, 1); bars[0].mark = bars[1].mark;                    // a pickup belongs to the section that follows it
@@ -3174,6 +3209,13 @@
       sec.notes.sort((a, b) => a.s - b.s || b.len - a.len);
       sec.notes = sec.notes.filter((z, j, A) => !j || A[j - 1].s !== z.s);
       sec.notes.forEach((z, j, A) => { if (A[j + 1]) z.len = Math.max(1, Math.min(z.len, A[j + 1].s - z.s)); });
+      const acc = [];
+      accSrc.forEach(x => {
+        if (!inS(x)) return;
+        const s = toStep(x.q); if (s < 0 || s >= n) return;
+        acc.push({ s, p: x.p, len: clamp(toStep(x.q + x.dur) - s, 1, n - s) });
+      });
+      if (acc.length) sec.acc = acc;                                    // cleanSec sorts it and drops doubled notes
       raw.forEach(c => {
         const s = toStep(c.q); if (s < 0 || s >= n) return;
         const e = Math.min(n, toStep(c.q + c.dur)), d = degOf(sec.key, c.pc, c.letter), ch = { s, len: Math.max(1, e - s), d: mod7(d.k), q: c.qual };
@@ -3212,7 +3254,10 @@
     const t = LS();
     try {
       const src = await readMusicFile(f);
-      if (src.cands && src.cands.length > 1) { const g = await chooseMelody(src.cands, src.bars.length ? src.bars[0].fifths : 0); if (!g) return; src.mel = g.notes; }
+      if (src.cands && src.cands.length > 1) {
+        const r = await chooseTracks(src.cands, src.bars.length ? src.bars[0].fifths : 0); if (!r) return;
+        src.mel = r.mel.notes; src.acc = [].concat(...r.acc.map(g => g.notes));
+      }
       const sections = buildSections(src);
       let id = target || "", matched = null;
       if (!id || !(SONGS[id] || LIBMAP[id])) { matched = matchLib(src.title) || matchLib(String(f.name || "").replace(/\.[^.]+$/, "")); id = matched ? matched.id : "U" + Date.now().toString(36); }
@@ -3224,27 +3269,39 @@
       if (src.bpm) { s.bpm = clamp(Math.round(src.bpm), 30, 260); s.src.tempo = "sheet"; }
       SONGS[id] = s; touch(s);
       openSong(id);
-      R.view = sections.length > 1 ? -1 : 0; saveR(); syncKeyToView(); renderDock();
-      toastMsg(t.impOk(songTitle(s), sections.length, sections.reduce((a, x) => a + x.bars, 0)) + (src.midi && !src.bars.some(b => b.mark) ? " " + t.impMidi : sections.est ? " " + t.impEst : "") + (matched ? " " + t.impMatch(matched.t) : ""), 9000);
+      const nAcc = sections.reduce((a, x) => a + (x.acc ? x.acc.length : 0), 0);
+      R.view = sections.length > 1 ? -1 : 0; R.lmel = true; R.lacc = true; saveR(); syncKeyToView(); wantCenter = true; renderDock();   // show what just came in
+      toastMsg(t.impOk(songTitle(s), sections.length, sections.reduce((a, x) => a + x.bars, 0)) + (nAcc ? " " + t.impAcc(nAcc) : "") + (src.midi && !src.bars.some(b => b.mark) ? " " + t.impMidi : sections.est ? " " + t.impEst : "") + (matched ? " " + t.impMatch(matched.t) : ""), 9000);
     } catch (err) {
       if (err && err.pdf) showDlg(`<h3>PDF</h3><p class="hint">${esc(t.pdfNo)}</p><div class="acts"><button class="primary" data-dlg="close">${t.close}</button></div>`);
       else toastMsg(`${t.impErr} ${t.importHint}${err && err.message ? ` (${err.message})` : ""}`, 9000);
     }
   }
   const GM_FAM = [[0, 7, "piano"], [24, 31, "guitar"], [32, 39, "bass"], [40, 51, "strings"], [52, 54, "voice"], [56, 63, "brass"], [64, 79, "wind"]];
-  function chooseMelody(cands, fifths) {                                // MIDI does not say which track is the melody: ask, with the best guess selected
+  function chooseTracks(cands, fifths) {                                 // MIDI does not say which track is the melody: ask, with the best guess selected; the others can come along as accompaniment
     return new Promise(res => {
-      const t = LS(), nm = p => cap(N()[fifths < 0 ? "flat" : "sharp"][mod12(p)]) + (4 + Math.floor(p / 12)), list = cands.slice(0, 8);
+      const t = LS(), nm = p => cap(N()[fifths < 0 ? "flat" : "sharp"][mod12(p)]) + (4 + Math.floor(p / 12)), list = cands.slice(0, 16);
       const rows = list.map((g, i) => {
         const fam = GM_FAM.find(([a, b]) => g.prog >= a && g.prog <= b), lo = Math.min(...g.notes.map(n => n.p)), hi = Math.max(...g.notes.map(n => n.p));
         const lbl = [g.name || t.trackN(g.tn), g.chs > 1 ? t.chanN(g.ch + 1) : "", fam ? t.gm[fam[2]] : ""].filter(Boolean).join(" · ");
         const pv = skyline(g.notes).slice(0, 12).map(n => nm(n.p)).join(" ");
-        return `<label class="trk"><input type="radio" name="mtrk" value="${i}"${i ? "" : " checked"}><span><b>${esc(lbl)}</b>${i ? "" : `<em>${esc(t.bestGuess)}</em>`}
-          <small>${esc(t.trkInfo(g.notes.length, nm(lo) + " – " + nm(hi), g.mono < 0.6))}</small><small class="pv">${esc(pv)} …</small></span></label>`;
+        return `<div class="trk"><label class="tm"><input type="radio" name="mtrk" value="${i}"${i ? "" : " checked"}><span><b>${esc(lbl)}</b>${i ? "" : `<em>${esc(t.bestGuess)}</em>`}
+          <small>${esc(t.trkInfo(g.notes.length, nm(lo) + " – " + nm(hi), g.mono < 0.6))}</small><small class="pv">${esc(pv)} …</small></span></label>
+          <span class="tmel">♪ ${esc(t.melTag)}</span><label class="ta"><input type="checkbox" name="macc" value="${i}"${i ? " checked" : " disabled"}>${esc(t.accChk)}</label></div>`;
       }).join("");
       showDlg(`<h3>${esc(t.pickMel)}</h3><p class="hint">${esc(t.pickMelHint)}</p><div class="trks">${rows}</div>
         <div class="acts"><button data-dlg="cancel">${t.cancel}</button><button class="primary" data-dlg="ok">${esc(t.importGo)}</button></div>`,
-        { onOk: () => { const r = dlg.querySelector("input[name=mtrk]:checked"), g = list[r ? +r.value : 0]; closeDlg(); res(g); }, on: { cancel: () => { closeDlg(); res(null); } } });
+        { onOk: () => {
+            const r = dlg.querySelector("input[name=mtrk]:checked"), mi = r ? +r.value : 0;
+            const acc = [...dlg.querySelectorAll("input[name=macc]:checked")].map(c => +c.value).filter(i => i !== mi).map(i => list[i]);
+            closeDlg(); res({ mel: list[mi], acc });
+          },
+          onChange: e => {                                              // the melody track is not also accompaniment; the track it replaces is again
+            if (e.target.name !== "mtrk") return;
+            const mi = +e.target.value;
+            dlg.querySelectorAll("input[name=macc]").forEach(c => { if (+c.value === mi) { c.checked = false; c.disabled = true; } else if (c.disabled) { c.disabled = false; c.checked = true; } });
+          },
+          on: { cancel: () => { closeDlg(); res(null); } } });
     });
   }
   function pickFile(target) { fileIn.dataset.target = target || ""; fileIn.value = ""; fileIn.click(); }
@@ -3409,7 +3466,7 @@
   const newSec = (name, key, meter, bars) => ({ name, key: { r: mod12(key.r), sc: okSc(key.sc), sp: key.sp || 0 }, meter: (meter || [4, 4]).slice(), bars: bars || 4, notes: [], chords: [] });
   const KEY0 = () => state.root != null && state.scale !== "chrom" ? { r: state.root, sc: state.scale, sp: state.spell || 0 } : { r: 0, sc: "ionian", sp: 0 };
   const blankSong = (id, t, a, key) => ({ id, t: t || "", a: a || "", bpm: 100, swing: false, swAmt: 67, swUnit: 8, src: {}, sections: [newSec("Verse", key || KEY0(), [4, 4], 4)], u: 0 });
-  const hasData = s => !!(s && s.sections && s.sections.some(x => x.notes.length || (x.chords.length && x.src !== "claude")));
+  const hasData = s => !!(s && s.sections && s.sections.some(x => x.notes.length || (x.acc && x.acc.length) || (x.chords.length && x.src !== "claude")));
   const QS = Object.keys(TRI), XS = ["7", "maj7", "o7", "6", "add9"];
   function cleanSec(x) {
     x = x && typeof x === "object" ? x : {};
@@ -3432,6 +3489,13 @@
       if (o.ap != null && Number.isFinite(+o.ap)) { z.ap = mod7(Math.round(+o.ap)); delete z.a; delete z.q; if (z.x && z.x !== "7") delete z.x; }
       return z;
     }).sort((a, b) => a.s - b.s);
+    if (Array.isArray(x.acc) && x.acc.length) {                        // accompaniment from an imported file: absolute pitches, not degrees
+      const acc = x.acc.filter(o => o && Number.isFinite(+o.s) && Number.isFinite(+o.p) && +o.s >= 0 && +o.s < n).slice(0, 12000)
+        .map(o => { const st = Math.round(+o.s); return { s: st, p: clamp(Math.round(+o.p), -60, 67), len: clamp(Math.round(num(o.len, 1)), 1, n - st) }; })
+        .sort((a, b) => a.s - b.s || a.p - b.p || b.len - a.len)
+        .filter((o, j, A) => !j || A[j - 1].s !== o.s || A[j - 1].p !== o.p);
+      if (acc.length) sec.acc = acc;
+    }
     return sec;
   }
   function cleanSong(x) {
@@ -3492,7 +3556,7 @@
   function persist() { clearTimeout(persistT); persistT = setTimeout(() => { try { localStorage.setItem(SONG_KEY, JSON.stringify(songsForSave())); } catch (e) {} }, 300); }
   function touch(s) { (s || song()).u = Date.now(); persist(); }
 
-  const R_DEF = { colors: "ks", show: "melody", loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0 };
+  const R_DEF = { colors: "ks", show: "melody", lmel: true, lacc: true, loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0 };
   let R0 = {};
   try { R0 = JSON.parse(localStorage.getItem(R_KEY) || "{}") || {}; } catch (e) { R0 = {}; }
   const R = Object.assign({}, R_DEF);
@@ -3533,6 +3597,11 @@
   }
   const segAt = (sg, step) => sg.find(g => step >= g.x0 && step < g.x0 + g.n) || sg[sg.length - 1];
   const total = sg => sg.reduce((a, g) => a + g.n, 0);
+  /* layers: melody and accompaniment can be hidden, which also silences them; a song without accompaniment always shows its melody */
+  const songHasAcc = () => secs().some(x => x.acc && x.acc.length);
+  const showMel = () => R.lmel || !songHasAcc();
+  const showAcc = () => R.lacc;
+  const kbShow = () => R.show === "acc" && !songHasAcc() ? "melody" : R.show;
 
   /* ---------- key sync with the Klangsäule (the column and the key picker show the key of the section you edit) ---------- */
   let lastKey = null, pendingRel = false, quietKey = false;
@@ -3561,6 +3630,7 @@
         if (n.a) { const off = kSemi(ok, n.k, n.a) - tonicSemi(ok), d = degOf(nk, tonicSemi(nk) + off, (nsp.l0 + mod7(n.k)) % 7); n.k = d.k; if (d.a) n.a = d.a; else delete n.a; }
         n.k += 7 * oct;
       });
+      if (sec.acc) sec.acc.forEach(z => { const d = degOf(ok, z.p); z.p = clamp(d.a ? z.p + dt + 12 * oct : kSemi(nk, d.k + 7 * oct), -60, 67); });
       sec.chords.forEach(c => {
         if (c.ap == null && c.a) {
           const off = kSemi(ok, c.d, c.a) - tonicSemi(ok), d = degOf(nk, tonicSemi(nk) + off, (nsp.l0 + mod7(c.d)) % 7);
@@ -3631,7 +3701,13 @@
   }
   function playStep(step, t) {
     const g = segAt(rp.sg, step), ls = step - g.x0, sec = g.sec, d = sd();
-    sec.notes.forEach(n => { if (n.s === ls) voice(kSemi(sec.key, n.k, n.a), t, Math.max(0.08, (Math.min(n.len, g.n - n.s) + swingOff(ls + n.len) - swingOff(ls)) * d * 0.95), 0.19); });
+    const len = n => Math.max(0.08, (Math.min(n.len, g.n - n.s) + swingOff(ls + n.len) - swingOff(ls)) * d * 0.95);
+    if (showMel()) sec.notes.forEach(n => { if (n.s === ls) voice(kSemi(sec.key, n.k, n.a), t, len(n), 0.19); });
+    if (showAcc() && sec.acc && sec.acc.length) {                    // the real accompaniment plays instead of the chord blocks
+      const now = sec.acc.filter(z => z.s === ls), v = 0.075 / Math.max(1, Math.sqrt(now.length / 2));
+      now.forEach(z => voice(z.p, t, len(z), v));
+      return;
+    }
     sec.chords.forEach(c => { if (c.s === ls) { const v = chordVoice(sec.key, c), dur = Math.min(c.len, g.n - c.s) * d * 0.95; voice(v.bass, t, dur, 0.06); v.up.forEach(x => voice(x, t, dur, 0.055)); } });
   }
   function tick() {
@@ -3678,10 +3754,26 @@
   /* ---------- piano roll ---------- */
   const RH = 15, LBL = 66, LANE = 30, RUL = 18;
   let geo = null, ndrag = null;                                         // ndrag: a note being drawn longer, or a press on a note
+  let wantCenter = true;                                                // next render scrolls the roll up or down to the melody
+  function centerRows(w) {                                              // with an accompaniment the roll is tall: show the melody, not the top row
+    if (!geo || !w || w.scrollHeight <= w.clientHeight + 2) return;
+    let sum = 0, cnt = 0, lo = Infinity, hi = -Infinity;
+    if (showMel()) geo.sg.forEach(g => g.sec.notes.forEach(n => { lo = Math.min(lo, n.k); hi = Math.max(hi, n.k); }));
+    if (lo !== Infinity) { sum = (lo + hi) / 2; cnt = 1; }
+    else if (showAcc()) geo.sg.forEach(g => (g.sec.acc || []).forEach(z => { sum += degOf(g.sec.key, z.p).k; cnt++; }));
+    if (!cnt) return;
+    const y = geo.top + (geo.hi - sum / cnt) * RH + RH / 2;
+    const bot = w.querySelector(".rbot"), hb = bot ? bot.offsetHeight : 0;   // the ruler and the chord lane stay stuck over the edges: centre between them
+    w.scrollTop = clamp(Math.round(y - RUL - (w.clientHeight - RUL - hb) / 2), 0, w.scrollHeight - w.clientHeight);
+  }
   const fitFont = (s, w, max) => Math.max(8, Math.min(max, Math.floor((w - 6) / Math.max(1, String(s).length * 0.62))));
   function rowsRange(sg) {
     let lo = Infinity, hi = -Infinity;
-    sg.forEach(g => g.sec.notes.forEach(n => { lo = Math.min(lo, n.k); hi = Math.max(hi, n.k); }));
+    const m = showMel(), a = showAcc();
+    sg.forEach(g => {
+      if (m) g.sec.notes.forEach(n => { lo = Math.min(lo, n.k); hi = Math.max(hi, n.k); });
+      if (a && g.sec.acc) g.sec.acc.forEach(z => { const k = degOf(g.sec.key, z.p).k; lo = Math.min(lo, k); hi = Math.max(hi, k); });
+    });
     if (lo === Infinity) { lo = 0; hi = 7; }
     return { lo: Math.min(lo - 1, -1), hi: Math.max(hi + 1, 8) };
   }
@@ -3694,8 +3786,10 @@
     const top = RUL, RHt = (hi - lo + 1) * RH, ly = top + RHt + 2, W = Math.ceil(LBL + tot * CW + 2), H = ly + LANE + 16, lk = sg[0].sec.key, oneKey = sg.every(q => sameKey(q.sec.key, lk));
     geo = { lo, hi, top, ly, CW, tot, sg };
     const rowY = k => top + (hi - k) * RH, X = s => fmt(LBL + s * CW), deg = R.colors === "deg";
-    let g = `<svg id="rollSvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="inherit"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="#000" opacity=".32"/></pattern></defs>
-      <rect x="0" y="0" width="${W}" height="${RUL}" fill="#1d1a24"/>`;
+    // the ruler (bar numbers, sections) and the chord lane are strips of their own that stay in view while the rows scroll up and down
+    const OY = ly - 3, HB = H - OY;                                     // the lane strip starts 3 px above the lane
+    let rt = `<rect x="0" y="0" width="${W}" height="${RUL}" fill="#1d1a24"/>`, lb = `<rect x="0" y="0" width="${W}" height="${HB}" fill="#15131b"/><line x1="0" y1=".5" x2="${W}" y2=".5" stroke="#3a3446"/>`;
+    let g = `<svg id="rollSvg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="inherit"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="#000" opacity=".32"/></pattern></defs>`;
     // row bands: in Klangsäule colours every section uses its own key, so after a key change the rows match the notes again
     const bands = deg || oneKey ? [{ x0: 0, n: tot, sec: sg[0].sec }] : sg;
     for (let k = hi; k >= lo; k--) {
@@ -3730,42 +3824,62 @@
         let txt = full.length * cw7 <= room ? full : sec.name.length * cw7 <= room ? sec.name : "";
         if (!txt && room >= cw7 * 3) txt = sec.name.slice(0, Math.floor(room / cw7) - 1) + "…";
         g += `<line x1="${fmt(x0)}" y1="0" x2="${fmt(x0)}" y2="${ly + LANE}" stroke="#f2a024" stroke-width="2"/>`;
-        if (txt) { g += `<text x="${fmt(lx)}" y="13" font-size="11.5" font-weight="700" fill="#f2a024">${esc(txt)}</text>`; busyTo = lx + txt.length * cw7 + 4; }
+        rt += `<line x1="${fmt(x0)}" y1="0" x2="${fmt(x0)}" y2="${RUL}" stroke="#f2a024" stroke-width="2"/>`;
+        lb += `<line x1="${fmt(x0)}" y1="0" x2="${fmt(x0)}" y2="${ly + LANE - OY}" stroke="#f2a024" stroke-width="2"/>`;
+        if (txt) { rt += `<text x="${fmt(lx)}" y="13" font-size="11.5" font-weight="700" fill="#f2a024">${esc(txt)}</text>`; busyTo = lx + txt.length * cw7 + 4; }
       }
       for (let b = 0; b < sec.bars; b++) {
         if (!numAt(b)) continue;
         const x = x0 + b * P * CW + 3;
         if (b && x < busyTo) continue;
-        g += `<text x="${fmt(x)}" y="13" font-size="11" fill="#a89fb8">${bar + b + 1}</text>`;
+        rt += `<text x="${fmt(x)}" y="13" font-size="11" fill="#a89fb8">${bar + b + 1}</text>`;
       }
       bar += sec.bars;
     });
     const gap = CW >= 8 ? 3 : CW >= 3 ? 1.5 : .5;
-    sg.forEach(q => q.sec.notes.forEach(n => {
+    if (showAcc()) {
+      const paths = new Map(), AH = RH - 7;
+      let hp = "";
+      sg.forEach(q => (q.sec.acc || []).forEach(z => {
+        if (z.s >= q.n) return;
+        const d = degOf(q.sec.key, z.p); if (d.k < lo || d.k > hi) return;
+        const x = LBL + (q.x0 + z.s) * CW + gap / 2, w = Math.max(1, Math.min(z.len, q.n - z.s) * CW - gap), y = rowY(d.k) + 3.5;
+        const c = deg ? DEG_COL[mod7(d.k)] : col(z.p), r = `M${fmt(x)} ${y}h${fmt(w)}v${AH}h${fmt(-w)}z`;
+        paths.set(c, (paths.get(c) || "") + r);
+        if (d.a) hp += r;
+      }));
+      paths.forEach((d, c) => { g += `<path d="${d}" fill="${c}" fill-opacity=".62"/>`; });
+      if (hp) g += `<path d="${hp}" fill="url(#hatch)"/>`;
+    }
+    if (showMel()) sg.forEach(q => q.sec.notes.forEach(n => {
       if (n.k < lo || n.k > hi) return;
       const x = LBL + (q.x0 + n.s) * CW + gap / 2, w = Math.max(1.5, Math.min(n.len, q.n - n.s) * CW - gap), y = rowY(n.k), rx = fmt(Math.min(4, w / 2));
       const c = deg ? DEG_COL[mod7(n.k)] : col(kSemi(q.sec.key, n.k, n.a)), held = ndrag && ndrag.n === n && ndrag.touch;
       g += `<rect x="${fmt(x)}" y="${y + 1.5}" width="${fmt(w)}" height="${RH - 3}" rx="${rx}" fill="${c}" stroke="${held ? "#fff" : mix(c, "#ffffff", .5)}" stroke-width="${held ? 2.4 : w < 6 ? .6 : 1.2}"/>`;
       if (n.a) g += `<rect x="${fmt(x)}" y="${y + 1.5}" width="${fmt(w)}" height="${RH - 3}" rx="${rx}" fill="url(#hatch)"/>${w >= 9 ? `<text x="${fmt(x + 2.5)}" y="${y + RH - 4}" font-size="10" font-weight="800" fill="${textOn(c)}" pointer-events="none">${n.a > 0 ? "♯" : "♭"}</text>` : ""}`;
     }));
-    g += `<rect x="${LBL}" y="${ly}" width="${fmt(tot * CW)}" height="${LANE - 4}" rx="6" fill="#1f1c27"/>`;
+    const LY = ly - OY;                                                  // the lane, in the strip's own coordinates
+    lb += `<rect x="${LBL}" y="${LY}" width="${fmt(tot * CW)}" height="${LANE - 4}" rx="6" fill="#1f1c27"/>`;
     const cgap = CW >= 4 ? 4 : 1, fits = (s, w) => String(s).length * 8 * .62 + 3 <= w;   // 8 px is the smallest chord text
     sg.forEach(q => q.sec.chords.forEach(c => {
       if (c.s >= q.n) return;
       const key = q.sec.key, x = LBL + (q.x0 + c.s) * CW, w = Math.min(c.len, q.n - c.s) * CW, ci = chordInfo(key, c);
       const cc = deg ? DEG_COL[mod7(ci.ld)] : col(ci.root), rn = chordRN(key, c), nm = chordName(key, c), bw = fmt(Math.max(1.5, w - cgap)), rx = fmt(Math.min(6, bw / 2)), bx = fmt(x + cgap / 2);
-      g += `<rect x="${bx}" y="${ly}" width="${bw}" height="${LANE - 4}" rx="${rx}" fill="${cc}"/>${isDiat(key, c) ? "" : `<rect x="${bx}" y="${ly}" width="${bw}" height="${LANE - 4}" rx="${rx}" fill="url(#hatch)"/>`}`;
-      if (fits(rn, w)) g += `<text x="${fmt(x + w / 2)}" y="${ly + 18}" font-size="${fitFont(rn, w, 16)}" font-weight="700" fill="${textOn(cc)}" text-anchor="middle" pointer-events="none" font-family="Georgia, serif">${esc(rn)}</text>`;
-      if (fits(nm, w)) g += `<text x="${fmt(x + w / 2)}" y="${ly + LANE + 10}" font-size="${fitFont(nm, w, 12)}" fill="#cfc6d8" text-anchor="middle" pointer-events="none">${esc(nm)}</text>`;
+      lb += `<rect x="${bx}" y="${LY}" width="${bw}" height="${LANE - 4}" rx="${rx}" fill="${cc}"/>${isDiat(key, c) ? "" : `<rect x="${bx}" y="${LY}" width="${bw}" height="${LANE - 4}" rx="${rx}" fill="url(#hatch)"/>`}`;
+      if (fits(rn, w)) lb += `<text x="${fmt(x + w / 2)}" y="${LY + 18}" font-size="${fitFont(rn, w, 16)}" font-weight="700" fill="${textOn(cc)}" text-anchor="middle" pointer-events="none" font-family="Georgia, serif">${esc(rn)}</text>`;
+      if (fits(nm, w)) lb += `<text x="${fmt(x + w / 2)}" y="${LY + LANE + 10}" font-size="${fitFont(nm, w, 12)}" fill="#cfc6d8" text-anchor="middle" pointer-events="none">${esc(nm)}</text>`;
     }));
-    if (sg.every(q => !q.sec.notes.length && !q.sec.chords.length)) {    // an empty song says so, and where notes and chords come from
+    if (sg.every(q => !q.sec.notes.length && !q.sec.chords.length && !(q.sec.acc && q.sec.acc.length))) {    // an empty song says so, and where notes and chords come from
       const ts = LS(), y0 = top + Math.max(18, RHt / 2 - 14);
       g += `<g pointer-events="none" font-size="13"><text x="${LBL + 14}" y="${y0}" font-weight="700" fill="#ece6f2">${esc(ts.emptyT)}</text>
         <text x="${LBL + 14}" y="${y0 + 20}" fill="#cfc6d8">${esc(ts.emptyH1)}</text><text x="${LBL + 14}" y="${y0 + 38}" fill="#cfc6d8">${esc(ts.emptyH2)}</text></g>`;
     }
-    g += `<rect id="laneCur" x="0" y="${ly - 1}" width="10" height="${LANE - 2}" rx="7" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"/>
-      <line id="rollHead" x1="0" y1="0" x2="0" y2="${ly + LANE - 4}" stroke="#fff" stroke-width="2" opacity=".9"/></svg>`;
-    return `<div class="rollin">${lab}${g}</div>`;
+    const head = y2 => `<line class="rhd" x1="0" y1="0" x2="0" y2="${y2}" stroke="#fff" stroke-width="2" opacity=".9"/>`;
+    g += `${head(ly + LANE - 4)}</svg>`;
+    rt += head(RUL);
+    lb += `<rect id="laneCur" x="0" y="${LY - 1}" width="10" height="${LANE - 2}" rx="7" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"/>${head(LY + LANE - 4)}`;
+    const strip = (cls, h, bg, body, st) => `<div class="rollin ${cls}" style="${st}"><svg class="rcorner" width="${LBL}" height="${h}" viewBox="0 0 ${LBL} ${h}" style="margin-right:-${LBL}px"><rect width="${LBL}" height="${h}" fill="${bg}"/>${cls === "rbot" ? `<line x1="0" y1=".5" x2="${LBL}" y2=".5" stroke="#3a3446"/><line x1="${LBL - .5}" y1="0" x2="${LBL - .5}" y2="${LY + LANE - 4}" stroke="#3a3446"/>` : ""}</svg><svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" font-family="inherit">${body}</svg></div>`;
+    return strip("rtop", RUL, "#1d1a24", rt, `margin-bottom:-${RUL}px`) + `<div class="rollin">${lab}${g}</div>` + strip("rbot", HB, "#15131b", lb, `margin-top:-${HB}px`);
   }
   const KB_LO = -12, KB_HI = 24, WK = 30, WH = 92, BK = 19, BH = 56;
   function kbSvg() {
@@ -3785,7 +3899,9 @@
     const out = new Map(); if (!rp.sg || step < 0) return out;
     const g = segAt(rp.sg, step); if (!g) return out;
     const ls = step - g.x0, sec = g.sec;
-    if (R.show === "melody") sec.notes.forEach(n => { if (ls >= n.s && ls < n.s + n.len) { const p = kSemi(sec.key, n.k, n.a); out.set(p, { c: R.colors === "deg" ? DEG_COL[mod7(n.k)] : col(p), lbl: degName(sec.key, n.k, n.a) }); } });
+    const show = kbShow();
+    if (show === "melody") sec.notes.forEach(n => { if (ls >= n.s && ls < n.s + n.len) { const p = kSemi(sec.key, n.k, n.a); out.set(p, { c: R.colors === "deg" ? DEG_COL[mod7(n.k)] : col(p), lbl: degName(sec.key, n.k, n.a) }); } });
+    else if (show === "acc") (sec.acc || []).forEach(z => { if (ls >= z.s && ls < z.s + z.len) { const d = degOf(sec.key, z.p); out.set(z.p, { c: R.colors === "deg" ? DEG_COL[mod7(d.k)] : col(z.p), lbl: degName(sec.key, d.k, d.a) }); } });
     else {
       const c = sec.chords.find(c => ls >= c.s && ls < c.s + c.len);
       if (c) { const r0 = mod12(chordInfo(sec.key, c).root) - chordInfo(sec.key, c).root; chordTones(sec.key, c).forEach(t => { const p = t.p + r0; out.set(p, { c: R.colors === "deg" ? DEG_COL[mod7(t.ld)] : col(p), lbl: letterName(sec.key, t.ld, t.p) }); }); }
@@ -3812,8 +3928,9 @@
     }
   }
   function moveHead(pos) {
-    const h = $("#rollHead"); if (!h || !geo) return;
-    const x = LBL + pos * geo.CW; h.setAttribute("x1", x); h.setAttribute("x2", x);
+    if (!geo) return;
+    const x = LBL + pos * geo.CW;
+    dock.querySelectorAll(".rollwrap .rhd").forEach(h => { h.setAttribute("x1", x); h.setAttribute("x2", x); });
     const wrap = dock.querySelector(".rollwrap");
     if (rp.playing && wrap && (x < wrap.scrollLeft + LBL || x > wrap.scrollLeft + wrap.clientWidth - 40)) wrap.scrollLeft = Math.max(0, x - LBL - 20);
   }
@@ -3872,7 +3989,9 @@
     return h + `<span class="sp"></span><button data-act="stats" class="${R.stats ? "on" : ""}">${t.statsBtn}</button>`;
   }
   function headHTML() {
-    const t = L(), ts = LS(), s = song(), seg = (k, v, l, tip) => `<button data-set="${k}" data-val="${v}" class="${String(R[k]) === String(v) ? "on" : ""}"${tip ? ` title="${esc(tip)}"` : ""}>${l}</button>`;
+    const t = L(), ts = LS(), s = song(), acc = songHasAcc();
+    const seg = (k, v, l, tip, cur) => `<button data-set="${k}" data-val="${v}" class="${String(cur != null ? cur : R[k]) === String(v) ? "on" : ""}"${tip ? ` title="${esc(tip)}"` : ""}>${l}</button>`;
+    const lyr = (l, on, lbl, tip) => `<button data-act="lyr" data-l="${l}" class="${on ? "on" : ""}" aria-pressed="${on}" title="${esc(tip)}">${lbl}</button>`;
     return `<span class="grp"><button class="play" data-act="play" title="${t.dkPlay}">${rp.playing ? "❚❚" : "▶"}</button>
       <button data-act="start" title="${t.dkStart}">⏮</button>
       <button data-act="loop" class="${R.loop ? "on" : ""}" title="${t.dkLoop}">🔁</button>
@@ -3880,11 +3999,12 @@
       <span class="grp"><button data-act="key">${keyLabel()}</button>
       <button data-act="bpm"><small>BPM</small>${s.bpm}${s.swing ? ` · ${t.dkSwing} ${s.swAmt}%` : ""}</button></span>
       <span class="grp"><button data-act="copy">${ts.copy} ▾</button><button data-act="paste">${ts.paste} ▾</button></span>
+      ${acc ? `<span class="grp lyrs"><span class="lbl">${ts.layers}</span>${lyr("mel", R.lmel, ts.lMel, ts.lMelTip)}${lyr("acc", R.lacc, ts.lAcc, ts.lAccTip)}</span>` : ""}
       <span class="grp"><span class="lbl">${t.dkCol}</span>${seg("colors", "ks", t.dkColKs, ts.colKsTip)}${seg("colors", "deg", t.dkColDeg, ts.colDegTip)}</span>
-      <span class="grp"><span class="lbl">${ts.zoom}</span><button data-act="zout" title="${esc(ts.zoomOut)}">−</button><button data-act="zfit" class="${R.fit ? "on" : ""}" title="${esc(ts.fitTip)}">${ts.fit}</button><button data-act="zin" title="${esc(ts.zoomIn)}">+</button></span>
+      <span class="grp zm"><span class="lbl">${ts.zoom}</span><button data-act="zout" title="${esc(ts.zoomOut)}">−</button><button data-act="zfit" class="${R.fit ? "on" : ""}" title="${esc(ts.fitTip)}">${ts.fit}</button><button data-act="zin" title="${esc(ts.zoomIn)}">+</button></span>
       <span class="sp"></span>
-      <span class="grp"><span class="lbl">${t.dkShow}</span>${seg("show", "melody", t.dkMel)}${seg("show", "chords", t.dkChd)}</span>
-      <button data-act="kb">${R.kb ? "⌄ " + t.dkHideKb : "⌃ " + t.dkShowKb}</button>`;
+      ${R.kb ? `<span class="grp kbg"><span class="lbl">${ts.kbShows}</span>${seg("show", "melody", t.dkMel, "", kbShow())}${acc ? seg("show", "acc", ts.accShort, "", kbShow()) : ""}${seg("show", "chords", t.dkChd, "", kbShow())}<button data-act="kb" title="${esc(t.dkHideKb)}" aria-label="${esc(t.dkHideKb)}">⌄<span class="kbt"> ${t.dkHideKb}</span><span class="kbi"> 🎹</span></button></span>`
+        : `<button data-act="kb">⌃ ${t.dkShowKb}</button>`}`;
   }
   function updateDockHead() { const h = dock.querySelector(".dhead"); if (h) h.innerHTML = headHTML(); }
   function renderDock() {
@@ -3900,6 +4020,7 @@
     const w = dock.querySelector(".rollwrap");
     if (R.fit) w.innerHTML = rollSvg();
     w.scrollLeft = sl; w.scrollTop = st;
+    if (wantCenter) { wantCenter = false; centerRows(w); }
     moveHead(rp.pos); markNow(); dockSize();
     if (!bpmPop.hidden) renderBpm();
   }
@@ -3917,7 +4038,7 @@
     if (show) { syncKeyToView(); renderDock(); } else { rollStop(); bpmPop.hidden = true; closeMenu(); }
     dockSize(); R.open = show; saveR();
   }
-  function setView(v) { R.view = v; saveR(); rp.pos = 0; if (rp.playing) rollStop(); syncKeyToView(); renderDock(); const w = dock.querySelector(".rollwrap"); if (w) w.scrollLeft = 0; }
+  function setView(v) { R.view = v; saveR(); rp.pos = 0; if (rp.playing) rollStop(); syncKeyToView(); wantCenter = true; renderDock(); const w = dock.querySelector(".rollwrap"); if (w) w.scrollLeft = 0; }
   function openSong(id) {
     if (!SONGS[id]) {
       if (LIBMAP[id]) SONGS[id] = songFromLib(LIBMAP[id]);
@@ -3925,7 +4046,7 @@
     }
     rollStop(); closeMenu();
     R.song = id; R.view = SONGS[id].sections.length > 1 ? -1 : 0; saveR();
-    rp.pos = 0;
+    rp.pos = 0; wantCenter = true;
     if (dock.hidden) toggleDock(true); else { syncKeyToView(); renderDock(); }
     const w = dock.querySelector(".rollwrap"); if (w) w.scrollLeft = 0;
     if (libEl.classList.contains("open")) renderLibList();
@@ -4001,6 +4122,7 @@
     else if (a === "ok") { if (dlgCtx.onOk) dlgCtx.onOk(b); }
     else if (dlgCtx.on && dlgCtx.on[a]) dlgCtx.on[a](b);
   });
+  dlg.addEventListener("change", e => { if (dlgCtx && dlgCtx.onChange) dlgCtx.onChange(e); });
   dlg.addEventListener("keydown", e => {
     if (e.key === "Escape") { e.stopPropagation(); closeDlg(); }
     else if (e.key === "Enter" && e.target.matches && e.target.matches("input[type=text], input[type=number]") && dlgCtx && dlgCtx.onOk) { e.preventDefault(); dlgCtx.onOk(); }
@@ -4089,7 +4211,7 @@
       <div class="mh">${t.meter}</div><div class="row">${METERS.map(([a, b]) => `<button data-sm="meter" data-v="${a}/${b}" class="${m === a + "/" + b ? "on" : ""}">${a}/${b}</button>`).join("")}</div>
       <div class="mh">${t.presets}</div>
       <button class="mi" data-sm="arp">${t.arp}</button><button class="mi" data-sm="scale">${t.scale}</button>
-      <button class="mi" data-sm="clearMel">${t.clearMel}</button><button class="mi" data-sm="clearChd">${t.clearChd}</button>
+      <button class="mi" data-sm="clearMel">${t.clearMel}</button><button class="mi" data-sm="clearChd">${t.clearChd}</button>${sec.acc && sec.acc.length ? `<button class="mi" data-sm="clearAcc">${t.clearAcc}</button>` : ""}
       <hr><button class="mi" data-sm="dup">${t.dup}</button>
       <div class="row"><button data-sm="move" data-v="-1"${i === 0 ? " disabled" : ""}>${t.moveL}</button><button data-sm="move" data-v="1"${i === ss.length - 1 ? " disabled" : ""}>${t.moveR}</button></div>
       <button class="mi" data-sm="del"${ss.length < 2 ? " disabled" : ""}>${t.del}</button>`;
@@ -4098,6 +4220,7 @@
     const n = secLen(sec);
     sec.notes = sec.notes.filter(x => x.s < n); sec.notes.forEach(x => { x.len = Math.min(x.len, n - x.s); });
     sec.chords = sec.chords.filter(x => x.s < n); sec.chords.forEach(x => { x.len = Math.min(x.len, n - x.s); });
+    if (sec.acc) { sec.acc = sec.acc.filter(x => x.s < n); sec.acc.forEach(x => { x.len = Math.min(x.len, n - x.s); }); if (!sec.acc.length) delete sec.acc; }
   }
   function secAction(a, v) {
     const i = curView(), ss = secs(), sec = ss[i], t = LS(); if (!sec) return;
@@ -4115,6 +4238,7 @@
           delete c.src; c.name = uniqueName(sec.name); c.bars = sec.bars - b + 1;
           c.notes = sec.notes.filter(x => x.s >= cut).map(x => Object.assign({}, x, { s: x.s - cut }));
           c.chords = sec.chords.filter(x => x.s + x.len > cut).map(x => { const s0 = Math.max(x.s, cut); return Object.assign({}, x, { s: s0 - cut, len: x.s + x.len - s0 }); });
+          if (sec.acc) { const a = sec.acc.filter(x => x.s >= cut).map(x => Object.assign({}, x, { s: x.s - cut })); if (a.length) c.acc = a; else delete c.acc; }
           sec.bars = b - 1; trimSec(sec);
           ss.splice(i + 1, 0, c); R.view = i + 1; saveR(); afterStruct();
         });
@@ -4129,6 +4253,7 @@
       case "scale": snap(); sec.notes = scaleFrom(sec); afterEdit(sec); break;
       case "clearMel": snap(); sec.notes = []; afterEdit(sec); break;
       case "clearChd": snap(); sec.chords = []; afterEdit(sec); break;
+      case "clearAcc": snap(); delete sec.acc; afterStruct(); break;
     }
   }
   function arpFrom(sec) {
@@ -4203,6 +4328,7 @@
       case "zout": zoomStep(0.8); break;
       case "zfit": setFit(!R.fit); break;
       case "kb": R.kb = !R.kb; saveR(); renderDock(); break;
+      case "lyr": { const k = b.dataset.l === "acc" ? "lacc" : "lmel"; R[k] = !R[k]; saveR(); wantCenter = true; renderDock(); break; }
       case "lib": toggleLib(true); break;
       case "songmenu": openMenu(songMenuHTML(), b, { type: "song" }); break;
       case "addsec": openMenu(addSecHTML(), b, { type: "add" }); break;
@@ -4220,13 +4346,17 @@
     if (!geo) return;
     const rl = target && target.closest ? target.closest(".rl") : null;
     if (rl) { voice(kSemi(geo.sg[0].sec.key, +rl.dataset.k), ctxNow(), 0.6, 0.2); return; }
-    const svgR = $("#rollSvg"); if (!svgR || (target && target.closest && target.closest("#rollLbl"))) return;
-    const r = svgR.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
+    const ov = target && target.closest ? target.closest(".rcorner, .rtop, .rbot") : null;
+    const svgR = $("#rollSvg"); if (!svgR || (ov && ov.classList.contains("rcorner")) || (target && target.closest && target.closest("#rollLbl"))) return;
+    const r = svgR.getBoundingClientRect(), x = cx - r.left;
+    let y = cy - r.top;
+    if (ov) y = ov.classList.contains("rtop") ? 0 : Math.max(geo.ly, geo.ly - 3 + cy - ov.getBoundingClientRect().top);   // the ruler and the chord lane stay in view: map them back
     const step = Math.floor((x - LBL) / geo.CW); if (step < 0 || step >= geo.tot) return;
     if (y < geo.top) { seek(step); return; }
     const g = segAt(geo.sg, step), ls = step - g.x0, sec = g.sec;
     if (y >= geo.ly - 2) { if (y < geo.ly + LANE + 14) chordClick(g, ls, cx, cy); return; }
     const k = geo.hi - Math.floor((y - geo.top) / RH); if (k < geo.lo) return;
+    if (!showMel()) { toastMsg(LS().melHidden); return; }                // hidden notes are not edited blind
     const hit = sec.notes.findIndex(n => n.k === k && ls >= n.s && ls < n.s + n.len);
     if (hit >= 0) {
       const n = sec.notes[hit];
