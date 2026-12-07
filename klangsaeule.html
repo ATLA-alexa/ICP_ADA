@@ -244,6 +244,41 @@
     #dock .rollwrap { max-height: max(150px, calc(100vh - var(--bar-h) - 56px)); max-height: max(150px, calc(100dvh - var(--bar-h) - 56px)); }   /* scrolls by itself, so the ruler and the chords stay in view; a strip of the dock stays visible to scroll it */
     #dock .dstats, #dock .dhint { display: none; }
   }
+  /* ---------- the chord explained: a card right of the intervals ---------- */
+  #chordcard { left: 4120px; top: 40px; width: 900px; padding: 30px 36px 30px; font-size: 24px; line-height: 1.4; }
+  #chordcard[hidden] { display: none; }
+  #chordcard .cxh { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  #chordcard h3 { margin: 0; font-size: 54px; font-weight: 600; }
+  #chordcard h3 small { font-size: 22px; font-weight: 400; color: var(--muted); margin-left: 8px; }
+  #chordcard .sub { margin: 4px 0 8px; font-size: 21px; color: var(--muted); }
+  #chordcard .cxtop { display: flex; gap: 8px; flex: none; }
+  #chordcard section { margin-top: 22px; padding-top: 16px; border-top: 2px solid rgba(140, 115, 70, 0.18); }
+  #chordcard h4 { margin: 0 0 10px; font-size: 30px; font-weight: 600; }
+  #chordcard p { margin: 8px 0; }
+  #chordcard .cxb { font: inherit; font-size: 22px; padding: 6px 16px; border-radius: 999px; border: 1px solid rgba(140, 115, 70, 0.4); background: #fffaf0; cursor: pointer; }
+  #chordcard .cxn { display: inline-block; min-width: 1.6em; padding: 2px 12px; border-radius: 10px; font-weight: 700; text-align: center; }
+  #chordcard .cxs { display: inline-block; padding: 1px 10px; border-radius: 8px; background: rgba(140, 115, 70, 0.12); font-weight: 600; }
+  #chordcard .cxg { color: var(--muted); font-size: 20px; }
+  #chordcard .cxt { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  #chordcard .cxt td { padding: 10px 8px; border-bottom: 1px solid rgba(120, 100, 60, 0.12); vertical-align: top; }
+  #chordcard .cxt td.lab { font-size: 30px; font-weight: 700; text-align: center; width: 64px; }
+  #chordcard .cxt td.fn { font-size: 19px; color: #4a4238; }
+  #chordcard .cxfeel { font-size: 26px; font-style: italic; }
+  #chordcard .cxpiano { display: block; width: 100%; max-width: 760px; height: auto; margin: 6px 0; }
+  #chordcard .cxpiano .pn { font-size: 21px; font-weight: 700; }
+  #chordcard .cxpiano .pi { font-size: 21px; fill: #5a4e3e; }
+  #chordcard .cxinv { margin: 8px 0 18px; }
+  #chordcard .cxinv .cxpiano { max-width: 520px; }
+  #chordcard .cxrow { margin: 10px 0 16px; }
+  #chordcard .cxcells { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  #chordcard .cxr { font: inherit; font-size: 20px; padding: 6px 2px; border-radius: 10px; border: 1px solid rgba(140, 115, 70, 0.3); background: #fffdf6; cursor: pointer; display: flex; flex-direction: column; align-items: center; font-weight: 600; }
+  #chordcard .cxr small { font-size: 16px; font-weight: 400; color: var(--muted); }
+  #chordcard .cxr.on { background: #f0a020; border-color: #c07a10; color: #2b2620; }
+  #chordcard .cxr.on small { color: #2b2620; }
+  #chordcard .cxstaff { display: block; width: 100%; max-width: 760px; height: auto; }
+  #chordcard .cxstaff .clef { font-size: 96px; font-family: "Bravura", "Noto Music", "Apple Symbols", "Segoe UI Symbol", serif; }
+  #chordcard .cxstaff .acc { font-size: 30px; font-family: "Noto Music", "Apple Symbols", "Segoe UI Symbol", serif; }
+  #chordcard .cxstaff .sl { font-size: 20px; fill: #5a4e3e; }
   /* ---------- Toolbar ---------- */
   #toolbar {
     position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 20;
@@ -4350,10 +4385,11 @@
     const B = beatLen(sec), P = spb(sec), lens = new Map();
     [[B, cm.beat1], [2 * B, cm.beat2], [P / 2, cm.half], [P, cm.bar1], [2 * P, cm.bar2]].forEach(([n, l]) => { if (n >= 1 && Number.isInteger(n)) lens.set(n, l); });
     h += `<div class="mh">${cm.len}</div><div class="row">` + [...lens].sort((a, b) => a[0] - b[0]).map(([n, l]) => btn(`data-cl="${n}"`, l, c.len === n)).join("") + `</div>`;
-    return h + `<hr><button class="mi" data-cdel="1">🗑 ${cm.del}</button>`;
+    return h + `<hr><button class="mi" data-cxopen="1">ℹ ${CXT().btn}</button><button class="mi" data-cdel="1">🗑 ${cm.del}</button>`;
   }
   function chordMenuClick(b) {
     const { sec, c } = menuCtx, ds = b.dataset;
+    if (ds.cxopen) { cxOpen(); return; }
     snap();
     if (ds.cdel) { sec.chords.splice(sec.chords.indexOf(c), 1); closeMenu(); afterEdit(sec); return; }
     if (ds.cd != null) { c.d = +ds.cd; delete c.a; delete c.q; delete c.ap; delete c.inv; }
@@ -4371,6 +4407,7 @@
     playChord(sec.key, c);
     afterEdit(sec);
     dmenu.innerHTML = chordMenuHTML(sec, c);
+    if (cxCtx && cxCtx.c === c) cxRender();
   }
   function chordClick(g, ls, x, y) {
     const sec = g.sec;
@@ -4385,6 +4422,7 @@
     }
     playChord(sec.key, c);
     openMenu(chordMenuHTML(sec, c), { x: x - 120, y }, { type: "chord", sec, c });
+    cxShow(sec, c);   // the chord explained, on the card next to the intervals
   }
 
   /* section, song, copy and paste menus */
@@ -4702,7 +4740,187 @@
     if (R.fit && !dock.hidden) { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(() => { renderRollOnly(); dockSize(); }); }
   });
   $("#btnDock").onclick = e => { e.stopPropagation(); toggleDock(); };
-  function onLang() { if (libEl.classList.contains("open")) renderLib(); if (!dlg.hidden) closeDlg(); }
+  function onLang() { if (libEl.classList.contains("open")) renderLib(); if (!dlg.hidden) closeDlg(); if (cxCtx) cxRender(); }
+
+  /* ---------- chord explained: a card next to the intervals, filled by a click on a chord in the roll ---------- */
+  const CX_T = {
+    de: { btn: "Akkord erklärt", back: "↩ Zur Rolle", inKey: (k, rn) => `in ${k}: <b>${rn}</b>`, s1: "① Aufbau: Töne und Intervalle", formula: "Formel", steps: "Abstände",
+      semis: n => n === 1 ? "1 Halbton" : `${n} Halbtöne`, s2: "② Schreibweisen", intl: "International", german: "Deutsch", words: "In Worten", s3: "③ Klang", all: "▶ Zusammen", arp: "▶ Nacheinander",
+      s4: "④ Umkehrungen", inv0: "Grundstellung", invN: (i, iv) => `${i}. Umkehrung · ${iv} im Bass`, s5: "⑤ Enharmonisch: gleiche Tasten, andere Namen", respell: "andere Schreibweise", same: "gleiche Töne, anderer Grundton",
+      none: "Keine gebräuchlichen.", s6: "⑥ In diesen Tonleitern (harmonisiert)", s6sub: "Tippe einen Akkord an, um ihn zu hören.", s7: "⑦ Notenbild", invS: ["Grundst.", "1. Umk.", "2. Umk.", "3. Umk."],
+      ivn: ["Grundton", "große Sekunde", "kleine Terz", "große Terz", "reine Quarte", "verminderte Quinte", "reine Quinte", "übermäßige Quinte", "große Sexte", "verminderte Septime", "kleine Septime", "große Septime", "große None"],
+      tn: { M: "Dur-Dreiklang", m: "Moll-Dreiklang", o: "verminderter Dreiklang", "+": "übermäßiger Dreiklang", sus2: "sus2 – Sekunde statt Terz", sus4: "sus4 – Quarte statt Terz", 5: "Powerchord – nur Grundton und Quinte",
+        7: "Dominantseptakkord", maj7: "großer Septakkord (Major 7)", m7: "Moll-Septakkord", mmaj7: "Moll-Dur-Septakkord", "ø7": "halbverminderter Septakkord", "°7": "verminderter Septakkord", "+7": "übermäßiger Septakkord",
+        "7sus4": "Septakkord mit Quarte statt Terz", "7sus2": "Septakkord mit Sekunde statt Terz", 6: "Dur mit Sexte", m6: "Moll mit Sexte", add9: "Dur mit None", madd9: "Moll mit None" },
+      feel: { M: "hell, stabil – „angekommen“", m: "weich, traurig oder nachdenklich", o: "gespannt, unruhig – will sich auflösen", "+": "schwebend, rätselhaft, wie im Traum", sus2: "offen, luftig – weder Dur noch Moll",
+        sus4: "spannend, „hängt“ – will zur Terz", 5: "neutral und kraftvoll – Rock, Metal", 7: "zieht stark zum Grundakkord – Blues, Pop, Jazz", maj7: "warm, verträumt, elegant – Jazz, Neo-Soul",
+        m7: "weich, jazzig, entspannt – Soul, R&B, Pop", mmaj7: "dunkel und geheimnisvoll – Filmmusik, Krimi", "ø7": "melancholisch und gespannt – führt oft zur V (ii–V–i in Moll)", "°7": "sehr gespannt, dramatisch – Stummfilm, Klassik",
+        "+7": "drängend, will weiter – Jazz, Blues", "7sus4": "offen, schwebt vor der Auflösung – Gospel, Funk", "7sus2": "offen und modern", 6: "freundlich, nostalgisch – Swing, Beatles", m6: "dunkel-elegant, ein bisschen Bond-Film",
+        add9: "hell und funkelnd – Pop-Balladen", madd9: "weich und sehnsüchtig" } },
+    en: { btn: "Chord explained", back: "↩ Back to the roll", inKey: (k, rn) => `in ${k}: <b>${rn}</b>`, s1: "① Structure: notes and intervals", formula: "Formula", steps: "Gaps",
+      semis: n => n === 1 ? "1 half step" : `${n} half steps`, s2: "② How it's written", intl: "International", german: "German", words: "In words", s3: "③ Sound", all: "▶ Together", arp: "▶ One by one",
+      s4: "④ Inversions", inv0: "Root position", invN: (i, iv) => `${["", "1st", "2nd", "3rd"][i]} inversion · ${iv} in the bass`, s5: "⑤ Enharmonic: same keys, other names", respell: "other spelling", same: "same notes, other root",
+      none: "None in common use.", s6: "⑥ In these scales (harmonized)", s6sub: "Tap a chord to hear it.", s7: "⑦ On the staff", invS: ["root", "1st inv.", "2nd inv.", "3rd inv."],
+      ivn: ["root", "major second", "minor third", "major third", "perfect fourth", "diminished fifth", "perfect fifth", "augmented fifth", "major sixth", "diminished seventh", "minor seventh", "major seventh", "major ninth"],
+      tn: { M: "major triad", m: "minor triad", o: "diminished triad", "+": "augmented triad", sus2: "sus2 – a 2nd instead of the 3rd", sus4: "sus4 – a 4th instead of the 3rd", 5: "power chord – root and fifth only",
+        7: "dominant seventh", maj7: "major seventh", m7: "minor seventh", mmaj7: "minor-major seventh", "ø7": "half-diminished seventh", "°7": "diminished seventh", "+7": "augmented seventh",
+        "7sus4": "seventh with a 4th instead of the 3rd", "7sus2": "seventh with a 2nd instead of the 3rd", 6: "major sixth", m6: "minor sixth", add9: "major add 9", madd9: "minor add 9" },
+      feel: { M: "bright, stable – “arrived”", m: "soft, sad or thoughtful", o: "tense, restless – wants to resolve", "+": "floating, mysterious, dreamlike", sus2: "open, airy – neither major nor minor",
+        sus4: "suspenseful, “hanging” – wants the 3rd", 5: "neutral and powerful – rock, metal", 7: "pulls hard to the home chord – blues, pop, jazz", maj7: "warm, dreamy, elegant – jazz, neo-soul",
+        m7: "soft, jazzy, relaxed – soul, R&B, pop", mmaj7: "dark and mysterious – film scores, crime shows", "ø7": "melancholic and tense – often leads to V (ii–V–i in minor)", "°7": "very tense, dramatic – silent films, classical",
+        "+7": "pushing forward – jazz, blues", "7sus4": "open, floating before the resolution – gospel, funk", "7sus2": "open and modern", 6: "friendly, nostalgic – swing, the Beatles", m6: "dark and elegant, a bit Bond film",
+        add9: "bright and sparkling – pop ballads", madd9: "soft and longing" } },
+    ru: { btn: "Разбор аккорда", back: "↩ К нотам", inKey: (k, rn) => `в тональности ${k}: <b>${rn}</b>`, s1: "① Строение: ноты и интервалы", formula: "Формула", steps: "Расстояния",
+      semis: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "полутон" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "полутона" : "полутонов"}`, s2: "② Обозначения", intl: "Международные", german: "Немецкие", words: "Словами",
+      s3: "③ Звучание", all: "▶ Вместе", arp: "▶ По очереди", s4: "④ Обращения", inv0: "Основной вид", invN: (i, iv) => `${i}-е обращение · в басу ${iv}`, s5: "⑤ Энгармонизм: те же клавиши, другие названия",
+      respell: "другое написание", same: "те же звуки, другой основной тон", none: "Общепринятых нет.", s6: "⑥ В этих гаммах (гармонизация)", s6sub: "Нажми аккорд, чтобы услышать.", s7: "⑦ Нотная запись",
+      invS: ["осн.", "1-е обр.", "2-е обр.", "3-е обр."],
+      ivn: ["основной тон", "большая секунда", "малая терция", "большая терция", "чистая кварта", "уменьшённая квинта", "чистая квинта", "увеличенная квинта", "большая секста", "уменьшённая септима", "малая септима", "большая септима", "большая нона"],
+      tn: { M: "мажорное трезвучие", m: "минорное трезвучие", o: "уменьшённое трезвучие", "+": "увеличенное трезвучие", sus2: "sus2 – секунда вместо терции", sus4: "sus4 – кварта вместо терции", 5: "пауэр-аккорд – только основной тон и квинта",
+        7: "доминантсептаккорд", maj7: "большой мажорный септаккорд", m7: "малый минорный септаккорд", mmaj7: "большой минорный септаккорд", "ø7": "полууменьшённый септаккорд", "°7": "уменьшённый септаккорд", "+7": "увеличенный септаккорд",
+        "7sus4": "септаккорд с квартой вместо терции", "7sus2": "септаккорд с секундой вместо терции", 6: "мажорный аккорд с секстой", m6: "минорный аккорд с секстой", add9: "мажорный с ноной", madd9: "минорный с ноной" },
+      feel: { M: "светло, устойчиво – «пришли домой»", m: "мягко, грустно или задумчиво", o: "напряжённо, беспокойно – хочет разрешиться", "+": "парит, загадочно, как во сне", sus2: "открыто, воздушно – ни мажор, ни минор",
+        sus4: "интригует, «зависает» – хочет к терции", 5: "нейтрально и мощно – рок, метал", 7: "сильно тянет к тонике – блюз, поп, джаз", maj7: "тепло, мечтательно, элегантно – джаз, нео-соул",
+        m7: "мягко, джазово, расслабленно – соул, R&B, поп", mmaj7: "темно и таинственно – музыка к фильмам, детективы", "ø7": "меланхолично и напряжённо – часто ведёт к V (ii–V–i в миноре)", "°7": "очень напряжённо, драматично – немое кино, классика",
+        "+7": "рвётся вперёд – джаз, блюз", "7sus4": "открыто, парит перед разрешением – госпел, фанк", "7sus2": "открыто и современно", 6: "дружелюбно, ностальгично – свинг, Битлз", m6: "тёмно-элегантно, немного фильм о Бонде",
+        add9: "ярко и искристо – поп-баллады", madd9: "мягко и с тоской" } }
+  };
+  const CXT = () => CX_T[state.lang] || CX_T.de;
+  const CX_TYPES = { M: [0, 4, 7], m: [0, 3, 7], o: [0, 3, 6], "+": [0, 4, 8], sus2: [0, 2, 7], sus4: [0, 5, 7], 5: [0, 7], 7: [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], mmaj7: [0, 3, 7, 11],
+    "ø7": [0, 3, 6, 10], "°7": [0, 3, 6, 9], "+7": [0, 4, 8, 10], "7sus4": [0, 5, 7, 10], "7sus2": [0, 2, 7, 10], 6: [0, 4, 7, 9], m6: [0, 3, 7, 9], add9: [0, 4, 7, 14], madd9: [0, 3, 7, 14] };
+  const CX_SYM = { M: ["", "maj", "M", "Δ"], m: ["m", "min", "mi", "–"], o: ["dim", "°", "m(♭5)"], "+": ["aug", "+", "(♯5)"], sus2: ["sus2"], sus4: ["sus4", "sus"], 5: ["5"], 7: ["7", "dom7"], maj7: ["maj7", "Δ7", "M7", "j7"],
+    m7: ["m7", "min7", "–7", "mi7"], mmaj7: ["m(maj7)", "mΔ7", "–Δ7", "mM7"], "ø7": ["ø7", "m7♭5", "–7♭5", "min7♭5"], "°7": ["°7", "dim7"], "+7": ["+7", "aug7", "7♯5"], "7sus4": ["7sus4", "7sus"], "7sus2": ["7sus2"],
+    6: ["6", "maj6", "add6"], m6: ["m6", "min6", "–6"], add9: ["add9", "(add9)"], madd9: ["m(add9)", "madd9"] };
+  const CX_IV = { "0,0": ["1", 0], "1,2": ["2", 1], "2,3": ["♭3", 2], "2,4": ["3", 3], "3,5": ["4", 4], "4,6": ["♭5", 5], "4,7": ["5", 6], "4,8": ["♯5", 7], "5,9": ["6", 8], "6,9": ["𝄫7", 9], "6,10": ["♭7", 10], "6,11": ["7", 11], "1,14": ["9", 12] };
+  const cxStep = (ty, s) => s === 9 ? (ty === "°7" ? 6 : 5) : ({ 0: 0, 2: 1, 3: 2, 4: 2, 5: 3, 6: 4, 7: 4, 8: 4, 10: 6, 11: 6, 14: 1 })[s];
+  const cxTypeOf = iv => Object.keys(CX_TYPES).find(k => CX_TYPES[k].join() === iv.join()) || null;
+  const CX_ACC = { "-2": "𝄫", "-1": "♭", 0: "", 1: "♯", 2: "𝄪" };
+  const cxAlt = (L, pc) => { let a = mod12(pc - LETTER_PC[L]); if (a > 6) a -= 12; return a; };
+  const nmEN = (L, A) => "CDEFGAB"[L] + (CX_ACC[A] || "");
+  function nmDE(L, A) { if (L === 6 && A === -1) return "B"; const b = "CDEFGAH"[L]; if (!A) return b; if (A > 0) return b + "is".repeat(A); if (L === 6) return "Heses"; return L === 2 || L === 5 ? b + "s" + "es".repeat(-A - 1) : b + "es".repeat(-A); }
+  const nmLoc = (L, A) => Math.abs(A) > 2 ? nmEN(L, 0) : cap(spell(L, A));
+  // the notes of a chord type on a spelled root: letter, alteration, pitch
+  const cxSpell = (L, A, p, ty) => CX_TYPES[ty].map(s => { const l = (L + cxStep(ty, s)) % 7; return { L: l, A: cxAlt(l, LETTER_PC[L] + A + s), p: p + s, s, st: cxStep(ty, s) }; });
+  const cxSym = (L, A, ty) => nmEN(L, A) + (CX_SYM[ty] ? CX_SYM[ty][0] : "");
+  const cxUp = ps => { const out = []; ps.forEach(p => { while (out.length && p <= out[out.length - 1]) p += 12; out.push(p); }); return out; };
+  let cxCtx = null, cxQ = [];
+  const cxPlayBtn = (ps, label, arp) => { cxQ.push({ ps, arp }); return `<button class="cxb" data-cxq="${cxQ.length - 1}">${label}</button>`; };
+  function cxPiano(tones) {
+    const ps = tones.map(t => t.p), lo = Math.floor(Math.min(...ps) / 12) * 12, hi = Math.max(lo + 24, Math.ceil((Math.max(...ps) + 1) / 12) * 12);
+    const WK = 44, WH = 150, BW = 28, BH = 94, TOP = 40, whites = []; for (let p = lo; p < hi; p++) if (!IS_ACC[mod12(p)]) whites.push(p);
+    const at = new Map(tones.map(t => [t.p, t])), cx = p => IS_ACC[mod12(p)] ? (whites.indexOf(p - 1) + 1) * WK : whites.indexOf(p) * WK + WK / 2;
+    let s = "", lab = "";
+    whites.forEach((p, i) => { const t = at.get(p); s += `<rect x="${i * WK + 1}" y="${TOP}" width="${WK - 2}" height="${WH}" rx="6" fill="${t ? t.bg : "#fffdf6"}" stroke="#8a7a60" stroke-width="1.5"/>`; });
+    for (let p = lo; p < hi; p++) if (IS_ACC[mod12(p)]) { const t = at.get(p); s += `<rect x="${cx(p) - BW / 2}" y="${TOP}" width="${BW}" height="${BH}" rx="4" fill="${t ? t.bg : "#2b2620"}" stroke="#2b2620" stroke-width="${t ? 3 : 1}"/>`; }
+    tones.forEach(t => {
+      const x = cx(t.p), blk = IS_ACC[mod12(t.p)];
+      if (blk) lab += `<text x="${x}" y="${TOP - 10}" text-anchor="middle" class="pn">${esc(t.n)}</text>`;
+      else lab += `<text x="${x}" y="${TOP + WH - 14}" text-anchor="middle" class="pn" fill="${textOn(t.bg)}">${esc(t.n)}</text>`;
+      if (t.iv) lab += `<text x="${x}" y="${TOP + WH + 30}" text-anchor="middle" class="pi">${esc(t.iv)}</text>`;
+    });
+    return `<svg class="cxpiano" viewBox="0 0 ${whites.length * WK} ${TOP + WH + 42}">${s}${lab}</svg>`;
+  }
+  function cxStaff(cols) {   // cols: [{ notes: [{ L, A, i }], lab }]; i = 7 * octave + letter, E4 = 30 on the bottom line
+    const G = 18, TOP = 60, X0 = 110, CW = 170, W = X0 + cols.length * CW, yOf = i => TOP + 4 * G - (i - 30) * G / 2;
+    let s = ""; for (let k = 0; k < 5; k++) s += `<line x1="8" x2="${W - 8}" y1="${TOP + k * G}" y2="${TOP + k * G}" stroke="#2b2620" stroke-width="1.6"/>`;
+    s += `<text x="12" y="${TOP + 4 * G + 16}" class="clef">𝄞</text>`;
+    cols.forEach((c, ci) => {
+      const x = X0 + ci * CW + 50; let prev = null, side = 0, acc = 0;
+      c.notes.forEach(n => {
+        for (let l = 28; l >= n.i; l -= 2) s += `<line x1="${x - 20}" x2="${x + 20}" y1="${yOf(l)}" y2="${yOf(l)}" stroke="#2b2620" stroke-width="1.6"/>`;
+        for (let l = 40; l <= n.i; l += 2) s += `<line x1="${x - 20}" x2="${x + 20}" y1="${yOf(l)}" y2="${yOf(l)}" stroke="#2b2620" stroke-width="1.6"/>`;
+        side = prev != null && n.i - prev === 1 && !side ? 1 : 0; prev = n.i;
+        const nx = x + side * 23, y = yOf(n.i);
+        s += `<ellipse cx="${nx}" cy="${y}" rx="11.5" ry="8" fill="none" stroke="#2b2620" stroke-width="3.4" transform="rotate(-22 ${nx} ${y})"/>`;
+        if (n.A) { s += `<text x="${x - 24 - (acc % 2) * 18}" y="${y + 8}" text-anchor="middle" class="acc">${CX_ACC[n.A]}</text>`; acc++; }
+      });
+      s += `<text x="${x + 6}" y="${TOP + 4 * G + 92}" text-anchor="middle" class="sl">${esc(c.lab)}</text>`;
+    });
+    return `<svg class="cxstaff" viewBox="0 0 ${W} ${TOP + 4 * G + 104}">${s}</svg>`;
+  }
+  function cxRender() {
+    const box = $("#chordcard"); if (!box || !cxCtx) return;
+    const t = CXT(), { sec, c } = cxCtx, key = sec.key, ci = chordInfo(key, c), ty = cxTypeOf(ci.iv), tones = chordTones(key, c), l0 = kSpell(key).l0;
+    cxQ = [];
+    const T = tones.map((x, i) => { const L = (l0 + mod7(x.ld)) % 7, A = cxAlt(L, x.p), s = ci.iv[i]; return { L, A, p: x.p, s }; });
+    T.forEach(x => { x.st = mod7(x.L - T[0].L); const iv = CX_IV[x.st + "," + x.s] || [String(x.s), -1]; x.lab = iv[0]; x.nm = iv[1] >= 0 ? t.ivn[iv[1]] : L().ivName(x.s % 12); x.n = nmLoc(x.L, x.A); x.bg = col(mod12(x.p)); });
+    const R0 = T[0], sym = ty ? cxSym(R0.L, R0.A, ty) : chordName(key, Object.assign({}, c, { inv: 0 })), ps = T.map(x => x.p);
+    const chip = x => `<span class="cxn" style="background:${x.bg};color:${textOn(x.bg)}">${esc(x.n)}</span>`;
+    let h = `<div class="cxh"><div><h3>${esc(sym)} <small>${esc(t.btn)}</small></h3><p class="sub">${ty ? esc(nmLoc(R0.L, R0.A) + " · " + t.tn[ty]) + " · " : ""}${t.inKey(esc(shortKey(key)), esc(chordRN(key, Object.assign({}, c, { inv: 0 }))))}</p></div>
+      <div class="cxtop"><button class="cxb" data-cx="back">${t.back}</button><button class="cxb" data-cx="close">✕</button></div></div>`;
+    // ① structure
+    h += `<section><h4>${t.s1}</h4>${cxPiano(T.map(x => ({ p: x.p, n: x.n, iv: x.lab, bg: x.bg })))}
+      <p class="cxf"><b>${t.formula}:</b> ${T.map(x => esc(x.lab)).join(" – ")}</p>
+      <p class="cxf"><b>${t.steps}:</b> ${T.map((x, i) => (i ? ` <span class="cxg">+${x.s - T[i - 1].s} <small>${esc(L().ivName(Math.min(12, x.s - T[i - 1].s)))}</small></span> ` : "") + chip(x)).join("")}</p>
+      <table class="cxt">${T.map(x => `<tr><td>${chip(x)}</td><td class="lab">${esc(x.lab)}</td><td><b>${esc(x.nm)}</b><br><small>${t.semis(x.s)}</small></td><td class="fn">${(IVFN[x.s === 14 ? 2 : x.s] || {})[state.lang] || ""}</td></tr>`).join("")}</table></section>`;
+    // ② names
+    if (ty) {
+      const de = nmDE(R0.L, R0.A), minor = /^m/.test(ty) && ty !== "maj7";
+      h += `<section><h4>${t.s2}</h4><p><b>${t.intl}:</b> ${CX_SYM[ty].map(x => `<span class="cxs">${esc(nmEN(R0.L, R0.A) + x)}</span>`).join(" ")}</p>
+        <p><b>${t.german}:</b> <span class="cxs">${esc(de + CX_SYM[ty][0])}</span>${minor ? ` <span class="cxs">${esc(de.toLowerCase() + CX_SYM[ty][0].replace(/^m/, ""))}</span>` : ""}</p>
+        <p><b>${t.words}:</b> ${esc(nmLoc(R0.L, R0.A) + " · " + t.tn[ty])}</p></section>`;
+    }
+    // ③ sound
+    h += `<section><h4>${t.s3}</h4><p class="cxfeel">${ty ? esc(t.feel[ty]) : ""}</p><p>${cxPlayBtn(ps, t.all)} ${cxPlayBtn(ps, t.arp, true)}</p></section>`;
+    // ④ inversions
+    h += `<section><h4>${t.s4}</h4>` + T.map((x, i) => {
+      const ord = T.slice(i).concat(T.slice(0, i)), vp = cxUp(ord.map(o => o.p)), nm = chordName(key, Object.assign({}, c, { inv: i })), rn = chordRN(key, Object.assign({}, c, { inv: i }));
+      return `<div class="cxinv"><p><b>${i ? t.invN(i, esc(x.nm)) : t.inv0}</b> · <span class="cxs">${esc(i ? sym + "/" + nmEN(x.L, x.A) : sym)}</span> <small>${esc(nm)} · ${esc(rn)}</small> ${cxPlayBtn(vp, "▶")}</p>
+        ${cxPiano(ord.map((o, k) => ({ p: vp[k], n: o.n, iv: o.lab, bg: o.bg })))}</div>`;
+    }).join("") + `</section>`;
+    // ⑤ enharmonic
+    let eq = "";
+    if (ty) {
+      [1, 6].forEach(d => { const L2 = (R0.L + d) % 7, A2 = cxAlt(L2, R0.p); if (Math.abs(A2) > 1) return;
+        const sp = cxSpell(L2, A2, R0.p, ty); if (sp.filter(o => Math.abs(o.A) > 1).length > 1) return;   // only spellings people actually use
+        eq += `<p><span class="cxs">${esc(cxSym(L2, A2, ty))}</span> = ${sp.map(o => esc(nmLoc(o.L, o.A))).join(" – ")} <small>(${t.respell})</small> ${cxPlayBtn(ps, "▶")}</p>`; });
+      const pcs = new Set(ps.map(mod12));
+      T.forEach(r => Object.keys(CX_TYPES).forEach(k => {
+        if (k === ty && r === R0) return; const set = new Set(CX_TYPES[k].map(s => mod12(r.p + s)));
+        if (set.size !== pcs.size || [...set].some(p => !pcs.has(p))) return;
+        const sp = cxSpell(r.L, r.A, r.p, k), vp = cxUp(sp.map(o => o.p));
+        eq += `<p><span class="cxs">${esc(cxSym(r.L, r.A, k))}</span> = ${sp.map(o => esc(nmLoc(o.L, o.A))).join(" – ")} <small>(${t.same}: ${esc(nmLoc(r.L, r.A))})</small> ${cxPlayBtn(vp, "▶")}</p>`;
+      }));
+    }
+    h += `<section><h4>${t.s5}</h4>${eq || `<p>${t.none}</p>`}</section>`;
+    // ⑥ harmonized scales
+    const pcs = ps.map(mod12), size7 = ci.iv.length === 4 && ci.iv[3] < 12, tert = ty && ["M", "m", "o", "+", "7", "maj7", "m7", "mmaj7", "ø7", "°7", "+7"].includes(ty);
+    let rows = "";
+    if (ty) ["ionian", "aeolian", "harmonic", "melodic"].forEach(sc => { for (let r = 0; r < 12; r++) {
+      const st = STEPS[sc].slice(0, 7), set = st.map(x => mod12(r + x)), d = set.indexOf(pcs[0]);
+      if (d < 0 || !pcs.every(p => set.includes(p))) continue;
+      const k2 = { r, sc, sp: 0 }, ll = kSpell(k2).l0;
+      const cells = [0, 1, 2, 3, 4, 5, 6].map(dd => { const c2 = size7 ? { d: dd, x: "7" } : { d: dd }, i2 = chordInfo(k2, c2), t2 = cxTypeOf(i2.iv), L2 = (ll + dd) % 7;
+        return `<button class="cxr${dd === d ? " on" : ""}" data-cxq="${cxQ.push({ ps: i2.iv.map(s => i2.root + s) }) - 1}"><small>${esc(chordRN(k2, c2))}</small>${esc(t2 ? cxSym(L2, cxAlt(L2, i2.root), t2) : chordName(k2, c2))}</button>`; }).join("");
+      const rn = tert ? chordRN(k2, size7 ? { d, x: "7" } : { d }) : ROMAN[d] + CX_SYM[ty][0];
+      rows += `<div class="cxrow"><p><b>${esc(shortKey(k2))}</b> → <span class="cxs">${esc(rn)}</span></p><div class="cxcells">${cells}</div></div>`;
+    } });
+    h += `<section><h4>${t.s6}</h4><p class="sub">${t.s6sub}</p>${rows || `<p>${t.none}</p>`}</section>`;
+    // ⑦ staff: root position and every inversion
+    const cols = T.map((x, i) => { const ord = T.slice(i).concat(T.slice(0, i)); let prev = null;
+      return { lab: t.invS[i] || i, notes: ord.map(o => { let ix = 28 + o.L; if (prev != null) while (ix <= prev) ix += 7; prev = ix; return { L: o.L, A: o.A, i: ix }; }) }; });
+    h += `<section><h4>${t.s7}</h4>${cxStaff(cols)}<p class="sub">${cols.map((cc, i) => esc(cc.lab + ": " + (i ? sym + "/" + nmEN(T[i].L, T[i].A) : sym))).join(" · ")}</p></section>`;
+    box.innerHTML = h; box.hidden = false;
+  }
+  function cxShow(sec, c) { cxCtx = { sec, c }; cxRender(); }
+  function cxOpen() {
+    if (!menuCtx || menuCtx.type !== "chord") return;
+    const { sec, c } = menuCtx; closeMenu(); cxShow(sec, c);
+    if (!dock.hidden && dock.offsetHeight > innerHeight * 0.45) toggleDock(false);
+    requestAnimationFrame(() => { const b = $("#chordcard"), vw = viewport.clientWidth, vh = viewport.clientHeight; animateTo(fit({ x: b.offsetLeft, y: b.offsetTop, w: b.offsetWidth, h: Math.min(b.offsetHeight, b.offsetWidth * vh / vw) }, 12), 700); });
+  }
+  (() => {
+    let box = $("#chordcard");
+    if (!box) { box = document.createElement("div"); box.id = "chordcard"; box.className = "card"; box.hidden = true; $("#ivcard").after(box); }
+    box.addEventListener("pointerdown", e => { if (e.target.closest("button")) e.stopPropagation(); });
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return; e.stopPropagation();
+      if (b.dataset.cx === "back") { toggleDock(true); return; }
+      if (b.dataset.cx === "close") { box.hidden = true; cxCtx = null; return; }
+      const q = cxQ[+b.dataset.cxq]; if (!q) return;
+      const t0 = ctxNow(); q.ps.forEach((p, i) => voice(p, t0 + (q.arp ? i * 0.34 : 0), q.arp ? 0.8 : 1.2, 0.09));
+    });
+  })();
 
   /* =========================================================
      Song library (her MuseScore sets): search, filters, per-song stats, church-mode candidates,
