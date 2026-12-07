@@ -2671,7 +2671,7 @@
         if (!out.chords && real.length && real.every(isChordObj)) { out.chords = x; return; }
         x.forEach(y => walk(y, d + 1)); return;
       }
-      if ((x.annotations && typeof x.annotations === "object") || Array.isArray(x.melody) || Array.isArray(x.chords) || Array.isArray(x.harmony)) { box = x; return; }
+      if ((x.annotations && typeof x.annotations === "object") || Array.isArray(x.melody) || (Array.isArray(x.notes) && x.notes.some(isNoteObj)) || Array.isArray(x.chords) || Array.isArray(x.harmony)) { box = x; return; }
       if (!out.keys && (Array.isArray(x.keys) || (x.key && typeof x.key === "object"))) out.keys = Array.isArray(x.keys) ? x.keys : [x.key];
       if (!out.meters && (Array.isArray(x.meters) || (x.meter && typeof x.meter === "object"))) out.meters = Array.isArray(x.meters) ? x.meters : [x.meter];
       if (!out.tempos && Array.isArray(x.tempos)) out.tempos = x.tempos;
@@ -2695,8 +2695,9 @@
     if (m0 && typeof m0 === "object") { const n = +(m0.numBeats || m0.beats_per_bar || 0), d = +(m0.beatUnit || m0.beat_unit || 4); if (n > 0) meter = [clamp(Math.round(n), 1, 32), [2, 4, 8, 16].includes(d) ? d : 4]; }
     const s0 = newSec(sec.name, key, meter, 1), per = 16 / meter[1];
     s0.kSrc = "hook";
-    const mel = Array.isArray(o.melody) ? o.melody : [], chd = Array.isArray(o.chords) ? o.chords : Array.isArray(o.harmony) ? o.harmony : [];
-    const bt = x => +(x.beat != null ? x.beat : x.startBeat != null ? x.startBeat : x.start != null ? x.start : NaN), du = x => +(x.duration != null ? x.duration : x.dur != null ? x.dur : x.length != null ? x.length : 1);
+    const mel = Array.isArray(o.melody) ? o.melody : Array.isArray(o.notes) ? o.notes : [], chd = Array.isArray(o.chords) ? o.chords : Array.isArray(o.harmony) ? o.harmony : [];
+    const TPB = 480;   // Hookpad's clipboard: "notes" in beats from 1, and the same again in ticks (480 to a beat) under modern.payload
+    const bt = x => +(x.beat != null ? x.beat : x.startBeat != null ? x.startBeat : x.start != null ? x.start : x.startTick != null ? 1 + x.startTick / TPB : NaN), du = x => +(x.duration != null ? x.duration : x.dur != null ? x.dur : x.length != null ? x.length : x.durationTicks != null ? x.durationTicks / TPB : 1);
     const beats = mel.concat(chd).filter(x => x && typeof x === "object" && !("onset" in x)).map(bt).filter(Number.isFinite);
     const base = beats.length ? Math.min(1, ...beats) : 1;               // Hooktheory counts beats from 1; a copied piece may count from 0
     let end = 0;
@@ -2812,7 +2813,11 @@
       x.chords.forEach(c => chords.push(Object.assign({}, c, { s: c.s + off })));
       off += secLen(x);
     });
-    if (kind === "all" && mode !== "append" && (p.own || p.hook)) { sec.key = Object.assign({}, first.key); sec.meter = meterOf(first).slice(); if (first.kSrc) sec.kSrc = first.kSrc; else delete sec.kSrc; }
+    const takeKey = mode !== "append" && (kind === "all" ? p.own || p.hook : kind === "mel" && p.hook && !sec.chords.length);   // a Hooktheory melody brings its key along unless chords already fix the key
+    if (takeKey) { sec.key = Object.assign({}, first.key); sec.meter = meterOf(first).slice(); if (first.kSrc) sec.kSrc = first.kSrc; else delete sec.kSrc; }
+    if (!takeKey && p.hook && JSON.stringify(first.key) !== JSON.stringify(sec.key)) notes.forEach(n => {   // keep this section's key: same pitches, spelled in it
+      const z = degOf(sec.key, kSemi(first.key, n.k, n.a), kSpell(first.key).l0 + mod7(n.k)); n.k = z.k; if (z.a) n.a = z.a; else delete n.a;
+    });
     if (kind === "all" && mode !== "append") setTempo();
     const P = spb(sec);
     let start = 0;
