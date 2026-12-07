@@ -2289,8 +2289,8 @@
       src: { calc: "berechnet aus der Transkription", claude: "Vorschlag von Claude – ungeprüft", hook: "aus Hooktheory eingefügt", sheet: "aus deinen Noten (Import)", you: "von dir eingetragen" },
       moodMode: { ionian: "Hell", aeolian: "Melancholisch", harmonic: "Dramatisch", melodic: "Elegant", phrygdom: "Exotisch", dorian: "Cool", phrygian: "Dunkel", lydian: "Verträumt", mixolydian: "Locker", locrian: "Unheimlich" },
       moodSlow: "Ruhig", moodFast: "Energisch", moodSwing: "Groovy", moodChrom: "Überraschend",
-      hint: "Raster anklicken = Ton · ziehen = länger · Ton anklicken = löschen · ⇧+Klick = ♯/♭ · Akkordleiste anklicken = Akkord · Zahlen links = Stufen der Abschnitt-Tonart · Strg+Mausrad = Breite · Leertaste = Play/Pause · ✦ = Vorschlag von Claude",
-      hintTouch: "Tippen = Ton · gedrückt halten, dann ziehen = länger · Ton antippen = löschen · Akkordleiste antippen = Akkord · zwei Finger = Breite (zusammendrücken = ganzer Song) · Zahlen links = Stufen der Abschnitt-Tonart · ✦ = Vorschlag von Claude",
+      hint: "Raster anklicken = Ton · ziehen = länger · Ton anklicken = löschen · ⇧+Klick = ♯/♭ · Akkordleiste anklicken = Akkord · Zahlen links = Stufen der Abschnitt-Tonart · Strg+Mausrad = Breite · Leertaste = Play/Pause · oben „▶ Abspielen“ = Klick spielt ab der Stelle · ✦ = Vorschlag von Claude",
+      hintTouch: "Tippen = Ton · gedrückt halten, dann ziehen = länger · Ton antippen = löschen · Akkordleiste antippen = Akkord · zwei Finger = Breite (zusammendrücken = ganzer Song) · Zahlen links = Stufen der Abschnitt-Tonart · oben „▶ Abspielen“ = Tippen spielt ab der Stelle · ✦ = Vorschlag von Claude",
       fit: "⤢ Einpassen", fitTip: "Ganzen Song bzw. Abschnitt in die Breite einpassen (an/aus) – oder mit zwei Fingern zusammendrücken", zoomIn: "Breiter (Strg + Mausrad)", zoomOut: "Schmaler (Strg + Mausrad)",
       colKsTip: "Farbe nach Tonhöhe, wie auf der Klangsäule: jeder Ton behält seine Säulenfarbe, in jeder Tonart", colDegTip: "Farbe nach Stufe 1–7 der Abschnitt-Tonart, wie bei Hooktheory: die 1 ist immer lila",
       zoom: "BREITE", statsBtn: "Stats", undo: "Rückgängig (Strg+Z)", loop: "Akkord-Loop",
@@ -2298,6 +2298,9 @@
       lMelTip: "Melodie ein- oder ausblenden – auf dem Bildschirm und beim Abspielen",
       lAccTip: "Begleitung aus der importierten Datei ein- oder ausblenden – auf dem Bildschirm und beim Abspielen. Solange sie spielt, schweigen die Akkordblöcke.",
       melHidden: "Die Melodie ist ausgeblendet – unter „Spuren“ einblenden, um sie zu bearbeiten.",
+      tapLbl: "TIPPEN", tapNote: "✎ Noten", tapPlay: "▶ Abspielen", tapNoteTip: "Tippen auf die Rolle setzt oder löscht Noten", tapPlayTip: "Tippen auf die Rolle spielt ab dieser Stelle – die Noten bleiben, wie sie sind",
+      hintPlay: "Antippen oder Klicken = ab dieser Stelle abspielen · während es läuft = dorthin springen · ❚❚ = anhalten · nichts wird verändert · zum Bearbeiten oben wieder „✎ Noten“",
+      tapPlayOn: "▶ Tippen spielt jetzt ab der Stelle – nichts wird verändert. Zum Bearbeiten wieder „✎ Noten“.", tapNoteOn: "✎ Tippen setzt wieder Noten.",
       cm: { quality: "Art", diat: "leitereigen", maj: "Dur", min: "Moll", dim: "verm.", aug: "überm.", sev: "Zusatz", inv: "Umkehrung", inv0: "Grundst.", root: "Grundton", sec: "Zwischendominante", len: "Länge", beat1: "1 Schlag", beat2: "2 Schläge", half: "½ Takt", bar1: "1 Takt", bar2: "2 Takte", del: "Akkord löschen" },
       libTitle: "Meine Songs",
       libSub: (n, x) => `${n} Songs aus deinen MuseScore-Sets, Doppelte zusammengefasst. Die Vorzeichen zeigen, in welcher Tonart deine Noten stehen. ✦ = Vorschlag von Claude (Modus, Tempo, Takt, Akkord-Loop) – ungeprüft, denn Hooktheory ist von hier aus gesperrt. ${x} Song${x === 1 ? "" : "s"} mit Transkription.`,
@@ -2356,8 +2359,8 @@
       src: { calc: "computed from the transcription", claude: "Claude's suggestion – unverified", hook: "pasted from Hooktheory", sheet: "from your sheet (import)", you: "entered by you" },
       moodMode: { ionian: "Bright", aeolian: "Melancholic", harmonic: "Dramatic", melodic: "Elegant", phrygdom: "Exotic", dorian: "Cool", phrygian: "Dark", lydian: "Dreamy", mixolydian: "Laid-back", locrian: "Eerie" },
       moodSlow: "Calm", moodFast: "Energetic", moodSwing: "Groovy", moodChrom: "Unexpected",
-      hint: "Click the grid = note · drag = longer · click a note = delete · ⇧+click = ♯/♭ · click the chord lane = chord · numbers = degrees of the section's key · Ctrl+wheel = width · space = play/pause · ✦ = Claude's suggestion",
-      hintTouch: "Tap = note · hold, then drag = longer · tap a note = delete · tap the chord lane = chord · two fingers = width (pinch = whole song) · numbers = degrees of the section's key · ✦ = Claude's suggestion",
+      hint: "Click the grid = note · drag = longer · click a note = delete · ⇧+click = ♯/♭ · click the chord lane = chord · numbers = degrees of the section's key · Ctrl+wheel = width · space = play/pause · “▶ Play” at the top = a click plays from there · ✦ = Claude's suggestion",
+      hintTouch: "Tap = note · hold, then drag = longer · tap a note = delete · tap the chord lane = chord · two fingers = width (pinch = whole song) · numbers = degrees of the section's key · “▶ Play” at the top = a tap plays from there · ✦ = Claude's suggestion",
       fit: "⤢ Fit", fitTip: "Fit the whole song or section into the width (on/off) – or pinch with two fingers", zoomIn: "Wider (Ctrl + wheel)", zoomOut: "Narrower (Ctrl + wheel)",
       colKsTip: "Colour by pitch, as on the Klangsäule: every note keeps its column colour in every key", colDegTip: "Colour by scale degree 1–7 of the section's key, as on Hooktheory: 1 is always purple",
       zoom: "WIDTH", statsBtn: "Stats", undo: "Undo (Ctrl+Z)", loop: "Chord loop",
@@ -2365,6 +2368,9 @@
       lMelTip: "Show or hide the melody – on screen and in playback",
       lAccTip: "Show or hide the accompaniment from the imported file – on screen and in playback. While it plays, the chord blocks stay silent.",
       melHidden: "The melody is hidden – show it under “Tracks” to edit it.",
+      tapLbl: "TAP", tapNote: "✎ Notes", tapPlay: "▶ Play", tapNoteTip: "Tapping the roll places or removes notes", tapPlayTip: "Tapping the roll plays from that spot – the notes stay as they are",
+      hintPlay: "Tap or click = play from that spot · while playing = jump there · ❚❚ = pause · nothing is changed · switch back to “✎ Notes” at the top to edit",
+      tapPlayOn: "▶ Tapping now plays from that spot – nothing is changed. Switch back to “✎ Notes” to edit.", tapNoteOn: "✎ Tapping places notes again.",
       cm: { quality: "Quality", diat: "diatonic", maj: "major", min: "minor", dim: "dim", aug: "aug", sev: "Add", inv: "Inversion", inv0: "root", root: "Root", sec: "Secondary dominant", len: "Length", beat1: "1 beat", beat2: "2 beats", half: "½ bar", bar1: "1 bar", bar2: "2 bars", del: "Delete chord" },
       libTitle: "My songs",
       libSub: (n, x) => `${n} songs from your MuseScore sets, duplicates merged. The key signatures show which key your sheet is in. ✦ = Claude's suggestion (mode, tempo, meter, chord loop) – unverified, because Hooktheory is blocked from here. ${x} song${x === 1 ? "" : "s"} transcribed.`,
@@ -2423,8 +2429,8 @@
       src: { calc: "вычислено по транскрипции", claude: "предложение Claude – не проверено", hook: "вставлено из Hooktheory", sheet: "из твоих нот (импорт)", you: "введено тобой" },
       moodMode: { ionian: "Светло", aeolian: "Меланхолично", harmonic: "Драматично", melodic: "Изящно", phrygdom: "Экзотично", dorian: "Круто", phrygian: "Мрачно", lydian: "Мечтательно", mixolydian: "Расслабленно", locrian: "Жутко" },
       moodSlow: "Спокойно", moodFast: "Энергично", moodSwing: "Грув", moodChrom: "Неожиданно",
-      hint: "Клик по сетке = нота · тянуть = длиннее · клик по ноте = удалить · ⇧+клик = ♯/♭ · клик по полосе аккордов = аккорд · цифры = ступени тональности части · Ctrl+колесо = ширина · пробел = старт/пауза · ✦ = предложение Claude",
-      hintTouch: "Касание = нота · удерживать, потом тянуть = длиннее · коснуться ноты = удалить · коснуться полосы аккордов = аккорд · два пальца = ширина (свести = вся песня) · цифры = ступени тональности части · ✦ = предложение Claude",
+      hint: "Клик по сетке = нота · тянуть = длиннее · клик по ноте = удалить · ⇧+клик = ♯/♭ · клик по полосе аккордов = аккорд · цифры = ступени тональности части · Ctrl+колесо = ширина · пробел = старт/пауза · «▶ Слушать» сверху = клик играет с этого места · ✦ = предложение Claude",
+      hintTouch: "Касание = нота · удерживать, потом тянуть = длиннее · коснуться ноты = удалить · коснуться полосы аккордов = аккорд · два пальца = ширина (свести = вся песня) · цифры = ступени тональности части · «▶ Слушать» сверху = касание играет с этого места · ✦ = предложение Claude",
       fit: "⤢ Вместить", fitTip: "Вместить всю песню или часть по ширине (вкл/выкл) – или свести двумя пальцами", zoomIn: "Шире (Ctrl + колесо)", zoomOut: "Уже (Ctrl + колесо)",
       colKsTip: "Цвет по высоте звука, как на Klangsäule: у каждой ноты свой цвет колонны в любой тональности", colDegTip: "Цвет по ступени 1–7 тональности части, как в Hooktheory: 1 всегда фиолетовая",
       zoom: "ШИРИНА", statsBtn: "Stats", undo: "Отменить (Ctrl+Z)", loop: "Цикл аккордов",
@@ -2432,6 +2438,9 @@
       lMelTip: "Показать или скрыть мелодию – на экране и при воспроизведении",
       lAccTip: "Показать или скрыть аккомпанемент из импортированного файла – на экране и при воспроизведении. Пока он звучит, блоки аккордов молчат.",
       melHidden: "Мелодия скрыта – включи её в «Дорожках», чтобы редактировать.",
+      tapLbl: "КАСАНИЕ", tapNote: "✎ Ноты", tapPlay: "▶ Слушать", tapNoteTip: "Касание сетки ставит или удаляет ноты", tapPlayTip: "Касание сетки играет с этого места – ноты не меняются",
+      hintPlay: "Касание или клик = играть с этого места · во время игры = перейти туда · ❚❚ = пауза · ничего не меняется · для правки сверху снова «✎ Ноты»",
+      tapPlayOn: "▶ Теперь касание играет с этого места – ничего не меняется. Для правки снова «✎ Ноты».", tapNoteOn: "✎ Касание снова ставит ноты.",
       cm: { quality: "Вид", diat: "диатон.", maj: "мажор", min: "минор", dim: "ум.", aug: "ув.", sev: "Добавка", inv: "Обращение", inv0: "основной", root: "Основной тон", sec: "Побочная доминанта", len: "Длина", beat1: "1 доля", beat2: "2 доли", half: "½ такта", bar1: "1 такт", bar2: "2 такта", del: "Удалить аккорд" },
       libTitle: "Мои песни",
       libSub: (n, x) => `${n} песен из твоих наборов MuseScore, повторы объединены. Ключевые знаки показывают тональность твоих нот. ✦ = предложение Claude (лад, темп, размер, цикл аккордов) – не проверено, потому что Hooktheory отсюда недоступен. С транскрипцией: ${x}.`,
@@ -3740,7 +3749,7 @@
   window.addEventListener("focus", () => cloudRefresh());
   window.addEventListener("pageshow", e => { if (e.persisted) cloudRefresh(); });
 
-  const R_DEF = { colors: "ks", show: "melody", lmel: true, lacc: true, loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0 };
+  const R_DEF = { colors: "ks", show: "melody", lmel: true, lacc: true, loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0, tap: "note" };
   let R0 = {};
   try { R0 = JSON.parse(localStorage.getItem(R_KEY) || "{}") || {}; } catch (e) { R0 = {}; }
   const R = Object.assign({}, R_DEF);
@@ -3934,6 +3943,7 @@
     rp.pos = Math.max(0, step);
     if (rp.playing) { rollStop(); rollPlay(); } else { moveHead(rp.pos); markNow(); }
   }
+  function playFrom(step) { rp.pos = Math.max(0, step); if (rp.playing) rollStop(); rollPlay(); }
 
   /* ---------- piano roll ---------- */
   const RH = 15, LBL = 66, LANE = 30, RUL = 18;
@@ -4180,6 +4190,7 @@
       <button data-act="start" title="${t.dkStart}">⏮</button>
       <button data-act="loop" class="${R.loop ? "on" : ""}" title="${t.dkLoop}">🔁</button>
       <button data-act="undo" title="${esc(ts.undo)}"${undoSt.length ? "" : " disabled"}>↶</button></span>
+      <span class="grp tapg"><span class="lbl">${ts.tapLbl}</span>${seg("tap", "note", ts.tapNote, ts.tapNoteTip)}${seg("tap", "play", ts.tapPlay, ts.tapPlayTip)}</span>
       <span class="grp"><button data-act="key">${keyLabel()}</button>
       <button data-act="bpm"><small>BPM</small>${s.bpm}${s.swing ? ` · ${t.dkSwing} ${s.swAmt}%` : ""}</button></span>
       <span class="grp"><button data-act="copy">${ts.copy} ▾</button><button data-act="paste">${ts.paste} ▾</button></span>
@@ -4200,7 +4211,7 @@
       ${R.stats ? `<div class="dstats">${statsHTML()}</div>` : ""}
       <div class="rollwrap">${rollSvg()}</div>
       ${R.kb ? `<div class="kbwrap">${kbSvg()}</div>` : ""}
-      <p class="dhint">${coarse() ? LS().hintTouch : LS().hint}</p>`;
+      <p class="dhint">${R.tap === "play" ? LS().hintPlay : coarse() ? LS().hintTouch : LS().hint}</p>`;
     const w = dock.querySelector(".rollwrap");
     if (R.fit) w.innerHTML = rollSvg();
     w.scrollLeft = sl; w.scrollTop = st;
@@ -4498,7 +4509,7 @@
     const b = e.target.closest("button"); if (!b) return;
     e.stopPropagation();
     if (b.dataset.view != null) { setView(+b.dataset.view); return; }
-    if (b.dataset.set) { R[b.dataset.set] = b.dataset.val; saveR(); renderDock(); return; }
+    if (b.dataset.set) { R[b.dataset.set] = b.dataset.val; saveR(); renderDock(); if (b.dataset.set === "tap") toastMsg(R.tap === "play" ? LS().tapPlayOn : LS().tapNoteOn); return; }
     switch (b.dataset.act) {
       case "play": rollToggle(); break;
       case "start": { seek(0); const w = dock.querySelector(".rollwrap"); if (w) w.scrollLeft = 0; break; }
@@ -4536,6 +4547,7 @@
     let y = cy - r.top;
     if (ov) y = ov.classList.contains("rtop") ? 0 : Math.max(geo.ly, geo.ly - 3 + cy - ov.getBoundingClientRect().top);   // the ruler and the chord lane stay in view: map them back
     const step = Math.floor((x - LBL) / geo.CW); if (step < 0 || step >= geo.tot) return;
+    if (R.tap === "play") { playFrom(step); return; }   // listening: a tap anywhere on the roll plays from there and changes nothing
     if (y < geo.top) { seek(step); return; }
     const g = segAt(geo.sg, step), ls = step - g.x0, sec = g.sec;
     if (y >= geo.ly - 2) { if (y < geo.ly + LANE + 14) chordClick(g, ls, cx, cy); return; }
