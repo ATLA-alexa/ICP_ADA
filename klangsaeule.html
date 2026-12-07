@@ -307,6 +307,15 @@
   #dlg .ab .abul { margin: 2px 0 4px; padding-left: 1.2em; font-size: 14px; }
   #dlg .ab .abp { font-size: 13px; padding: 3px 10px; }
   #dlg .ab .abso { font-size: 13px; padding: 4px 10px; }
+  #dlg .nk { margin: 4px 0; }
+  #dlg .nkok { color: #2f7d3a; }
+  #dlg .nkbad { color: #b4500f; font-weight: 600; }
+  #dlg .nkfix { margin-left: 4px; padding: 3px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--ink); color: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+  #dlg .nkrow { border: 1px solid var(--line); border-left: 5px solid #8a9a7a; border-radius: 12px; padding: 8px 12px; margin: 8px 0; }
+  #dlg .nkrow.bad { border-left-color: #b4500f; }
+  #dlg .nkrow p { margin: 3px 0; font-size: 14px; }
+  #dlg .nkrow .hint { font-size: 12.5px; }
+  #dlg .nkti { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
   /* ---------- Toolbar ---------- */
   #toolbar {
     position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 20;
@@ -5101,6 +5110,9 @@
   function libKeyChips(id) {
     const t = LS(), e = LIBMAP[id];
     const chip = (key, label, tip) => { const c = col(key.r); return `<span class="kchip" style="background:${c};color:${textOn(c)}" title="${esc(tip)}">${label}</span>`; };
+    const nk = noteKey(SONGS[id]);
+    if (nk) { const bad = e && e.ks.length && !e.ks.includes(nk.f), nt = NKT();
+      return chip(nk.key, `<b>${ksLabel(nk.f)}</b> ${esc(shortKey(nk.key))} ${nk.sheetOk ? "♫" : "≈"}${bad ? " ⚠" : ""}`, `${nt.h}: ${t.ksName(nk.f)} (${nk.sheetOk ? nt.sheet : nt.calc})` + (bad ? " · " + nt.bad(e.ks.map(t.ksName).join(" / "), t.ksName(nk.f)) : "")); }
     if (!e) { const s = SONGS[id], k = s.sections[0].key; return hasData(s) ? "" : chip(k, esc(shortKey(k)), t.thKey); }
     if (!e.ks.length) { const k = sugKey(e); return k ? chip(k, `${esc(shortKey(k))} ✦`, `${t.orig} · ${t.src.claude}`) : ""; }
     return e.ks.map(f => {
@@ -5126,7 +5138,8 @@
     const e = LIBMAP[id], s = SONGS[id];
     if (LF.tr && !(s && hasData(s))) return false;
     if (LF.th && !(e && e.th.includes(LF.th))) return false;
-    if (LF.ks === "none" ? !(e && !e.ks.length) : LF.ks != null && !(e && e.ks.includes(LF.ks))) return false;
+    const nk = LF.ks != null ? noteKey(s) : null, ks = nk ? [nk.f] : e ? e.ks : [];
+    if (LF.ks === "none" ? !(e && !ks.length) : LF.ks != null && !ks.includes(LF.ks)) return false;
     if (LF.md && !(e && e.md === LF.md)) return false;
     if (LF.q) {
       const hay = normQ([s && s.t, s && s.a, e && e.t, e && e.a].filter(Boolean).join(" "));
@@ -5146,7 +5159,7 @@
     const chip = (attr, label, on, tip) => `<button class="fch${on ? " on" : ""}" ${attr}${tip ? ` title="${esc(tip)}"` : ""}>${label}</button>`;
     libEl.innerHTML = `<header><h3>${esc(t.libTitle)}</h3><button class="icon" data-lib="close" aria-label="${esc(t.close)}">×</button></header>
       <div class="lsearch"><input id="libQ" type="search" placeholder="${esc(t.search)}" value="${esc(LF.q)}" autocomplete="off" spellcheck="false"></div>
-      <div class="fl">${chip('data-f="all"', esc(t.fAll), !LF.tr && !LF.th && LF.ks == null && !LF.md)}${chip('data-f="tr"', "✎ " + esc(t.fTrans), LF.tr)}${ths.map(c => chip(`data-th="${c}"`, esc(t.themes[c]), LF.th === c)).join("")}</div>
+      <div class="fl">${chip('data-f="all"', esc(t.fAll), !LF.tr && !LF.th && LF.ks == null && !LF.md)}${chip('data-f="tr"', "✎ " + esc(t.fTrans), LF.tr)}${chip('data-lib="keycheck"', esc(NKT().chk), false, NKT().chkTip)}${ths.map(c => chip(`data-th="${c}"`, esc(t.themes[c]), LF.th === c)).join("")}</div>
       <div class="fl">${kss.map(f => chip(`data-ks="${f}"`, ksLabel(f), LF.ks === f, t.ksName(f))).join("")}${chip('data-ks="none"', esc(t.fNoKs), LF.ks === "none")}</div>
       <div class="fl">${["M", "m", "h", "D"].map(m => chip(`data-md="${m}"`, esc(L().sc[MD_SC[m]] || L().md[MD_SC[m]]) + " ✦", LF.md === m, t.src.claude)).join("")}</div>
       <div id="libList" class="llist"></div>
@@ -5167,6 +5180,7 @@
     else if (ds.lib === "save") publishSongs();
     else if (ds.lib === "import") pickFile("");
     else if (ds.lib === "new") songAction("new");
+    else if (ds.lib === "keycheck") openKeyCheck();
     else if (ds.f === "all") { LF.tr = false; LF.th = ""; LF.ks = null; LF.md = ""; renderLib(); }
     else if (ds.f === "tr") { LF.tr = !LF.tr; renderLib(); }
     else if (ds.th) { LF.th = LF.th === ds.th ? "" : ds.th; renderLib(); }
@@ -5199,8 +5213,9 @@
         <label class="f">${esc(t.fMood)}<input type="text" id="fM" value="${esc(s.mood || "")}" placeholder="${esc(st.mood[0] === "–" ? "" : st.mood[0])}" maxlength="120"></label>
         <label class="f">${esc(t.fNote)}<input type="text" id="fN" value="${esc(s.note || "")}" maxlength="300"></label>
       </div><datalist id="genreList">${Object.values(t.genres).map(g => `<option value="${esc(g)}"></option>`).join("")}</datalist>
-      <h4>${esc(t.ksLine)}</h4><p class="hint">${e && e.ks.length ? e.ks.map(f => esc(t.ksName(f))).join(" · ") : esc(t.ksNone)}${e && e.th ? " · " + [...e.th].map(c => esc(t.themes[c] || c)).join(", ") : ""}</p>`;
-    (e && e.ks.length ? e.ks : [fifthsOf(cur)]).forEach(f => {
+      <h4>${esc(t.ksLine)}</h4><p class="hint">${e && e.ks.length ? e.ks.map(f => esc(t.ksName(f))).join(" · ") : esc(t.ksNone)}${e && e.th ? " · " + [...e.th].map(c => esc(t.themes[c] || c)).join(", ") : ""}</p>` + nkInfoHTML(id);
+    const nk = noteKey(s);
+    (nk ? [nk.f] : e && e.ks.length ? e.ks : [fifthsOf(cur)]).forEach(f => {
       h += `<h4>${esc(t.candTitle(f))}</h4><div class="cands">${candKeys(f).map((k, i) => (i === 7 ? `<span class="csep"></span>` : "") + btn(k, mark(k))).join("")}</div>`;
     });
     h += `<p class="hint">${esc(t.candHint)}</p>`;
@@ -5216,7 +5231,7 @@
       <div class="acts left"><button data-dlg="hk">${esc(t.hkApply)}</button><a class="btn" href="${esc(hookUrl(s.t || (e && e.t), s.a || (e && e.a)))}" target="_blank" rel="noopener">🔎 ${esc(t.hookTip)}</a></div>
       <div class="msg" id="hkMsg" aria-live="polite"></div>
       <div class="acts"><button data-dlg="close">${esc(t.close)}</button><button class="primary" data-dlg="ok">${esc(t.saveInfo)}</button></div>`;
-    showDlg(h, { onOk: () => saveInfo(id), on: { cand: b => applyCand(id, { r: +b.dataset.r, sc: b.dataset.sc, sp: +b.dataset.sp }), hk: () => applyHook(id) } });
+    showDlg(h, { onOk: () => saveInfo(id), on: { cand: b => applyCand(id, { r: +b.dataset.r, sc: b.dataset.sc, sp: +b.dataset.sp }), hk: () => applyHook(id), nkfix: () => { nkAdopt(id); reopenInfo(id); } } });
   }
   function reopenInfo(id) {
     const box = dlg.querySelector(".box"), y = box ? box.scrollTop : 0;
@@ -5523,6 +5538,126 @@
     h += `<div class="acts"><button data-dlg="close">${esc(lt.close)}</button><button class="primary" data-dlg="abopen">${esc(t.open)}</button></div></div>`;
     showDlg(h, { on: { abplay: b => abPlay(abQ[+b.dataset.q] || []), abgo: b => { openAbout(b.dataset.id); const bx = dlg.querySelector(".box"); if (bx) bx.scrollTop = 0; },
       abopen: () => { closeDlg(); openSong(id); if (window.innerWidth < 1100) toggleLib(false); } } });
+  }
+
+  /* =========================================================
+     "Tonart deiner Noten": for every song with notes, the key signature comes from her own sheet (or, without one, from the notes),
+     and the key from the most common, first and last chord, the last melody note and the leading tone –
+     checked against the MuseScore set list and against the key the song is set to.
+     ========================================================= */
+  const NK_T = {
+    de: { h: "Tonart deiner Noten", sheet: "Vorzeichen im Notenblatt", calc: "aus den Tönen berechnet", top: "häufigster Akkord", first: "erster Akkord", last: "Schlussakkord", lastN: "letzter Melodieton",
+      bad: (a, b) => `⚠ Die Set-Liste sagt ${a} – deine Noten haben ${b}. Es gelten deine Noten.`, ok: "✓ passt zur Set-Liste", cur: k => `Eingestellt ist ${k}.`, same: "✓ stimmt mit der eingestellten Tonart überein",
+      fix: k => `→ ${k} übernehmen`, fixTip: "Nur der Name der Tonart ändert sich – alle Töne bleiben, wie sie sind.", sheetOff: (a, b) => `Das Notenblatt hat ${a}, die Töne passen aber besser zu ${b}.`,
+      chk: "🔍 Tonarten prüfen", chkTip: "Alle transkribierten Songs: Vorzeichen und Tonart aus deinen Noten, verglichen mit der Set-Liste",
+      chkH: "Tonarten-Check: alle transkribierten Songs", chkSub: "Für jeden Song mit Noten: die Vorzeichen aus deinem Notenblatt (ohne Notenblatt: aus den Tönen berechnet), dazu häufigster Akkord, erster und letzter Akkord → die wahrscheinliche Tonart. Verglichen mit der Set-Liste und mit der eingestellten Tonart.",
+      thSet: "Set-Liste", thNotes: "Deine Noten", thNow: "Eingestellt", none: "Noch keine transkribierten Songs.", noSet: "–",
+      sum: (n, a, b) => `${n} Songs geprüft · ${a} weichen von der Set-Liste ab · ${b} sind anders eingestellt als berechnet.` },
+    en: { h: "Key of your notes", sheet: "key signature in the sheet", calc: "worked out from the notes", top: "most common chord", first: "first chord", last: "final chord", lastN: "last melody note",
+      bad: (a, b) => `⚠ The set list says ${a} – your notes have ${b}. Your notes count.`, ok: "✓ matches the set list", cur: k => `The song is set to ${k}.`, same: "✓ matches the key the song is set to",
+      fix: k => `→ use ${k}`, fixTip: "Only the name of the key changes – every note stays as it is.", sheetOff: (a, b) => `The sheet has ${a}, but the notes fit ${b} better.`,
+      chk: "🔍 Check keys", chkTip: "All transcribed songs: key signature and key from your notes, compared with the set list",
+      chkH: "Key check: all transcribed songs", chkSub: "For every song with notes: the key signature from your sheet (without a sheet: worked out from the notes), plus the most common, first and last chord → the likely key. Compared with the set list and with the key the song is set to.",
+      thSet: "Set list", thNotes: "Your notes", thNow: "Set to", none: "No transcribed songs yet.", noSet: "–",
+      sum: (n, a, b) => `${n} songs checked · ${a} differ from the set list · ${b} are set to another key than worked out.` },
+    ru: { h: "Тональность твоих нот", sheet: "ключевые знаки в нотах", calc: "вычислено по нотам", top: "самый частый аккорд", first: "первый аккорд", last: "последний аккорд", lastN: "последняя нота мелодии",
+      bad: (a, b) => `⚠ В списке наборов: ${a} – а в твоих нотах ${b}. Верны твои ноты.`, ok: "✓ совпадает со списком наборов", cur: k => `Сейчас выбрано: ${k}.`, same: "✓ совпадает с выбранной тональностью",
+      fix: k => `→ взять ${k}`, fixTip: "Меняется только название тональности – все ноты остаются как есть.", sheetOff: (a, b) => `В нотах ${a}, но звуки лучше подходят к ${b}.`,
+      chk: "🔍 Проверить тональности", chkTip: "Все записанные песни: знаки и тональность по твоим нотам в сравнении со списком наборов",
+      chkH: "Проверка тональностей: все записанные песни", chkSub: "Для каждой песни с нотами: ключевые знаки из твоих нот (без нот – вычислены по звукам), самый частый, первый и последний аккорд → вероятная тональность. В сравнении со списком наборов и с выбранной тональностью.",
+      thSet: "Список наборов", thNotes: "Твои ноты", thNow: "Выбрано", none: "Пока нет записанных песен.", noSet: "–",
+      sum: (n, a, b) => `Проверено песен: ${n} · расходятся со списком наборов: ${a} · выбрана другая тональность: ${b}.` }
+  };
+  const NKT = () => NK_T[state.lang] || NK_T.de;
+  const nkCache = new Map();
+  const nkMajSet = f => { const P = mod12(f * 7); return new Set([0, 2, 4, 5, 7, 9, 11].map(x => mod12(P + x))); };
+  function noteKey(s) {
+    if (!s || !hasData(s)) return null;
+    const c0 = nkCache.get(s.id); if (c0 && c0.u === s.u && c0.s === s) return c0.v;
+    const w = new Array(12).fill(0), ch = [], mel = [];
+    let sheetW = new Map();
+    allSegs(s).forEach(g => {
+      const sec = g.sec, k = sec.key;
+      if (sec.kSrc === "sheet") { const f = fifthsOf(k); sheetW.set(f, (sheetW.get(f) || 0) + g.n); }
+      sec.notes.forEach(n => { const p = kSemi(k, n.k, n.a); w[mod12(p)] += n.len; mel.push({ t: g.x0 + n.s, p }); });
+      (sec.acc || []).forEach(z => { w[mod12(z.p)] += z.len * 0.5; });
+      if (sec.src === "claude") return; // only chords she has, not Claude's guesses
+      sec.chords.forEach(c => { const ci = chordInfo(k, c); ci.iv.forEach(iv => { w[mod12(ci.root + iv)] += c.len * 0.5; });
+        ch.push({ t: g.x0 + c.s, len: c.len, root: mod12(ci.root), minor: ci.q === "m", maj: ci.q === "M", dom: ci.q === "M" && ci.sev === 10, key: k, c }); });
+    });
+    const tot = w.reduce((a, b) => a + b, 0) || 1, out = f => [...Array(12).keys()].filter(p => !nkMajSet(f).has(p)).reduce((a, p) => a + w[p], 0) / tot;
+    let best = 0; for (let f = -6; f <= 6; f++) if (out(f) < out(best) - 1e-9 || (Math.abs(out(f) - out(best)) < 1e-9 && Math.abs(f) < Math.abs(best))) best = f;
+    let sheetF = null; sheetW.forEach((n, f) => { if (sheetF == null || n > sheetW.get(sheetF)) sheetF = f; });
+    const sheetOk = sheetF != null && out(sheetF) <= out(best) + 0.12;
+    const f = sheetOk ? sheetF : best;
+    // which of the seven modes of this key signature: chords on the tonic (with the right quality), first and last chord, last melody note
+    ch.sort((a, b) => a.t - b.t); mel.sort((a, b) => a.t - b.t);
+    const agg = new Map(); ch.forEach(x => { const id = chordName(x.key, Object.assign({}, x.c, { inv: 0 })), o = agg.get(id) || { n: 0, x }; o.n += x.len; agg.set(id, o); });
+    let top = null; agg.forEach((o, id) => { if (!top || o.n > top.n) top = { id, n: o.n, x: o.x }; });
+    const chTot = ch.reduce((a, x) => a + x.len, 0) || 1, first = ch[0], last = ch[ch.length - 1], ln = mel[mel.length - 1], wMax = Math.max(...w) || 1;
+    const sp = f < 0 ? -1 : f > 0 ? 1 : 0, P = mod12(f * 7);
+    const NK_Q = { ionian: "M", dorian: "m", phrygian: "m", lydian: "M", mixolydian: "M", aeolian: "m", locrian: "o" };
+    const fitQ = (x, q) => !x.dom && (q === "M" ? x.maj : q === "m" ? x.minor : !x.maj && !x.minor); // a dominant 7th points to the key a fifth below, not to itself
+    const main0 = abMainKey(s), cur0 = fifthsOf(main0) === f ? mod12(main0.r) : null;
+    let key = null, bestS = -1;
+    MODES.forEach(sc => {
+      const r = mod12(P + MODE_OFF[sc]), q = NK_Q[sc], on = x => x && x.root === r && fitQ(x, q);
+      let sc0 = (sc === "ionian" || sc === "aeolian" ? 1.5 : 0) + (r === cur0 ? 1 : 0); // major/minor are far more common than church modes; her own choice counts too
+      ch.forEach(x => { if (on(x)) sc0 += 4 * x.len / chTot; });
+      if (on(last)) sc0 += 3; if (on(first)) sc0 += 1.5;
+      if (ln && mod12(ln.p) === r) sc0 += 2;
+      sc0 += w[r] / wMax;
+      if (sc === "aeolian" && w[mod12(r + 11)] > 0.02 * tot) sc0 += 1.5; // the raised 7th of minor (D♯ in e-Moll)
+      if (sc0 > bestS + 1e-9) { bestS = sc0; key = { r, sc, sp }; }
+    });
+    const v = { f, best, sheetF, sheetOk, key, top: top && { x: top.x, share: Math.round(100 * top.n / chTot) }, first, last, lastN: ln, main: abMainKey(s) };
+    nkCache.set(s.id, { u: s.u, s, v });
+    return v;
+  }
+  const nkCh = x => chordName(x.key, Object.assign({}, x.c, { inv: 0 }));
+  const nkSame = (a, b) => mod12(a.r) === mod12(b.r) && fifthsOf(a) === fifthsOf(b); // same tonic, same signature (a church mode she picked counts)
+  function nkWhy(v) {
+    const t = NKT(), p = [];
+    if (v.top) p.push(`${t.top}: ${nkCh(v.top.x)} (${v.top.share} %)`);
+    if (v.first && v.first !== v.last) p.push(`${t.first}: ${nkCh(v.first)}`);
+    if (v.last) p.push(`${t.last}: ${nkCh(v.last)}`);
+    if (v.lastN) p.push(`${t.lastN}: ${cap(pitchName(v.key, degOf(v.key, v.lastN.p).k, degOf(v.key, v.lastN.p).a).replace(/[0-9'′,]+$/, ""))}`);
+    return p.join(" · ");
+  }
+  function nkInfoHTML(id) {
+    const s = SONGS[id], v = noteKey(s); if (!v) return "";
+    const t = NKT(), lt = LS(), e = LIBMAP[id];
+    let h = `<h4>${esc(t.h)}</h4><p class="nk"><b>${esc(lt.ksName(v.f))}</b> <small>(${esc(v.sheetOk ? t.sheet : t.calc)})</small> → <b>${esc(fullKey(v.key))}</b></p><p class="hint">${esc(nkWhy(v))}</p>`;
+    if (v.sheetF != null && !v.sheetOk) h += `<p class="hint">${esc(t.sheetOff(lt.ksName(v.sheetF), lt.ksName(v.best)))}</p>`;
+    if (e && e.ks.length) h += `<p class="hint ${e.ks.includes(v.f) ? "nkok" : "nkbad"}">${esc(e.ks.includes(v.f) ? t.ok : t.bad(e.ks.map(lt.ksName).join(" / "), lt.ksName(v.f)))}</p>`;
+    h += nkSame(v.main, v.key) ? `<p class="hint nkok">${esc(t.same)}</p>`
+      : `<p class="hint">${esc(t.cur(fullKey(v.main)))} <button class="nkfix" data-dlg="nkfix" data-id="${esc(id)}" title="${esc(t.fixTip)}">${esc(t.fix(fullKey(v.key)))}</button></p>`;
+    return h;
+  }
+  function nkAdopt(id) {
+    const s = SONGS[id], v = noteKey(s); if (!v) return;
+    if (R.song !== id) openSong(id); else if (dock.hidden) toggleDock(true);
+    const main = abMainKey(SONGS[id]); snap();
+    secs().forEach(sec => { if (sameKey(sec.key, main)) { const keepSrc = sec.kSrc === "sheet" && fifthsOf(sec.key) === fifthsOf(v.key); rekey(sec, v.key, true); if (!keepSrc) sec.kSrc = "you"; } }); // keep every pitch, only the name of the key changes
+    touch(); syncKeyToView(); renderDock();
+    if (libEl.classList.contains("open")) renderLibList();
+  }
+  function openKeyCheck() {
+    const t = NKT(), lt = LS(), ids = Object.values(SONGS).filter(s => s.id !== "sketch" && hasData(s)).sort((a, b) => b.u - a.u).map(s => s.id);
+    let nBad = 0, nCur = 0;
+    const rows = ids.map(id => {
+      const s = SONGS[id], e = LIBMAP[id], v = noteKey(s), bad = e && e.ks.length && !e.ks.includes(v.f), cur = !nkSame(v.main, v.key);
+      if (bad) nBad++; if (cur) nCur++;
+      return `<div class="nkrow${bad ? " bad" : ""}"><button class="nkti" data-dlg="nkinfo" data-id="${esc(id)}">${esc(s.t || (e && e.t) || songTitle(s))}</button>
+        <p>${esc(t.thSet)}: <span class="${bad ? "nkbad" : ""}">${e && e.ks.length ? esc(e.ks.map(ksLabel).join(" / ")) + (bad ? " ⚠" : " ✓") : t.noSet}</span> · ${esc(t.thNotes)}: <b>${esc(ksLabel(v.f))}</b> ${v.sheetOk ? "♫" : "≈"} → <b>${esc(fullKey(v.key))}</b></p>
+        <p class="hint">${esc(nkWhy(v))}</p>
+        <p>${esc(t.thNow)}: ${cur ? `${esc(fullKey(v.main))} <button class="nkfix" data-dlg="nkfix" data-id="${esc(id)}" title="${esc(t.fixTip)}">${esc(t.fix(fullKey(v.key)))}</button>` : `<span class="nkok">${esc(fullKey(v.main))} ✓</span>`}</p></div>`;
+    }).join("");
+    const h = `<div class="nkc"><h3>${esc(t.chkH)}</h3><p class="hint">${esc(t.chkSub)}</p>${ids.length ? `<p><b>${esc(t.sum(ids.length, nBad, nCur))}</b></p>
+      <div class="nklist">${rows}</div>
+      <p class="hint">♫ = ${esc(t.sheet)} · ≈ = ${esc(t.calc)}</p>` : `<p class="hint">${esc(t.none)}</p>`}
+      <div class="acts"><button data-dlg="close">${esc(lt.close)}</button></div></div>`;
+    showDlg(h, { on: { nkinfo: b => openInfo(b.dataset.id), nkfix: b => { nkAdopt(b.dataset.id); openKeyCheck(); } } });
   }
 
   rollReady = true;
