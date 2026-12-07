@@ -267,6 +267,9 @@
   #chordcard .cxpiano { display: block; width: 100%; max-width: 760px; height: auto; margin: 6px 0; }
   #chordcard .cxpiano .pn { font-size: 21px; font-weight: 700; }
   #chordcard .cxpiano .pi { font-size: 21px; fill: #5a4e3e; }
+  #chordcard .cxpiano .pb { font-size: 21px; font-weight: 700; fill: #b4500f; }
+  #chordcard .cxbass { margin: 4px 0 14px; padding-left: 1.1em; font-size: 22px; }
+  #chordcard .cxbass li { margin: 4px 0; }
   #chordcard .cxinv { margin: 8px 0 18px; }
   #chordcard .cxinv .cxpiano { max-width: 520px; }
   #chordcard .cxrow { margin: 10px 0 16px; }
@@ -4746,7 +4749,8 @@
   const CX_T = {
     de: { btn: "Akkord erklärt", back: "↩ Zur Rolle", inKey: (k, rn) => `in ${k}: <b>${rn}</b>`, s1: "① Aufbau: Töne und Intervalle", formula: "Formel", steps: "Abstände",
       semis: n => n === 1 ? "1 Halbton" : `${n} Halbtöne`, s2: "② Schreibweisen", intl: "International", german: "Deutsch", words: "In Worten", s3: "③ Klang", all: "▶ Zusammen", arp: "▶ Nacheinander",
-      s4: "④ Umkehrungen", inv0: "Grundstellung", invN: (i, iv) => `${i}. Umkehrung · ${iv} im Bass`, s5: "⑤ Enharmonisch: gleiche Tasten, andere Namen", respell: "andere Schreibweise", same: "gleiche Töne, anderer Grundton",
+      s4: "④ Umkehrungen", inv0: "Grundstellung", bassTag: "Bass", bassPlay: "▶ Bass, dann Akkord",
+      bassWhat: ["<b>Bass</b> = der <b>tiefste</b> Ton, der klingt – auf dem Klavier die farbige Taste ganz <b>links</b> (markiert mit ▲ Bass).", "Grundstellung: der Grundton liegt unten.", "Umkehrung: ein anderer Akkordton liegt unten. Gleiche Töne, andere Reihenfolge – der Akkord klingt dadurch anders.", "Hör es dir an: „▶ Bass, dann Akkord“ spielt zuerst nur den Bass, dann alles."], invN: (i, iv) => `${i}. Umkehrung · ${iv} im Bass`, s5: "⑤ Enharmonisch: gleiche Tasten, andere Namen", respell: "andere Schreibweise", same: "gleiche Töne, anderer Grundton",
       none: "Keine gebräuchlichen.", s6: "⑥ In diesen Tonleitern (harmonisiert)", s6sub: "Tippe einen Akkord an, um ihn zu hören.", s7: "⑦ Notenbild", invS: ["Grundst.", "1. Umk.", "2. Umk.", "3. Umk."],
       ivn: ["Grundton", "große Sekunde", "kleine Terz", "große Terz", "reine Quarte", "verminderte Quinte", "reine Quinte", "übermäßige Quinte", "große Sexte", "verminderte Septime", "kleine Septime", "große Septime", "große None"],
       tn: { M: "Dur-Dreiklang", m: "Moll-Dreiklang", o: "verminderter Dreiklang", "+": "übermäßiger Dreiklang", sus2: "sus2 – Sekunde statt Terz", sus4: "sus4 – Quarte statt Terz", 5: "Powerchord – nur Grundton und Quinte",
@@ -4759,7 +4763,8 @@
         add9: "hell und funkelnd – Pop-Balladen", madd9: "weich und sehnsüchtig" } },
     en: { btn: "Chord explained", back: "↩ Back to the roll", inKey: (k, rn) => `in ${k}: <b>${rn}</b>`, s1: "① Structure: notes and intervals", formula: "Formula", steps: "Gaps",
       semis: n => n === 1 ? "1 half step" : `${n} half steps`, s2: "② How it's written", intl: "International", german: "German", words: "In words", s3: "③ Sound", all: "▶ Together", arp: "▶ One by one",
-      s4: "④ Inversions", inv0: "Root position", invN: (i, iv) => `${["", "1st", "2nd", "3rd"][i]} inversion · ${iv} in the bass`, s5: "⑤ Enharmonic: same keys, other names", respell: "other spelling", same: "same notes, other root",
+      s4: "④ Inversions", inv0: "Root position", bassTag: "bass", bassPlay: "▶ Bass, then chord",
+      bassWhat: ["<b>Bass</b> = the <b>lowest</b> note sounding – on the piano the coloured key furthest <b>left</b> (marked ▲ bass).", "Root position: the root is at the bottom.", "Inversion: another chord note is at the bottom. Same notes, different order – so the chord sounds different.", "Listen: “▶ Bass, then chord” plays only the bass first, then everything."], invN: (i, iv) => `${["", "1st", "2nd", "3rd"][i]} inversion · ${iv} in the bass`, s5: "⑤ Enharmonic: same keys, other names", respell: "other spelling", same: "same notes, other root",
       none: "None in common use.", s6: "⑥ In these scales (harmonized)", s6sub: "Tap a chord to hear it.", s7: "⑦ On the staff", invS: ["root", "1st inv.", "2nd inv.", "3rd inv."],
       ivn: ["root", "major second", "minor third", "major third", "perfect fourth", "diminished fifth", "perfect fifth", "augmented fifth", "major sixth", "diminished seventh", "minor seventh", "major seventh", "major ninth"],
       tn: { M: "major triad", m: "minor triad", o: "diminished triad", "+": "augmented triad", sus2: "sus2 – a 2nd instead of the 3rd", sus4: "sus4 – a 4th instead of the 3rd", 5: "power chord – root and fifth only",
@@ -4772,7 +4777,8 @@
         add9: "bright and sparkling – pop ballads", madd9: "soft and longing" } },
     ru: { btn: "Разбор аккорда", back: "↩ К нотам", inKey: (k, rn) => `в тональности ${k}: <b>${rn}</b>`, s1: "① Строение: ноты и интервалы", formula: "Формула", steps: "Расстояния",
       semis: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "полутон" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "полутона" : "полутонов"}`, s2: "② Обозначения", intl: "Международные", german: "Немецкие", words: "Словами",
-      s3: "③ Звучание", all: "▶ Вместе", arp: "▶ По очереди", s4: "④ Обращения", inv0: "Основной вид", invN: (i, iv) => `${i}-е обращение · в басу ${iv}`, s5: "⑤ Энгармонизм: те же клавиши, другие названия",
+      s3: "③ Звучание", all: "▶ Вместе", arp: "▶ По очереди", s4: "④ Обращения", inv0: "Основной вид", bassTag: "бас", bassPlay: "▶ Бас, потом аккорд",
+      bassWhat: ["<b>Бас</b> = самый <b>низкий</b> звучащий звук – на клавиатуре крайняя <b>левая</b> цветная клавиша (отмечена ▲ бас).", "Основной вид: внизу основной тон.", "Обращение: внизу другой звук аккорда. Те же звуки, другой порядок – поэтому аккорд звучит иначе.", "Послушай: «▶ Бас, потом аккорд» сначала играет только бас, потом всё."], invN: (i, iv) => `${i}-е обращение · в басу ${iv}`, s5: "⑤ Энгармонизм: те же клавиши, другие названия",
       respell: "другое написание", same: "те же звуки, другой основной тон", none: "Общепринятых нет.", s6: "⑥ В этих гаммах (гармонизация)", s6sub: "Нажми аккорд, чтобы услышать.", s7: "⑦ Нотная запись",
       invS: ["осн.", "1-е обр.", "2-е обр.", "3-е обр."],
       ivn: ["основной тон", "большая секунда", "малая терция", "большая терция", "чистая кварта", "уменьшённая квинта", "чистая квинта", "увеличенная квинта", "большая секста", "уменьшённая септима", "малая септима", "большая септима", "большая нона"],
@@ -4804,7 +4810,7 @@
   const cxSym = (L, A, ty) => nmEN(L, A) + (CX_SYM[ty] ? CX_SYM[ty][0] : "");
   const cxUp = ps => { const out = []; ps.forEach(p => { while (out.length && p <= out[out.length - 1]) p += 12; out.push(p); }); return out; };
   let cxCtx = null, cxQ = [];
-  const cxPlayBtn = (ps, label, arp) => { cxQ.push({ ps, arp }); return `<button class="cxb" data-cxq="${cxQ.length - 1}">${label}</button>`; };
+  const cxPlayBtn = (ps, label, arp, bass) => { cxQ.push({ ps, arp, bass }); return `<button class="cxb" data-cxq="${cxQ.length - 1}">${label}</button>`; };
   function cxPiano(tones) {
     const ps = tones.map(t => t.p), lo = Math.floor(Math.min(...ps) / 12) * 12, hi = Math.max(lo + 24, Math.ceil((Math.max(...ps) + 1) / 12) * 12);
     const WK = 44, WH = 150, BW = 28, BH = 94, TOP = 40, whites = []; for (let p = lo; p < hi; p++) if (!IS_ACC[mod12(p)]) whites.push(p);
@@ -4817,8 +4823,9 @@
       if (blk) lab += `<text x="${x}" y="${TOP - 10}" text-anchor="middle" class="pn">${esc(t.n)}</text>`;
       else lab += `<text x="${x}" y="${TOP + WH - 14}" text-anchor="middle" class="pn" fill="${textOn(t.bg)}">${esc(t.n)}</text>`;
       if (t.iv) lab += `<text x="${x}" y="${TOP + WH + 30}" text-anchor="middle" class="pi">${esc(t.iv)}</text>`;
+      if (t.bass) lab += `<text x="${Math.max(x, 42)}" y="${TOP + WH + 62}" text-anchor="middle" class="pb">▲ ${esc(t.bass)}</text>`;
     });
-    return `<svg class="cxpiano" viewBox="0 0 ${whites.length * WK} ${TOP + WH + 42}">${s}${lab}</svg>`;
+    return `<svg class="cxpiano" viewBox="0 0 ${whites.length * WK} ${TOP + WH + (tones.some(t => t.bass) ? 72 : 42)}">${s}${lab}</svg>`;
   }
   function cxStaff(cols) {   // cols: [{ notes: [{ L, A, i }], lab }]; i = 7 * octave + letter, E4 = 30 on the bottom line
     const G = 18, TOP = 60, X0 = 110, CW = 170, W = X0 + cols.length * CW, yOf = i => TOP + 4 * G - (i - 30) * G / 2;
@@ -4863,10 +4870,10 @@
     // ③ sound
     h += `<section><h4>${t.s3}</h4><p class="cxfeel">${ty ? esc(t.feel[ty]) : ""}</p><p>${cxPlayBtn(ps, t.all)} ${cxPlayBtn(ps, t.arp, true)}</p></section>`;
     // ④ inversions
-    h += `<section><h4>${t.s4}</h4>` + T.map((x, i) => {
+    h += `<section><h4>${t.s4}</h4><ul class="cxbass">${t.bassWhat.map(x => `<li>${x}</li>`).join("")}</ul>` + T.map((x, i) => {
       const ord = T.slice(i).concat(T.slice(0, i)), vp = cxUp(ord.map(o => o.p)), nm = chordName(key, Object.assign({}, c, { inv: i })), rn = chordRN(key, Object.assign({}, c, { inv: i }));
-      return `<div class="cxinv"><p><b>${i ? t.invN(i, esc(x.nm)) : t.inv0}</b> · <span class="cxs">${esc(i ? sym + "/" + nmEN(x.L, x.A) : sym)}</span> <small>${esc(nm)} · ${esc(rn)}</small> ${cxPlayBtn(vp, "▶")}</p>
-        ${cxPiano(ord.map((o, k) => ({ p: vp[k], n: o.n, iv: o.lab, bg: o.bg })))}</div>`;
+      return `<div class="cxinv"><p><b>${i ? t.invN(i, esc(x.nm)) : t.inv0}</b> · <span class="cxs">${esc(i ? sym + "/" + nmEN(x.L, x.A) : sym)}</span> <small>${esc(nm)} · ${esc(rn)}</small> ${cxPlayBtn(vp, "▶")} ${cxPlayBtn(vp, t.bassPlay, false, true)}</p>
+        ${cxPiano(ord.map((o, k) => ({ p: vp[k], n: o.n, iv: o.lab, bg: o.bg, bass: k ? "" : t.bassTag })))}</div>`;
     }).join("") + `</section>`;
     // ⑤ enharmonic
     let eq = "";
@@ -4918,7 +4925,9 @@
       if (b.dataset.cx === "back") { toggleDock(true); return; }
       if (b.dataset.cx === "close") { box.hidden = true; cxCtx = null; return; }
       const q = cxQ[+b.dataset.cxq]; if (!q) return;
-      const t0 = ctxNow(); q.ps.forEach((p, i) => voice(p, t0 + (q.arp ? i * 0.34 : 0), q.arp ? 0.8 : 1.2, 0.09));
+      const t0 = ctxNow();
+      if (q.bass) { voice(q.ps[0], t0, 1.1, 0.11); q.ps.forEach(p => voice(p, t0 + 1.2, 1.4, 0.09)); return; }   // the bass alone, then the whole chord
+      q.ps.forEach((p, i) => voice(p, t0 + (q.arp ? i * 0.34 : 0), q.arp ? 0.8 : 1.2, 0.09));
     });
   })();
 
