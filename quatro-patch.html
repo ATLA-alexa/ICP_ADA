@@ -8115,16 +8115,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             en: ["First, turn the dishwasher on: push all three buttons, from left to right.",
                  "Turn on the espresso machine.",
                  "Take the ready cobbler tins off the black tray and put them straight onto the station.",
-                 "Check every speedrail bottle is full. Refilling is the next card.",
+                 "Check every speedrail bottle is full. For any that is not, go on to 2, Refill the rail.",
                  "Every container carries a day dot plus tape with NAME and USE BY, written as the weekday then the date: MO / TU / WED / THU / FR / SAT / SUN DD.MM.YY. New stock goes in front, the old one gets an X.",
                  "Anything past its date is binned at open, not later."],
             nl: ["Eerst de vaatwasser aanzetten: druk alle drie de knoppen in, van links naar rechts.",
                  "Zet de espressomachine aan.",
                  "Pak de klaargezette cobbler-tins van het zwarte dienblad en zet ze zo op het station.",
-                 "Controleer of elke speedrailfles vol is. Bijvullen staat op de volgende kaart.",
+                 "Controleer of elke speedrailfles vol is. Voor elke die niet vol is: door naar 2, De speedrail bijvullen.",
                  "Elke bak draagt een dagsticker plus tape met NAAM en THT, geschreven als de weekdag en dan de datum: MA / DI / WO / DO / VR / ZA / ZO DD.MM.JJ. Nieuwe voorraad gaat vooraan, de oude krijgt een X.",
                  "Alles over datum gaat bij opening weg, niet later."] },
-          go: [null, null, null, null, { id: "prep-labels", label: { en: "Labels and day dots", nl: "Labels en dagstickers" } }, null] },
+          go: [null, null, null, { card: 1, label: { en: "Go to 2, Refill the rail", nl: "Naar 2, De speedrail bijvullen" } }, { id: "prep-labels", label: { en: "Labels and day dots", nl: "Labels en dagstickers" } }, null] },
         /* 27.11.26, the refill round as the bar walks it */
         { title: { en: "Refill the rail", nl: "De speedrail bijvullen" },
           items: {
@@ -8168,9 +8168,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         { title: { en: "Ice and glassware", nl: "IJs en glaswerk" },
           items: {
             en: ["Fill the insulated bins: one cubed from the machine, one crushed. Spare bags are in the kitchen freezer at the baking station.",
-                 "Glassware is already set up at station 2."],
+                 "Glassware is already set up at station 2.",
+                 /* 09.12.26 */
+                 "Before the dinner shift, make sure every glass is polished: the mocktail glasses, the soft drink glasses, and the latte macchiato and hot tea glasses."],
             nl: ["Vul de geisoleerde bakken: een met blokjes uit de machine, een met crushed. Reservezakken liggen in de vriezer bij het bakstation in de keuken.",
-                 "Glaswerk staat al klaar op station 2."] } }
+                 "Glaswerk staat al klaar op station 2.",
+                 "Zorg dat voor de dinerdienst elk glas gepoleerd is: de mocktailglazen, de frisdrankglazen, en de latte-macchiato- en theeglazen."] } }
       ] },
 
     { key: "night",
@@ -8505,10 +8508,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           t(c.items).map(function (it, i) {
             var g = c.go && c.go[i];
             var gs = !g ? [] : Array.isArray(g) ? g : [g];
-            var ids = gs.map(function (x) { return x.id || x; });
-            return "<li" + (ids.length ? ' data-opsgo="' + esc(ids.join(" ")) + '"' : "") + ">" + esc(it) +
+            var ids = gs.map(function (x) { return x.card != null ? "" : (x.id || x); }), pids = ids.filter(Boolean);
+            return "<li" + (pids.length ? ' data-opsgo="' + esc(pids.join(" ")) + '"' : "") + ">" + esc(it) +
               (ids.length > 1 ? '<span class="ops-gos">' : "") +
               gs.map(function (x, j) {
+                /* 09.12.26: to another card of the same step */
+                if (x.card != null) return '<button type="button" class="ops-go" data-opscard="' + x.card + '">' + et(x.label) + " &darr;</button>";
                 return '<button type="button" class="ops-go" data-goprep="' + esc(ids[j]) + '">' +
                   et(x.label || { en: "How to make it", nl: "Zo maak je het" }) + '<span class="ops-go-t"> &middot; ' + esc(ui("prep")) + "</span> &rarr;</button>";
               }).join("") + (ids.length > 1 ? "</span>" : "") + "</li>";
@@ -8560,6 +8565,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!t || !t.closest || CMTMODE) return;
     var g = t.closest("[data-goprep]");
     if (g) { goPrep(g.getAttribute("data-goprep")); return; }
+    var oc = t.closest("[data-opscard]");
+    if (oc) {
+      /* the card's title just under the bar, even when the card is taller than the screen */
+      var cd = document.querySelectorAll("#root .ops-grid > .ops-c")[+oc.getAttribute("data-opscard")];
+      if (!cd) return;
+      var bar = document.querySelector(".topbar"), bh = bar ? bar.getBoundingClientRect().bottom : 0;
+      window.scrollTo(0, cd.getBoundingClientRect().top + window.scrollY - Math.max(0, bh) - 10);
+      cd.classList.add("iv-flash"); setTimeout(function () { cd.classList.remove("iv-flash"); }, 2600);
+      return;
+    }
     var k = t.closest("[data-backops]");
     if (k) { backToOps(k.getAttribute("data-backops")); return; }
     /* leaving Prep and FIFO any other way puts the light out */
