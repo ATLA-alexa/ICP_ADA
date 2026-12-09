@@ -780,6 +780,12 @@ button.iv-tag.on { font-weight: 600; }
 .so-go { background: var(--ink); color: #fff; border-color: var(--ink); }
 .so-b:disabled { opacity: .4; }
 .so-hint { font-size: 12px; color: var(--ink-soft); margin: 8px 0 0; }
+.so-left { display: inline-block; margin: 6px 0 2px; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid #C2831C; font-size: 14px; font-weight: 700; color: var(--ink); }
+.so-left.so-urgent { background: #9E2B3B; border-color: #9E2B3B; color: #fff; }
+.so-miss { margin: 2px 0 4px; font-size: 14px; font-weight: 600; color: #9E2B3B; }
+.so-msg { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #2F6B3A; }
+.so-keep { font-size: 13px; color: var(--ink-soft); margin: 10px 0 0; }
+.so-oa { display: inline-flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .so-o { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--limestone-deep); font-size: 13px; }
 .so-x { font: inherit; font-size: 12px; border: 1px solid var(--gold-pale); background: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
 .so-x.is-armed { background: #9E2B3B; color: #fff; }
@@ -3641,7 +3647,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         /* 09.12.26: ordered with Sligro, or to order today */
         var odr = orderOf(r, k), slm = slActive(r.id);
         if (slm) return '<td data-c="order" class="c-order"' + lab + ">" + slOrdBadge(slm) + "</td>";
-        var odt = odr && !window.QUATRO_CREW && (r.supplier || "") === "Sligro" && slIsOrderDay(lgToday());
+        var odt = odr && !window.QUATRO_CREW && (r.supplier || "") === "Sligro" && slOpenNow();
         return '<td data-c="order" class="c-order' + (odr ? "" : " none") + '"' + lab + '>' +
           (odt ? '<span class="so-today">' + et({ en: "Order today", nl: "Vandaag bestellen" }) + "</span> " : "") + orderHTML(odr, k) + "</td>";
       case "cost":
@@ -4190,8 +4196,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      ordered yet. An order placed with Sligro can be uploaded as a PDF, CSV,
      Excel or text file: its lines are matched to the Inventory by Sligro's
      article number, checked on a review screen, and marked Ordered for
-     everyone, online, until the delivery day. The file itself is read on
-     this phone and not kept; what is kept is the list of lines. */
+     everyone, online, until the delivery day. The order has to be in with
+     Sligro before 22:00 the day before delivery (09.12.26), so the banner
+     counts down to 22:00 and, after it, says the next chance. When the owner
+     uploads, the original file is kept too, in the owner-only part of the
+     database (brief/), so only the owner can open it again; anyone else's
+     upload keeps the list of lines only. */
   var SL_DEL = [2, 4, 5, 6];
   var SL_PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
   var LS_SLO = "quatro-sligro-orders-v1", LS_SLM = "quatro-sligro-ordered-v1";
@@ -4202,6 +4212,84 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function slNextOrderDay(iso) { for (var i = 0; i < 8; i++) if (slIsOrderDay(slAdd(iso, i))) return slAdd(iso, i); return iso; }
   function slNextDel(iso) { for (var i = 1; i < 9; i++) if (slIsDel(slAdd(iso, i))) return slAdd(iso, i); return slAdd(iso, 1); }
   function slActive(id) { var m = SLM[id]; return m && m.for >= lgToday() ? m : null; }
+  var SL_CUT = 22;
+  function slPast() { return new Date().getHours() >= SL_CUT; }
+  /* the day an order placed now counts for: after 22:00 that is tomorrow */
+  function slBase() { var t = lgToday(); return slPast() ? slAdd(t, 1) : t; }
+  function slOpenNow() { return slIsOrderDay(lgToday()) && !slPast(); }
+  function slLeftHTML() {
+    var n = new Date(), c = new Date(n.getTime()); c.setHours(SL_CUT, 0, 0, 0);
+    var m = Math.max(0, Math.ceil((c - n) / 60000)), h = Math.floor(m / 60), r = m % 60;
+    var txt = h ? tln("{h} h {m} min left", "nog {h} u {m} min").replace("{h}", h).replace("{m}", r) : tln("{m} min left", "nog {m} min").replace("{m}", r);
+    return '<p class="so-left' + (m <= 60 ? " so-urgent" : "") + '">⏱ ' + esc(txt) + "</p>";
+  }
+  var SL_OWNER = false, SL_MSG = "", SL_OPEN = {};
+  /* the two fold-outs stay open through a redraw */
+  document.addEventListener("toggle", function (e) {
+    var d = e.target; if (!d || !d.classList) return;
+    if (d.classList.contains("so-hist")) SL_OPEN.hist = d.open; else if (d.classList.contains("so-list")) SL_OPEN.list = d.open;
+  }, true);
+  (function slOwner() {
+    if (window.QUATRO_CREW || !window.claude || typeof window.claude.use !== "function") return;
+    window.claude.use("user").then(function (u) { return u && typeof u.isOwner === "function" ? u.isOwner() : false; })
+      .then(function (y) { if (y === true) { SL_OWNER = true; if (typeof invRender === "function") invRender(); } }, function () {});
+  })();
+  /* the countdown and the switch at 22:00, without redrawing while someone types */
+  var SL_ST = slOpenNow() + "|" + lgToday();
+  if (!window.QUATRO_CREW) setInterval(function () {
+    var st = slOpenNow() + "|" + lgToday();
+    if (st !== SL_ST) {
+      var a = document.activeElement;
+      if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+      SL_ST = st; if (typeof invRender === "function") invRender(); return;
+    }
+    var el = document.querySelector(".so-bar .so-left");
+    if (el) el.outerHTML = slLeftHTML();
+  }, 30000);
+  /* ---- the original file, kept for the owner only ---- */
+  var SL_FCH = 180000, SL_FMAX = 4 * 1024 * 1024;
+  function slB64(buf) { var u = new Uint8Array(buf), x = "", i; for (i = 0; i < u.length; i += 0x8000) x += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(x); }
+  function slUnB64(x) { var b = atob(x), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function slRef(oid, i) { return "brief/sligro/files/" + oid + (i ? "-" + i : ""); }
+  /* the parts are written last to first, so the first part, which says how
+     many there are, only exists once the whole file is in */
+  function slKeep(oid, raw, name, type) {
+    var x = slB64(raw), n = Math.max(1, Math.ceil(x.length / SL_FCH)), i = n;
+    return window.claude.use("db").then(function (db) {
+      if (!db) throw new Error("no db");
+      var step = function () {
+        if (i <= 0) return;
+        i--;
+        var body = { d: x.slice(i * SL_FCH, (i + 1) * SL_FCH) };
+        if (!i) { body.name = name; body.type = type || ""; body.size = raw.byteLength; body.n = n; body.at = new Date().toISOString(); }
+        return db.doc(slRef(oid, i)).set(body).then(step);
+      };
+      return step();
+    });
+  }
+  function slFetch(oid) {
+    return window.claude.use("db").then(function (db) {
+      if (!db) throw new Error("no db");
+      return db.doc(slRef(oid, 0)).get().then(function (s0) {
+        if (!s0.exists) throw new Error("gone");
+        var h = s0.data(), ps = [];
+        for (var i = 1; i < (h.n || 1); i++) ps.push(db.doc(slRef(oid, i)).get());
+        return Promise.all(ps).then(function (ss) {
+          var x = h.d + ss.map(function (s) { if (!s.exists) throw new Error("part"); return s.data().d; }).join("");
+          return { name: h.name, type: h.type, bytes: slUnB64(x) };
+        });
+      });
+    });
+  }
+  function slDrop(oid) {
+    return window.claude.use("db").then(function (db) {
+      if (!db) return;
+      return db.doc(slRef(oid, 0)).get().then(function (s0) {
+        var n = s0.exists ? (s0.data().n || 1) : 1, k = n, step = function () { if (k <= 0) return; k--; return db.doc(slRef(oid, k)).delete().then(step); };
+        return step();
+      });
+    }).catch(function () {});
+  }
   function slOrdBadge(m) {
     return '<span class="so-ord">✓ ' + et({ en: "Ordered", nl: "Besteld" }) + " <b>" + esc(String(m.n)) + "</b>" + (m.w ? " &times; " + esc(m.w) : "") +
       ' <span class="so-for">' + esc(tt({ en: "for ", nl: "voor " }) + dotOf(lgDate(m.for))) + "</span></span>";
@@ -4212,19 +4300,20 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   function slBarHTML() {
     if (window.QUATRO_CREW) return "";
-    var today = lgToday(), od = slIsOrderDay(today), next = od ? today : slNextOrderDay(today), del = slNextDel(next);
+    var today = lgToday(), od = slOpenNow(), missed = slIsOrderDay(today) && !od, next = od ? today : slNextOrderDay(slBase()), del = slNextDel(next);
     var low = od ? slLow() : [], cost = 0;
     low.forEach(function (x) { var o = orderOf(x.r, x.k); if (o && o.cost != null) cost += o.cost; });
     var orders = Object.keys(SLO).map(function (k) { var o = SLO[k]; o.id = k; return o; }).filter(function (o) { return o && o.on; })
       .sort(function (a, b) { return a.on < b.on ? 1 : a.on > b.on ? -1 : (a.at < b.at ? 1 : -1); });
     return '<div class="so-bar' + (od ? " on" : "") + '">' +
       (od ? '<p class="so-h">🚚 ' + et({ en: "Sligro order day", nl: "Sligro-besteldag" }) + "</p>" +
-            '<p class="so-t">' + esc(tt({ en: "Order today, delivered tomorrow, ", nl: "Vandaag bestellen, morgen geleverd, " }) + dotOf(lgDate(del)) + ".") + "</p>"
-          : '<p class="so-t">' + esc(tt({ en: "Next Sligro order day: ", nl: "Volgende Sligro-besteldag: " }) + dotOf(lgDate(next)) +
-            tt({ en: ", delivered ", nl: ", geleverd " }) + dotOf(lgDate(del)) + ".") + "</p>") +
+            '<p class="so-t">' + esc(tt({ en: "Order before 22:00 tonight, delivered tomorrow, ", nl: "Bestellen vóór 22:00 vanavond, morgen geleverd, " }) + dotOf(lgDate(del)) + ".") + "</p>" + slLeftHTML()
+          : (missed ? '<p class="so-miss">' + et({ en: "Too late for tomorrow: Sligro needed the order before 22:00.", nl: "Te laat voor morgen: Sligro moest de bestelling vóór 22:00 hebben." }) + "</p>" : "") +
+            '<p class="so-t">' + esc(tt({ en: "Next Sligro order day: ", nl: "Volgende Sligro-besteldag: " }) + dotOf(lgDate(next)) +
+            tt({ en: ", before 22:00, delivered ", nl: ", vóór 22:00, geleverd " }) + dotOf(lgDate(del)) + ".") + "</p>") +
       (od ? (low.length ? '<p class="so-low"><b>' + esc((low.length === 1 ? tt({ en: "1 line is low", nl: "1 regel is laag" }) : tln("{n} lines are low", "{n} regels zijn laag").replace("{n}", low.length))) + "</b> " +
             esc(tt({ en: "and not ordered yet", nl: "en nog niet besteld" }) + (cost ? " · " + tt({ en: "about ", nl: "ongeveer " }) + "€ " + n2(cost) : "")) + "</p>" +
-            '<details class="so-list"><summary>' + et({ en: "What to order", nl: "Wat te bestellen" }) + "</summary><ul>" + low.map(function (x) {
+            '<details class="so-list"' + (SL_OPEN.list ? " open" : "") + "><summary>" + et({ en: "What to order", nl: "Wat te bestellen" }) + "</summary><ul>" + low.map(function (x) {
               var o = orderOf(x.r, x.k);
               return "<li><span>" + esc(rowName(x.r)) + "</span><b>" + (o ? o.n + (packWord(o.e) ? " × " + esc(packWord(o.e)) : " " + et(o.n === 1 ? { en: "piece", nl: "stuk" } : { en: "pieces", nl: "stuks" })) : esc(tidy(x.k.short) + " " + unitN(x.r.unit, x.k.short))) + "</b></li>";
             }).join("") + "</ul></details>"
@@ -4232,12 +4321,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '<div class="so-acts">' + (od && low.length ? '<button type="button" class="so-b" data-slshort="1">' + et({ en: "Show only what's low", nl: "Alleen wat laag is" }) + "</button>" : "") +
         '<button type="button" class="so-b so-go" data-slup="1">' + et({ en: "Upload a Sligro order", nl: "Sligro-bestelling uploaden" }) + "</button>" +
         '<input type="file" id="so-file" hidden accept=".pdf,.csv,.tsv,.txt,.xlsx,application/pdf,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>' +
+      (SL_MSG ? '<p class="so-msg" role="status">' + esc(SL_MSG) + "</p>" : "") +
       '<p class="so-hint">' + et({ en: "PDF, CSV, Excel or text, as Sligro sends it. The lines are matched by Sligro's article number and you check them before anything is marked.",
                                     nl: "Pdf, CSV, Excel of tekst, zoals Sligro het stuurt. De regels worden gekoppeld op het artikelnummer van Sligro en jij controleert ze voordat er iets gemarkeerd wordt." }) + "</p>" +
-      (orders.length ? '<details class="so-hist"><summary>' + esc(tln("Orders uploaded: {n}", "Geüploade bestellingen: {n}").replace("{n}", orders.length)) + "</summary>" + orders.slice(0, 12).map(function (o) {
+      (orders.length ? '<details class="so-hist"' + (SL_OPEN.hist ? " open" : "") + "><summary>" + esc(tln("Orders uploaded: {n}", "Geüploade bestellingen: {n}").replace("{n}", orders.length)) + "</summary>" + orders.slice(0, 12).map(function (o) {
         return '<div class="so-o"><span><b>' + esc(dotOf(lgDate(o.on))) + "</b> → " + esc(dotOf(lgDate(o.for))) + " · " +
           esc(o.lines.length === 1 ? tt({ en: "1 line", nl: "1 regel" }) : tln("{n} lines", "{n} regels").replace("{n}", o.lines.length)) + (o.file ? " · " + esc(o.file) : "") + "</span>" +
-          '<button type="button" class="so-x" data-slundo="' + esc(o.id) + '">' + et({ en: "Undo", nl: "Ongedaan" }) + "</button></div>";
+          '<span class="so-oa">' + (o.kept && SL_OWNER ? '<button type="button" class="so-x" data-slfile="' + esc(o.id) + '">🔒 ' + et({ en: "Original file", nl: "Origineel bestand" }) + "</button>" : "") +
+          '<button type="button" class="so-x" data-slundo="' + esc(o.id) + '">' + et({ en: "Undo", nl: "Ongedaan" }) + "</button></span></div>";
       }).join("") + "</details>" : "") + "</div>";
   }
   /* ---- reading the file ---- */
@@ -4368,14 +4459,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function slRead(file) {
     var name = file.name || "", low = name.toLowerCase();
     SLR = { busy: true, file: name }; slSheet();
+    var raw = null;
     file.arrayBuffer().then(function (buf) {
+      raw = buf.slice(0);
       if (/\.pdf$/.test(low) || file.type === "application/pdf") return slPdfLines(buf);
       if (/\.xlsx$/.test(low)) return slXlsxRows(buf).then(function (rows) { return { rows: rows }; });
       var text = new TextDecoder().decode(buf);
       return /\.(csv|tsv)$/.test(low) || /[;\t]/.test(text.split("\n")[0] || "") ? { rows: slCsvRows(text) } : { lines: text.split(/\r?\n/) };
     }).then(function (src) {
       var M = slMatch(src), today = lgToday();
-      SLR = { file: name, on: today, for: slNextDel(today), lines: M.lines, other: M.other };
+      SLR = { file: name, type: file.type || "", raw: raw, on: today, for: slNextDel(slBase()), lines: M.lines, other: M.other };
       slSheet();
     }, function () {
       SLR = { file: name, err: true }; slSheet();
@@ -4403,6 +4496,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           : '<p class="so-err">' + et({ en: "No line of this file matched a Sligro article number on the Inventory.", nl: "Geen regel uit dit bestand paste bij een Sligro-artikelnummer op de Voorraad." }) + "</p>") +
         (R.other.length ? '<details class="so-other"><summary>' + esc(R.other.length === 1 ? tt({ en: "1 line not on the Inventory", nl: "1 regel niet op de Voorraad" }) : tln("{n} lines not on the Inventory", "{n} regels niet op de Voorraad").replace("{n}", R.other.length)) + "</summary><ul>" +
           R.other.slice(0, 30).map(function (o) { return "<li><b>" + esc(o.art) + "</b> " + esc(o.name || o.text) + "</li>"; }).join("") + "</ul></details>" : "") +
+        (SL_OWNER ? '<p class="so-keep">🔒 ' + (R.raw && R.raw.byteLength > SL_FMAX ? et({ en: "This file is too big to keep (over 4 MB). The lines are still marked.", nl: "Dit bestand is te groot om te bewaren (meer dan 4 MB). De regels worden wel gemarkeerd." })
+          : et({ en: "The original file is kept with this order. Only you can open it.", nl: "Het originele bestand wordt bij deze bestelling bewaard. Alleen jij kunt het openen." })) + "</p>" : "") +
         '<div class="so-acts"><button type="button" class="so-b so-go" data-slok="1"' + (on ? "" : " disabled") + ">" +
           esc(on === 1 ? tt({ en: "Mark 1 line as ordered", nl: "1 regel als besteld markeren" }) : tln("Mark {n} lines as ordered", "{n} regels als besteld markeren").replace("{n}", on)) + "</button>" +
           '<button type="button" class="so-b" data-slcancel="1">' + et({ en: "Cancel", nl: "Annuleren" }) + "</button></div>") + "</div>";
@@ -4413,9 +4508,19 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     SLO[id] = { on: R.on, for: R.for, file: R.file || "", at: new Date().toISOString(), lines: lines.map(function (l) { return { id: l.id, art: l.art, n: l.n, w: l.w }; }) };
     lines.forEach(function (l) { SLM[l.id] = { n: l.n, w: l.w, on: R.on, for: R.for, oid: id }; });
     save(LS_SLO, SLO); save(LS_SLM, SLM);
+    SL_MSG = "";
+    if (SL_OWNER && R.raw && R.raw.byteLength <= SL_FMAX) {
+      SL_MSG = tt({ en: "Keeping the original file…", nl: "Origineel bestand bewaren…" });
+      slKeep(id, R.raw, R.file || "sligro-order", R.type).then(function () {
+        if (SLO[id]) { SLO[id].kept = 1; save(LS_SLO, SLO); }
+        SL_MSG = tt({ en: "Original file kept. Only you can open it.", nl: "Origineel bestand bewaard. Alleen jij kunt het openen." }); invRender();
+      }, function () { SL_MSG = tt({ en: "The original file could not be kept. The lines are marked.", nl: "Het originele bestand kon niet bewaard worden. De regels zijn gemarkeerd." }); invRender(); });
+    }
     SLR = null; slSheet(); invRender();
   }
   function slUndo(id) {
+    if (SLO[id] && SLO[id].kept && SL_OWNER) slDrop(id);
+    SL_MSG = "";
     delete SLO[id];
     Object.keys(SLM).forEach(function (k) { if (SLM[k] && SLM[k].oid === id) delete SLM[k]; });
     save(LS_SLO, SLO); save(LS_SLM, SLM); invRender();
@@ -4425,6 +4530,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var b;
     if (t.closest("[data-slup]")) { var f = document.getElementById("so-file"); if (f) { f.value = ""; f.click(); } return; }
     if (t.closest("[data-slshort]")) { FILTER = "short"; invRender(); return; }
+    if ((b = t.closest("[data-slfile]"))) {
+      var oid = b.getAttribute("data-slfile"); b.disabled = true;
+      slFetch(oid).then(function (f) {
+        return qSave(f.name, new Blob([f.bytes], { type: f.type || "application/octet-stream" }), f.type).then(function (r) {
+          SL_MSG = r === "saved" || r === "link" ? tt({ en: "Saved to your downloads.", nl: "Bewaard in je downloads." }) : r === "declined" ? tt({ en: "Not saved.", nl: "Niet bewaard." })
+            : tt({ en: "Files can't be saved here. Open the app in a browser.", nl: "Bestanden kunnen hier niet bewaard worden. Open de app in een browser." });
+        });
+      }, function () { SL_MSG = tt({ en: "The original file could not be found.", nl: "Het originele bestand is niet gevonden." }); }).then(function () { invRender(); });
+      return;
+    }
     if ((b = t.closest("[data-slundo]"))) { if (!armed(b, tt({ en: "Undo this order?", nl: "Deze bestelling ongedaan maken?" }))) return; slUndo(b.getAttribute("data-slundo")); return; }
     if (t.closest("[data-slcancel]") || t.id === "so-sheet") { SLR = null; slSheet(); return; }
     if (t.closest("[data-slok]")) { slConfirm(); return; }
@@ -4435,7 +4550,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!SLR || !SLR.lines) return;
     var v;
     if ((v = t.getAttribute("data-slon")) != null) { SLR.lines[+v].on = t.checked; slSheet(); return; }
-    if ((v = t.getAttribute("data-sld"))) { if (t.value) SLR[v] = t.value; if (v === "on" && t.value) SLR.for = slNextDel(t.value); slSheet(); return; }
+    if ((v = t.getAttribute("data-sld"))) { if (t.value) SLR[v] = t.value; if (v === "on" && t.value) SLR.for = slNextDel(t.value === lgToday() ? slBase() : t.value); slSheet(); return; }
   });
   document.addEventListener("input", function (e) {
     var t = e.target; if (!SLR || !SLR.lines || !t || !t.getAttribute) return;
