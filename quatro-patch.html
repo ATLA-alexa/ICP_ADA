@@ -1649,6 +1649,60 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
 <script>
 (function () {
   "use strict";
+  /* Keep the field you are in through a redraw (09.12.26). Leaving a field
+     can redraw the table (a renamed line, a new par, a count while only
+     "to count" lines show), and that redraw used to replace the field you
+     had just tapped, so on an iPhone or iPad the keyboard opened and went
+     again. These note which field the next tap goes to; the render hook
+     below puts the cursor back in the same field after any redraw. They
+     are first on the page so they run before any handler that redraws. */
+  var KF = { to: null, at: 0 };
+  function kfField(el) {
+    if (!el || el.nodeType !== 1 || !el.closest || !el.closest("#root")) return false;
+    if (el.isContentEditable) return true;
+    if (el.tagName === "TEXTAREA" || el.tagName === "SELECT") return true;
+    return el.tagName === "INPUT" && !/^(button|submit|reset|checkbox|radio|file|range|color|image|hidden)$/i.test(el.type || "");
+  }
+  document.addEventListener("blur", function (e) { if (kfField(e.relatedTarget)) { KF.to = e.relatedTarget; KF.at = Date.now(); } }, true);
+  ["pointerdown", "touchstart", "mousedown"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      var t = e.target, f = t && t.closest ? t.closest("input, textarea, select, [contenteditable='true']") : null;
+      if (kfField(f)) { KF.to = f; KF.at = Date.now(); }
+    }, { capture: true, passive: true });
+  });
+  function kfKey(el) {
+    var q = el.tagName.toLowerCase(), A = ["data-f", "data-x", "data-note", "data-sup", "data-cat", "data-unit", "data-ren", "data-id"];
+    if (el.id) return "#" + CSS.escape(el.id);
+    for (var i = 0; i < A.length; i++) if (el.hasAttribute(A[i])) { q += "[" + A[i] + '="' + CSS.escape(el.getAttribute(A[i])) + '"]'; break; }
+    if (el.classList.length) q += "." + CSS.escape(el.classList[0]);
+    var tr = el.closest("tr[data-id]");
+    if (tr && !el.hasAttribute("data-id")) q = 'tr[data-id="' + CSS.escape(tr.getAttribute("data-id")) + '"] ' + q;
+    return "#root " + q;
+  }
+  /* before a redraw: the field in use, or the one a tap is moving to */
+  function kfBefore() {
+    var a = document.activeElement, ev = window.event, moving = ev && /^(change|blur|focusout|focus|focusin)$/.test(ev.type || "");
+    /* while a tap moves focus on, the field tapped wins over the one being left */
+    var age = Date.now() - KF.at;
+    var to = KF.to && KF.to !== a && (moving ? age < 1500 : age < 400) && kfField(KF.to) ? KF.to : null;
+    var el = to || (kfField(a) ? a : null);
+    if (!el) return null;
+    var k = { q: kfKey(el), had: el === a, s: null, e: null };
+    if (k.had && "selectionStart" in el) { try { k.s = el.selectionStart; k.e = el.selectionEnd; } catch (_) {} }
+    return k;
+  }
+  function kfAfter(k) {
+    if (!k) return;
+    var n = null; try { n = document.querySelector(k.q); } catch (_) {}
+    if (!n || n === document.activeElement || !kfField(n)) return;
+    try { n.focus({ preventScroll: true }); } catch (_) { n.focus(); }
+    if (n.isContentEditable) {
+      try { var r = document.createRange(); r.selectNodeContents(n); r.collapse(false); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (_) {}
+    } else if ("selectionStart" in n && n.type !== "number" && n.type !== "date") {
+      var L = (n.value || "").length;
+      try { n.setSelectionRange(k.s != null ? Math.min(k.s, L) : L, k.e != null ? Math.min(k.e, L) : L); } catch (_) {}
+    }
+  }
   /* Which saved keys this browser held when the page opened, before any
      code below writes defaults. A key that was gone (a cleared browser)
      meets the online copy afresh rather than sending its emptiness. */
@@ -11914,7 +11968,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var r = window.render;
     if (typeof r !== "function") return;
     window.render = function () {
+      var kf = null; try { kf = kfBefore(); } catch (_) {}
       var out = r.apply(this, arguments);
+      try { kfAfter(kf); } catch (_) {}
       try {
         /* renderChrome assigns body.className outright, so the mode class has
            to be put back after every draw or comment mode dies on a tab or
