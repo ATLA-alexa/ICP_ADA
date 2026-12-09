@@ -824,6 +824,33 @@ body.so-open #so-sheet { display: block; position: fixed; inset: 0; z-index: 90;
 .cl-b { margin-inline-start: auto; font: inherit; font-size: 12.5px; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--gold); background: #fff; cursor: pointer; }
 .cl-t.due .cl-b { background: var(--ink); color: #fff; border-color: var(--ink); }
 .cl-h { font-size: 12px; color: var(--ink-soft); margin: 6px 0 0; }
+.cl-who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 4px; font-size: 13px; font-weight: 600; }
+.cl-who select { font: inherit; font-size: 14px; min-height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--ink); background: #fff; flex: 1 1 160px; max-width: 280px; }
+.cl-msg { color: #9E2B3B; font-weight: 600; font-size: 13px; margin: 4px 0; }
+.cl-tags { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+.cl-e { font: inherit; font-size: 12px; border: 0; background: none; color: #3F4FB8; cursor: pointer; text-decoration: underline; padding: 4px; }
+.cl-ch { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 14px 0 2px; }
+.cl-filts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.cl-fl { display: flex; flex-direction: column; gap: 3px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); flex: 1 1 100px; }
+.cl-fl select { font: inherit; font-size: 13px; letter-spacing: 0; text-transform: none; min-height: 34px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; color: var(--ink); }
+.cl-form { display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
+.cl-form label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 600; flex: 1 1 140px; }
+.cl-form input, .cl-form textarea, .cl-form select { font: inherit; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 400; border: 1px solid var(--gold-pale); border-radius: 8px; padding: 7px 9px; background: #fff; }
+.cl-fr { display: flex; flex-wrap: wrap; gap: 8px; }
+.cl-fa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cl-go { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cl-del { font: inherit; font-size: 13px; background: none; border: 0; color: #9E2B3B; cursor: pointer; text-decoration: underline; }
+.cl-del.is-armed { background: #9E2B3B; color: #fff; border-radius: 8px; padding: 6px 10px; text-decoration: none; }
+.cl-t.cl-ed { padding-inline-start: 0; }
+.cl-t.cl-ed::before { display: none; }
+.cl-addb, .cl-open { margin-top: 10px; }
+.cl-staff { margin-top: 14px; border-top: 1px solid var(--gold-pale); padding-top: 6px; }
+.cl-ppl { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.cl-p { display: inline-flex; align-items: center; gap: 2px; padding: 3px 4px 3px 10px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; font-size: 13px; }
+.cl-p button { border: 0; background: none; font-size: 15px; cursor: pointer; padding: 0 6px; color: var(--ink-soft); border-radius: 999px; }
+.cl-p button.is-armed { background: #9E2B3B; color: #fff; font-size: 11px; }
+.cl-pa { display: flex; gap: 8px; }
+.cl-pa input { flex: 1; min-width: 0; font: inherit; font-size: 14px; border: 1px solid var(--gold-pale); border-radius: 8px; padding: 7px 9px; }
 .ops-gos { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .ops-go:hover, .ops-back:hover { background: rgba(168,134,60,.16); }
 .ops-go-t { color: var(--ink-soft); }
@@ -8626,59 +8653,6 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   ];
 
   var OPSTEP = 0;
-  /* ---- When it's quiet: the cleaning list (09.12.26) ------------------------
-     Each task comes round daily, weekly or monthly. Only the owner sets how
-     often; everyone sees it, taps Done, and sees when it was last done, so
-     the owner can follow how the cleaning is going and change the rhythm. */
-  var CLEAN = [
-    ["polish", "day",  { en: "Polish glasses.", nl: "Glazen poleren." }],
-    ["surf",   "day",  { en: "All glasses polished? Clean the surfaces, and the inside of the drying rack for the dishwasher racks.",
-                         nl: "Alle glazen gepoleerd? Maak de oppervlakken schoon, en de binnenkant van het droogrek voor de vaatwasrekken." }],
-    ["fridge", "week", { en: "Clean all the fridges: all-purpose cleaner (Allesreiniger) inside, glass cleaner (Glasreiniger) on the glass.",
-                         nl: "Maak alle koelingen schoon: allesreiniger van binnen, glasreiniger op het glas." }],
-    ["track",  "week", { en: "Clean the sliding-door tracks: the metal rails the glass fridge doors slide along. Both grooves fill up with dirt from the mocktails.",
-                         nl: "Maak de schuifdeurrails schoon: de metalen rails waarover de glazen koelkastdeuren schuiven. Beide groeven lopen vol met vuil van de mocktails." }]
-  ];
-  var CLFR = [["day", { en: "Daily", nl: "Dagelijks" }, 1], ["week", { en: "Weekly", nl: "Wekelijks" }, 7], ["month", { en: "Monthly", nl: "Maandelijks" }, 30]];
-  var LS_CLF = "quatro-clean-freq-v1", LS_CLD = "quatro-clean-done-v1";
-  var CLF = load(LS_CLF, {}), CLD = load(LS_CLD, {}), CL_OWNER = false;
-  (function () {
-    if (!window.claude || typeof window.claude.use !== "function") return;
-    window.claude.use("user").then(function (u) { return u && typeof u.isOwner === "function" ? u.isOwner() : false; })
-      .then(function (y) { if (y === true) { CL_OWNER = true; clPaint(); } }, function () {});
-  })();
-  function clFreq(k, def) { var f = CLF[k]; return CLFR.some(function (x) { return x[0] === f; }) ? f : def; }
-  function cleanInner() {
-    var today = lgToday();
-    return '<ol class="cl-l">' + CLEAN.map(function (c) {
-      var f = clFreq(c[0], c[1]), every = CLFR.filter(function (x) { return x[0] === f; })[0], d = CLD[c[0]] && CLD[c[0]].d;
-      var ago = d ? phDays(lgDate(d), lgDate(today)) : null, due = ago == null || ago >= every[2], doneToday = d === today;
-      var st = doneToday ? tt({ en: "Done today", nl: "Vandaag gedaan" })
-        : due ? (d ? tt({ en: "Due now, last done ", nl: "Nu aan de beurt, laatst gedaan " }) + dotOf(lgDate(d)) : tt({ en: "Due now, not done yet", nl: "Nu aan de beurt, nog niet gedaan" }))
-        : tt({ en: "Last done ", nl: "Laatst gedaan " }) + dotOf(lgDate(d));
-      return '<li class="cl-t' + (due && !doneToday ? " due" : doneToday ? " ok" : "") + '"><span class="cl-tx">' + et(c[2]) + '</span><span class="cl-m">' +
-        (CL_OWNER ? '<select data-clf="' + c[0] + '" aria-label="' + et({ en: "How often", nl: "Hoe vaak" }) + '">' + CLFR.map(function (x) {
-            return '<option value="' + x[0] + '"' + (x[0] === f ? " selected" : "") + ">" + et(x[1]) + "</option>"; }).join("") + "</select>"
-          : '<span class="cl-f">' + et(every[1]) + "</span>") +
-        '<span class="cl-s">' + esc(st) + "</span>" +
-        '<button type="button" class="cl-b" data-cldone="' + c[0] + '">' + (doneToday ? et({ en: "Undo", nl: "Ongedaan" }) : et({ en: "Done", nl: "Gedaan" })) + "</button></span></li>";
-    }).join("") + "</ol>" +
-      '<p class="cl-h">' + (CL_OWNER ? et({ en: "You set how often each one comes round. Everyone sees it and taps Done.", nl: "Jij bepaalt hoe vaak elke taak terugkomt. Iedereen ziet het en tikt op Gedaan." })
-        : et({ en: "How often each one comes round is set by the owner.", nl: "Hoe vaak elke taak terugkomt, bepaalt de eigenaar." })) + "</p>";
-  }
-  function cleanHTML() { return '<div class="cl-box">' + cleanInner() + "</div>"; }
-  function clPaint() { Array.prototype.forEach.call(document.querySelectorAll("#root .cl-box"), function (b) { b.innerHTML = cleanInner(); }); }
-  document.addEventListener("change", function (e) {
-    var t = e.target; if (!t || !t.getAttribute || !t.getAttribute("data-clf") || !CL_OWNER) return;
-    CLF[t.getAttribute("data-clf")] = t.value; save(LS_CLF, CLF); clPaint();
-  });
-  document.addEventListener("click", function (e) {
-    var b = e.target && e.target.closest && e.target.closest("[data-cldone]"); if (!b) return;
-    var k = b.getAttribute("data-cldone"), today = lgToday(), cur = CLD[k] || {};
-    if (cur.d === today) { if (cur.p) CLD[k] = { d: cur.p }; else delete CLD[k]; }
-    else CLD[k] = { d: today, p: cur.d || "" };
-    save(LS_CLD, CLD); clPaint();
-  });
   /* The soft drinks fridges, as the bar set them out on 01.12.26: each
      door top to bottom, each drink a tap away from its Inventory line. */
   var SOFTFR = [
@@ -9499,12 +9473,224 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var LOG = load(LS_LOG, null) || { waste: [], closing: [] };
   if (!LOG.waste) LOG.waste = [];
   if (!LOG.closing) LOG.closing = [];
+  if (!LOG.clean) LOG.clean = [];
   var LOGV = { open: false, print: false, list: "waste", day: null, reason: "staff", name: "", table: "", undo: null, range: "week" };
   function lgSave() { save(LS_LOG, LOG); }
+  /* ---- The cleaning list (09.12.26) -----------------------------------------
+     One list of cleaning tasks, each with its category, the bar it belongs
+     to, its location and how often it comes round. Only the owner adds,
+     changes or removes tasks and staff. Everyone picks who they are and
+     taps Done; each tick is a line of its own in the shared log, beside the
+     waste list and the closing drinks, so the Reports can say who cleaned
+     what, when and where. Kept online in the main app. */
+  var CL_SEED = [
+    ["polish", "day",  { en: "Polish glasses.", nl: "Glazen poleren." }, "glass"],
+    ["surf",   "day",  { en: "All glasses polished? Clean the surfaces, and the inside of the drying rack for the dishwasher racks.",
+                         nl: "Alle glazen gepoleerd? Maak de oppervlakken schoon, en de binnenkant van het droogrek voor de vaatwasrekken." }, "rack"],
+    ["fridge", "week", { en: "Clean all the fridges: all-purpose cleaner (Allesreiniger) inside, glass cleaner (Glasreiniger) on the glass.",
+                         nl: "Maak alle koelingen schoon: allesreiniger van binnen, glasreiniger op het glas." }, "fridges"],
+    ["track",  "week", { en: "Clean the sliding-door tracks: the metal rails the glass fridge doors slide along. Both grooves fill up with dirt from the mocktails.",
+                         nl: "Maak de schuifdeurrails schoon: de metalen rails waarover de glazen koelkastdeuren schuiven. Beide groeven lopen vol met vuil van de mocktails." }, "fridges"]
+  ];
+  var CL_LOC = { glass: { en: "Glass racks, left of the sink", nl: "Glasrekken, links van de spoelbak" }, rack: { en: "Bar top and the drying rack", nl: "Bar en het droogrek" },
+                 fridges: { en: "The bar fridges", nl: "De koelingen van de bar" } };
+  var CLFR = [["day", { en: "Daily", nl: "Dagelijks" }, 1], ["week", { en: "Weekly", nl: "Wekelijks" }, 7], ["month", { en: "Monthly", nl: "Maandelijks" }, 30]];
+  var LS_CLF = "quatro-clean-freq-v1", LS_CLT = "quatro-clean-tasks-v1", LS_STAFF = "quatro-staff-v1", LS_CLWHO = "quatro-clean-who";
+  var CLF = load(LS_CLF, {}), CLT = load(LS_CLT, {}), STAFF = load(LS_STAFF, {}), CL_OWNER = false;
+  var CLV = { who: "", f: { cat: "", bar: "", loc: "" }, edit: null, adding: false, msg: "" };
+  try { CLV.who = localStorage.getItem(LS_CLWHO) || ""; } catch (e) {}
+  (function () {
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    window.claude.use("user").then(function (u) { return u && typeof u.isOwner === "function" ? u.isOwner() : false; })
+      .then(function (y) { if (y === true) { CL_OWNER = true; clPaint(); if (typeof lgRender === "function" && LOGV.open) lgRender(); } }, function () {});
+  })();
+  /* the four tasks the list started with; the owner's own changes win */
+  function clTasks() {
+    var out = {};
+    CL_SEED.forEach(function (s, i) {
+      out[s[0]] = { id: s[0], t: tt(s[2]), cat: tt({ en: "When it's quiet", nl: "Als het rustig is" }), bar: "Bar", loc: tt(CL_LOC[s[3]]), f: CLF[s[0]] || s[1], o: i, seed: 1 };
+    });
+    Object.keys(CLT).forEach(function (id) {
+      var x = CLT[id]; if (!x) return;
+      if (x.off) { delete out[id]; return; }
+      var b = out[id] || { id: id, o: 100 };
+      ["t", "cat", "bar", "loc", "f"].forEach(function (k) { if (x[k] != null && x[k] !== "") b[k] = x[k]; });
+      if (x.o != null) b.o = x.o;
+      b.id = id; out[id] = b;
+    });
+    return Object.keys(out).map(function (k) { return out[k]; }).sort(function (a, b) { return (a.o || 0) - (b.o || 0); });
+  }
+  function clTask(id) { return clTasks().filter(function (x) { return x.id === id; })[0] || null; }
+  function clPeople() {
+    var n = {};
+    Object.keys(STAFF).forEach(function (k) { if (STAFF[k] && !STAFF[k].off) n[k] = 1; });
+    if (typeof lgNames === "function") lgNames().forEach(function (k) { if (!(STAFF[k] && STAFF[k].off)) n[k] = 1; });
+    return Object.keys(n).sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+  }
+  function clEvery(f) { return CLFR.filter(function (x) { return x[0] === f; })[0] || CLFR[0]; }
+  function clLast(id, upto) {
+    var L = (LOG.clean || []).filter(function (e) { return e.task === id && e.day <= upto; });
+    L.sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : (a.at < b.at ? 1 : -1); });
+    return L[0] || null;
+  }
+  function clState(t, day) {
+    var last = clLast(t.id, day), ev = clEvery(t.f);
+    if (!last) return { due: true, today: false, last: null };
+    var ago = phDays(lgDate(last.day), lgDate(day));
+    return { due: ago >= ev[2], today: last.day === day, last: last };
+  }
+  function clWhoHTML() {
+    var ppl = clPeople();
+    return '<label class="cl-who"><span>' + et({ en: "Who is cleaning?", nl: "Wie maakt schoon?" }) + '</span><select data-clwho="1">' +
+      '<option value="">' + et({ en: "Choose your name", nl: "Kies je naam" }) + "</option>" +
+      ppl.map(function (n) { return '<option value="' + esc(n) + '"' + (n === CLV.who ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") +
+      (CLV.who && ppl.indexOf(CLV.who) === -1 ? '<option value="' + esc(CLV.who) + '" selected>' + esc(CLV.who) + "</option>" : "") +
+      "</select></label>";
+  }
+  function clRowHTML(t, day, owner) {
+    var st = clState(t, day), ev = clEvery(t.f);
+    var s = st.today ? tt({ en: "Done", nl: "Gedaan" }) + (st.last.name ? " · " + st.last.name : "")
+      : st.due ? (st.last ? tt({ en: "Due now, last done ", nl: "Nu aan de beurt, laatst gedaan " }) + dotOf(lgDate(st.last.day)) + (st.last.name ? " · " + st.last.name : "")
+                          : tt({ en: "Due now, not done yet", nl: "Nu aan de beurt, nog niet gedaan" }))
+      : tt({ en: "Last done ", nl: "Laatst gedaan " }) + dotOf(lgDate(st.last.day)) + (st.last.name ? " · " + st.last.name : "");
+    var tags = [t.bar, t.loc].filter(Boolean).join(" · ");
+    if (owner && CLV.edit === t.id) return '<li class="cl-t cl-ed">' + clFormHTML(t) + "</li>";
+    return '<li class="cl-t' + (st.today ? " ok" : st.due ? " due" : "") + '"><span class="cl-tx">' + esc(t.t) + "</span>" +
+      (tags ? '<span class="cl-tags">' + esc(tags) + "</span>" : "") +
+      '<span class="cl-m"><span class="cl-f">' + et(ev[1]) + '</span><span class="cl-s">' + esc(s) + "</span>" +
+      (owner ? '<button type="button" class="cl-e" data-cledit="' + esc(t.id) + '">' + et({ en: "Edit", nl: "Aanpassen" }) + "</button>" : "") +
+      '<button type="button" class="cl-b" data-cldone="' + esc(t.id) + '" data-clday="' + day + '">' + (st.today ? et({ en: "Undo", nl: "Ongedaan" }) : et({ en: "Done", nl: "Gedaan" })) + "</button></span></li>";
+  }
+  function clFormHTML(t) {
+    var all = clTasks(), opts = function (k) { var s = {}; all.forEach(function (x) { if (x[k]) s[x[k]] = 1; }); return Object.keys(s).sort(); };
+    var dl = function (id, k) { return '<datalist id="' + id + '">' + opts(k).map(function (v) { return '<option value="' + esc(v) + '">'; }).join("") + "</datalist>"; };
+    t = t || { t: "", cat: "", bar: "", loc: "", f: "week" };
+    return '<div class="cl-form" data-clform="' + esc(t.id || "") + '">' +
+      '<label>' + et({ en: "Task", nl: "Taak" }) + '<textarea rows="2" data-clff="t">' + esc(t.t) + "</textarea></label>" +
+      '<div class="cl-fr"><label>' + et({ en: "Category", nl: "Categorie" }) + '<input list="cl-dl-cat" data-clff="cat" value="' + esc(t.cat) + '"></label>' +
+      '<label>' + et({ en: "Bar", nl: "Bar" }) + '<input list="cl-dl-bar" data-clff="bar" value="' + esc(t.bar) + '"></label></div>' +
+      '<div class="cl-fr"><label>' + et({ en: "Location", nl: "Plek" }) + '<input list="cl-dl-loc" data-clff="loc" value="' + esc(t.loc) + '"></label>' +
+      '<label>' + et({ en: "How often", nl: "Hoe vaak" }) + '<select data-clff="f">' + CLFR.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === t.f ? " selected" : "") + ">" + et(x[1]) + "</option>"; }).join("") + "</select></label></div>" +
+      dl("cl-dl-cat", "cat") + dl("cl-dl-bar", "bar") + dl("cl-dl-loc", "loc") +
+      '<div class="cl-fa"><button type="button" class="cl-b cl-go" data-clsave="1">' + et({ en: "Save", nl: "Opslaan" }) + '</button><button type="button" class="cl-b" data-clcancel="1">' + et({ en: "Cancel", nl: "Annuleren" }) + "</button>" +
+      (t.id ? '<button type="button" class="cl-del" data-clrm="' + esc(t.id) + '">' + et({ en: "Delete this task", nl: "Deze taak verwijderen" }) + "</button>" : "") + "</div></div>";
+  }
+  /* the Lists tab */
+  function clListHTML() {
+    var day = lgDay(), isToday = day === lgToday(), all = clTasks(), F = CLV.f;
+    var vals = function (k) { var s = {}; all.forEach(function (x) { if (x[k]) s[x[k]] = 1; }); return Object.keys(s).sort(); };
+    var ts = all.filter(function (t) { return (!F.cat || t.cat === F.cat) && (!F.bar || t.bar === F.bar) && (!F.loc || t.loc === F.loc); });
+    var cats = []; ts.forEach(function (t) { if (cats.indexOf(t.cat || "") === -1) cats.push(t.cat || ""); });
+    var sel = function (k, label) { return '<label class="cl-fl">' + label + '<select data-clfilt="' + k + '"><option value="">' + et({ en: "All", nl: "Alles" }) + "</option>" +
+      vals(k).map(function (v) { return '<option value="' + esc(v) + '"' + (F[k] === v ? " selected" : "") + ">" + esc(v) + "</option>"; }).join("") + "</select></label>"; };
+    return '<div class="lg-box" role="dialog" aria-modal="true" aria-label="' + et(LG_LIST.clean) + '">' +
+      '<div class="lg-head"><b>' + et(LG_LIST.clean) + '</b><button type="button" id="lg-close" aria-label="' + et({ en: "Close", nl: "Sluiten" }) + '">&times;</button></div>' +
+      lgTabsHTML(day) +
+      '<div class="lg-day"><button type="button" class="lg-ar" data-lgday="-1" aria-label="' + et({ en: "Day before", nl: "Dag ervoor" }) + '">&lsaquo;</button>' +
+      '<span class="lg-dd">' + esc(lgStamp(day)) + "</span>" +
+      '<button type="button" class="lg-ar" data-lgday="1"' + (isToday ? " disabled" : "") + ' aria-label="' + et({ en: "Day after", nl: "Dag erna" }) + '">&rsaquo;</button>' +
+      (isToday ? "" : '<button type="button" class="lg-today" data-lgday="0">' + et({ en: "Today", nl: "Vandaag" }) + "</button>") + "</div>" +
+      clWhoHTML() + (CLV.msg ? '<p class="cl-msg">' + esc(CLV.msg) + "</p>" : "") +
+      '<div class="cl-filts">' + sel("cat", et({ en: "Category", nl: "Categorie" })) + sel("bar", et({ en: "Bar", nl: "Bar" })) + sel("loc", et({ en: "Location", nl: "Plek" })) + "</div>" +
+      '<div class="cl-box">' + (ts.length ? cats.map(function (c) {
+        return '<h4 class="cl-ch">' + esc(c || tt({ en: "No category", nl: "Zonder categorie" })) + '</h4><ol class="cl-l">' +
+          ts.filter(function (t) { return (t.cat || "") === c; }).map(function (t) { return clRowHTML(t, day, CL_OWNER); }).join("") + "</ol>";
+      }).join("") : '<p class="lg-none">' + et({ en: "No tasks match.", nl: "Geen taken die passen." }) + "</p>") + "</div>" +
+      (CL_OWNER ? (CLV.adding ? '<div class="cl-add">' + clFormHTML(null) + "</div>"
+          : '<button type="button" class="cl-b cl-go cl-addb" data-cladd="1">' + et({ en: "+ Add a task", nl: "+ Taak toevoegen" }) + "</button>") +
+        '<div class="cl-staff"><h4 class="cl-ch">' + et({ en: "Staff", nl: "Personeel" }) + "</h4>" +
+          '<p class="lg-hint">' + et({ en: "Everyone named in the waste list and the closing drinks is here too.", nl: "Iedereen die in de wastelijst en de sluitingsdrankjes staat, staat hier ook." }) + "</p>" +
+          '<div class="cl-ppl">' + clPeople().map(function (n) { return '<span class="cl-p">' + esc(n) + '<button type="button" data-clprm="' + esc(n) + '" aria-label="' + et({ en: "Remove", nl: "Verwijderen" }) + '">&times;</button></span>'; }).join("") + "</div>" +
+          '<div class="cl-pa"><input type="text" id="cl-pname" placeholder="' + et({ en: "Name", nl: "Naam" }) + '"><button type="button" class="cl-b" data-clpadd="1">' + et({ en: "Add", nl: "Toevoegen" }) + "</button></div></div>"
+        : '<p class="lg-hint">' + et({ en: "Tasks, how often and the staff are set by the owner.", nl: "De taken, hoe vaak en het personeel stelt de eigenaar in." }) + "</p>") +
+      '<p class="lg-hint">' + et({ en: "Every Done is kept with the day and the name. Reports, Cleaning shows them by day, week or month.", nl: "Elke Gedaan wordt bewaard met de dag en de naam. Rapporten, Schoonmaak toont ze per dag, week of maand." }) + "</p>" +
+      lgStatus() + "</div>";
+  }
+  /* the card on Order of operations: what is due, from the same list */
+  function cleanHTML() {
+    if (window.QUATRO_CREW) {
+      return '<div class="cl-box"><ol class="cl-l">' + CL_SEED.map(function (s) { return '<li class="cl-t"><span class="cl-tx">' + et(s[2]) + "</span></li>"; }).join("") + "</ol>" +
+        '<a class="lg-go" href="' + LG_MAIN + '" target="_blank" rel="noopener">' + et({ en: "Tick them off in the main app's cleaning list", nl: "Vink ze af in de schoonmaaklijst van de hoofdapp" }) + "</a></div>";
+    }
+    return '<div class="cl-box">' + cleanInner() + "</div>";
+  }
+  function cleanInner() {
+    var day = lgToday(), ts = clTasks().filter(function (t) { var s = clState(t, day); return s.due || s.today; });
+    return clWhoHTML() + (CLV.msg ? '<p class="cl-msg">' + esc(CLV.msg) + "</p>" : "") + (ts.length ? '<ol class="cl-l">' + ts.map(function (t) { return clRowHTML(t, day, false); }).join("") + "</ol>"
+        : '<p class="cl-h">' + et({ en: "Nothing is due. Well done.", nl: "Niets is aan de beurt. Goed gedaan." }) + "</p>") +
+      '<button type="button" class="cl-b cl-open" data-clopen="1">' + et({ en: "The whole cleaning list", nl: "De hele schoonmaaklijst" }) + "</button>";
+  }
+  function clPaint() { Array.prototype.forEach.call(document.querySelectorAll("#root .cl-box"), function (b) { b.outerHTML = cleanHTML(); }); }
+  function clRefresh() { clPaint(); if (LOGV.open && LOGV.list === "clean") lgRender(); }
+  /* the old freq and done maps of this morning become the list's own */
+  (function () {
+    var D; try { D = JSON.parse(localStorage.getItem("quatro-clean-done-v1") || "null"); } catch (e) { D = null; }
+    if (!D || window.QUATRO_CREW) return;
+    LOG.clean = LOG.clean || [];
+    Object.keys(D).forEach(function (k) {
+      var d = D[k] && D[k].d; if (!d) return;
+      if (LOG.clean.some(function (e) { return e.task === k && e.day === d; })) return;
+      LOG.clean.push({ id: "c" + Date.now().toString(36) + k, day: d, task: k, name: "", at: new Date().toISOString(), d: 1 });
+    });
+    lgSave();
+    try { localStorage.removeItem("quatro-clean-done-v1"); } catch (e) {}
+  })();
+  function clFormRead(f) {
+    var v = function (k) { var x = f.querySelector('[data-clff="' + k + '"]'); return x ? String(x.value).trim() : ""; };
+    return { t: v("t"), cat: v("cat"), bar: v("bar"), loc: v("loc"), f: v("f") || "week" };
+  }
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || !t.getAttribute) return;
+    if (t.hasAttribute("data-clwho")) { CLV.who = t.value; CLV.msg = ""; try { localStorage.setItem(LS_CLWHO, CLV.who); } catch (x) {} clRefresh(); return; }
+    var k = t.getAttribute("data-clfilt"); if (k) { CLV.f[k] = t.value; lgRender(); }
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var b;
+    if (t.closest("[data-clopen]")) { LOGV.open = true; LOGV.list = "clean"; LOGV.day = null; lgRender(); return; }
+    if ((b = t.closest("[data-cldone]"))) {
+      var id = b.getAttribute("data-cldone"), day = b.getAttribute("data-clday") || lgToday(), st = clState(clTask(id) || { id: id, f: "day" }, day);
+      LOG.clean = LOG.clean || [];
+      if (st.today) {
+        var L = LOG.clean;
+        for (var i = L.length - 1; i >= 0; i--) if (L[i].task === id && L[i].day === day) { var gone = L.splice(i, 1)[0]; lgGone(gone); break; }
+      } else {
+        if (!CLV.who) { CLV.msg = tt({ en: "Choose your name first.", nl: "Kies eerst je naam." }); clRefresh(); var s = document.querySelector("[data-clwho]"); if (s) s.focus(); return; }
+        var tk = clTask(id), en = { id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), day: day, task: id, tx: tk ? tk.t : "", name: CLV.who, at: new Date().toISOString() };
+        LOG.clean.push(en); lgPut("clean", en);
+      }
+      CLV.msg = ""; clRefresh(); return;
+    }
+    if (!CL_OWNER) return;
+    if ((b = t.closest("[data-cledit]"))) { CLV.edit = b.getAttribute("data-cledit"); CLV.adding = false; lgRender(); return; }
+    if (t.closest("[data-cladd]")) { CLV.adding = true; CLV.edit = null; lgRender(); var ta = document.querySelector('.cl-add [data-clff="t"]'); if (ta) ta.focus(); return; }
+    if (t.closest("[data-clcancel]")) { CLV.edit = null; CLV.adding = false; lgRender(); return; }
+    if ((b = t.closest("[data-clsave]"))) {
+      var f = b.closest("[data-clform]"), d = clFormRead(f), tid = f.getAttribute("data-clform");
+      if (!d.t) { var tx = f.querySelector('[data-clff="t"]'); if (tx) tx.focus(); return; }
+      if (!tid) { tid = "t" + Date.now().toString(36); d.o = 100 + clTasks().length; }
+      CLT[tid] = Object.assign({}, CLT[tid] || {}, d, { at: new Date().toISOString() }); delete CLT[tid].off;
+      save(LS_CLT, CLT); CLV.edit = null; CLV.adding = false; clRefresh(); return;
+    }
+    if ((b = t.closest("[data-clrm]"))) {
+      if (!armed(b, tt({ en: "Tap again to delete", nl: "Tik nog eens om te verwijderen" }))) return;
+      CLT[b.getAttribute("data-clrm")] = { off: 1, at: new Date().toISOString() }; save(LS_CLT, CLT); CLV.edit = null; clRefresh(); return;
+    }
+    if (t.closest("[data-clpadd]")) {
+      var inp = document.getElementById("cl-pname"), nm = inp && inp.value.trim(); if (!nm) { if (inp) inp.focus(); return; }
+      STAFF[nm] = { at: new Date().toISOString() }; save(LS_STAFF, STAFF); lgRender(); return;
+    }
+    if ((b = t.closest("[data-clprm]"))) {
+      if (!armed(b, tt({ en: "Remove?", nl: "Weg?" }))) return;
+      STAFF[b.getAttribute("data-clprm")] = { off: 1, at: new Date().toISOString() }; save(LS_STAFF, STAFF); lgRender(); return;
+    }
+  });
+
   /* online: e.s = this line is known to be in the database; e.d = changed
      here and not confirmed yet */
   var LGDB = null, LGRO = false, LGLIVE = false, LGSLOW = false, LGERR = false, LGQ = {}, LGFL = {}, LGNT = {};
   function lgBody(L, e) {
+    if (L === "clean") return { list: L, day: e.day, task: e.task, tx: e.tx || "", name: e.name || "", at: e.at || "" };
     var b = { list: L, day: e.day, drink: e.drink, grp: e.grp || "", name: e.name || "", at: e.at || "", paid: !!e.paid };
     if (L === "waste") { b.reason = e.reason || ""; b.table = e.table || ""; b.note = e.note || ""; }
     return b;
@@ -9538,10 +9724,20 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   /* The database's lines, plus what this phone wrote that is not online yet.
      A line that was online and is gone was removed on another phone. */
   function lgFromDb(snap) {
-    var sure = !snap.metadata.fromCache, next = { waste: [], closing: [] }, have = {}, up = [], mine = {};
-    ["waste", "closing"].forEach(function (L) { LOG[L].forEach(function (e) { mine[e.id] = [L, e]; }); });
+    var sure = !snap.metadata.fromCache, next = { waste: [], closing: [], clean: [] }, have = {}, up = [], mine = {};
+    ["waste", "closing", "clean"].forEach(function (L) { (LOG[L] || []).forEach(function (e) { mine[e.id] = [L, e]; }); });
     snap.docs.forEach(function (d) {
       var b = d.data && d.data();
+      if (b && b.list === "clean") {
+        /* 09.12.26: a cleaning tick */
+        var cd = String(b.day || ""), ct = String(b.task || "");
+        if (!/^\d{4}-\d\d-\d\d$/.test(cd) || !ct) return;
+        have[d.id] = 1;
+        var cm = mine[d.id];
+        if (cm && cm[0] === "clean" && cm[1].d) { next.clean.push(cm[1]); if (sure && !LGFL[d.id]) up.push(cm); return; }
+        next.clean.push({ id: d.id, day: cd, task: ct, tx: String(b.tx || ""), name: String(b.name || ""), at: String(b.at || ""), s: 1 });
+        return;
+      }
       if (!b || (b.list !== "waste" && b.list !== "closing")) return;
       var day = String(b.day || ""), drink = String(b.drink || "");
       if (!/^\d{4}-\d\d-\d\d$/.test(day) || !drink) return;
@@ -9569,7 +9765,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       next[m[0]].push(m[1]);
       if (!m[1].s && sure && !LGFL[id]) up.push(m);
     });
-    next.waste.sort(lgOrd); next.closing.sort(lgOrd);
+    next.waste.sort(lgOrd); next.closing.sort(lgOrd); next.clean.sort(lgOrd);
     LOG = next; lgSave();
     if (sure && !LGRO) up.forEach(function (m) { lgPut(m[0], m[1]); });
     lgRenderKeep();
@@ -9591,7 +9787,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   function lgStatus() {
     var n = 0, m, c = "warn";
-    LOG.waste.concat(LOG.closing).forEach(function (e) { if (!e.s) n++; });
+    LOG.waste.concat(LOG.closing, LOG.clean || []).forEach(function (e) { if (!e.s) n++; });
     if (!LGDB) m = { en: "Saved on this phone only.", nl: "Alleen op deze telefoon bewaard." };
     else if (LGRO) m = { en: "Only the owner and editors can add to the shared list, so what you add stays on this phone. Ask the owner to invite you as an editor.",
                          nl: "Alleen de eigenaar en bewerkers kunnen iets aan de gedeelde lijst toevoegen, dus wat je toevoegt blijft op deze telefoon. Vraag de eigenaar je als bewerker uit te nodigen." };
@@ -9635,10 +9831,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var LG_WHY = { staff: { en: "Employee mistake", nl: "Fout van medewerker" }, guest: { en: "Customer mistake", nl: "Fout van gast" } };
   var LG_LIST = { waste: { en: "Waste list", nl: "Wastelijst" }, closing: { en: "Closing drinks", nl: "Sluitingsdrankjes" },
                   /* 05.12.26: what was opened only; batches made are in History and Reports */
-                  made: { en: "Opened", nl: "Geopend" } };
+                  made: { en: "Opened", nl: "Geopend" },
+                  clean: { en: "Cleaning list", nl: "Schoonmaaklijst" } };
   function lgNames() {
     var n = {};
-    LOG.waste.concat(LOG.closing).forEach(function (e) { if (e.name) n[e.name] = 1; });
+    LOG.waste.concat(LOG.closing, LOG.clean || []).forEach(function (e) { if (e.name) n[e.name] = 1; });
     return Object.keys(n).sort();
   }
   function lgEntry(e) {
@@ -9675,9 +9872,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       "</div>";
   }
   function lgTabsHTML(day) {
-    return '<div class="lg-tabs" role="tablist">' + ["waste", "closing", "made"].map(function (k) {
+    return '<div class="lg-tabs" role="tablist">' + ["waste", "closing", "made", "clean"].map(function (k) {
       return '<button type="button" role="tab" data-lglist="' + k + '" aria-selected="' + (LOGV.list === k) + '">' + et(LG_LIST[k]) +
-        '<span class="lg-tn">' + (k === "made" ? mdCount(day) : LOG[k].filter(function (e) { return e.day === day; }).length) + "</span></button>";
+        '<span class="lg-tn">' + (k === "made" ? mdCount(day) : (LOG[k] || []).filter(function (e) { return e.day === day; }).length) + "</span></button>";
     }).join("") + "</div>";
   }
   /* ---- Made and opened (05.12.26) -------------------------------------
@@ -9806,6 +10003,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function lgHTML() {
     if (window.QUATRO_CREW) return lgCrewHTML();
     if (LOGV.list === "made") return mdHTML();
+    if (LOGV.list === "clean") return clListHTML();
     var L = LOGV.list, day = lgDay(), list = LOG[L], rows = list.filter(function (e) { return e.day === day; });
     var cnt = {};
     rows.forEach(function (e) { cnt[e.drink] = (cnt[e.drink] || 0) + 1; });
@@ -9972,7 +10170,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ["made",    { en: "Made here", nl: "Hier gemaakt" },       { en: "Batches made in the bar, from History on Prep and FIFO", nl: "Batches gemaakt in de bar, uit Geschiedenis op Prep en FIFO" }],
     ["opened",  { en: "Opened", nl: "Geopend" },              { en: "Cartons and bottles opened, one for every Today on a day dot", nl: "Pakken en flessen geopend, één voor elke Vandaag op een dagsticker" }],
     ["waste",   { en: "Waste", nl: "Waste" },                 { en: "Drinks on the waste list, with what each cost", nl: "Drankjes op de wastelijst, met wat elk kostte" }],
-    ["closing", { en: "Closing drinks", nl: "Sluitingsdrankjes" }, { en: "Drinks at closing, who for, paid or not", nl: "Drankjes bij sluiting, voor wie, betaald of niet" }]
+    ["closing", { en: "Closing drinks", nl: "Sluitingsdrankjes" }, { en: "Drinks at closing, who for, paid or not", nl: "Drankjes bij sluiting, voor wie, betaald of niet" }],
+    ["clean",   { en: "Cleaning", nl: "Schoonmaak" },         { en: "Every cleaning task ticked off: what, where, and who did it", nl: "Elke afgevinkte schoonmaaktaak: wat, waar en wie het deed" }]
   ];
   function rpTypeLabel(T) { for (var i = 0; i < RPT.length; i++) if (RPT[i][0] === T) return RPT[i][1]; return RPT[0][1]; }
   var RPDK = { mocktail: { en: "Mocktail", nl: "Mocktail" }, soft: { en: "Soft drink", nl: "Frisdrank" }, hot: { en: "Hot drink", nl: "Warme drank" } };
@@ -10014,6 +10213,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                      how: x.h ? "hand" : x.t ? "typed" : "today", n: 1 });
         });
       });
+    } else if (T === "clean") {
+      /* 09.12.26: who cleaned what, where */
+      var tm = {}; clTasks().forEach(function (t) { tm[t.id] = t; });
+      (LOG.clean || []).forEach(function (e) {
+        var tk = tm[e.task] || { t: e.tx || e.task, cat: "", bar: "", loc: "", f: "" };
+        out.push({ key: "clean:" + e.id, day: e.day, taskK: e.task, task: tk.t || e.tx || e.task, cat: tk.cat || "", bar: tk.bar || "", loc: tk.loc || "", who: e.name || "", often: tk.f || "" });
+      });
     } else {
       (LOG[T] || []).forEach(function (e) {
         out.push({ key: T + ":" + e.id, day: e.day, drink: e.drink || "", dkind: e.grp || "", reason: e.reason || "",
@@ -10053,6 +10259,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       { id: "n", l: { en: "Opened", nl: "Geopend" }, num: 1, k: function (r) { return r.n; }, s: function (r) { return String(r.n); }, n: function (r) { return r.n; }, sum: 1 },
       { id: "how", l: { en: "Noted by", nl: "Genoteerd via" }, k: function (r) { return r.how; }, s: function (r) { return tt(RPHOW[r.how]); } }
     ]);
+    else if (T === "clean") add([
+      { w: 1, id: "task", l: { en: "Task", nl: "Taak" }, k: function (r) { return r.taskK; }, s: function (r) { return r.task; } },
+      { id: "cat", l: { en: "Category", nl: "Categorie" }, k: function (r) { return r.cat; }, s: function (r) { return r.cat; } },
+      { id: "bar", l: { en: "Bar", nl: "Bar" }, k: function (r) { return r.bar; }, s: function (r) { return r.bar; } },
+      { id: "loc", l: { en: "Location", nl: "Plek" }, k: function (r) { return r.loc; }, s: function (r) { return r.loc; } },
+      { id: "who", l: { en: "Who", nl: "Wie" }, k: function (r) { return r.who; }, s: function (r) { return r.who; } },
+      { id: "often", l: { en: "How often", nl: "Hoe vaak" }, k: function (r) { return r.often; }, s: function (r) { return r.often ? tt(clEvery(r.often)[1]) : ""; } }
+    ]);
     else add([
       { w: 1, id: "drink", l: { en: "Drink", nl: "Drankje" }, k: function (r) { return r.drink; }, s: function (r) { return r.drink; } },
       { id: "dkind", l: { en: "Kind of drink", nl: "Soort drankje" }, k: function (r) { return r.dkind; }, s: function (r) { return RPDK[r.dkind] ? tt(RPDK[r.dkind]) : ""; } }
@@ -10080,9 +10294,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     return { order: order, off: off, shown: order.filter(function (id) { return off.indexOf(id) === -1; }).map(function (id) { return m[id]; }) };
   }
   var RPFILT = { made: [["line", "kind"], ["status"]], opened: [["line", "cat"], ["how"]],
-                 waste: [["drink", "reason", "who"], ["dkind"]], closing: [["drink", "who", "paid"], ["dkind"]] };
+                 waste: [["drink", "reason", "who"], ["dkind"]], closing: [["drink", "who", "paid"], ["dkind"]], clean: [["task", "who", "cat"], ["bar", "loc"]] };
   var RPGBY = { made: ["line", "kind", "status", "date", "week", "month"], opened: ["line", "cat", "how", "date", "week", "month"],
-                waste: ["drink", "reason", "who", "dkind", "date", "week", "month"], closing: ["drink", "who", "paid", "dkind", "date", "week", "month"] };
+                waste: ["drink", "reason", "who", "dkind", "date", "week", "month"], closing: ["drink", "who", "paid", "dkind", "date", "week", "month"],
+                clean: ["who", "task", "cat", "bar", "loc", "date", "week", "month"] };
   var RPPER = [["today", { en: "Today", nl: "Vandaag" }], ["yesterday", { en: "Yesterday", nl: "Gisteren" }],
     ["this-week", { en: "This week", nl: "Deze week" }], ["last-week", { en: "Last week", nl: "Vorige week" }],
     ["this-month", { en: "This month", nl: "Deze maand" }], ["last-month", { en: "Previous month", nl: "Vorige maand" }],
@@ -10225,7 +10440,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         rpPop("export", '<button type="button" class="rp-mi" data-rpexp="csv">' + et({ en: "Export as CSV", nl: "Exporteren als CSV" }) + "</button>" +
           '<button type="button" class="rp-mi" data-rpexp="xlsx">' + et({ en: "Export as Excel", nl: "Exporteren als Excel" }) + "</button>" +
           '<button type="button" class="rp-mi" data-rpexp="pdf">' + et({ en: "Export as PDF", nl: "Exporteren als pdf" }) + "</button>" +
-          '<button type="button" class="rp-mi" data-rpexp="all">' + et({ en: "Export (all four reports, Excel)", nl: "Exporteren (alle vier rapporten, Excel)" }) + "</button>", tt({ en: "Export", nl: "Exporteren" })) + "</div>" +
+          '<button type="button" class="rp-mi" data-rpexp="all">' + et({ en: "Export (all the reports, Excel)", nl: "Exporteren (alle rapporten, Excel)" }) + "</button>", tt({ en: "Export", nl: "Exporteren" })) + "</div>" +
       '<div class="rp-fw"><button type="button" class="rp-tb" data-rpopen="actions" aria-expanded="' + (RPUI.open === "actions") + '">' + et({ en: "Actions", nl: "Acties" }) +
         (nSel ? ' <b class="rp-fn">' + nSel + "</b>" : "") + ' <span class="rp-cv">▾</span></button>' +
         rpPop("actions", nSel ? actions.map(function (a) { return '<button type="button" class="rp-mi" data-rpact="' + a[0] + '">' + et(a[1]) + "</button>"; }).join("") +
@@ -10685,7 +10900,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-opened-v1":        ["map", function (v) { OPENED = v || {}; }, 1],
     "quatro-report-views-v1":  ["map", function (v) { RPV = v || {}; }, 1],
     "quatro-clean-freq-v1":    ["map", function (v) { CLF = v || {}; }, 1],
-    "quatro-clean-done-v1":    ["map", function (v) { CLD = v || {}; }, 1],
+    "quatro-clean-tasks-v1":   ["map", function (v) { CLT = v || {}; }, 1],
+    "quatro-staff-v1":         ["map", function (v) { STAFF = v || {}; }, 1],
     "quatro-sligro-orders-v1": ["map", function (v) { SLO = v || {}; }, 1],
     "quatro-sligro-ordered-v1": ["map", function (v) { SLM = v || {}; }, 1],
     "quatro-feat-parked-v1":   ["map", function (v) { FPARK = v || {}; }, 1]
