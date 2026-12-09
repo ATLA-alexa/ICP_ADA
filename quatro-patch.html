@@ -765,6 +765,22 @@ button.iv-tag.on { font-weight: 600; }
   padding: 4px 11px; border-radius: 999px; border: 1px solid var(--gold-pale); background: var(--limestone);
   color: var(--ink); cursor: pointer; line-height: 1.4; }
 .ops-go { display: flex; width: fit-content; }
+/* when it's quiet (09.12.26) */
+.cl-l { margin: 4px 0 0; padding: 0; list-style: none; counter-reset: cl; }
+.cl-t { counter-increment: cl; position: relative; padding: 10px 0 10px 34px; border-top: 1px dashed var(--limestone-deep); }
+.cl-t::before { content: counter(cl); position: absolute; inset-inline-start: 0; top: 10px; width: 24px; height: 24px; border-radius: 999px; background: var(--ink); color: #fff;
+  font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+[dir="rtl"] .cl-t { padding: 10px 34px 10px 0; }
+.cl-tx { display: block; }
+.cl-m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; font-size: 12.5px; }
+.cl-f { padding: 2px 10px; border-radius: 999px; background: var(--limestone-deep); font-weight: 600; }
+.cl-m select { font: inherit; font-size: 12.5px; min-height: 32px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--ink); background: #fff; }
+.cl-s { color: var(--ink-soft); }
+.cl-t.due .cl-s { color: #9E2B3B; font-weight: 600; }
+.cl-t.ok .cl-s { color: #2F6B3A; font-weight: 600; }
+.cl-b { margin-inline-start: auto; font: inherit; font-size: 12.5px; min-height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--gold); background: #fff; cursor: pointer; }
+.cl-t.due .cl-b { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cl-h { font-size: 12px; color: var(--ink-soft); margin: 6px 0 0; }
 .ops-gos { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .ops-go:hover, .ops-back:hover { background: rgba(168,134,60,.16); }
 .ops-go-t { color: var(--ink-soft); }
@@ -8265,10 +8281,22 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           items: {
             en: ["Wipe the station down after every drink.",
                  "Rinse tins, strainers and bar spoons straight away.",
-                 "Change cloths regularly. Yellow for cleaning, polish for glassware, never the same cloth."],
+                 /* 09.12.26: the colours as the bar uses them */
+                 "Change cloths regularly, and each colour only for its own job: blue for surfaces, yellow for floor spills, green for the coffee machine, white for polishing.",
+                 "Always out of the guests' sight: when the floor brings glasses back to the bar, take them out of sight straight away.",
+                 "The dishwasher rack with glasses in it only ever stands between the right side of the ice cream machine and the left side of the sink, out of the guests' sight. That goes for stacking it before washing and for drying and polishing after."],
             nl: ["Veeg het station na elk drankje af.",
                  "Spoel tins, zeven en barlepels meteen om.",
-                 "Wissel doeken regelmatig. Geel voor schoonmaken, polish voor glaswerk, nooit dezelfde doek."] } },
+                 "Wissel doeken regelmatig, en elke kleur alleen voor zijn eigen werk: blauw voor oppervlakken, geel voor gemorst op de vloer, groen voor de koffiemachine, wit om te poleren.",
+                 "Altijd uit het zicht van de gast: als de bediening glazen terugbrengt naar de bar, haal ze meteen uit het zicht.",
+                 "Het vaatwasrek met glazen staat alleen tussen de rechterkant van de ijsmachine en de linkerkant van de spoelbak, uit het zicht van de gast. Dat geldt bij het inruimen voor het wassen en bij het drogen en poleren erna."] } },
+        /* 09.12.26: what a quiet moment is for, in order; how often each comes
+           round is set by the owner */
+        { title: { en: "When it's quiet", nl: "Als het rustig is" },
+          items: {
+            en: ["A quiet moment is cleaning time, so the bar always looks cared for and nobody stands around behind it. Work down this list, in this order."],
+            nl: ["Een rustig moment is schoonmaaktijd, zodat de bar er altijd verzorgd uitziet en niemand erachter stilstaat. Werk deze lijst af, in deze volgorde."] },
+          extra: function () { return cleanHTML(); } },
         { title: { en: "Restock", nl: "Aanvullen" },
           items: {
             en: ["Speedrail bottles: top up as they go down.",
@@ -8291,6 +8319,59 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   ];
 
   var OPSTEP = 0;
+  /* ---- When it's quiet: the cleaning list (09.12.26) ------------------------
+     Each task comes round daily, weekly or monthly. Only the owner sets how
+     often; everyone sees it, taps Done, and sees when it was last done, so
+     the owner can follow how the cleaning is going and change the rhythm. */
+  var CLEAN = [
+    ["polish", "day",  { en: "Polish glasses.", nl: "Glazen poleren." }],
+    ["surf",   "day",  { en: "All glasses polished? Clean the surfaces, and the inside of the drying rack for the dishwasher racks.",
+                         nl: "Alle glazen gepoleerd? Maak de oppervlakken schoon, en de binnenkant van het droogrek voor de vaatwasrekken." }],
+    ["fridge", "week", { en: "Clean all the fridges: all-purpose cleaner (Allesreiniger) inside, glass cleaner (Glasreiniger) on the glass.",
+                         nl: "Maak alle koelingen schoon: allesreiniger van binnen, glasreiniger op het glas." }],
+    ["track",  "week", { en: "Clean the sliding-door tracks: the metal rails the glass fridge doors slide along. Both grooves fill up with dirt from the mocktails.",
+                         nl: "Maak de schuifdeurrails schoon: de metalen rails waarover de glazen koelkastdeuren schuiven. Beide groeven lopen vol met vuil van de mocktails." }]
+  ];
+  var CLFR = [["day", { en: "Daily", nl: "Dagelijks" }, 1], ["week", { en: "Weekly", nl: "Wekelijks" }, 7], ["month", { en: "Monthly", nl: "Maandelijks" }, 30]];
+  var LS_CLF = "quatro-clean-freq-v1", LS_CLD = "quatro-clean-done-v1";
+  var CLF = load(LS_CLF, {}), CLD = load(LS_CLD, {}), CL_OWNER = false;
+  (function () {
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    window.claude.use("user").then(function (u) { return u && typeof u.isOwner === "function" ? u.isOwner() : false; })
+      .then(function (y) { if (y === true) { CL_OWNER = true; clPaint(); } }, function () {});
+  })();
+  function clFreq(k, def) { var f = CLF[k]; return CLFR.some(function (x) { return x[0] === f; }) ? f : def; }
+  function cleanInner() {
+    var today = lgToday();
+    return '<ol class="cl-l">' + CLEAN.map(function (c) {
+      var f = clFreq(c[0], c[1]), every = CLFR.filter(function (x) { return x[0] === f; })[0], d = CLD[c[0]] && CLD[c[0]].d;
+      var ago = d ? phDays(lgDate(d), lgDate(today)) : null, due = ago == null || ago >= every[2], doneToday = d === today;
+      var st = doneToday ? tt({ en: "Done today", nl: "Vandaag gedaan" })
+        : due ? (d ? tt({ en: "Due now, last done ", nl: "Nu aan de beurt, laatst gedaan " }) + dotOf(lgDate(d)) : tt({ en: "Due now, not done yet", nl: "Nu aan de beurt, nog niet gedaan" }))
+        : tt({ en: "Last done ", nl: "Laatst gedaan " }) + dotOf(lgDate(d));
+      return '<li class="cl-t' + (due && !doneToday ? " due" : doneToday ? " ok" : "") + '"><span class="cl-tx">' + et(c[2]) + '</span><span class="cl-m">' +
+        (CL_OWNER ? '<select data-clf="' + c[0] + '" aria-label="' + et({ en: "How often", nl: "Hoe vaak" }) + '">' + CLFR.map(function (x) {
+            return '<option value="' + x[0] + '"' + (x[0] === f ? " selected" : "") + ">" + et(x[1]) + "</option>"; }).join("") + "</select>"
+          : '<span class="cl-f">' + et(every[1]) + "</span>") +
+        '<span class="cl-s">' + esc(st) + "</span>" +
+        '<button type="button" class="cl-b" data-cldone="' + c[0] + '">' + (doneToday ? et({ en: "Undo", nl: "Ongedaan" }) : et({ en: "Done", nl: "Gedaan" })) + "</button></span></li>";
+    }).join("") + "</ol>" +
+      '<p class="cl-h">' + (CL_OWNER ? et({ en: "You set how often each one comes round. Everyone sees it and taps Done.", nl: "Jij bepaalt hoe vaak elke taak terugkomt. Iedereen ziet het en tikt op Gedaan." })
+        : et({ en: "How often each one comes round is set by the owner.", nl: "Hoe vaak elke taak terugkomt, bepaalt de eigenaar." })) + "</p>";
+  }
+  function cleanHTML() { return '<div class="cl-box">' + cleanInner() + "</div>"; }
+  function clPaint() { Array.prototype.forEach.call(document.querySelectorAll("#root .cl-box"), function (b) { b.innerHTML = cleanInner(); }); }
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || !t.getAttribute || !t.getAttribute("data-clf") || !CL_OWNER) return;
+    CLF[t.getAttribute("data-clf")] = t.value; save(LS_CLF, CLF); clPaint();
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-cldone]"); if (!b) return;
+    var k = b.getAttribute("data-cldone"), today = lgToday(), cur = CLD[k] || {};
+    if (cur.d === today) { if (cur.p) CLD[k] = { d: cur.p }; else delete CLD[k]; }
+    else CLD[k] = { d: today, p: cur.d || "" };
+    save(LS_CLD, CLD); clPaint();
+  });
   /* The soft drinks fridges, as the bar set them out on 01.12.26: each
      door top to bottom, each drink a tap away from its Inventory line. */
   var SOFTFR = [
@@ -10296,6 +10377,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-prep-hist-v1":     ["map", function (v) { PHIST = v || {}; }, 1],
     "quatro-opened-v1":        ["map", function (v) { OPENED = v || {}; }, 1],
     "quatro-report-views-v1":  ["map", function (v) { RPV = v || {}; }, 1],
+    "quatro-clean-freq-v1":    ["map", function (v) { CLF = v || {}; }, 1],
+    "quatro-clean-done-v1":    ["map", function (v) { CLD = v || {}; }, 1],
     "quatro-feat-parked-v1":   ["map", function (v) { FPARK = v || {}; }, 1]
   };
   var SYDB = null, SYSNAP = false, SYR = {}, SYQ = {}, SYFLY = {}, SYT = {}, SYWAIT = {}, SYWT = null, SYBADK = {}, SYCHG = false;
