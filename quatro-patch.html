@@ -1351,6 +1351,7 @@ body.j-open #j-sheet { display: block; position: fixed; inset: 0; z-index: 85; b
 .mt-x { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 .mt-x .mt-b { flex: 1 1 200px; }
 .mt-st { font-size: 12.5px; color: #2F6B3A; min-height: 18px; margin: 8px 0; }
+.mt-off { color: #8A4B12; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .mt-del { font: inherit; font-size: 13px; background: none; border: 0; color: #9E2B3B; cursor: pointer; padding: 10px 0; text-decoration: underline; }
 .mt-del.is-armed { background: #9E2B3B; color: #fff; padding: 8px 12px; border-radius: 8px; text-decoration: none; }
 .mtb .mtb-k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
@@ -11309,7 +11310,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      meeting has its agenda points, and under each what was said, what was
      decided and what is to do. It prints as a booklet (or PDF) and saves
      as a Word file. */
-  var MT = { list: null, loading: false, err: false, cur: null, t: null, state: "" };
+  var MT = { list: null, live: false, sub: null, err: false, slow: false, off: false, tries: 0, tm: null, cur: null, t: null, q: null, busy: 0, del: {}, state: "" };
   var MTL = {
     meetings: { en: "Meetings", nl: "Vergaderingen" }, add: { en: "+ New meeting", nl: "+ Nieuwe vergadering" },
     priv: { en: "Kept with J's notes: only you can see them.", nl: "Bewaard bij de notities van J: alleen jij kunt ze zien." },
@@ -11323,7 +11324,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     word: { en: "Word file (.docx)", nl: "Word-bestand (.docx)" }, del: { en: "Delete this meeting", nl: "Deze vergadering verwijderen" },
     saving: { en: "Saving…", nl: "Bewaren…" }, saved: { en: "Saved", nl: "Bewaard" },
     unsaved: { en: "Not saved yet: check the connection. What you typed stays on screen.", nl: "Nog niet bewaard: controleer de verbinding. Wat je typte blijft staan." },
-    loadErr: { en: "Could not load the meetings. Check the connection and open J again.", nl: "De vergaderingen konden niet laden. Controleer de verbinding en open J opnieuw." },
+    loadErr: { en: "Could not load the meetings. Check the connection, then try again.", nl: "De vergaderingen konden niet laden. Controleer de verbinding en probeer het opnieuw." },
+    slow: { en: "This is taking long. Check the connection, then try again.", nl: "Dit duurt lang. Controleer de verbinding en probeer het opnieuw." },
+    retry: { en: "Try again", nl: "Opnieuw proberen" },
+    off: { en: "Not updating live right now.", nl: "Werkt nu niet live bij." },
+    live: { en: "Updated from your other screen", nl: "Bijgewerkt vanaf je andere scherm" },
     week: { en: "The week before the meeting", nl: "De week voor de vergadering" },
     wWaste: { en: "Waste", nl: "Waste" }, wClose: { en: "Closing drinks", nl: "Sluitingsdrankjes" },
     wMade: { en: "Batches made", nl: "Batches gemaakt" }, wOpen: { en: "Cartons and bottles opened", nl: "Pakken en flessen geopend" },
@@ -11335,33 +11340,107 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function mtT(k) { return tt(MTL[k]); }
   function mtE(k) { return et(MTL[k]); }
   function mtSort() { MT.list.sort(function (a, b) { return (b.date || "") < (a.date || "") ? -1 : (b.date || "") > (a.date || "") ? 1 : (b.at || "") < (a.at || "") ? -1 : 1; }); }
-  function mtLoad() {
-    if (MT.list || MT.loading) return;
-    MT.loading = true; MT.err = false;
+  /* All meetings live in one document, brief/meetings, as items by id.
+     The app watches it, so what you change on one screen shows on the
+     other while you look. Your own typing is never overwritten: a change
+     from elsewhere waits until what you typed is saved. */
+  function mtLoad(force) {
+    if (MT.live && !force) return;
+    if (MT.sub) { try { MT.sub(); } catch (_) {} MT.sub = null; }
+    MT.live = true; MT.err = false; MT.slow = false; MT.off = false;
+    clearTimeout(MT.tm);
+    MT.tm = setTimeout(function () { if (!MT.list) { MT.slow = true; mtShow(); } }, 10000);
     window.claude.use("db").then(function (db) {
       if (!db) throw new Error("no db");
-      return db.collection("brief").where("kind", "==", "mtg").get();
-    }).then(function (q) {
-      MT.loading = false;
-      MT.list = q.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; x.points = x.points || []; return x; });
-      mtSort(); jRender();
-    }, function () { MT.loading = false; MT.err = true; jRender(); });
+      var ref = db.doc("brief/meetings");
+      MT.sub = ref.onSnapshot(mtApply, function (e) {
+        MT.sub = null; MT.live = false;
+        if (e && e.code === "unavailable" && (MT.tries = (MT.tries || 0) + 1) <= 3) { setTimeout(function () { mtLoad(true); }, 2500 + Math.random() * 2500); return; }
+        if (MT.list) MT.off = true; else { MT.err = true; clearTimeout(MT.tm); }
+        mtShow();
+      });
+      return ref.get().then(function (s) { if (!MT.list) mtApply(s); });
+    }).catch(function () { if (!MT.list) { MT.live = false; MT.err = true; clearTimeout(MT.tm); mtShow(); } });
   }
-  function mtBody(m) { return { kind: "mtg", title: m.title || "", date: m.date || "", who: m.who || "", points: m.points || [], at: new Date().toISOString() }; }
+  function mtShow() { if (JB.open && (JB.page || jPage()) === "mtg") jRender(); }
+  function mtClone(id, x) {
+    var m = JSON.parse(JSON.stringify(x)); m.id = id;
+    m.points = m.points && m.points.length ? m.points : [{ t: "", n: "", d: "", a: "" }];
+    return m;
+  }
+  function mtApply(s) {
+    var d = s && s.exists ? s.data() : null, items = (d && d.items) || {}, cur = MT.cur, curHit = false, curRedo = false;
+    var first = !MT.list;
+    MT.tries = 0; MT.slow = false; MT.err = false; MT.off = false; clearTimeout(MT.tm);
+    var list = [];
+    Object.keys(items).forEach(function (id) {
+      var x = items[id];
+      if (!x || x.gone || MT.del[id]) {
+        if (cur && cur.id === id && !MT.del[id]) { MT.cur = cur = null; curRedo = true; }
+        return;
+      }
+      if (cur && cur.id === id) {
+        curHit = true;
+        if (!MT.t && !MT.busy && !(s.metadata && s.metadata.hasPendingWrites) && (x.at || "") !== (cur.at || "")) {
+          var r = mtClone(id, x), shape = r.points.length !== cur.points.length;
+          cur.title = r.title || ""; cur.date = r.date || ""; cur.who = r.who || ""; cur.points = r.points; cur.at = r.at;
+          curRedo = shape || "patch";
+        }
+        list.push(cur);
+      } else list.push(mtClone(id, x));
+    });
+    if (cur && !curHit) list.push(cur);
+    MT.list = list; mtSort();
+    if (!JB.open || (JB.page || jPage()) !== "mtg") return;
+    if (first || !MT.cur) { jRender(); return; }
+    if (curRedo === "patch" && mtPatch()) { mtState("live"); return; }
+    if (curRedo) { jRender(); mtState("live"); }
+  }
+  /* put what came in into the boxes on screen without redrawing them, so
+     the keyboard stays up on a phone */
+  function mtPatch() {
+    var s = document.getElementById("j-sheet"), m = MT.cur;
+    if (!s || !m || s.querySelectorAll(".mt-p").length !== m.points.length) return false;
+    var a = document.activeElement;
+    [].forEach.call(s.querySelectorAll("[data-mtf],[data-mtp]"), function (el) {
+      var f = el.getAttribute("data-mtf"), p = el.getAttribute("data-mtp"), v;
+      if (f) v = m[f] || ""; else { var q = p.split("|"), pt = m.points[+q[0]]; v = pt ? pt[q[1]] || "" : ""; }
+      if (el.value === v) return;
+      var at = el === a ? Math.min(el.selectionStart || 0, v.length) : -1;
+      el.value = v;
+      if (at >= 0) { try { el.setSelectionRange(at, at); } catch (_) {} }
+    });
+    return true;
+  }
+  function mtBody(m) { return { title: m.title || "", date: m.date || "", who: m.who || "", points: m.points || [], at: new Date().toISOString() }; }
   function mtState(s) { MT.state = s; var e = document.querySelector("#j-sheet .mt-st"); if (e) e.textContent = s ? mtT(s) : ""; }
+  /* one write at a time; a merge into the one meeting, so the others stay
+     as they are. The document is made only when it is truly not there. */
+  function mtPut(id, body) {
+    MT.busy++;
+    var job = function () {
+      return window.claude.use("db").then(function (db) {
+        if (!db) throw new Error("no db");
+        var ref = db.doc("brief/meetings"), it = {}; it[id] = body;
+        return ref.update({ items: it }).catch(function (e) {
+          return ref.get().then(function (s) { if (s.exists) throw e; return ref.set({ items: it }); });
+        });
+      });
+    };
+    var p = (MT.q || Promise.resolve()).then(job, job);
+    MT.q = p.then(function () {}, function () {});
+    return p.then(function (r) { MT.busy--; return r; }, function (e) { MT.busy--; throw e; });
+  }
   function mtWrite(m) {
-    mtState("saving");
-    window.claude.use("db").then(function (db) {
-      if (!db) throw new Error("no db");
-      return db.doc("brief/" + m.id).set(mtBody(m));
-    }).then(function () { if (!MT.t) mtState("saved"); }, function () { mtState("unsaved"); });
+    var body = mtBody(m); m.at = body.at; mtState("saving");
+    mtPut(m.id, body).then(function () { if (!MT.t && !MT.busy) mtState("saved"); }, function () { mtState("unsaved"); });
   }
   function mtLater() { var m = MT.cur; if (!m) return; clearTimeout(MT.t); mtState("saving"); MT.t = setTimeout(function () { MT.t = null; mtWrite(m); }, 1200); }
   function mtNow() { var m = MT.cur; if (!m) return; clearTimeout(MT.t); MT.t = null; mtWrite(m); }
   function mtNew() {
-    var d = new Date(), id = "mtg-" + lgISO(d).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6);
-    var m = { id: id, kind: "mtg", title: "", date: lgISO(d), who: "", points: [{ t: "", n: "", d: "", a: "" }] };
-    MT.list = MT.list || []; MT.list.unshift(m); MT.cur = m; mtWrite(m);
+    var d = new Date(), id = "m" + lgISO(d).replace(/-/g, "") + Math.random().toString(36).slice(2, 7).replace(/[^a-z0-9]/g, "x");
+    var m = { id: id, title: "", date: lgISO(d), who: "", points: [{ t: "", n: "", d: "", a: "" }] };
+    MT.list = MT.list || []; MT.list.unshift(m); MT.cur = m; MT.state = ""; mtWrite(m);
   }
   function mtLong(iso) {
     if (!iso) return "";
@@ -11370,12 +11449,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   function mtCount(m) { var n = (m.points || []).length; return n === 1 ? mtT("point1") : mtT("points").replace("{n}", n); }
   function mtHTML() {
-    if (MT.err) return '<p class="j-m">' + mtE("loadErr") + "</p>";
-    if (!MT.list) { mtLoad(); return '<p class="j-m">' + et({ en: "Loading…", nl: "Laden…" }) + "</p>"; }
+    var retry = '<button type="button" class="mt-b mt-go" data-mtretry="1">' + mtE("retry") + "</button>";
+    if (MT.err) return '<p class="j-m">' + mtE("loadErr") + "</p>" + retry;
+    if (!MT.list) { mtLoad(); return '<p class="j-m">' + et({ en: "Loading…", nl: "Laden…" }) + "</p>" + (MT.slow ? '<p class="j-m">' + mtE("slow") + "</p>" + retry : ""); }
+    var off = MT.off ? '<p class="j-m mt-off">' + mtE("off") + " " + retry + "</p>" : "";
     var m = MT.cur;
     if (!m) {
       return '<div class="mt-top"><h3>' + mtE("meetings") + '</h3><button type="button" class="mt-b mt-go" data-mtnew="1">' + mtE("add") + "</button></div>" +
-        '<p class="j-m">' + mtE("priv") + "</p>" +
+        '<p class="j-m">' + mtE("priv") + "</p>" + off +
         (MT.list.length ? MT.list.map(function (x) {
           return '<button type="button" class="mt-item" data-mtopen="' + esc(x.id) + '"><b>' + esc(x.title || mtT("untitled")) + "</b><span>" +
             esc(x.date ? dotOf(lgDate(x.date)) : "") + (x.who ? " · " + esc(x.who) : "") + " · " + esc(mtCount(x)) + "</span></button>";
@@ -11384,7 +11465,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var ta = function (i, f, label, ph) {
       return '<label class="mt-l">' + label + '<textarea rows="3" data-mtp="' + i + "|" + f + '"' + (ph ? ' placeholder="' + ph + '"' : "") + ">" + esc(m.points[i][f] || "") + "</textarea></label>";
     };
-    return '<button type="button" class="mt-back" data-mtback="1">← ' + mtE("back") + "</button>" +
+    return '<button type="button" class="mt-back" data-mtback="1">← ' + mtE("back") + "</button>" + off +
       '<label class="mt-l mt-tl">' + mtE("title") + '<input type="text" data-mtf="title" value="' + esc(m.title || "") + '" placeholder="' + mtE("titlePh") + '"></label>' +
       '<div class="mt-row"><label class="mt-l">' + mtE("date") + '<input type="date" data-mtf="date" value="' + esc(m.date || "") + '"></label>' +
       '<label class="mt-l mt-who">' + mtE("who") + '<input type="text" data-mtf="who" value="' + esc(m.who || "") + '" placeholder="' + mtE("whoPh") + '"></label></div>' +
@@ -11503,6 +11584,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   document.addEventListener("click", function (e) {
     var t = e.target; if (!JB.on || !t || !t.closest || !t.closest("#j-sheet")) return;
     var b;
+    if (t.closest("[data-mtretry]")) { MT.tries = 0; mtLoad(true); jRender(); return; }
     if (t.closest("[data-mtnew]")) { mtNew(); jRender(); var ti = document.querySelector('#j-sheet [data-mtf="title"]'); if (ti) ti.focus(); return; }
     if ((b = t.closest("[data-mtopen]"))) { var id = b.getAttribute("data-mtopen"); MT.cur = (MT.list || []).filter(function (x) { return x.id === id; })[0] || null; MT.state = ""; jRender(); return; }
     if (t.closest("[data-mtback]")) { if (MT.t) mtNow(); MT.cur = null; if (MT.list) mtSort(); jRender(); return; }
@@ -11514,9 +11596,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if ((b = t.closest("[data-mtrmp]"))) { if (!armed(b, tt({ en: "Remove?", nl: "Weg?" }))) return; P.splice(+b.getAttribute("data-mtrmp"), 1); if (!P.length) P.push({ t: "", n: "", d: "", a: "" }); mtNow(); jRender(); return; }
     if ((b = t.closest("[data-mtrm]"))) {
       if (!armed(b, tt({ en: "Tap again to delete this meeting", nl: "Tik nog eens om deze vergadering te verwijderen" }))) return;
-      var gone = MT.cur; clearTimeout(MT.t); MT.t = null;
-      MT.list = (MT.list || []).filter(function (x) { return x !== gone; }); MT.cur = null; jRender();
-      window.claude.use("db").then(function (db) { if (db) return db.doc("brief/" + gone.id).delete(); }).catch(function () {});
+      var gone = MT.cur; clearTimeout(MT.t); MT.t = null; MT.del[gone.id] = 1;
+      MT.list = (MT.list || []).filter(function (x) { return x !== gone; }); MT.cur = null; MT.state = ""; jRender();
+      mtPut(gone.id, { gone: true, title: "", who: "", points: [], at: new Date().toISOString() }).catch(function () {});
       return;
     }
     if (t.closest("[data-mtbook]")) {
