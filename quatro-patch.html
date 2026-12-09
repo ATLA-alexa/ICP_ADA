@@ -765,6 +765,49 @@ button.iv-tag.on { font-weight: 600; }
   padding: 4px 11px; border-radius: 999px; border: 1px solid var(--gold-pale); background: var(--limestone);
   color: var(--ink); cursor: pointer; line-height: 1.4; }
 .ops-go { display: flex; width: fit-content; }
+/* Sligro order days and orders (09.12.26) */
+.so-bar { border: 1px solid var(--gold-pale); border-radius: 14px; background: #fff; padding: 12px 14px; margin: 10px 0 14px; }
+.so-bar.on { border: 2px solid #C2831C; background: #FFF6E3; }
+.so-h { margin: 0 0 2px; font-size: 18px; font-weight: 700; }
+.so-t { margin: 2px 0; font-size: 13.5px; color: var(--ink-soft); }
+.so-bar.on .so-t { color: var(--ink); }
+.so-low { margin: 6px 0 2px; font-size: 14px; }
+.so-list summary, .so-hist summary, .so-other summary { cursor: pointer; color: var(--gold); font-weight: 600; font-size: 13px; margin: 4px 0; }
+.so-list ul { list-style: none; padding: 0; margin: 4px 0; }
+.so-list li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px dashed var(--limestone-deep); font-size: 13.5px; }
+.so-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.so-b { font: inherit; font-size: 13.5px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--gold); background: #fff; color: var(--ink); cursor: pointer; }
+.so-go { background: var(--ink); color: #fff; border-color: var(--ink); }
+.so-b:disabled { opacity: .4; }
+.so-hint { font-size: 12px; color: var(--ink-soft); margin: 8px 0 0; }
+.so-o { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--limestone-deep); font-size: 13px; }
+.so-x { font: inherit; font-size: 12px; border: 1px solid var(--gold-pale); background: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+.so-x.is-armed { background: #9E2B3B; color: #fff; }
+.so-ord { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px; padding: 2px 8px; border-radius: 999px; background: #E7F2E4; color: #2F6B3A; font-size: 12.5px; font-weight: 600; }
+.so-for { font-weight: 400; }
+.so-today { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #C2831C; color: #fff; font-size: 11.5px; font-weight: 700; margin-bottom: 3px; }
+#so-sheet { display: none; }
+body.so-open #so-sheet { display: block; position: fixed; inset: 0; z-index: 90; background: rgba(26,22,16,.4); }
+.so-box { position: absolute; inset: auto 0 0 0; max-height: 88vh; overflow-y: auto; background: #fff; border-radius: 18px 18px 0 0; padding: 14px 16px 24px; box-sizing: border-box; }
+@media (min-width: 720px) { .so-box { inset: 6vh auto auto 50%; transform: translateX(-50%); width: 600px; border-radius: 18px; max-height: 86vh; } }
+.so-bh { display: flex; align-items: center; justify-content: space-between; }
+.so-bh b { font-size: 18px; }
+.so-cl { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; font-size: 20px; cursor: pointer; }
+.so-fn { font-size: 12px; color: var(--ink-soft); margin: 2px 0 8px; word-break: break-all; }
+.so-err { color: #9E2B3B; font-size: 14px; }
+.so-dates { display: flex; flex-wrap: wrap; gap: 10px; }
+.so-dates label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-weight: 600; flex: 1 1 150px; }
+.so-dates input { font: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--ink); min-height: 40px; padding: 0 10px; border: 1px solid var(--gold-pale); border-radius: 10px; }
+.so-rows { margin-top: 8px; }
+.so-r { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--limestone-deep); }
+.so-r.off .so-rn { opacity: .45; text-decoration: line-through; }
+.so-r > input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--ink); flex: none; }
+.so-rn { flex: 1; min-width: 0; }
+.so-rn b { display: block; font-size: 14.5px; }
+.so-rn small { color: var(--ink-soft); font-size: 12px; }
+.so-q { width: 64px; font: inherit; font-size: 16px; text-align: center; min-height: 40px; border: 1px solid var(--gold-pale); border-radius: 10px; }
+.so-w { font-size: 13px; color: var(--ink-soft); min-width: 54px; }
+.so-other ul { font-size: 12.5px; padding-inline-start: 18px; color: var(--ink-soft); }
 /* when it's quiet (09.12.26) */
 .cl-l { margin: 4px 0 0; padding: 0; list-style: none; counter-reset: cl; }
 .cl-t { counter-increment: cl; position: relative; padding: 10px 0 10px 34px; border-top: 1px dashed var(--limestone-deep); }
@@ -3567,8 +3610,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             : k.short > 0 ? tidy(k.short) + " " + esc(unitN(r.unit, k.short)) + eqSpan(r, k.short)
             : et({ en: "covered", nl: "gedekt" })) + "</td>";
       case "order":
-        var odr = orderOf(r, k);
-        return '<td data-c="order" class="c-order' + (odr ? "" : " none") + '"' + lab + '>' + orderHTML(odr, k) + "</td>";
+        /* 09.12.26: ordered with Sligro, or to order today */
+        var odr = orderOf(r, k), slm = slActive(r.id);
+        if (slm) return '<td data-c="order" class="c-order"' + lab + ">" + slOrdBadge(slm) + "</td>";
+        var odt = odr && !window.QUATRO_CREW && (r.supplier || "") === "Sligro" && slIsOrderDay(lgToday());
+        return '<td data-c="order" class="c-order' + (odr ? "" : " none") + '"' + lab + '>' +
+          (odt ? '<span class="so-today">' + et({ en: "Order today", nl: "Vandaag bestellen" }) + "</span> " : "") + orderHTML(odr, k) + "</td>";
       case "cost":
         return '<td data-c="cost" class="c-cost num"' + lab + '>' + costHTML(r, k) + "</td>";
       case "where":
@@ -4108,6 +4155,265 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function ivMoreOpen() {
     return !!(IVVIEW.more || MGR || FILTER !== "all" || ivSortVal() === "more");
   }
+  /* ---- Sligro: order days and the orders placed (09.12.26) -----------------
+     Sligro delivers on Tuesday, Thursday, Friday and Saturday, so the order
+     goes in the day before: Monday, Wednesday, Thursday or Friday. On those
+     days the top of the Inventory says so and lists what is low and not
+     ordered yet. An order placed with Sligro can be uploaded as a PDF, CSV,
+     Excel or text file: its lines are matched to the Inventory by Sligro's
+     article number, checked on a review screen, and marked Ordered for
+     everyone, online, until the delivery day. The file itself is read on
+     this phone and not kept; what is kept is the list of lines. */
+  var SL_DEL = [2, 4, 5, 6];
+  var SL_PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+  var LS_SLO = "quatro-sligro-orders-v1", LS_SLM = "quatro-sligro-ordered-v1";
+  var SLO = load(LS_SLO, {}), SLM = load(LS_SLM, {}), SLR = null;
+  function slAdd(iso, n) { var d = lgDate(iso); d.setDate(d.getDate() + n); return lgISO(d); }
+  function slIsDel(iso) { return SL_DEL.indexOf(lgDate(iso).getDay()) > -1; }
+  function slIsOrderDay(iso) { return slIsDel(slAdd(iso, 1)); }
+  function slNextOrderDay(iso) { for (var i = 0; i < 8; i++) if (slIsOrderDay(slAdd(iso, i))) return slAdd(iso, i); return iso; }
+  function slNextDel(iso) { for (var i = 1; i < 9; i++) if (slIsDel(slAdd(iso, i))) return slAdd(iso, i); return slAdd(iso, 1); }
+  function slActive(id) { var m = SLM[id]; return m && m.for >= lgToday() ? m : null; }
+  function slOrdBadge(m) {
+    return '<span class="so-ord">✓ ' + et({ en: "Ordered", nl: "Besteld" }) + " <b>" + esc(String(m.n)) + "</b>" + (m.w ? " &times; " + esc(m.w) : "") +
+      ' <span class="so-for">' + esc(tt({ en: "for ", nl: "voor " }) + dotOf(lgDate(m.for))) + "</span></span>";
+  }
+  function slLow() {
+    return ROWS.filter(function (r) { return (r.supplier || "") === "Sligro"; }).map(function (r) { return { r: r, k: calcRow(r) }; })
+      .filter(function (x) { return x.k.short > 0 && !slActive(x.r.id); });
+  }
+  function slBarHTML() {
+    if (window.QUATRO_CREW) return "";
+    var today = lgToday(), od = slIsOrderDay(today), next = od ? today : slNextOrderDay(today), del = slNextDel(next);
+    var low = od ? slLow() : [], cost = 0;
+    low.forEach(function (x) { var o = orderOf(x.r, x.k); if (o && o.cost != null) cost += o.cost; });
+    var orders = Object.keys(SLO).map(function (k) { var o = SLO[k]; o.id = k; return o; }).filter(function (o) { return o && o.on; })
+      .sort(function (a, b) { return a.on < b.on ? 1 : a.on > b.on ? -1 : (a.at < b.at ? 1 : -1); });
+    return '<div class="so-bar' + (od ? " on" : "") + '">' +
+      (od ? '<p class="so-h">🚚 ' + et({ en: "Sligro order day", nl: "Sligro-besteldag" }) + "</p>" +
+            '<p class="so-t">' + esc(tt({ en: "Order today, delivered tomorrow, ", nl: "Vandaag bestellen, morgen geleverd, " }) + dotOf(lgDate(del)) + ".") + "</p>"
+          : '<p class="so-t">' + esc(tt({ en: "Next Sligro order day: ", nl: "Volgende Sligro-besteldag: " }) + dotOf(lgDate(next)) +
+            tt({ en: ", delivered ", nl: ", geleverd " }) + dotOf(lgDate(del)) + ".") + "</p>") +
+      (od ? (low.length ? '<p class="so-low"><b>' + esc((low.length === 1 ? tt({ en: "1 line is low", nl: "1 regel is laag" }) : tln("{n} lines are low", "{n} regels zijn laag").replace("{n}", low.length))) + "</b> " +
+            esc(tt({ en: "and not ordered yet", nl: "en nog niet besteld" }) + (cost ? " · " + tt({ en: "about ", nl: "ongeveer " }) + "€ " + n2(cost) : "")) + "</p>" +
+            '<details class="so-list"><summary>' + et({ en: "What to order", nl: "Wat te bestellen" }) + "</summary><ul>" + low.map(function (x) {
+              var o = orderOf(x.r, x.k);
+              return "<li><span>" + esc(rowName(x.r)) + "</span><b>" + (o ? o.n + (packWord(o.e) ? " × " + esc(packWord(o.e)) : " " + et(o.n === 1 ? { en: "piece", nl: "stuk" } : { en: "pieces", nl: "stuks" })) : esc(tidy(x.k.short) + " " + unitN(x.r.unit, x.k.short))) + "</b></li>";
+            }).join("") + "</ul></details>"
+          : '<p class="so-t">' + et({ en: "Nothing from Sligro is low, or it is all ordered.", nl: "Niets van Sligro is laag, of het is allemaal besteld." }) + "</p>") : "") +
+      '<div class="so-acts">' + (od && low.length ? '<button type="button" class="so-b" data-slshort="1">' + et({ en: "Show only what's low", nl: "Alleen wat laag is" }) + "</button>" : "") +
+        '<button type="button" class="so-b so-go" data-slup="1">' + et({ en: "Upload a Sligro order", nl: "Sligro-bestelling uploaden" }) + "</button>" +
+        '<input type="file" id="so-file" hidden accept=".pdf,.csv,.tsv,.txt,.xlsx,application/pdf,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>' +
+      '<p class="so-hint">' + et({ en: "PDF, CSV, Excel or text, as Sligro sends it. The lines are matched by Sligro's article number and you check them before anything is marked.",
+                                    nl: "Pdf, CSV, Excel of tekst, zoals Sligro het stuurt. De regels worden gekoppeld op het artikelnummer van Sligro en jij controleert ze voordat er iets gemarkeerd wordt." }) + "</p>" +
+      (orders.length ? '<details class="so-hist"><summary>' + esc(tln("Orders uploaded: {n}", "Geüploade bestellingen: {n}").replace("{n}", orders.length)) + "</summary>" + orders.slice(0, 12).map(function (o) {
+        return '<div class="so-o"><span><b>' + esc(dotOf(lgDate(o.on))) + "</b> → " + esc(dotOf(lgDate(o.for))) + " · " +
+          esc(o.lines.length === 1 ? tt({ en: "1 line", nl: "1 regel" }) : tln("{n} lines", "{n} regels").replace("{n}", o.lines.length)) + (o.file ? " · " + esc(o.file) : "") + "</span>" +
+          '<button type="button" class="so-x" data-slundo="' + esc(o.id) + '">' + et({ en: "Undo", nl: "Ongedaan" }) + "</button></div>";
+      }).join("") + "</details>" : "") + "</div>";
+  }
+  /* ---- reading the file ---- */
+  function slPdfLib() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    return new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = SL_PDFJS + "pdf.min.js";
+      s.onload = function () { var L = window.pdfjsLib; if (!L) { rej(new Error("pdf")); return; } L.GlobalWorkerOptions.workerSrc = SL_PDFJS + "pdf.worker.min.js"; res(L); };
+      s.onerror = function () { rej(new Error("pdf")); };
+      document.head.appendChild(s);
+    });
+  }
+  function slPdfLines(buf) {
+    return slPdfLib().then(function (L) { return L.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise; }).then(function (doc) {
+      var ps = [];
+      for (var i = 1; i <= doc.numPages; i++) ps.push(doc.getPage(i).then(function (pg) { return pg.getTextContent(); }));
+      return Promise.all(ps).then(function (cs) {
+        var out = [];
+        cs.forEach(function (c) {
+          var rows = {};
+          c.items.forEach(function (it) { if (!it.str || !it.str.trim()) return; var y = Math.round(it.transform[5] / 3); (rows[y] = rows[y] || []).push([it.transform[4], it.str]); });
+          Object.keys(rows).sort(function (a, b) { return b - a; }).forEach(function (y) {
+            out.push(rows[y].sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; }).join("  "));
+          });
+        });
+        return { lines: out };
+      });
+    });
+  }
+  function slCsvRows(text) {
+    var ls = String(text).replace(/^﻿/, "").replace(/\r\n?/g, "\n").split("\n");
+    var head = ls.slice(0, 5).join("\n"), cnt = function (c) { return head.split(c).length; };
+    var d = [";", "\t", ","].sort(function (a, b) { return cnt(b) - cnt(a); })[0];
+    return ls.filter(function (l) { return l.trim(); }).map(function (l) {
+      var out = [], cur = "", q = false;
+      for (var i = 0; i < l.length; i++) {
+        var ch = l[i];
+        if (q) { if (ch === '"' && l[i + 1] === '"') { cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+        else if (ch === '"') q = true; else if (ch === d) { out.push(cur); cur = ""; } else cur += ch;
+      }
+      out.push(cur);
+      return out.map(function (x) { return x.trim(); });
+    });
+  }
+  function slInflate(u) {
+    var ds = new DecompressionStream("deflate-raw");
+    return new Response(new Blob([u]).stream().pipeThrough(ds)).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+  function slUnzip(buf) {
+    var v = new DataView(buf), u = new Uint8Array(buf), e = -1;
+    for (var i = u.length - 22; i >= 0 && i > u.length - 70000; i--) if (v.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) return Promise.reject(new Error("zip"));
+    var n = v.getUint16(e + 10, true), p = v.getUint32(e + 16, true), files = {}, jobs = [], dec = new TextDecoder();
+    for (var k = 0; k < n; k++) {
+      var meth = v.getUint16(p + 10, true), csize = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), lo = v.getUint32(p + 42, true);
+      var name = dec.decode(u.subarray(p + 46, p + 46 + nl)), ds = lo + 30 + v.getUint16(lo + 26, true) + v.getUint16(lo + 28, true), data = u.subarray(ds, ds + csize);
+      (function (name, meth, data) { jobs.push((meth === 8 ? slInflate(data) : Promise.resolve(data)).then(function (x) { files[name] = dec.decode(x); })); })(name, meth, data);
+      p += 46 + nl + xl + cl;
+    }
+    return Promise.all(jobs).then(function () { return files; });
+  }
+  function slXlsxRows(buf) {
+    return slUnzip(buf).then(function (f) {
+      var P = new DOMParser(), ss = [];
+      if (f["xl/sharedStrings.xml"]) Array.prototype.forEach.call(P.parseFromString(f["xl/sharedStrings.xml"], "application/xml").getElementsByTagName("si"), function (si) { ss.push(si.textContent); });
+      var sh = f["xl/worksheets/sheet1.xml"] || f[Object.keys(f).filter(function (k) { return /^xl\/worksheets\/.*\.xml$/.test(k); })[0]];
+      if (!sh) throw new Error("sheet");
+      var col = function (ref) { var s = /^[A-Z]+/.exec(ref || "A")[0], n = 0; for (var i = 0; i < s.length; i++) n = n * 26 + s.charCodeAt(i) - 64; return n - 1; };
+      return Array.prototype.map.call(P.parseFromString(sh, "application/xml").getElementsByTagName("row"), function (row) {
+        var out = [];
+        Array.prototype.forEach.call(row.getElementsByTagName("c"), function (c) {
+          var t = c.getAttribute("t"), vv = c.getElementsByTagName("v")[0], val = t === "s" ? ss[+(vv && vv.textContent)] : t === "inlineStr" ? c.textContent : (vv ? vv.textContent : "");
+          out[col(c.getAttribute("r"))] = String(val == null ? "" : val).trim();
+        });
+        for (var i = 0; i < out.length; i++) if (out[i] == null) out[i] = "";
+        return out;
+      });
+    });
+  }
+  /* ---- matching the lines to the Inventory ---- */
+  function slArtMap() {
+    var m = {};
+    ROWS.forEach(function (r) { var e = rowEntry(r) || syncEntry(r); if (e && e.sup === "Sligro" && e.art && !m[e.art]) m[e.art] = { r: r, e: e }; });
+    return m;
+  }
+  function slQty(line, art) {
+    var s = (" " + line + " ").replace(new RegExp("\\b" + art + "\\b", "g"), " ")
+      .replace(/€\s*-?\d+([.,]\d+)?/g, " ").replace(/\b\d+[.,]\d+\b/g, " ")
+      .replace(/\b\d+\s*(kg|g|gr|gram|ml|cl|dl|l|ltr|liter|litre|st|stk|stuks|pcs|cm|mm)\b/gi, " ")
+      .replace(/\b\d+\s*[x×]\s*\d+/gi, " ").replace(/\b\d{4,}\b/g, " ");
+    var m = /(?:^|\s)(\d{1,3})(?=\s)/.exec(s);
+    return m ? Math.max(1, +m[1]) : 1;
+  }
+  function slMatch(src) {
+    var map = slArtMap(), got = {}, other = [];
+    var take = function (art, q, text) {
+      if (map[art]) { var g = got[art] = got[art] || { art: art, n: 0, on: true }; g.n += q; return; }
+      var pb = PRICEBOOK.filter(function (e) { return e.sup === "Sligro" && e.art === art; })[0];
+      other.push({ art: art, name: pb ? (pb.sl && pb.sl.t) || pb.name : "", text: String(text || "").slice(0, 120) });
+    };
+    if (src.rows && src.rows.length) {
+      var hi = -1, ac = -1, qc = -1;
+      for (var i = 0; i < Math.min(src.rows.length, 15) && hi < 0; i++) {
+        src.rows[i].forEach(function (c, j) {
+          var h = String(c).trim().toLowerCase().replace(/[.:#]/g, "").replace(/\s+/g, " ");
+          if (ac < 0 && /^(art|artikel|artikelnr|artikelnummer|art nr|artnr|artikel nr|code|sku|nummer|nr|article|article number|item number)$/.test(h)) ac = j;
+          if (qc < 0 && /^(aantal|hoeveelheid|qty|quantity|besteld|aantal besteld|stuks|colli|aant|amount|besteld aantal)$/.test(h)) qc = j;
+        });
+        if (ac >= 0 || qc >= 0) hi = i; else { ac = -1; qc = -1; }
+      }
+      src.rows.slice(hi + 1).forEach(function (row) {
+        var arts = [];
+        if (ac >= 0) { var a = String(row[ac] || "").replace(/\D/g, ""); if (a) arts.push(a); }
+        else row.forEach(function (c) { var m = /^\d{5,7}$/.exec(String(c).trim()); if (m) arts.push(m[0]); });
+        arts.forEach(function (a) {
+          var q = qc >= 0 ? parseFloat(String(row[qc] || "").replace(",", ".")) : slQty(row.join("  "), a);
+          take(a, q > 0 ? Math.round(q * 100) / 100 : 1, row.join(" · "));
+        });
+      });
+    } else (src.lines || []).forEach(function (l) {
+      var found = false;
+      Object.keys(map).forEach(function (a) { if (new RegExp("\\b" + a + "\\b").test(l)) { found = true; take(a, slQty(l, a), l); } });
+      if (!found) { var m = /\b(\d{5,7})\b/.exec(l); if (m && /[A-Za-z]{3}/.test(l) && /\d[.,]\d\d/.test(l)) take(m[1], 1, l); }
+    });
+    return { lines: Object.keys(got).map(function (a) { var g = got[a], x = map[a]; g.id = x.r.id; g.name = rowName(x.r); g.pack = x.e.pack || ""; g.w = packWord(x.e); return g; })
+      .sort(function (a, b) { return a.name < b.name ? -1 : 1; }), other: other };
+  }
+  function slRead(file) {
+    var name = file.name || "", low = name.toLowerCase();
+    SLR = { busy: true, file: name }; slSheet();
+    file.arrayBuffer().then(function (buf) {
+      if (/\.pdf$/.test(low) || file.type === "application/pdf") return slPdfLines(buf);
+      if (/\.xlsx$/.test(low)) return slXlsxRows(buf).then(function (rows) { return { rows: rows }; });
+      var text = new TextDecoder().decode(buf);
+      return /\.(csv|tsv)$/.test(low) || /[;\t]/.test(text.split("\n")[0] || "") ? { rows: slCsvRows(text) } : { lines: text.split(/\r?\n/) };
+    }).then(function (src) {
+      var M = slMatch(src), today = lgToday();
+      SLR = { file: name, on: today, for: slNextDel(today), lines: M.lines, other: M.other };
+      slSheet();
+    }, function () {
+      SLR = { file: name, err: true }; slSheet();
+    });
+  }
+  function slSheet() {
+    var s = document.getElementById("so-sheet");
+    if (!s) { s = document.createElement("div"); s.id = "so-sheet"; document.body.appendChild(s); }
+    document.body.classList.toggle("so-open", !!SLR);
+    if (!SLR) { s.innerHTML = ""; return; }
+    var R = SLR, on = (R.lines || []).filter(function (l) { return l.on; }).length;
+    s.innerHTML = '<div class="so-box" role="dialog" aria-modal="true" aria-label="' + et({ en: "Sligro order", nl: "Sligro-bestelling" }) + '">' +
+      '<div class="so-bh"><b>' + et({ en: "Sligro order", nl: "Sligro-bestelling" }) + '</b><button type="button" class="so-cl" data-slcancel="1" aria-label="' + et({ en: "Close", nl: "Sluiten" }) + '">&times;</button></div>' +
+      '<p class="so-fn">' + esc(R.file || "") + "</p>" +
+      (R.busy ? '<p class="so-t">' + et({ en: "Reading the file…", nl: "Bestand lezen…" }) + "</p>"
+      : R.err ? '<p class="so-err">' + et({ en: "This file could not be read. Try the CSV or Excel export from Sligro, or a PDF that has text in it rather than a photo.", nl: "Dit bestand kon niet gelezen worden. Probeer de CSV- of Excel-export van Sligro, of een pdf met tekst erin in plaats van een foto." }) + "</p>"
+      : '<div class="so-dates"><label>' + et({ en: "Ordered on", nl: "Besteld op" }) + '<input type="date" data-sld="on" value="' + esc(R.on) + '"></label>' +
+          '<label>' + et({ en: "Delivered on", nl: "Geleverd op" }) + '<input type="date" data-sld="for" value="' + esc(R.for) + '"></label></div>' +
+        (R.lines.length ? '<p class="so-t">' + esc(R.lines.length === 1 ? tt({ en: "1 line found on the Inventory. Check the number, untick it if it is not right.", nl: "1 regel gevonden op de Voorraad. Controleer het aantal, vink uit als het niet klopt." })
+          : tln("{n} lines found on the Inventory. Check the numbers, untick what is not right.", "{n} regels gevonden op de Voorraad. Controleer de aantallen, vink uit wat niet klopt.").replace("{n}", R.lines.length)) + "</p>" +
+          '<div class="so-rows">' + R.lines.map(function (l, i) {
+            return '<label class="so-r' + (l.on ? "" : " off") + '"><input type="checkbox" data-slon="' + i + '"' + (l.on ? " checked" : "") + '><span class="so-rn"><b>' + esc(l.name) + "</b><small>" + esc(l.art + (l.pack ? " · " + l.pack : "")) + "</small></span>" +
+              '<input type="number" min="0" step="1" inputmode="decimal" class="so-q" data-slq="' + i + '" value="' + esc(String(l.n)) + '" aria-label="' + et({ en: "How many", nl: "Hoeveel" }) + '">' +
+              '<span class="so-w">' + esc(l.w ? "× " + l.w : "") + "</span></label>"; }).join("") + "</div>"
+          : '<p class="so-err">' + et({ en: "No line of this file matched a Sligro article number on the Inventory.", nl: "Geen regel uit dit bestand paste bij een Sligro-artikelnummer op de Voorraad." }) + "</p>") +
+        (R.other.length ? '<details class="so-other"><summary>' + esc(R.other.length === 1 ? tt({ en: "1 line not on the Inventory", nl: "1 regel niet op de Voorraad" }) : tln("{n} lines not on the Inventory", "{n} regels niet op de Voorraad").replace("{n}", R.other.length)) + "</summary><ul>" +
+          R.other.slice(0, 30).map(function (o) { return "<li><b>" + esc(o.art) + "</b> " + esc(o.name || o.text) + "</li>"; }).join("") + "</ul></details>" : "") +
+        '<div class="so-acts"><button type="button" class="so-b so-go" data-slok="1"' + (on ? "" : " disabled") + ">" +
+          esc(on === 1 ? tt({ en: "Mark 1 line as ordered", nl: "1 regel als besteld markeren" }) : tln("Mark {n} lines as ordered", "{n} regels als besteld markeren").replace("{n}", on)) + "</button>" +
+          '<button type="button" class="so-b" data-slcancel="1">' + et({ en: "Cancel", nl: "Annuleren" }) + "</button></div>") + "</div>";
+  }
+  function slConfirm() {
+    var R = SLR; if (!R || !R.lines) return;
+    var id = "o" + Date.now().toString(36), lines = R.lines.filter(function (l) { return l.on && l.n > 0; });
+    SLO[id] = { on: R.on, for: R.for, file: R.file || "", at: new Date().toISOString(), lines: lines.map(function (l) { return { id: l.id, art: l.art, n: l.n, w: l.w }; }) };
+    lines.forEach(function (l) { SLM[l.id] = { n: l.n, w: l.w, on: R.on, for: R.for, oid: id }; });
+    save(LS_SLO, SLO); save(LS_SLM, SLM);
+    SLR = null; slSheet(); invRender();
+  }
+  function slUndo(id) {
+    delete SLO[id];
+    Object.keys(SLM).forEach(function (k) { if (SLM[k] && SLM[k].oid === id) delete SLM[k]; });
+    save(LS_SLO, SLO); save(LS_SLM, SLM); invRender();
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var b;
+    if (t.closest("[data-slup]")) { var f = document.getElementById("so-file"); if (f) { f.value = ""; f.click(); } return; }
+    if (t.closest("[data-slshort]")) { FILTER = "short"; invRender(); return; }
+    if ((b = t.closest("[data-slundo]"))) { if (!armed(b, tt({ en: "Undo this order?", nl: "Deze bestelling ongedaan maken?" }))) return; slUndo(b.getAttribute("data-slundo")); return; }
+    if (t.closest("[data-slcancel]") || t.id === "so-sheet") { SLR = null; slSheet(); return; }
+    if (t.closest("[data-slok]")) { slConfirm(); return; }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || !t.getAttribute) return;
+    if (t.id === "so-file" && t.files && t.files[0]) { slRead(t.files[0]); return; }
+    if (!SLR || !SLR.lines) return;
+    var v;
+    if ((v = t.getAttribute("data-slon")) != null) { SLR.lines[+v].on = t.checked; slSheet(); return; }
+    if ((v = t.getAttribute("data-sld"))) { if (t.value) SLR[v] = t.value; if (v === "on" && t.value) SLR.for = slNextDel(t.value); slSheet(); return; }
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!SLR || !SLR.lines || !t || !t.getAttribute) return;
+    var v = t.getAttribute("data-slq"); if (v == null) return;
+    var n = parseFloat(String(t.value).replace(",", ".")); SLR.lines[+v].n = n > 0 ? n : 0;
+  });
   function invHTML() {
     var totNeed = 0, totHave = 0, totBuy = 0, unpriced = [];
     if (GROUPBY.indexOf("x:") === 0 && !colById(GROUPBY.slice(2))) GROUPBY = "cat";
@@ -4224,6 +4530,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       esc(ui("runsheet")) + "</div><h2>" + esc(ui("inventory")) + "</h2></div>" +
       '<h3 style="font-size:20px;margin-top:8px">' +
       et({ en: "Staff", nl: "Personeel" }) + "</h3>" +
+      slBarHTML() +
       cntCardHTML() +
       ivToolsHTML() +
       '<details class="iv-how"><summary>' + et({ en: "How Inventory works", nl: "Zo werkt Voorraad" }) + "</summary>" +
@@ -10379,6 +10686,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-report-views-v1":  ["map", function (v) { RPV = v || {}; }, 1],
     "quatro-clean-freq-v1":    ["map", function (v) { CLF = v || {}; }, 1],
     "quatro-clean-done-v1":    ["map", function (v) { CLD = v || {}; }, 1],
+    "quatro-sligro-orders-v1": ["map", function (v) { SLO = v || {}; }, 1],
+    "quatro-sligro-ordered-v1": ["map", function (v) { SLM = v || {}; }, 1],
     "quatro-feat-parked-v1":   ["map", function (v) { FPARK = v || {}; }, 1]
   };
   var SYDB = null, SYSNAP = false, SYR = {}, SYQ = {}, SYFLY = {}, SYT = {}, SYWAIT = {}, SYWT = null, SYBADK = {}, SYCHG = false;
