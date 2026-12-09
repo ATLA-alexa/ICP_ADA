@@ -1239,6 +1239,53 @@ body.j-open #j-sheet { display: block; position: fixed; inset: 0; z-index: 85; b
 .j-box li { margin: 3px 0; }
 .j-m { color: var(--ink-soft); }
 @media print { #j-fab, #j-sheet { display: none !important; } }
+/* meetings (09.12.26) */
+.mt-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.mt-b { font: inherit; font-size: 13.5px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--gold); background: #fff; color: var(--ink); cursor: pointer; }
+.mt-go { background: var(--ink); color: #fff; border-color: var(--ink); }
+.mt-item { display: block; width: 100%; text-align: start; font: inherit; border: 1px solid var(--gold-pale); border-radius: 12px; background: #fff; padding: 12px 14px; margin: 8px 0; cursor: pointer; }
+.mt-item b { display: block; font-size: 15.5px; }
+.mt-item span { font-size: 12.5px; color: var(--ink-soft); }
+.mt-back { font: inherit; font-size: 13px; background: none; border: 0; color: #3F4FB8; cursor: pointer; padding: 6px 0 10px; }
+.mt-l { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin: 8px 0; }
+.mt-l input, .mt-l textarea, .mt-ph input { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; font: inherit; font-size: 15px; letter-spacing: 0; text-transform: none;
+  color: var(--ink); font-weight: 400; border: 1px solid var(--gold-pale); border-radius: 10px; padding: 9px 11px; background: #fff; }
+.mt-l textarea { resize: vertical; min-height: 64px; line-height: 1.45; }
+.mt-tl input { font-size: 18px; font-weight: 600; }
+.mt-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.mt-row .mt-l { flex: 1 1 140px; }
+.mt-row .mt-who { flex: 2 1 220px; }
+.mt-p { border: 1px solid var(--gold-pale); border-radius: 14px; padding: 10px 12px; margin: 10px 0; background: #FBF9F5; }
+.mt-ph { display: flex; align-items: center; gap: 6px; }
+.mt-ph input { margin: 0; font-weight: 600; }
+.mt-n { flex: none; width: 28px; height: 28px; border-radius: 999px; background: var(--ink); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
+.mt-ph button { flex: none; width: 34px; height: 36px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; cursor: pointer; font-size: 14px; }
+.mt-ph button:disabled { opacity: .3; }
+.mt-ph button.is-armed { background: #9E2B3B; color: #fff; width: auto; padding: 0 8px; font-size: 12px; }
+.mt-x { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.mt-x .mt-b { flex: 1 1 200px; }
+.mt-st { font-size: 12.5px; color: #2F6B3A; min-height: 18px; margin: 8px 0; }
+.mt-del { font: inherit; font-size: 13px; background: none; border: 0; color: #9E2B3B; cursor: pointer; padding: 10px 0; text-decoration: underline; }
+.mt-del.is-armed { background: #9E2B3B; color: #fff; padding: 8px 12px; border-radius: 8px; text-decoration: none; }
+.mtb .mtb-k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 4px; }
+.mtb h3 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 12px 0 4px; }
+.mtb .mtb-t { white-space: pre-line; margin: 0; font-size: 14px; line-height: 1.5; }
+.mtb-ag { margin: 4px 0 12px; padding-inline-start: 22px; font-size: 15px; }
+.mtb-lines i { display: block; height: 24px; border-bottom: 1px solid #d9d2c4; }
+.mtb-todo { list-style: none; padding: 0; margin: 0; }
+.mtb-todo li { padding: 3px 0; font-size: 14px; }
+.mtb-todo li::before { content: "\2610  "; }
+.mtb-wk { border: 1px solid #e6dfd2; border-radius: 10px; padding: 10px 12px; margin: 10px 0 6px; font-size: 13px; }
+.mtb-wk > span { color: var(--ink-soft); }
+.mtb-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.mtb-nums span { font-size: 12px; color: var(--ink-soft); }
+.mtb-nums b { display: block; font-size: 20px; color: var(--ink); }
+.mtb-p { break-inside: avoid; page-break-inside: avoid; border-top: 1px solid #e6dfd2; margin-top: 14px; }
+.mtb-a td { height: 26px; }
+.mtb-box { width: 24px; font-size: 16px; }
+.mtb-next { margin-top: 18px; font-size: 14px; }
+.mtb-next span { display: inline-block; width: 60%; border-bottom: 1px solid #d9d2c4; height: 18px; vertical-align: bottom; }
+@media (max-width: 560px) { .mtb-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #log-sheet { display: none; }
 body.log-open #log-sheet { display: block; position: fixed; inset: 0; z-index: 80; background: rgba(26,22,16,.38); }
 .lg-box { position: absolute; top: 0; right: 0; bottom: 0; width: min(580px, 100vw); box-sizing: border-box; overflow-y: auto;
@@ -9468,7 +9515,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     document.body.classList.toggle("log-open", LOGV.open);
     document.body.classList.toggle("logprint", LOGV.print);
     if (sh) sh.innerHTML = LOGV.open ? lgHTML() : "";
-    if (pr) pr.innerHTML = LOGV.print ? (LOGV.rp ? rpPrintHTML() : lgPrintHTML()) : "";
+    if (pr) pr.innerHTML = LOGV.print ? (LOGV.mt ? mtPrintHTML() : LOGV.rp ? rpPrintHTML() : lgPrintHTML()) : "";
     var f = document.getElementById("log-fab");
     if (f) { f.setAttribute("aria-pressed", String(LOGV.open)); var l = f.querySelector(".lf-l"); if (l) l.textContent = tt({ en: "Lists", nl: "Lijsten" }); }
   }
@@ -9941,7 +9988,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var T = RP.type, cols = rpVis(T).shown, rows = rpSorted(T, rpRows(T));
     RPUI.open = null;
     if (kind === "pdf") {
-      LOGV.open = false; LOGV.print = true; LOGV.rp = true; lgRender(); window.scrollTo(0, 0);
+      LOGV.open = false; LOGV.print = true; LOGV.rp = true; LOGV.mt = null; lgRender(); window.scrollTo(0, 0);
       setTimeout(function () { window.print(); }, 350);
       return;
     }
@@ -10103,7 +10150,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!t || !t.closest) return;
     if (t.closest("#log-fab")) { LOGV.open = !LOGV.open; LOGV.undo = null; lgRender(); return; }
     if (t.closest("#lg-close") || (t.id === "log-sheet")) { LOGV.open = false; LOGV.undo = null; lgRender(); return; }
-    if (t.closest("#lg-pclose")) { LOGV.print = false; LOGV.rp = false; lgRender(); return; }
+    if (t.closest("#lg-pclose")) { var wasMt = !!LOGV.mt; LOGV.print = false; LOGV.rp = false; LOGV.mt = null; lgRender();
+      if (wasMt && JB.on) { JB.open = true; JB.page = "mtg"; jRender(); } return; }
     if (!t.closest("#log-sheet")) return;
     var b;
     if ((b = t.closest("[data-lglist]"))) { LOGV.list = b.getAttribute("data-lglist"); LOGV.undo = null; lgRender(); return; }
@@ -10151,7 +10199,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }
     if (t.closest("#lg-pdf")) {
       var rg = document.getElementById("lg-range"); if (rg) LOGV.range = rg.value;
-      LOGV.open = false; LOGV.print = true; LOGV.rp = false; lgRender(); window.scrollTo(0, 0);
+      LOGV.open = false; LOGV.print = true; LOGV.rp = false; LOGV.mt = null; lgRender(); window.scrollTo(0, 0);
       setTimeout(function () { window.print(); }, 350);
       return;
     }
@@ -10608,12 +10656,15 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var d = (L !== "en" && JB.tr && JB.tr[L]) || JB.data, U = (d && d.ui) || {}, k = JB.page || jPage(),
       h = '<div class="j-box" role="dialog" aria-modal="true" aria-label="J">' +
       '<div class="j-head"><b>J</b><button type="button" id="j-close" aria-label="Close">&times;</button></div>';
+    var mchip = ["mtg", tt(MTL.meetings)];
+    if (k === "mtg" && !d) return h + '<div class="j-chips"><button type="button" data-jp="mtg" aria-pressed="true">' + esc(mchip[1]) + "</button></div>" + mtHTML() + "</div>";
     if (JB.err) return h + '<p class="j-m">' + esc(U.err || "Could not load your notes. Check the connection and press J again.") + "</p></div>";
     if (!d) return h + '<p class="j-m">' + esc(U.loading || "Loading\u2026") + "</p></div>";
     var order = d.order || Object.keys(d.pages);
-    h += '<div class="j-chips">' + [["who", (d.profile && d.profile.title) || "Him"]].concat(order.map(function (p) { return [p, (d.pages[p] || {}).title || p]; }))
+    h += '<div class="j-chips">' + [["who", (d.profile && d.profile.title) || "Him"], mchip].concat(order.map(function (p) { return [p, (d.pages[p] || {}).title || p]; }))
       .map(function (c) { return '<button type="button" data-jp="' + esc(c[0]) + '" aria-pressed="' + (c[0] === k) + '">' + esc(c[1]) + "</button>"; }).join("") + "</div>";
-    if (k === "who") {
+    if (k === "mtg") h += mtHTML();
+    else if (k === "who") {
       var pr = d.profile || {};
       h += "<h3>" + esc(pr.title || "Him") + "</h3>" + (pr.note ? '<p class="j-m">' + esc(pr.note) + "</p>" : "") +
         (pr.sections || []).map(function (s) { return "<h4>" + esc(s.h) + "</h4>" + jList(s.items, s.ordered ? "ol" : "ul"); }).join("");
@@ -10629,10 +10680,251 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }
     return h + "</div>";
   }
+  /* ---- Meetings (09.12.26) ----------------------------------------------
+     A booklet per meeting, kept with J's notes: in the database under
+     brief/, which only the owner can read, never in this file. Each
+     meeting has its agenda points, and under each what was said, what was
+     decided and what is to do. It prints as a booklet (or PDF) and saves
+     as a Word file. */
+  var MT = { list: null, loading: false, err: false, cur: null, t: null, state: "" };
+  var MTL = {
+    meetings: { en: "Meetings", nl: "Vergaderingen" }, add: { en: "+ New meeting", nl: "+ Nieuwe vergadering" },
+    priv: { en: "Kept with J's notes: only you can see them.", nl: "Bewaard bij de notities van J: alleen jij kunt ze zien." },
+    none: { en: "No meetings yet.", nl: "Nog geen vergaderingen." }, back: { en: "All meetings", nl: "Alle vergaderingen" },
+    title: { en: "Meeting", nl: "Vergadering" }, date: { en: "Date", nl: "Datum" }, who: { en: "With", nl: "Met" },
+    whoPh: { en: "Who is at the table", nl: "Wie er aan tafel zit" }, titlePh: { en: "What the meeting is about", nl: "Waar de vergadering over gaat" },
+    agenda: { en: "Agenda", nl: "Agenda" }, point: { en: "Agenda point", nl: "Agendapunt" },
+    notes: { en: "Notes", nl: "Notities" }, decided: { en: "Decided", nl: "Besloten" },
+    todo: { en: "To do", nl: "Te doen" }, todoPh: { en: "One per line: who · what · by when", nl: "Eén per regel: wie · wat · wanneer" },
+    addp: { en: "+ Add a point", nl: "+ Punt toevoegen" }, book: { en: "Booklet: print or PDF", nl: "Boekje: afdrukken of pdf" },
+    word: { en: "Word file (.docx)", nl: "Word-bestand (.docx)" }, del: { en: "Delete this meeting", nl: "Deze vergadering verwijderen" },
+    saving: { en: "Saving…", nl: "Bewaren…" }, saved: { en: "Saved", nl: "Bewaard" },
+    unsaved: { en: "Not saved yet: check the connection. What you typed stays on screen.", nl: "Nog niet bewaard: controleer de verbinding. Wat je typte blijft staan." },
+    loadErr: { en: "Could not load the meetings. Check the connection and open J again.", nl: "De vergaderingen konden niet laden. Controleer de verbinding en open J opnieuw." },
+    week: { en: "The week before the meeting", nl: "De week voor de vergadering" },
+    wWaste: { en: "Waste", nl: "Waste" }, wClose: { en: "Closing drinks", nl: "Sluitingsdrankjes" },
+    wMade: { en: "Batches made", nl: "Batches gemaakt" }, wOpen: { en: "Cartons and bottles opened", nl: "Pakken en flessen geopend" },
+    actions: { en: "Actions", nl: "Acties" }, whoC: { en: "Who", nl: "Wie" }, whatC: { en: "What", nl: "Wat" }, whenC: { en: "By when", nl: "Wanneer" },
+    next: { en: "Next meeting", nl: "Volgende vergadering" }, points: { en: "{n} points", nl: "{n} punten" }, point1: { en: "1 point", nl: "1 punt" },
+    up: { en: "Move up", nl: "Omhoog" }, down: { en: "Move down", nl: "Omlaag" }, rm: { en: "Remove this point", nl: "Dit punt weghalen" },
+    untitled: { en: "Meeting without a title", nl: "Vergadering zonder titel" }
+  };
+  function mtT(k) { return tt(MTL[k]); }
+  function mtE(k) { return et(MTL[k]); }
+  function mtSort() { MT.list.sort(function (a, b) { return (b.date || "") < (a.date || "") ? -1 : (b.date || "") > (a.date || "") ? 1 : (b.at || "") < (a.at || "") ? -1 : 1; }); }
+  function mtLoad() {
+    if (MT.list || MT.loading) return;
+    MT.loading = true; MT.err = false;
+    window.claude.use("db").then(function (db) {
+      if (!db) throw new Error("no db");
+      return db.collection("brief").where("kind", "==", "mtg").get();
+    }).then(function (q) {
+      MT.loading = false;
+      MT.list = q.docs.map(function (d) { var x = d.data() || {}; x.id = d.id; x.points = x.points || []; return x; });
+      mtSort(); jRender();
+    }, function () { MT.loading = false; MT.err = true; jRender(); });
+  }
+  function mtBody(m) { return { kind: "mtg", title: m.title || "", date: m.date || "", who: m.who || "", points: m.points || [], at: new Date().toISOString() }; }
+  function mtState(s) { MT.state = s; var e = document.querySelector("#j-sheet .mt-st"); if (e) e.textContent = s ? mtT(s) : ""; }
+  function mtWrite(m) {
+    mtState("saving");
+    window.claude.use("db").then(function (db) {
+      if (!db) throw new Error("no db");
+      return db.doc("brief/" + m.id).set(mtBody(m));
+    }).then(function () { if (!MT.t) mtState("saved"); }, function () { mtState("unsaved"); });
+  }
+  function mtLater() { var m = MT.cur; if (!m) return; clearTimeout(MT.t); mtState("saving"); MT.t = setTimeout(function () { MT.t = null; mtWrite(m); }, 1200); }
+  function mtNow() { var m = MT.cur; if (!m) return; clearTimeout(MT.t); MT.t = null; mtWrite(m); }
+  function mtNew() {
+    var d = new Date(), id = "mtg-" + lgISO(d).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6);
+    var m = { id: id, kind: "mtg", title: "", date: lgISO(d), who: "", points: [{ t: "", n: "", d: "", a: "" }] };
+    MT.list = MT.list || []; MT.list.unshift(m); MT.cur = m; mtWrite(m);
+  }
+  function mtLong(iso) {
+    if (!iso) return "";
+    var d = lgDate(iso), loc = LANG === "nl" ? "nl-NL" : LANG === "en" ? "en-GB" : LANG;
+    try { return d.toLocaleDateString(loc, { weekday: "long", day: "numeric", month: "long", year: "numeric" }); } catch (e) { return dotOf(d); }
+  }
+  function mtCount(m) { var n = (m.points || []).length; return n === 1 ? mtT("point1") : mtT("points").replace("{n}", n); }
+  function mtHTML() {
+    if (MT.err) return '<p class="j-m">' + mtE("loadErr") + "</p>";
+    if (!MT.list) { mtLoad(); return '<p class="j-m">' + et({ en: "Loading…", nl: "Laden…" }) + "</p>"; }
+    var m = MT.cur;
+    if (!m) {
+      return '<div class="mt-top"><h3>' + mtE("meetings") + '</h3><button type="button" class="mt-b mt-go" data-mtnew="1">' + mtE("add") + "</button></div>" +
+        '<p class="j-m">' + mtE("priv") + "</p>" +
+        (MT.list.length ? MT.list.map(function (x) {
+          return '<button type="button" class="mt-item" data-mtopen="' + esc(x.id) + '"><b>' + esc(x.title || mtT("untitled")) + "</b><span>" +
+            esc(x.date ? dotOf(lgDate(x.date)) : "") + (x.who ? " · " + esc(x.who) : "") + " · " + esc(mtCount(x)) + "</span></button>";
+        }).join("") : '<p class="j-m">' + mtE("none") + "</p>");
+    }
+    var ta = function (i, f, label, ph) {
+      return '<label class="mt-l">' + label + '<textarea rows="3" data-mtp="' + i + "|" + f + '"' + (ph ? ' placeholder="' + ph + '"' : "") + ">" + esc(m.points[i][f] || "") + "</textarea></label>";
+    };
+    return '<button type="button" class="mt-back" data-mtback="1">← ' + mtE("back") + "</button>" +
+      '<label class="mt-l mt-tl">' + mtE("title") + '<input type="text" data-mtf="title" value="' + esc(m.title || "") + '" placeholder="' + mtE("titlePh") + '"></label>' +
+      '<div class="mt-row"><label class="mt-l">' + mtE("date") + '<input type="date" data-mtf="date" value="' + esc(m.date || "") + '"></label>' +
+      '<label class="mt-l mt-who">' + mtE("who") + '<input type="text" data-mtf="who" value="' + esc(m.who || "") + '" placeholder="' + mtE("whoPh") + '"></label></div>' +
+      "<h4>" + mtE("agenda") + "</h4>" +
+      m.points.map(function (p, i) {
+        return '<div class="mt-p"><div class="mt-ph"><span class="mt-n">' + (i + 1) + '</span><input type="text" data-mtp="' + i + '|t" value="' + esc(p.t || "") + '" placeholder="' + mtE("point") + '" aria-label="' + mtE("point") + '">' +
+          '<button type="button" data-mtmv="' + i + '|-1"' + (i ? "" : " disabled") + ' aria-label="' + mtE("up") + '">↑</button>' +
+          '<button type="button" data-mtmv="' + i + '|1"' + (i < m.points.length - 1 ? "" : " disabled") + ' aria-label="' + mtE("down") + '">↓</button>' +
+          '<button type="button" data-mtrmp="' + i + '" aria-label="' + mtE("rm") + '">&times;</button></div>' +
+          ta(i, "n", mtE("notes")) + ta(i, "d", mtE("decided")) + ta(i, "a", mtE("todo"), mtE("todoPh")) + "</div>";
+      }).join("") +
+      '<button type="button" class="mt-b" data-mtaddp="1">' + mtE("addp") + "</button>" +
+      '<div class="mt-x"><button type="button" class="mt-b mt-go" data-mtbook="1">' + mtE("book") + '</button><button type="button" class="mt-b" data-mtword="1">' + mtE("word") + "</button></div>" +
+      '<p class="mt-st" aria-live="polite">' + (MT.state ? mtE(MT.state) : "") + "</p>" +
+      '<button type="button" class="mt-del" data-mtrm="1">' + mtE("del") + "</button>";
+  }
+  /* the to-do lines, split into who, what and by when where they are written that way */
+  function mtActs(m) {
+    var out = [];
+    (m.points || []).forEach(function (p) {
+      String(p.a || "").split(/\n+/).forEach(function (l) {
+        l = l.trim(); if (!l) return;
+        var parts = l.split(/\s+[·|—–]\s+|\s+-\s+/);
+        out.push(parts.length >= 3 ? [parts[0], parts.slice(1, -1).join(" · "), parts[parts.length - 1]] : parts.length === 2 ? [parts[0], parts[1], ""] : ["", l, ""]);
+      });
+    });
+    return out;
+  }
+  /* the week before the meeting, in numbers, from the lists and histories */
+  function mtWeek(m) {
+    var to = m.date || lgToday(), f = lgDate(to); f.setDate(f.getDate() - 6); var from = lgISO(f);
+    var inR = function (d) { return d >= from && d <= to; };
+    var w = LOG.waste.filter(function (e) { return inR(e.day); }), cost = 0;
+    w.forEach(function (e) { var c = rpCost(e.drink); if (c) cost += c; });
+    return { from: from, to: to, waste: w.length, cost: Math.round(cost * 100) / 100, closing: LOG.closing.filter(function (e) { return inR(e.day); }).length,
+             made: mdBatches().filter(function (b) { return inR(b.day); }).length, opened: mdOpens().filter(function (o) { return inR(o.day); }).length };
+  }
+  function mtPrintHTML() {
+    var m = LOGV.mt || {}, A = mtActs(m), W = mtWeek(m), lines = '<div class="mtb-lines"><i></i><i></i><i></i></div>';
+    var block = function (label, txt, list) {
+      var t = String(txt || "").trim();
+      return "<h3>" + label + "</h3>" + (!t ? lines : list ? '<ul class="mtb-todo">' + t.split(/\n+/).filter(Boolean).map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>"
+        : '<p class="mtb-t">' + esc(t) + "</p>");
+    };
+    return '<div class="bk-bar"><div class="bk-bt"><b>' + esc(m.title || mtT("untitled")) + "</b><span>" +
+      et({ en: "In the print screen, pick Save as PDF to keep a file.", nl: "Kies in het afdrukscherm Opslaan als pdf om een bestand te bewaren." }) + "</span></div>" +
+      '<button type="button" id="bk-print">' + et({ en: "Print", nl: "Afdrukken" }) + "</button>" +
+      '<button type="button" id="lg-pclose">' + et({ en: "Close", nl: "Sluiten" }) + "</button></div>" +
+      '<div class="lgp mtb"><p class="mtb-k">Quatro Amsterdam · ' + mtE("title") + "</p><h1>" + esc(m.title || mtT("untitled")) + "</h1>" +
+      '<p class="lgp-sub">' + esc(mtLong(m.date)) + (m.who ? " · " + mtE("who") + ": " + esc(m.who) : "") + "</p>" +
+      "<h2>" + mtE("agenda") + "</h2><ol class=\"mtb-ag\">" + (m.points || []).map(function (p) { return "<li>" + esc(p.t || "…") + "</li>"; }).join("") + "</ol>" +
+      '<div class="mtb-wk"><b>' + mtE("week") + "</b> <span>" + esc(dotOf(lgDate(W.from)) + " – " + dotOf(lgDate(W.to))) + "</span>" +
+        '<div class="mtb-nums"><span><b>' + W.waste + "</b>" + mtE("wWaste") + (W.cost ? " · € " + n2(W.cost) : "") + "</span><span><b>" + W.closing + "</b>" + mtE("wClose") +
+        "</span><span><b>" + W.made + "</b>" + mtE("wMade") + "</span><span><b>" + W.opened + "</b>" + mtE("wOpen") + "</span></div></div>" +
+      (m.points || []).map(function (p, i) {
+        return '<section class="mtb-p"><h2>' + (i + 1) + ". " + esc(p.t || "…") + "</h2>" + block(mtE("notes"), p.n) + block(mtE("decided"), p.d) + block(mtE("todo"), p.a, true) + "</section>";
+      }).join("") +
+      "<h2>" + mtE("actions") + "</h2>" +
+      '<table class="mtb-a"><thead><tr><th></th><th>' + mtE("whoC") + "</th><th>" + mtE("whatC") + "</th><th>" + mtE("whenC") + "</th></tr></thead><tbody>" +
+        (A.length ? A : [["", "", ""], ["", "", ""], ["", "", ""]]).map(function (a) { return '<tr><td class="mtb-box">☐</td><td>' + esc(a[0]) + "</td><td>" + esc(a[1]) + "</td><td>" + esc(a[2]) + "</td></tr>"; }).join("") +
+      "</tbody></table>" +
+      '<p class="mtb-next"><b>' + mtE("next") + ":</b> <span></span></p></div>";
+  }
+  /* A Word file: the same booklet, as plain paragraphs Word, Pages and Google Docs all open */
+  function mtDocx(m) {
+    var A = mtActs(m), W = mtWeek(m), body = [];
+    var P = function (txt, o) {
+      o = o || {};
+      return '<w:p><w:pPr><w:spacing w:before="' + (o.before || 0) + '" w:after="' + (o.after == null ? 80 : o.after) + '"/></w:pPr>' +
+        String(txt).split("\n").map(function (ln, i) {
+          return "<w:r><w:rPr>" + (o.b ? "<w:b/>" : "") + (o.i ? "<w:i/>" : "") + (o.color ? '<w:color w:val="' + o.color + '"/>' : "") + '<w:sz w:val="' + (o.size || 22) + '"/></w:rPr>' +
+            (i ? "<w:br/>" : "") + '<w:t xml:space="preserve">' + xEsc(ln) + "</w:t></w:r>";
+        }).join("") + "</w:p>";
+    };
+    body.push(P("Quatro Amsterdam · " + mtT("title"), { color: "9A7B3A", size: 18 }));
+    body.push(P(m.title || mtT("untitled"), { b: 1, size: 40, after: 60 }));
+    body.push(P(mtLong(m.date) + (m.who ? " · " + mtT("who") + ": " + m.who : ""), { color: "6B6459", after: 240 }));
+    body.push(P(mtT("agenda"), { b: 1, size: 28, before: 120 }));
+    (m.points || []).forEach(function (p, i) { body.push(P((i + 1) + ". " + (p.t || "…"))); });
+    body.push(P(mtT("week") + " (" + dotOf(lgDate(W.from)) + " – " + dotOf(lgDate(W.to)) + ")", { b: 1, before: 240 }));
+    body.push(P(mtT("wWaste") + ": " + W.waste + (W.cost ? " (€ " + n2(W.cost) + ")" : "") + "  ·  " + mtT("wClose") + ": " + W.closing + "  ·  " +
+      mtT("wMade") + ": " + W.made + "  ·  " + mtT("wOpen") + ": " + W.opened, { color: "6B6459" }));
+    (m.points || []).forEach(function (p, i) {
+      body.push(P((i + 1) + ". " + (p.t || "…"), { b: 1, size: 28, before: 320 }));
+      [["notes", p.n], ["decided", p.d], ["todo", p.a]].forEach(function (f) {
+        body.push(P(mtT(f[0]), { b: 1, color: "9A7B3A", size: 18, before: 120, after: 40 }));
+        var t = String(f[1] || "").trim();
+        if (!t) body.push(P("______________________________________________\n______________________________________________", { color: "BBBBBB" }));
+        else if (f[0] === "todo") t.split(/\n+/).filter(Boolean).forEach(function (l) { body.push(P("☐  " + l, { after: 40 })); });
+        else body.push(P(t));
+      });
+    });
+    body.push(P(mtT("actions"), { b: 1, size: 28, before: 320 }));
+    (A.length ? A : [["", "", ""]]).forEach(function (a) {
+      body.push(P("☐  " + [a[0] ? mtT("whoC") + ": " + a[0] : "", a[1], a[2] ? mtT("whenC") + ": " + a[2] : ""].filter(Boolean).join("  ·  "), { after: 40 }));
+    });
+    body.push(P(mtT("next") + ": ____________________", { b: 1, before: 320 }));
+    var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+      body.join("") + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    return zipStore([
+      ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+      ["_rels/.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ["word/document.xml", doc]
+    ]);
+  }
+  /* typing saves after a pause, without redrawing, so the cursor stays put */
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!JB.on || !MT.cur || !t || !t.closest || !t.closest("#j-sheet")) return;
+    var f = t.getAttribute("data-mtf"), p = t.getAttribute("data-mtp");
+    if (f) { MT.cur[f] = t.value; mtLater(); return; }
+    if (p) { var q = p.split("|"), pt = MT.cur.points[+q[0]]; if (pt) { pt[q[1]] = t.value; mtLater(); } }
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!JB.on || !t || !t.closest || !t.closest("#j-sheet")) return;
+    var b;
+    if (t.closest("[data-mtnew]")) { mtNew(); jRender(); var ti = document.querySelector('#j-sheet [data-mtf="title"]'); if (ti) ti.focus(); return; }
+    if ((b = t.closest("[data-mtopen]"))) { var id = b.getAttribute("data-mtopen"); MT.cur = (MT.list || []).filter(function (x) { return x.id === id; })[0] || null; MT.state = ""; jRender(); return; }
+    if (t.closest("[data-mtback]")) { if (MT.t) mtNow(); MT.cur = null; if (MT.list) mtSort(); jRender(); return; }
+    if (!MT.cur) return;
+    var P = MT.cur.points;
+    if (t.closest("[data-mtaddp]")) { P.push({ t: "", n: "", d: "", a: "" }); mtNow(); jRender(); var ins = document.querySelectorAll('#j-sheet .mt-ph input'); if (ins.length) ins[ins.length - 1].focus(); return; }
+    if ((b = t.closest("[data-mtmv]"))) { var q = b.getAttribute("data-mtmv").split("|"), i = +q[0], j = i + +q[1];
+      if (j >= 0 && j < P.length) { P.splice(j, 0, P.splice(i, 1)[0]); mtNow(); jRender(); } return; }
+    if ((b = t.closest("[data-mtrmp]"))) { if (!armed(b, tt({ en: "Remove?", nl: "Weg?" }))) return; P.splice(+b.getAttribute("data-mtrmp"), 1); if (!P.length) P.push({ t: "", n: "", d: "", a: "" }); mtNow(); jRender(); return; }
+    if ((b = t.closest("[data-mtrm]"))) {
+      if (!armed(b, tt({ en: "Tap again to delete this meeting", nl: "Tik nog eens om deze vergadering te verwijderen" }))) return;
+      var gone = MT.cur; clearTimeout(MT.t); MT.t = null;
+      MT.list = (MT.list || []).filter(function (x) { return x !== gone; }); MT.cur = null; jRender();
+      window.claude.use("db").then(function (db) { if (db) return db.doc("brief/" + gone.id).delete(); }).catch(function () {});
+      return;
+    }
+    if (t.closest("[data-mtbook]")) {
+      if (MT.t) mtNow();
+      LOGV.mt = JSON.parse(JSON.stringify(MT.cur)); LOGV.rp = false; LOGV.open = false; LOGV.print = true;
+      JB.open = false; jRender(); lgRender(); window.scrollTo(0, 0);
+      setTimeout(function () { window.print(); }, 350);
+      return;
+    }
+    if (t.closest("[data-mtword]")) {
+      if (MT.t) mtNow();
+      var u = mtDocx(MT.cur), nm = "quatro-meeting-" + (MT.cur.date || lgToday()) + ".docx";
+      qSave(nm, new Blob([u], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" })).then(function (r) {
+        var s = document.querySelector("#j-sheet .mt-st");
+        if (s) s.textContent = r === "saved" || r === "link" ? tt({ en: "Exported.", nl: "Geëxporteerd." }) : r === "declined" ? tt({ en: "Not saved.", nl: "Niet bewaard." })
+          : tt({ en: "Files can't be saved here. Open the app in a browser.", nl: "Bestanden kunnen hier niet bewaard worden. Open de app in een browser." });
+      });
+      return;
+    }
+  });
   function jRender() {
     var s = document.getElementById("j-sheet");
     document.body.classList.toggle("j-open", JB.open);
+    var bx = s && s.querySelector(".j-box"), top = bx ? bx.scrollTop : 0, a = document.activeElement, keep = null;
+    if (a && s && s.contains(a) && a.getAttribute) {
+      var at = a.getAttribute("data-mtf") ? "data-mtf" : a.getAttribute("data-mtp") ? "data-mtp" : null;
+      if (at) keep = { q: "[" + at + '="' + a.getAttribute(at) + '"]', s: a.selectionStart, e: a.selectionEnd };
+    }
     if (s) s.innerHTML = JB.open ? jHTML() : "";
+    var bx2 = s && s.querySelector(".j-box"); if (bx2) bx2.scrollTop = top;
+    if (keep) { var kn = s.querySelector(keep.q); if (kn) { kn.focus(); try { kn.setSelectionRange(keep.s, keep.e); } catch (_) {} } }
     var f = document.getElementById("j-fab");
     if (f) f.setAttribute("aria-pressed", String(JB.open));
   }
