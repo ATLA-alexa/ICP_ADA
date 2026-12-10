@@ -781,6 +781,16 @@ button.iv-tag.on { font-weight: 600; }
 .so-b:disabled { opacity: .4; }
 .so-hint { font-size: 12px; color: var(--ink-soft); margin: 8px 0 0; }
 .cl-words { margin: 10px 0 4px; }
+.iv-ndate { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--gold); margin-bottom: 2px; }
+.bb-sl { margin: 6px 0 10px; padding: 8px 12px; border-radius: 10px; background: #FFF6E3; border: 2px solid #C2831C; font-weight: 600; font-size: 14.5px; }
+button.bb-ph { font: inherit; font-size: 12.5px; font-weight: 600; border: 1px solid var(--gold); background: #fff; color: var(--ink); border-radius: 999px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
+#ph-pop:empty { display: none; }
+body.php-open #ph-pop { position: fixed; inset: 0; z-index: 90; background: rgba(20,18,15,.72); display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+.php-box { background: #fff; border-radius: 16px; padding: 12px 14px 16px; max-width: 720px; width: 100%; max-height: 92vh; overflow-y: auto; box-sizing: border-box; }
+.php-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.php-h b { font-size: 15px; }
+.php-x { flex: none; width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; font-size: 22px; cursor: pointer; }
+.php-box img { width: 100%; height: auto; border-radius: 10px; display: block; }
 .cl-notes { flex-basis: 100%; margin: 6px 0 0; }
 .cl-nl { list-style: none; margin: 0; padding: 0; }
 .cl-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 6px 8px; margin: 4px 0 0; border-radius: 8px; background: #FFF8E6; border-inline-start: 3px solid #C2831C; font-size: 13.5px; }
@@ -2522,7 +2532,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "Alpro Barista oat milk":  { name: "Oat milk, Oatly Barista", nameNl: "Havermelk, Oatly Barista", oldNl: "Alpro Barista havermelk" },
     "Wipes, yellow":           { name: "Cloths, viscose, green", nameNl: "Doeken, viscose, groen", oldNl: "Doekjes, geel" },
     "Wipes, polish":           { name: "Cloths, microfibre, blue", nameNl: "Doeken, microvezel, blauw", oldNl: "Doekjes, polish" },
-    "Royal Bliss Ginger Ale":  { name: "Double Dutch Ginger Ale", nameNl: "Double Dutch Ginger Ale", oldNl: "Royal Bliss Ginger Ale" },
+    /* 10.12.26: back to Royal Bliss, Sligro 195112; Jamal no longer wants Double Dutch */
+    "Royal Bliss Ginger Ale":  { name: "Royal Bliss Ginger Ale", nameNl: "Royal Bliss Ginger Ale", oldNl: "Double Dutch Ginger Ale", oldEn: "Double Dutch Ginger Ale" },
     "Sprite or Red Bull":      { name: "Sprite Zero", nameNl: "Sprite Zero", oldNl: "Sprite of Red Bull" }
   };
   SEED.forEach(function (s) { var n = RENAMED[s.key]; if (n) { s.name = n.name; s.nameNl = n.nameNl; } });
@@ -2906,6 +2917,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       if (!n) return;
       if (r.name === r.key) { r.name = n.name; patched = true; }
       if (n.oldNl && r.nameNl === n.oldNl) { r.nameNl = n.nameNl; patched = true; }
+      if (n.oldEn && r.name === n.oldEn) { r.name = n.name; patched = true; }
       if (sd && /Jumbo DUO smaak, not the Albert Heijn one/.test(r.note || "")) { r.note = sd.note; r.noteNl = sd.noteNl; patched = true; }
       if (r.supplier === "JUMBO") { r.supplier = "AH"; patched = true; }
     });
@@ -3747,7 +3759,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           esc(catLabel(r.cat)) + '" aria-label="' + et({ en: "Category for this line", nl: "Categorie voor deze regel" }) + '"></td>';
       case "note":
         var nt = rowNote(r);
-        return '<td class="c-note"' + lab + '><div class="iv-note' + (nt ? "" : " empty") + '" contenteditable="true" data-f="note" ' +
+        return '<td class="c-note"' + lab + '>' + (nt && r.noteAt ? '<span class="iv-ndate">' + esc(dotOf(lgDate(r.noteAt))) + "</span>" : "") +
+          '<div class="iv-note' + (nt ? "" : " empty") + '" contenteditable="true" data-f="note" ' +
           'data-ph="' + et({ en: "Add a note, dated", nl: "Voeg een notitie toe, met datum" }) + '">' + esc(nt) + "</div></td>";
       case "dot":
         var ol = olOf(r);
@@ -5199,6 +5212,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       if (isNl()) { if (val === (row.noteNl || "")) return; row.noteNl = val; }
       else if (isX()) { if (val === rowNote(row)) return; row["note_" + LANG] = val; }
       else { if (val === (row.note || "")) return; row.note = val; }
+      /* 10.12.26: a note is dated, the house way */
+      row.noteAt = val ? lgToday() : "";
     }
     persist(); invRender();
   }, true);
@@ -5766,8 +5781,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var DAYDOT = {
     lead:   { en: "Every liquid container carries a day dot.",
               nl: "Elke fles met vloeistof draagt een dagsticker." },
-    body:   { en: "Speedrail bottle or squeeze bottle, no exception. Tape with NAME and USE BY, written as the weekday then the date:",
-              nl: "Speedrailfles of knijpfles, geen uitzondering. Tape met NAAM en THT, geschreven als de weekdag en dan de datum:" },
+    body:   { en: "Speedrail bottle or squeeze bottle, no exception. NAME and USE BY go straight on the bottle in permanent marker, or on a label sticker, written as the weekday then the date:",
+              nl: "Speedrailfles of knijpfles, geen uitzondering. NAAM en THT gaan in permanente marker direct op de fles, of op een labelsticker, geschreven als de weekdag en dan de datum:" },
     days:   { en: "MO / TU / WED / THU / FR / SAT / SUN  DD.MM.YY",
               nl: "MA / DI / WO / DO / VR / ZA / ZO  DD.MM.JJ" },
     fifo:   { en: "Every open juice container from the store goes in front, and the old one is marked with an X in permanent marker. Anything past date is binned at open.",
@@ -6872,6 +6887,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       var nm = val("name");
       if (nm) { if (isNl()) row.nameNl = nm; else if (isX()) { if (nm !== rowName(row)) row["name_" + LANG] = nm; } else row.name = nm; }
       var nt = val("note");
+      if (nt !== rowNote(row)) row.noteAt = nt ? lgToday() : "";
       if (isNl()) row.noteNl = nt; else if (isX()) { if (nt !== rowNote(row)) row["note_" + LANG] = nt; } else row.note = nt;
       var c = val("cat");
       if (c) {
@@ -6898,8 +6914,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       })() +
       '<div class="warn"><strong>' +
       et({ en: "Label standard", nl: "Labelstandaard" }) + "</strong>" +
-      et({ en: "Every container carries a day dot plus tape with NAME and USE BY, written as the weekday then the date:",
-           nl: "Elke bak draagt een dagsticker plus tape met NAAM en THT, geschreven als de weekdag en dan de datum:" }) +
+      et({ en: "Every container carries a day dot. NAME and USE BY go on in permanent marker, straight on the speedrail bottle or squeeze bottle, or on a label sticker, written as the weekday then the date:",
+           nl: "Elke bak draagt een dagsticker. NAAM en THT komen erop in permanente marker, direct op de speedrailfles of knijpfles, of op een labelsticker, geschreven als de weekdag en dan de datum:" }) +
       " " + et(DAYDOT.days) + ". " +
       et({ en: "New stock goes in front, the old one marked with an X. Anything past date is binned at open.",
            nl: "Nieuwe voorraad gaat vooraan, de oude wordt met een X gemarkeerd. Alles over datum gaat bij opening weg." }) + "</div>" +
@@ -7227,9 +7243,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ["sl-cola-zero","Sligro","cola-zero","Coca-Cola Cola zero sugar","940174","Krat 24 flesjes x 20 cl",24,"pcs",13.65,"",
      "https://www.sligro.nl/p.940174.html/coca-cola-cola-zero-sugar-krat-24-flesjes-x-20-cl.html",
      {"b": "Coca-Cola", "t": "Cola zero sugar", "g": "Dranken / Frisdranken", "o": 28}],
-    ["sl-ginger-ale","Sligro","ginger-ale","Double Dutch Ginger ale","156345","Tray 24 flesjes x 20 cl",24,"pcs",26.72,"",
-     "https://www.sligro.nl/p.156345.html/double-dutch-ginger-ale-tray-24-flesjes-x-20-cl.html",
-     {"b": "Double Dutch", "t": "Ginger ale", "g": "Dranken / Frisdranken", "o": 29}],
+    /* 10.12.26: Royal Bliss ginger ale replaces Double Dutch (156345, 26.72) */
+    ["sl-ginger-ale","Sligro","ginger-ale","Royal Bliss Ginger ale","195112","Krat 24 flesjes x 20 cl",24,"pcs",14.79,"",
+     "",
+     {"b": "Royal Bliss", "t": "Ginger ale", "g": "Dranken / Frisdranken", "o": 29}],
     ["sl-fanta-cassis","Sligro","fanta-cassis","Fanta Cassis","127441","Krat 24 flesjes x 20 cl",24,"pcs",14.75,"",
      "https://www.sligro.nl/p.127441.html/fanta-cassis-krat-24-flesjes-x-20-cl.html",
      {"b": "Fanta", "t": "Cassis", "g": "Dranken / Frisdranken", "o": 30}],
@@ -8774,25 +8791,25 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             en: ["First, turn the dishwasher on: push all three buttons, from left to right.",
                  "Turn on the espresso machine.",
                  "Take the ready cobbler tins off the black tray and put them straight onto the station.",
-                 "Check every speedrail bottle is full. For any that is not, go on to 2, Refill the rail.",
-                 "Every container carries a day dot plus tape with NAME and USE BY, written as the weekday then the date: MO / TU / WED / THU / FR / SAT / SUN DD.MM.YY. New stock goes in front, the old one gets an X.",
+                 "Every container carries a day dot. NAME and USE BY go on in permanent marker, straight on the speedrail bottle or squeeze bottle, or on a label sticker, written as the weekday then the date: MO / TU / WED / THU / FR / SAT / SUN DD.MM.YY. New stock goes in front, the old one gets an X.",
                  "Anything past its date is binned at open, not later."],
             nl: ["Eerst de vaatwasser aanzetten: druk alle drie de knoppen in, van links naar rechts.",
                  "Zet de espressomachine aan.",
                  "Pak de klaargezette cobbler-tins van het zwarte dienblad en zet ze zo op het station.",
-                 "Controleer of elke speedrailfles vol is. Voor elke die niet vol is: door naar 2, De speedrail bijvullen.",
-                 "Elke bak draagt een dagsticker plus tape met NAAM en THT, geschreven als de weekdag en dan de datum: MA / DI / WO / DO / VR / ZA / ZO DD.MM.JJ. Nieuwe voorraad gaat vooraan, de oude krijgt een X.",
+                 "Elke bak draagt een dagsticker. NAAM en THT komen erop in permanente marker, direct op de speedrailfles of knijpfles, of op een labelsticker, geschreven als de weekdag en dan de datum: MA / DI / WO / DO / VR / ZA / ZO DD.MM.JJ. Nieuwe voorraad gaat vooraan, de oude krijgt een X.",
                  "Alles over datum gaat bij opening weg, niet later."] },
-          go: [null, null, null, { card: 1, label: { en: "Go to 2, Refill the rail", nl: "Naar 2, De speedrail bijvullen" } }, { id: "prep-labels", label: { en: "Labels and day dots", nl: "Labels en dagstickers" } }, null] },
+          go: [null, null, null, { id: "prep-labels", label: { en: "Labels and day dots", nl: "Labels en dagstickers" } }, null] },
         /* 27.11.26, the refill round as the bar walks it */
         { title: { en: "Refill the rail", nl: "De speedrail bijvullen" },
           items: {
-            en: ["Take the rail refills out of FRA1, middle shelf.",
+            en: ["Check every speedrail bottle is full. Refill each one that is not, as below.",
+                 "Take the rail refills out of FRA1, middle shelf.",
                  "Refill from the open cartons, bottles and boxes first: FRA2, bottom shelf.",
                  "Then from the right dry compartment, under the glassware, where the new boxes and crates are. Shelf by shelf as below.",
                  "Check the dishwasher crate holder.",
                  "Then the left dry compartment, as below."],
-            nl: ["Haal de bijvulling voor de speedrail uit FRA1, middelste plank.",
+            nl: ["Controleer of elke speedrailfles vol is. Vul elke die niet vol is bij, zoals hieronder.",
+                 "Haal de bijvulling voor de speedrail uit FRA1, middelste plank.",
                  "Vul eerst bij uit de aangebroken pakken, flessen en dozen: FRA2, onderste plank.",
                  "Dan uit het rechter droogvak, onder het glaswerk, waar de nieuwe dozen en kratten staan. Plank voor plank zoals hieronder.",
                  "Controleer de kratrek van de vaatwasser.",
@@ -8832,7 +8849,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "Before the dinner shift, make sure every glass is polished: the mocktail glasses, the soft drink glasses, and the latte macchiato and hot tea glasses."],
             nl: ["Vul de geisoleerde bakken: een met blokjes uit de machine, een met crushed. Reservezakken liggen in de vriezer bij het bakstation in de keuken.",
                  "Glaswerk staat al klaar op station 2.",
-                 "Zorg dat voor de dinerdienst elk glas gepoleerd is: de mocktailglazen, de frisdrankglazen, en de latte-macchiato- en theeglazen."] } }
+                 "Zorg dat voor de dinerdienst elk glas gepoleerd is: de mocktailglazen, de frisdrankglazen, en de latte-macchiato- en theeglazen."] },
+          go: [null, { tab: "rail", at: "q-islands", label: { en: "How the station is set up", nl: "Zo staat het station" } }, null] }
       ] },
 
     { key: "night",
@@ -8870,6 +8888,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "The mint box and the ginger box go into the fridge under the coffee machine, bottom shelf, above the 2 L orange juices. Lay them flat, not standing, or the door will not close.",
                  "Dishwasher station: sink cleared of rests and garnish, bin bag renewed.",
                  "Sort the empties: Coca-Cola in its own crate, Appelaere in its own crate, SPA red and blue in theirs.",
+                 "The night before a Sligro delivery (Monday, Wednesday, Thursday, Friday), the crates with the empty bottles go behind the pass.",
                  "Dishwasher: clean the filter under the spinning arm, take the separating surfaces out and clean them.",
                  /* 10.12.26 */
                  "Blender: the jar goes through the dishwasher, then polish it with glass cleaner. Wash the base and the drive socket by hand with soap and water. The base never goes under water.",
@@ -8887,6 +8906,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "De muntbak en de gemberbak gaan in de koeling onder de koffiemachine, onderste plank, boven de sinaasappelsap van 2 L. Plat leggen, niet rechtop, anders gaat de deur niet dicht.",
                  "Afwasstation: spoelbak vrij van resten en garnering, vuilniszak vernieuwd.",
                  "Sorteer het leeggoed: Coca-Cola in het eigen krat, Appelaere in het eigen krat, SPA rood en blauw in die van hen.",
+                 "De avond voor een Sligro-levering (maandag, woensdag, donderdag, vrijdag) gaan de kratten met de lege flessen achter de pass.",
                  "Afwasmachine: maak het filter onder de draaiarm schoon, haal de scheidingsvlakken eruit en maak ze schoon.",
                  "Blender: de kan gaat door de vaatwasser, poets hem daarna op met glasreiniger. Was de voet en de aandrijfkoppeling met de hand, met zeep en water. De voet gaat nooit onder water.",
                  "Molens: haal de bonenreservoirs eraf en maak ze schoon. Vul ze pas weer als ze schoon zijn. Veeg de displays en de behuizing af.",
@@ -9037,6 +9057,27 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (d.open) { var im = d.querySelector("img"); if (im && !im.getAttribute("src")) { var src = stPhoto(n); if (src) im.src = src; } }
   }, true);
   function phLabel(n) { return tln("Photo {n}", "Foto {n}").replace("{n}", n); }
+  /* 10.12.26: a photo named in a table opens over the page; Close, or a
+     tap beside it, goes back to the same place */
+  function phPop(n) {
+    var d = DRYST.filter(function (x) { return String(x.n) === String(n); })[0], src = stPhoto(n), lab = phLabel(n) + (d ? " \u00B7 " + tt(d.where) : "");
+    var el = document.getElementById("ph-pop");
+    if (!el) { el = document.createElement("div"); el.id = "ph-pop"; document.body.appendChild(el); }
+    el.innerHTML = '<div class="php-box" role="dialog" aria-modal="true" aria-label="' + esc(lab) + '"><div class="php-h"><b>' + esc(lab) + "</b>" +
+      '<button type="button" class="php-x" data-phclose="1" aria-label="' + et({ en: "Close", nl: "Sluiten" }) + '">&times;</button></div>' +
+      (src ? '<img alt="' + esc(lab) + '" src="' + src + '">' : '<p class="qdash">' + et({ en: "The photo is not in this copy of the file.", nl: "De foto zit niet in deze versie van het bestand." }) + "</p>") +
+      (d ? '<ul class="qgar">' + d.items.map(function (x) { return "<li>" + et(x) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+    document.body.classList.add("php-open");
+    var x = el.querySelector(".php-x"); if (x) x.focus();
+  }
+  function phPopClose() { var el = document.getElementById("ph-pop"); if (el) el.innerHTML = ""; document.body.classList.remove("php-open"); }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var b = t.closest("[data-phpop]");
+    if (b && !CMTMODE) { phPop(b.getAttribute("data-phpop")); return; }
+    if (t.closest("[data-phclose]") || t.id === "ph-pop") phPopClose();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.body.classList.contains("php-open")) phPopClose(); });
   function dryStoreHTML() {
     return '<div class="dst">' + DRYST.map(function (d) {
       return '<div class="dst-c" id="q-dry-' + d.n + '"><div class="dst-h"><span class="isl-n">' + d.n + '</span><b>' + et(d.where) + "</b></div>" +
@@ -9112,7 +9153,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           var r = REFILL[x[1]];
           return '<tr' + (k === 0 ? ' class="bb-door"' : "") + "><td><b>" + esc(f[0]) + '</b> <span class="bb-sh">' + et(SHELF_W[x[0]]) + "</span></td>" +
             "<td>" + esc(x[1]) + "</td><td>" +
-            (r ? '<span class="bb-ph">' + esc(phLabel(r[0])) + "</span> " + et(r[1])
+            (r ? '<button type="button" class="bb-ph" data-phpop="' + r[0] + '">📷 ' + esc(phLabel(r[0])) + "</button> " + et(r[1])
                : '<span class="qdash">' + et({ en: "Not on the storage photos yet. Ask the bar.", nl: "Nog niet op de foto's van de berging. Vraag het de bar." }) + "</span>") +
             "</td></tr>";
         }).join("");
@@ -9121,6 +9162,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     return '<div class="bb" id="ops-bb">' +
       '<div class="bb-k">' + et({ en: "From 1 December \u00b7 tables 1 to 4", nl: "Vanaf 1 december \u00b7 tafels 1 t/m 4" }) + "</div>" +
       '<h3 class="bb-h">' + et({ en: "Hybrid bar-back", nl: "Hybride barback" }) + "</h3>" +
+      (slIsOrderDay(lgToday()) ? '<p class="bb-sl">🚚 ' + et({ en: "Sligro delivers tomorrow: put the crates with the empty bottles behind the pass today.",
+                                                              nl: "Sligro levert morgen: zet vandaag de kratten met de lege flessen achter de pass." }) + "</p>" : "") +
       '<p class="bb-p">' + tt({
         en: "Whoever is on <b>tables 1 to 4</b> also does these four steps. <b>Not optional.</b> Not every glass is yours: the bar team still runs the bar on its own wherever it can.",
         nl: "Wie op <b>tafels 1 t/m 4</b> staat, doet deze vier stappen erbij. <b>Niet optioneel.</b> Niet elk glas is van jou: het barteam runt de bar waar het kan nog steeds zelf." }) + "</p>" +
@@ -9148,6 +9191,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                           nl: "Tel de frisdranken en het water in Voorraad, met de knoppen hieronder." }) + "</li>" +
             "<li>" + et({ en: "Anything below its minimum, or a crate that is nearly empty: tell the bar before you go back to the floor.",
                           nl: "Iets onder het minimum, of een krat dat bijna leeg is: zeg het tegen de bar voor je terug de zaal in gaat." }) + "</li>" +
+            "<li>" + et({ en: "The day before a Sligro delivery (Monday, Wednesday, Thursday, Friday): the crates with the empty bottles go behind the pass.",
+                          nl: "De dag voor een Sligro-levering (maandag, woensdag, donderdag, vrijdag): de kratten met de lege flessen gaan achter de pass." }) + "</li>" +
           "</ol>" +
           '<div class="bb-go">' +
             '<button type="button" data-bbgo="soft">' + et({ en: "Inventory \u00b7 Soft drinks, 12 lines", nl: "Voorraad \u00b7 Frisdranken, 12 regels" }) + " &rarr;</button>" +
@@ -9184,12 +9229,15 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           t(c.items).map(function (it, i) {
             var g = c.go && c.go[i];
             var gs = !g ? [] : Array.isArray(g) ? g : [g];
-            var ids = gs.map(function (x) { return x.card != null ? "" : (x.id || x); }), pids = ids.filter(Boolean);
+            var ids = gs.map(function (x) { return x.card != null || x.tab ? "" : (x.id || x); }), pids = ids.filter(Boolean);
             return "<li" + (pids.length ? ' data-opsgo="' + esc(pids.join(" ")) + '"' : "") + ">" + esc(it) +
               (ids.length > 1 ? '<span class="ops-gos">' : "") +
               gs.map(function (x, j) {
                 /* 09.12.26: to another card of the same step */
                 if (x.card != null) return '<button type="button" class="ops-go" data-opscard="' + x.card + '">' + et(x.label) + " &darr;</button>";
+                /* 10.12.26: to another tab */
+                if (x.tab) return '<button type="button" class="ops-go" data-opstab="' + esc(x.tab) + '" data-opsat="' + esc(x.at || "") + '">' + et(x.label) +
+                  '<span class="ops-go-t"> &middot; ' + esc(ui(x.tab)) + "</span> &rarr;</button>";
                 return '<button type="button" class="ops-go" data-goprep="' + esc(ids[j]) + '">' +
                   et(x.label || { en: "How to make it", nl: "Zo maak je het" }) + '<span class="ops-go-t"> &middot; ' + esc(ui("prep")) + "</span> &rarr;</button>";
               }).join("") + (ids.length > 1 ? "</span>" : "") + "</li>";
@@ -9241,6 +9289,18 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!t || !t.closest || CMTMODE) return;
     var g = t.closest("[data-goprep]");
     if (g) { goPrep(g.getAttribute("data-goprep")); return; }
+    var ot = t.closest("[data-opstab]");
+    if (ot) {
+      var at = ot.getAttribute("data-opsat");
+      if (!openTab(ot.getAttribute("data-opstab"))) return;
+      setTimeout(function () {
+        var el = at && document.getElementById(at); if (!el) { window.scrollTo(0, 0); return; }
+        var bar = document.querySelector(".topbar"), bh = bar ? bar.getBoundingClientRect().bottom : 0;
+        window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - Math.max(0, bh) - 10);
+        el.classList.add("iv-flash"); setTimeout(function () { el.classList.remove("iv-flash"); }, 2600);
+      }, 60);
+      return;
+    }
     var oc = t.closest("[data-opscard]");
     if (oc) {
       /* the card's title just under the bar, even when the card is taller than the screen */
