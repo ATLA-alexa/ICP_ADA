@@ -780,6 +780,12 @@ button.iv-tag.on { font-weight: 600; }
 .so-go { background: var(--ink); color: #fff; border-color: var(--ink); }
 .so-b:disabled { opacity: .4; }
 .so-hint { font-size: 12px; color: var(--ink-soft); margin: 8px 0 0; }
+.cl-words { margin: 10px 0 4px; }
+.cl-words summary { cursor: pointer; color: var(--gold); font-weight: 600; font-size: 13.5px; padding: 6px 0; }
+.cl-words dl { margin: 4px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; font-size: 13.5px; }
+.cl-words dt { font-weight: 700; }
+.cl-words dd { margin: 0; color: var(--ink-soft); }
+@media (max-width: 480px) { .cl-words dl { grid-template-columns: 1fr; gap: 0; } .cl-words dd { margin-bottom: 8px; } }
 .so-left { display: inline-block; margin: 6px 0 2px; padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid #C2831C; font-size: 14px; font-weight: 700; color: var(--ink); }
 .so-left.so-urgent { background: #9E2B3B; border-color: #9E2B3B; color: #fff; }
 .so-miss { margin: 2px 0 4px; font-size: 14px; font-weight: 600; color: #9E2B3B; }
@@ -8855,6 +8861,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "Dishwasher station: sink cleared of rests and garnish, bin bag renewed.",
                  "Sort the empties: Coca-Cola in its own crate, Appelaere in its own crate, SPA red and blue in theirs.",
                  "Dishwasher: clean the filter under the spinning arm, take the separating surfaces out and clean them.",
+                 /* 10.12.26 */
+                 "Blender: the jar goes through the dishwasher, then polish it with glass cleaner. Wash the base and the drive socket by hand with soap and water. The base never goes under water.",
+                 "Grinders: take the bean hoppers off and clean them. Fill them again only once they are clean. Wipe the displays and the body.",
                  "Speedrail bay: take the pour sets down, neck part into the dishwasher, check the label date and bin anything overdue.",
                  "Wipe the whole surface down. Pico bello.",
                  "Coffee station: press rinse and the leftmost button on all three, clean the espresso holders. The rubber handle does NOT go in the chemical water.",
@@ -8869,6 +8878,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "Afwasstation: spoelbak vrij van resten en garnering, vuilniszak vernieuwd.",
                  "Sorteer het leeggoed: Coca-Cola in het eigen krat, Appelaere in het eigen krat, SPA rood en blauw in die van hen.",
                  "Afwasmachine: maak het filter onder de draaiarm schoon, haal de scheidingsvlakken eruit en maak ze schoon.",
+                 "Blender: de kan gaat door de vaatwasser, poets hem daarna op met glasreiniger. Was de voet en de aandrijfkoppeling met de hand, met zeep en water. De voet gaat nooit onder water.",
+                 "Molens: haal de bonenreservoirs eraf en maak ze schoon. Vul ze pas weer als ze schoon zijn. Veeg de displays en de behuizing af.",
                  "Speedrail-bay: haal de pour sets eraf, het halsdeel gaat in de vaatwasser, controleer de labeldatum en gooi weg wat over datum is.",
                  "Veeg het hele oppervlak af. Pico bello.",
                  "Koffiestation: druk op rinse en de meest linkse knop bij alle drie, maak de espressohouders schoon. Het rubberen handvat gaat NIET in het chemische water.",
@@ -9782,11 +9793,37 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                          nl: "Alle glazen gepoleerd? Maak de oppervlakken schoon, en de binnenkant van het droogrek voor de vaatwasrekken." }, "rack"],
     ["fridge", "week", { en: "Clean all the fridges: all-purpose cleaner (Allesreiniger) inside, glass cleaner (Glasreiniger) on the glass.",
                          nl: "Maak alle koelingen schoon: allesreiniger van binnen, glasreiniger op het glas." }, "fridges"],
-    ["track",  "week", { en: "Clean the sliding-door tracks: the metal rails the glass fridge doors slide along. Both grooves fill up with dirt from the mocktails.",
-                         nl: "Maak de schuifdeurrails schoon: de metalen rails waarover de glazen koelkastdeuren schuiven. Beide groeven lopen vol met vuil van de mocktails." }, "fridges"]
+    ["track",  "week", { en: "Clean the bottom sliding-door track of the fridges: the metal rail the glass doors slide along. Both grooves fill up with dirt from the mocktails.",
+                         nl: "Maak de onderste schuifdeurrail van de koelingen schoon: de metalen rail waarover de glazen deuren schuiven. Beide groeven lopen vol met vuil van de mocktails." }, "fridges"],
+    /* 10.12.26: the blender, the grinders and the dishwasher racks */
+    ["dwrack", "week", { en: "Clean the dishwasher racks, especially between the pegs.",
+                         nl: "Maak de vaatwasrekken schoon, vooral tussen de pinnen." }, "dw"],
+    ["forks",  "week", { en: "Grinders: wipe the portafilter forks, the metal rest the portafilter sits in. Coffee dust builds up there.",
+                         nl: "Molens: veeg de portafiltervorken af, de metalen steun waar de portafilter in rust. Daar hoopt koffiestof zich op." }, "grinders"],
+    ["blender", "day", { en: "Blender: the jar goes through the dishwasher, then polish it with glass cleaner. Wash the base and the drive socket by hand with soap and water. The base never goes under water.",
+                         nl: "Blender: de kan gaat door de vaatwasser, poets hem daarna op met glasreiniger. Was de voet en de aandrijfkoppeling met de hand, met zeep en water. De voet gaat nooit onder water." }, "blender", "close"],
+    ["hoppers", "day", { en: "Grinders: take the bean hoppers off and clean them. Fill them again only once they are clean. Wipe the displays and the body.",
+                         nl: "Molens: haal de bonenreservoirs eraf en maak ze schoon. Vul ze pas weer als ze schoon zijn. Veeg de displays en de behuizing af." }, "grinders", "close"]
   ];
+  var CL_CAT = { quiet: { en: "When it's quiet", nl: "Als het rustig is" }, close: { en: "At closing", nl: "Bij sluiting" } };
+  /* the names of the parts, so everyone means the same thing */
+  var CL_WORDS = [
+    [{ en: "Blender base", nl: "Blendervoet" }, { en: "also the housing: the motor part, the bottom of the blender", nl: "ook de behuizing: het motordeel, de onderkant van de blender" }],
+    [{ en: "Blender jar", nl: "Blenderkan" }, { en: "also the pitcher: the jug that sits on the base", nl: "de kan die op de voet staat" }],
+    [{ en: "Drive socket", nl: "Aandrijfkoppeling" }, { en: "also the coupling: where the jar connects to the base", nl: "waar de kan op de voet aansluit" }],
+    [{ en: "Portafilter fork", nl: "Portafiltervork" }, { en: "also the cradle: the metal rest on the grinder that holds the portafilter", nl: "ook de houder: de metalen steun op de molen waar de portafilter in rust" }],
+    [{ en: "Bean hoppers", nl: "Bonenreservoirs" }, { en: "the bean boxes on top of the grinders", nl: "de bonenbakken boven op de molens" }],
+    [{ en: "Pegs", nl: "Pinnen" }, { en: "also the tines: the prongs in the dishwasher rack", nl: "de uitsteeksels in het vaatwasrek" }],
+    [{ en: "Sliding door track", nl: "Schuifdeurrail" }, { en: "the metal rail at the bottom of the fridge doors", nl: "de metalen rail onder aan de koelkastdeuren" }]
+  ];
+  function clWordsHTML() {
+    return '<details class="cl-words"><summary>📖 ' + et({ en: "Names of the parts", nl: "Namen van de onderdelen" }) + "</summary><dl>" +
+      CL_WORDS.map(function (w) { return "<dt>" + et(w[0]) + "</dt><dd>" + et(w[1]) + "</dd>"; }).join("") + "</dl></details>";
+  }
   var CL_LOC = { glass: { en: "Glass racks, left of the sink", nl: "Glasrekken, links van de spoelbak" }, rack: { en: "Bar top and the drying rack", nl: "Bar en het droogrek" },
-                 fridges: { en: "The bar fridges", nl: "De koelingen van de bar" } };
+                 fridges: { en: "The bar fridges", nl: "De koelingen van de bar" },
+                 dw: { en: "The dishwasher racks", nl: "De vaatwasrekken" }, grinders: { en: "Coffee station, the two grinders", nl: "Koffiestation, de twee molens" },
+                 blender: { en: "The blender", nl: "De blender" } };
   var CLFR = [["day", { en: "Daily", nl: "Dagelijks" }, 1], ["week", { en: "Weekly", nl: "Wekelijks" }, 7], ["month", { en: "Monthly", nl: "Maandelijks" }, 30]];
   var LS_CLF = "quatro-clean-freq-v1", LS_CLT = "quatro-clean-tasks-v1", LS_STAFF = "quatro-staff-v1", LS_CLWHO = "quatro-clean-who";
   var CLF = load(LS_CLF, {}), CLT = load(LS_CLT, {}), STAFF = load(LS_STAFF, {}), CL_OWNER = false;
@@ -9797,11 +9834,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     window.claude.use("user").then(function (u) { return u && typeof u.isOwner === "function" ? u.isOwner() : false; })
       .then(function (y) { if (y === true) { CL_OWNER = true; clPaint(); if (typeof lgRender === "function" && LOGV.open) lgRender(); } }, function () {});
   })();
-  /* the four tasks the list started with; the owner's own changes win */
+  /* the tasks the list comes with; the owner's own changes win */
   function clTasks() {
     var out = {};
     CL_SEED.forEach(function (s, i) {
-      out[s[0]] = { id: s[0], t: tt(s[2]), cat: tt({ en: "When it's quiet", nl: "Als het rustig is" }), bar: "Bar", loc: tt(CL_LOC[s[3]]), f: CLF[s[0]] || s[1], o: i, seed: 1 };
+      out[s[0]] = { id: s[0], t: tt(s[2]), cat: tt(CL_CAT[s[4] || "quiet"]), bar: "Bar", loc: tt(CL_LOC[s[3]]), f: CLF[s[0]] || s[1], o: i, seed: 1 };
     });
     Object.keys(CLT).forEach(function (id) {
       var x = CLT[id]; if (!x) return;
@@ -9888,7 +9925,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '<div class="cl-box">' + (ts.length ? cats.map(function (c) {
         return '<h4 class="cl-ch">' + esc(c || tt({ en: "No category", nl: "Zonder categorie" })) + '</h4><ol class="cl-l">' +
           ts.filter(function (t) { return (t.cat || "") === c; }).map(function (t) { return clRowHTML(t, day, CL_OWNER); }).join("") + "</ol>";
-      }).join("") : '<p class="lg-none">' + et({ en: "No tasks match.", nl: "Geen taken die passen." }) + "</p>") + "</div>" +
+      }).join("") : '<p class="lg-none">' + et({ en: "No tasks match.", nl: "Geen taken die passen." }) + "</p>") + "</div>" + clWordsHTML() +
       (CL_OWNER ? (CLV.adding ? '<div class="cl-add">' + clFormHTML(null) + "</div>"
           : '<button type="button" class="cl-b cl-go cl-addb" data-cladd="1">' + et({ en: "+ Add a task", nl: "+ Taak toevoegen" }) + "</button>") +
         '<div class="cl-staff"><h4 class="cl-ch">' + et({ en: "Staff", nl: "Personeel" }) + "</h4>" +
@@ -9902,7 +9939,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   /* the card on Order of operations: what is due, from the same list */
   function cleanHTML() {
     if (window.QUATRO_CREW) {
-      return '<div class="cl-box"><ol class="cl-l">' + CL_SEED.map(function (s) { return '<li class="cl-t"><span class="cl-tx">' + et(s[2]) + "</span></li>"; }).join("") + "</ol>" +
+      return '<div class="cl-box"><ol class="cl-l">' + CL_SEED.map(function (s) { return '<li class="cl-t"><span class="cl-tx">' + et(s[2]) + "</span></li>"; }).join("") + "</ol>" + clWordsHTML() +
         '<a class="lg-go" href="' + LG_MAIN + '" target="_blank" rel="noopener">' + et({ en: "Tick them off in the main app's cleaning list", nl: "Vink ze af in de schoonmaaklijst van de hoofdapp" }) + "</a></div>";
     }
     return '<div class="cl-box">' + cleanInner() + "</div>";
@@ -9911,7 +9948,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var day = lgToday(), ts = clTasks().filter(function (t) { var s = clState(t, day); return s.due || s.today; });
     return clWhoHTML() + (CLV.msg ? '<p class="cl-msg">' + esc(CLV.msg) + "</p>" : "") + (ts.length ? '<ol class="cl-l">' + ts.map(function (t) { return clRowHTML(t, day, false); }).join("") + "</ol>"
         : '<p class="cl-h">' + et({ en: "Nothing is due. Well done.", nl: "Niets is aan de beurt. Goed gedaan." }) + "</p>") +
-      '<button type="button" class="cl-b cl-open" data-clopen="1">' + et({ en: "The whole cleaning list", nl: "De hele schoonmaaklijst" }) + "</button>";
+      clWordsHTML() + '<button type="button" class="cl-b cl-open" data-clopen="1">' + et({ en: "The whole cleaning list", nl: "De hele schoonmaaklijst" }) + "</button>";
   }
   function clPaint() { Array.prototype.forEach.call(document.querySelectorAll("#root .cl-box"), function (b) { b.outerHTML = cleanHTML(); }); }
   function clRefresh() { clPaint(); if (LOGV.open && LOGV.list === "clean") lgRender(); }
