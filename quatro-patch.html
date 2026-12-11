@@ -781,6 +781,19 @@ button.iv-tag.on { font-weight: 600; }
 .so-b:disabled { opacity: .4; }
 .so-hint { font-size: 12px; color: var(--ink-soft); margin: 8px 0 0; }
 .cl-words { margin: 10px 0 4px; }
+.chef { font-weight: 700; }
+.chef-ed { border: 0; background: none; cursor: pointer; color: var(--gold); font-size: 15px; padding: 0 4px; }
+.chef-in { font: inherit; font-size: 16px; width: 9em; padding: 2px 6px; border: 1.5px solid var(--gold); border-radius: 8px; }
+.chef-ok { font: inherit; font-size: 13px; margin-inline-start: 6px; padding: 3px 10px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; }
+.dry-edit { margin-top: 8px; }
+/* Move mode: one box a row. Name and the two arrows on top, the shelf picker under it, full width. */
+.dry-moving .dry-i.dry-mv { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px 6px;
+  width: 100%; box-sizing: border-box; margin: 0 0 6px; padding: 7px 8px 8px 10px; border-radius: 12px; border: 1.5px dashed var(--gold); }
+.dry-nm { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.dry-mb { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+.dry-mb:disabled { opacity: .3; }
+/* 16px, or iPhone zooms in on tap */
+.dry-to { grid-column: 1 / -1; width: 100%; font: inherit; font-size: 16px; padding: 5px 6px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; }
 .iv-ndate { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--gold); margin-bottom: 2px; }
 .bb-sl { margin: 6px 0 10px; padding: 8px 12px; border-radius: 10px; background: #FFF6E3; border: 2px solid #C2831C; font-weight: 600; font-size: 14.5px; }
 button.bb-ph { font: inherit; font-size: 12.5px; font-weight: 600; border: 1px solid var(--gold); background: #fff; color: var(--ink); border-radius: 999px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
@@ -1797,7 +1810,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                              note:"One per Lychee Siren." },
     "coconut water":       { t:"buy", shop:"Sligro 57133", pack:"Healthy People, 1 L carton, 2.37", home:"Open cartons: FRA2, bottom shelf",
                              warn:"NOT ON THE BUY LIST. Until it is bought, Lychee Siren cannot be made." },
-    "butterfly pea tea":   { t:"house", from:"Amazing Oriental dried butterfly pea flower, 3.15 per 50 g", yield:"2.5 L, and the squeeze bottle is drawn off the same batch", keeps:"5 days", home:"FRA1 bottom shelf, 3 L pitcher",
+    "butterfly pea tea":   { t:"house", from:"Amazing Oriental dried butterfly pea flower, 3.15 per 50 g", yield:"1 L, and the squeeze bottle is drawn off the same batch", keeps:"5 days", home:"FRA1 bottom shelf, 3 L pitcher",
                              note:"Re-batched before the old one runs out. Steep 20 minutes, then drain only into the squeeze bottles: that is what the Ocean Mojito floats. No prebatch bottle: that one was only for the butterfly pea infused coconut water." },
     "lime juice":          { t:"buy", shop:"Boiron, via Sligro 217504", pack:"Pasteurised lime puree, 1 kg", home:"FRA1 rail slot 1",
                              note:"Boiron pasteurised puree, not hand squeezed. Fresh limes are still bought, but only for wedges and garnish." },
@@ -6096,13 +6109,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
 
   var PREP2 = [
+    /* 11.12.26: the Lychee Siren is parked, so 1 L is enough */
     [{en:"Butterfly pea tea",nl:"Vlindererwtthee"},
-     {en:"2.5 L",nl:"2,5 L"},
+     {en:"1 L",nl:"1 L"},
      {en:"5 days",nl:"5 dagen"},
-     {en:"The blue squeeze bottle at the middle station, for the Ocean Mojito. The 3 L pitcher, a semi-clear plastic measuring jug or a mixing jug with a handle, FRA1 bottom shelf.",
-      nl:"De blauwe knijpfles op het middenstation, voor de Ocean Mojito. De kan van 3 L, een semi-transparante kunststof maatbeker of een mengkan met handvat, FRA1 onderste plank."},
-     {en:"BOILED water, straight off the boil, into the semi-clear plastic measuring jug. Fill to 2.5 litres. 10 to 15 g dried flowers. Steep 20 minutes, then drain ONLY into the butterfly pea squeeze bottles. No prebatch bottle: that one was only for the butterfly pea infused coconut water.",
-      nl:"GEKOOKT water, direct van de kook, in de semi-transparante kunststof maatbeker. Vul tot 2,5 liter. 10 tot 15 g gedroogde bloemen. 20 minuten laten trekken, dan ALLEEN afgieten in de vlindererwt-knijpflessen. Geen prebatchfles: die was alleen voor het kokoswater met vlindererwt."},
+     {en:"The blue squeeze bottle at the middle station, for the Ocean Mojito. The 1 L batch in a semi-clear plastic measuring jug or a mixing jug with a handle, FRA1 bottom shelf.",
+      nl:"De blauwe knijpfles op het middenstation, voor de Ocean Mojito. De batch van 1 L in een semi-transparante kunststof maatbeker of een mengkan met handvat, FRA1 onderste plank."},
+     {en:"BOILED water, straight off the boil, into the semi-clear plastic measuring jug. Fill to 1 litre. 4 to 6 g dried flowers. Steep 20 minutes, then drain ONLY into the butterfly pea squeeze bottles. No prebatch bottle: that one was only for the butterfly pea infused coconut water.",
+      nl:"GEKOOKT water, direct van de kook, in de semi-transparante kunststof maatbeker. Vul tot 1 liter. 4 tot 6 g gedroogde bloemen. 20 minuten laten trekken, dan ALLEEN afgieten in de vlindererwt-knijpflessen. Geen prebatchfles: die was alleen voor het kokoswater met vlindererwt."},
      {en:"The squeeze bottle is filled from this same batch. There is no separate strong infusion to make any more.",
       nl:"De knijpfles wordt uit dezelfde batch gevuld. Er hoeft geen aparte sterke infusie meer gemaakt te worden."}],
     [{en:"Hibiscus tea, strong",nl:"Hibiscusthee, sterk"},
@@ -6729,6 +6743,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "prep-coconut-cream-from-the-can": "cream", "prep-condensed-milk-decanted": "cream",
     "prep-boiron-lemon-puree": "puree", "prep-boiron-lime-puree": "puree",
     "prep-boiron-strawberry-puree": "puree", "prep-boiron-passionfruit-puree": "puree",
+    "prep-boiron-cassis-puree-coulis": "puree",
     "prep-all-speedrail-juices-juiced-or-decanted-at-open": "juice",
     "prep-cut-garnish-and-jalapeno-slices": "fruit", "prep-rosemary-lemon-sea-salt-rim-mix": "fruit"
   };
@@ -8502,8 +8517,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
          {en:"Rail refills",nl:"Bijvulling voor de speedrail"}],
     ["A",{en:"Bottom",nl:"Onder"},
          /* 05.12.26: the coconut cream is kept cold through the shift, here. 11.12.26: no more Coco Lopez */
-         {en:"The 3 L pitchers of butterfly pea and hibiscus tea. During the shift, the coconut cream too: it is kept refrigerated",
-          nl:"De kannen van 3 L vlindererwt- en hibiscusthee. Tijdens de dienst ook de kokosroom: die blijft gekoeld"}],
+         {en:"The 3 L pitcher of hibiscus tea and the 1 L of butterfly pea tea. During the shift, the coconut cream too: it is kept refrigerated",
+          nl:"De kan van 3 L hibiscusthee en de 1 L vlindererwtthee. Tijdens de dienst ook de kokosroom: die blijft gekoeld"}],
     ["B",{en:"Middle",nl:"Midden"},
          {en:"The two condiment boxes",nl:"De twee condimentenbakken"}],
     ["B/C",{en:"Top and middle",nl:"Boven en midden"},
@@ -8546,6 +8561,82 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   /* The two dry compartments under the glassware, as the bar described
      them on 27.11.26: left on the left, right on the right, as you face
      them, each with its top shelf over its bottom shelf. */
+  /* 11.12.26: house details everyone sees, set by the owner, kept online:
+     the chef at the back, who knows the freezer */
+  var LS_HOUSE = "quatro-house-v1", HOUSE = load(LS_HOUSE, {}), CHEFED = false;
+  function chefName() { return String(HOUSE.chef || "Liam"); }
+  function isOwnerNow() { return !!((typeof CL_OWNER !== "undefined" && CL_OWNER) || (typeof SL_OWNER !== "undefined" && SL_OWNER)); }
+  function chefHTML() {
+    if (CHEFED && isOwnerNow()) return '<input type="text" class="chef-in" id="chef-in" value="' + esc(chefName()) + '" aria-label="' + et({ en: "Name of the chef at the back", nl: "Naam van de chef achterin" }) + '">' +
+      '<button type="button" class="chef-ok" data-chefok="1">' + et({ en: "Save", nl: "Bewaren" }) + "</button>";
+    return '<b class="chef">' + esc(chefName()) + "</b>" + (isOwnerNow() ? '<button type="button" class="chef-ed" data-chefedit="1" aria-label="' + et({ en: "Change the name", nl: "Naam aanpassen" }) + '">&#9998;</button>' : "");
+  }
+  function chefIn(html) { return String(html).split("{chef}").join(chefHTML()); }
+  function chefSave(v) {
+    v = String(v || "").trim(); CHEFED = false;
+    if (v && v !== chefName()) { HOUSE.chef = v; save(LS_HOUSE, HOUSE); }
+    render();
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest || CMTMODE) return;
+    if (t.closest("[data-chefedit]")) { CHEFED = true; render(); var i = document.getElementById("chef-in"); if (i) { i.focus(); i.select(); } return; }
+    if (t.closest("[data-chefok]")) { var j = document.getElementById("chef-in"); chefSave(j ? j.value : ""); return; }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (!e.target || e.target.id !== "chef-in") return;
+    if (e.key === "Enter") { e.preventDefault(); chefSave(e.target.value); }
+    if (e.key === "Escape") { CHEFED = false; render(); }
+  });
+
+  /* 11.12.26: the boxes in the dry compartments move, as the bar moves
+     them. The owner taps Move boxes, then sends a box to another shelf or
+     one place left or right. The layout is kept online for every phone. */
+  var LS_DRYLAY = "quatro-dry-layout-v1", DRYLAY = load(LS_DRYLAY, null), DRYMV = false;
+  function dryKey(x) { return x.en; }
+  function dryShelfIds() { var o = []; DRY.forEach(function (c, ci) { c.shelves.forEach(function (sh, si) { o.push(ci + "-" + si); }); }); return o; }
+  function dryLayout() {
+    var def = {}, item = {}, out = {};
+    DRY.forEach(function (c, ci) { c.shelves.forEach(function (sh, si) { def[ci + "-" + si] = sh[1].map(function (x) { item[dryKey(x)] = x; return dryKey(x); }); }); });
+    var L = DRYLAY && DRYLAY.shelves, seen = {};
+    dryShelfIds().forEach(function (id) {
+      out[id] = ((L && L[id]) || def[id]).filter(function (k) { if (!item[k] || seen[k]) return false; seen[k] = 1; return true; });
+    });
+    Object.keys(def).forEach(function (id) { def[id].forEach(function (k) { if (!seen[k]) { out[id].push(k); seen[k] = 1; } }); });
+    return { shelves: out, item: item };
+  }
+  function drySave(shelves) { DRYLAY = { shelves: shelves, at: new Date().toISOString() }; save(LS_DRYLAY, DRYLAY); render(); }
+  /* Short names for the shelf picker, so they fit an iPhone: the compartment heading is right above. */
+  var DRY_SHORT = { "0-0": { en: "Left, top shelf", nl: "Links, bovenste plank" }, "0-1": { en: "Left, bottom shelf", nl: "Links, onderste plank" },
+                    "1-0": { en: "Right, top shelf", nl: "Rechts, bovenste plank" }, "1-1": { en: "Right, bottom shelf", nl: "Rechts, onderste plank" } };
+  function dryShelfName(id) {
+    if (DRY_SHORT[id]) return tt(DRY_SHORT[id]);
+    var p = id.split("-"), c = DRY[+p[0]], sh = c && c.shelves[+p[1]];
+    return c && sh ? tt(c.name) + ", " + tt(sh[0]).replace(/, (left to right|van links naar rechts)$/, "").toLowerCase() : id;
+  }
+  function dryChip(k, x, id, i, n) {
+    if (!DRYMV) return '<span class="dry-i">' + et(x) + "</span>";
+    return '<span class="dry-i dry-mv"><span class="dry-nm">' + et(x) + "</span>" +
+      '<button type="button" class="dry-mb" data-drymv="' + esc(id + "|" + i + "|-1") + '"' + (i ? "" : " disabled") + ' aria-label="' + et({ en: "One place left", nl: "Een plek naar links" }) + '">&lsaquo;</button>' +
+      '<button type="button" class="dry-mb" data-drymv="' + esc(id + "|" + i + "|1") + '"' + (i < n - 1 ? "" : " disabled") + ' aria-label="' + et({ en: "One place right", nl: "Een plek naar rechts" }) + '">&rsaquo;</button>' +
+      '<select class="dry-to" data-dryto="' + esc(id + "|" + i) + '" aria-label="' + et({ en: "Move to", nl: "Verplaatsen naar" }) + '">' +
+        dryShelfIds().map(function (sid) { return '<option value="' + sid + '"' + (sid === id ? " selected" : "") + ">" + esc(dryShelfName(sid)) + "</option>"; }).join("") +
+      "</select></span>";
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest || CMTMODE) return;
+    if (t.closest("[data-dryedit]")) { DRYMV = !DRYMV; render(); return; }
+    var b = t.closest("[data-drymv]"); if (!b || b.disabled) return;
+    var q = b.getAttribute("data-drymv").split("|"), lay = dryLayout().shelves, arr = lay[q[0]], i = +q[1], j = i + +q[2];
+    if (!arr || j < 0 || j >= arr.length) return;
+    var x = arr[i]; arr[i] = arr[j]; arr[j] = x; drySave(lay);
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || !t.getAttribute) return;
+    var v = t.getAttribute("data-dryto"); if (v == null) return;
+    var q = v.split("|"), lay = dryLayout().shelves, from = lay[q[0]], i = +q[1], to = t.value;
+    if (!from || !lay[to] || to === q[0]) return;
+    var k = from.splice(i, 1)[0]; lay[to].push(k); drySave(lay);
+  });
   var DRY = [
     { name: { en: "Left dry compartment", nl: "Linker droogvak" },
       shelves: [
@@ -8590,16 +8681,21 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }).join("") + "</div>";
   }
   function dryHTML() {
+    var Ly = dryLayout();
     return '<div class="dry-top">' + et({ en: "Glassware, above both compartments", nl: "Glaswerk, boven beide vakken" }) + "</div>" +
-      '<div class="dry">' + DRY.map(function (c) {
+      '<div class="dry' + (DRYMV ? " dry-moving" : "") + '">' + DRY.map(function (c, ci) {
       return '<div class="dry-c"><div class="dry-n">' + et(c.name) +
-        (c.note ? ' <span class="dry-note">' + et(c.note) + "</span>" : "") + "</div>" + c.shelves.map(function (sh) {
+        (c.note ? ' <span class="dry-note">' + et(c.note) + "</span>" : "") + "</div>" + c.shelves.map(function (sh, si) {
+        var id = ci + "-" + si, ks = Ly.shelves[id] || [];
         return '<div class="dry-s"><span class="dry-l">' + et(sh[0]) + "</span>" +
-          '<span class="dry-r">' + sh[1].map(function (x) { return '<span class="dry-i">' + et(x) + "</span>"; })
-            .join(/left to right|links naar rechts|^Bottom shelf$|^Onderste plank$/.test(tt(sh[0])) ? '<span class="dry-a" aria-hidden="true">&rsaquo;</span>' : " ") +
+          '<span class="dry-r">' + (ks.length ? ks.map(function (k, i) { return dryChip(k, Ly.item[k], id, i, ks.length); })
+            .join(!DRYMV && /left to right|links naar rechts|^Bottom shelf$|^Onderste plank$/.test(tt(sh[0])) ? '<span class="dry-a" aria-hidden="true">&rsaquo;</span>' : " ")
+            : '<span class="dry-m">' + et({ en: "Empty", nl: "Leeg" }) + "</span>") +
           (sh[2] ? ' <span class="dry-m">' + et(sh[2]) + "</span>" : "") + "</span></div>";
       }).join("") + "</div>";
-    }).join("") + "</div>";
+    }).join("") + "</div>" +
+      (isOwnerNow() ? '<button type="button" class="ops-go dry-edit" data-dryedit="1" aria-pressed="' + DRYMV + '">' +
+        (DRYMV ? "✓ " + et({ en: "Done moving", nl: "Klaar met verplaatsen" }) : "↔ " + et({ en: "Move boxes", nl: "Dozen verplaatsen" })) + "</button>" : "");
   }
 
   /* Behind the bar, left to right (01.12.26): the three Polar back bar
@@ -8673,8 +8769,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '<div class="panel"><h3>' + et({ en: "Dry compartments under the bar", nl: "Droogvakken onder de bar" }) + "</h3>" +
       dryHTML() + "</div>" +
       '<div class="panel"><h3>' + et({ en: "Kitchen freezer, at the baking station", nl: "Vriezer in de keuken, bij het bakstation" }) + "</h3><p>" +
-      et({ en: "Underneath where Liam stands: the crushed ice, the cubed ice, and all the Boiron purees, the cassis one included. The passion fruit and strawberry purees are thawed from here into FRA3, middle shelf.",
-           nl: "Onder de plek waar Liam staat: het crushed ice, de ijsblokjes, en alle Boiron-purees, de cassis ook. De passievruchten- en aardbeienpuree worden hieruit ontdooid naar FRA3, middelste plank." }) +
+      chefIn(et({ en: "Underneath where {chef} stands: the crushed ice, the cubed ice, and all the Boiron purees, the cassis one included. The passion fruit and strawberry purees are thawed from here into FRA3, middle shelf.",
+           nl: "Onder de plek waar {chef} staat: het crushed ice, de ijsblokjes, en alle Boiron-purees, de cassis ook. De passievruchten- en aardbeienpuree worden hieruit ontdooid naar FRA3, middelste plank." })) +
       "</p></div>" +
       '<div class="panel"><h3>' + et({ en: "Ice", nl: "IJs" }) + "</h3><p>" +
       et({ en: "Crushed bucket then cubed bucket, behind the condiment holders at the station. Filled at open and again at the midpoint.",
@@ -8811,17 +8907,15 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       cards: [
         { title: { en: "Open and check", nl: "Openen en controleren" },
           items: {
-            en: ["First, turn the dishwasher on: push all three buttons, from left to right.",
-                 "Turn on the espresso machine.",
-                 "Take the ready cobbler tins off the black tray and put them straight onto the station.",
+            en: ["First, turn the dishwasher on: push all three buttons, from left to right. On its blue control panel: the power button, the knobs that choose the washing program, and the START button with the red ring, far right.",
+                 "Turn on the espresso machine and the espresso grinders, and turn the light on: it shines blue. Don't forget the tamper, the tool that presses the coffee flat (that is called tamping).",
                  "Every container carries a day dot. NAME and USE BY go on in permanent marker, straight on the speedrail bottle or squeeze bottle, or on a label sticker, written as the weekday then the date: MO / TU / WED / THU / FR / SAT / SUN DD.MM.YY. New stock goes in front, the old one gets an X.",
                  "Anything past its date is binned at open, not later."],
-            nl: ["Eerst de vaatwasser aanzetten: druk alle drie de knoppen in, van links naar rechts.",
-                 "Zet de espressomachine aan.",
-                 "Pak de klaargezette cobbler-tins van het zwarte dienblad en zet ze zo op het station.",
+            nl: ["Eerst de vaatwasser aanzetten: druk alle drie de knoppen in, van links naar rechts. Op het blauwe bedieningspaneel: de aan-uitknop, de knoppen om het wasprogramma te kiezen, en de STARTknop met de rode ring, helemaal rechts.",
+                 "Zet de espressomachine en de espressomolens aan, en doe het licht aan: dat schijnt blauw. Vergeet de tamper niet, het gereedschap dat de koffie platdrukt (dat heet tampen).",
                  "Elke bak draagt een dagsticker. NAAM en THT komen erop in permanente marker, direct op de speedrailfles of knijpfles, of op een labelsticker, geschreven als de weekdag en dan de datum: MA / DI / WO / DO / VR / ZA / ZO DD.MM.JJ. Nieuwe voorraad gaat vooraan, de oude krijgt een X.",
                  "Alles over datum gaat bij opening weg, niet later."] },
-          go: [null, null, null, { id: "prep-labels", label: { en: "Labels and day dots", nl: "Labels en dagstickers" } }, null] },
+          go: [null, null, { id: "prep-labels", label: { en: "Labels and day dots", nl: "Labels en dagstickers" } }, null] },
         /* 27.11.26, the refill round as the bar walks it */
         { title: { en: "Refill the rail", nl: "De speedrail bijvullen" },
           items: {
@@ -8830,26 +8924,32 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "Refill from the open cartons, bottles and boxes first: FRA2, bottom shelf.",
                  "Then from the right dry compartment, under the glassware, where the new boxes and crates are. Shelf by shelf as below.",
                  "Check the dishwasher crate holder.",
-                 "Then the left dry compartment, as below."],
+                 "Then the left dry compartment, as below.",
+                 "Then take out the squeeze bottles and refill them."],
             nl: ["Controleer of elke speedrailfles vol is. Vul elke die niet vol is bij, zoals hieronder.",
                  "Haal de bijvulling voor de speedrail uit FRA1, middelste plank.",
                  "Vul eerst bij uit de aangebroken pakken, flessen en dozen: FRA2, onderste plank.",
                  "Dan uit het rechter droogvak, onder het glaswerk, waar de nieuwe dozen en kratten staan. Plank voor plank zoals hieronder.",
                  "Controleer de kratrek van de vaatwasser.",
-                 "Dan het linker droogvak, zoals hieronder."] },
+                 "Dan het linker droogvak, zoals hieronder.",
+                 "Haal daarna de knijpflessen eruit en vul ze bij."] },
           extra: function () { return dryHTML(); } },
         { title: { en: "Fruit for today", nl: "Fruit voor vandaag" },
           items: {
             en: ["Cut lime wedges, lemon half wheels, orange zests.",
                  "Slice the jalapenos thick, 4 to 5 mm. Put the slices in a bowl of water to get the seeds out.",
-                 "Fill the garnish tubs: mint and strawberries.",
+                 "Fill the garnish tubs. The mint always in two tubs: one with sprigs, for the garnish, and one with loose leaves, which go inside the Ocean Mojito. And the strawberries.",
                  "Halve the passion fruit, open the pineapple chunks.",
-                 "Whole fruit, ginger and jalapenos come from the bar box in the big kitchen fridge. The strawberry box is in FRA2 and FRA3, top and middle shelves; the mint and ginger boxes lie flat at the bottom of the fridge under the coffee machine, above the 2 L orange juices. What each must always hold is below."],
+                 "Whole fruit, ginger and jalapenos come from the bar box in the big kitchen fridge. The strawberry box is in FRA2 and FRA3, top and middle shelves; the mint and ginger boxes lie flat at the bottom of the fridge under the coffee machine, above the 2 L orange juices. What each must always hold is below.",
+                 "Only once the liquids and the fruit are done: turn around to the black tray, take the cobbler tins off and put them on the station."],
             nl: ["Snijd limoenpartjes, halve citroenschijven, sinaasappelzestes.",
                  "Snijd de jalapenos in dikke schijfjes, 4 tot 5 mm. Leg de schijfjes in een kom water om de zaadjes eruit te halen.",
-                 "Vul de garneringsbakjes: munt en aardbeien.",
+                 "Vul de garneringsbakjes. De munt altijd in twee bakjes: een met takjes, voor de garnering, en een met losse blaadjes, die in de Ocean Mojito gaan. En de aardbeien.",
                  "Halveer de passievruchten, open de ananasstukjes.",
-                 "Heel fruit, gember en jalapenos komen uit de barbak in de grote koeling in de keuken. De aardbeienbak staat in FRA2 en FRA3, bovenste en middelste plank; de munt- en gemberbak liggen plat onderin de koeling onder de koffiemachine, boven de sinaasappelsap van 2 L. Wat er altijd minstens in moet, staat hieronder."] },
+                 "Heel fruit, gember en jalapenos komen uit de barbak in de grote koeling in de keuken. De aardbeienbak staat in FRA2 en FRA3, bovenste en middelste plank; de munt- en gemberbak liggen plat onderin de koeling onder de koffiemachine, boven de sinaasappelsap van 2 L. Wat er altijd minstens in moet, staat hieronder.",
+                 "Pas als de vloeistoffen en het fruit klaar zijn: draai je om naar het zwarte dienblad, haal de cobbler-tins eraf en zet ze op het station."] },
+          go: [null, null, { tab: "builds", sel: "#build-ocean-mojito ol.steps li:first-child", label: { en: "Ocean Mojito, step 1", nl: "Ocean Mojito, stap 1" } }, null, null,
+               { tab: "rail", sel: '#root [data-isl="L"]', label: { en: "The station", nl: "Het station" } }],
           /* 11.12.26: the daily quantity list is gone; the minimum stock stays */
           extra: function () { return minHTML(); } },
         /* Made at opening since 27.11.26. The butterfly pea and the hibiscus
@@ -8858,20 +8958,20 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
            the Future tab with the drinks that take them. */
         { title: { en: "Batch the teas and the mint syrup", nl: "Thee en muntsiroop maken" },
           items: {
-            en: ["Check the 3 L pitchers of butterfly pea and hibiscus tea, FRA1 bottom shelf. If one needs making, make it now.",
+            en: ["Check the 3 L pitcher of hibiscus tea and the 1 L of butterfly pea tea, FRA1 bottom shelf. If one needs making, make it now.",
                  "Pre-batch Jade's mint syrup if needed. There are always 4 x 700 ml squeeze bottles of it in the fridge, FRA3 top shelf."],
-            nl: ["Controleer de kannen van 3 L vlindererwt- en hibiscusthee, FRA1 onderste plank. Moet er een gemaakt worden, maak hem dan nu.",
+            nl: ["Controleer de kan van 3 L hibiscusthee en de 1 L vlindererwtthee, FRA1 onderste plank. Moet er een gemaakt worden, maak hem dan nu.",
                  "Prebatch muntsiroop van Jade als het nodig is. Er staan altijd 4 knijpflessen van 700 ml van in de koeling, FRA3 bovenste plank."] },
           go: [[{ id: "prep-butterfly-pea-tea", label: { en: "Butterfly pea tea", nl: "Vlindererwtthee" } }, { id: "prep-hibiscus-tea-strong", label: { en: "Hibiscus tea", nl: "Hibiscusthee" } }], "prep-jade-s-homemade-mint-syrup"] },
         { title: { en: "Ice and glassware", nl: "IJs en glaswerk" },
           items: {
-            en: ["Fill the insulated bins: one cubed from the machine, one crushed. Spare bags are in the kitchen freezer at the baking station.",
+            en: ["Fill the insulated bins: one cubed from the machine, one crushed. Spare bags are in the kitchen freezer at the baking station: ask {chef}, the chef at the back.",
                  "Glassware is already set up at station 2.",
                  /* 09.12.26 */
-                 "Before the dinner shift, make sure every glass is polished: the mocktail glasses, the soft drink glasses, and the latte macchiato and hot tea glasses."],
-            nl: ["Vul de geisoleerde bakken: een met blokjes uit de machine, een met crushed. Reservezakken liggen in de vriezer bij het bakstation in de keuken.",
+                 "Before the dinner shift, make sure every glass is polished: the mocktail glasses, the soft drink glasses, and the latte macchiato glasses, which are also the tea glasses. Fill a container with hot water and use the vinegar-lemon spray, the Glanz- und Fettreiniger in the blue boxes, under the sink on the left."],
+            nl: ["Vul de geisoleerde bakken: een met blokjes uit de machine, een met crushed. Reservezakken liggen in de vriezer bij het bakstation in de keuken: vraag het {chef}, de chef achterin.",
                  "Glaswerk staat al klaar op station 2.",
-                 "Zorg dat voor de dinerdienst elk glas gepoleerd is: de mocktailglazen, de frisdrankglazen, en de latte-macchiato- en theeglazen."] },
+                 "Zorg dat voor de dinerdienst elk glas gepoleerd is: de mocktailglazen, de frisdrankglazen, en de latte-macchiatoglazen, die ook de theeglazen zijn. Vul een bak met heet water en gebruik de azijn-citroenspray, de Glanz- und Fettreiniger in de blauwe dozen, onder de spoelbak links."] },
           go: [null, { tab: "rail", at: "q-islands", label: { en: "How the station is set up", nl: "Zo staat het station" } }, null] }
       ] },
 
@@ -8904,14 +9004,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             en: ["Bar mats, white mats and jiggers go through the dishwasher once, with the pour sets, bar spoons, muddlers and the cutting board. Then dry everything properly.",
                  "Lay all the instruments on a clean black tray, as below. Then at opening the cobbler tins are ready to go straight onto the station.",
                  "The tray goes in the bag on the left of the phone charging station, which is on the left of the blender.",
-                 "Check the 3 L pitchers of butterfly pea and hibiscus tea, FRA1 bottom shelf, and make what is needed for tomorrow.",
+                 "Check the 3 L pitcher of hibiscus tea and the 1 L of butterfly pea tea, FRA1 bottom shelf, and make what is needed for tomorrow.",
                  "Wash the two white ice buckets and leave them to dry overnight.",
                  "Check there is enough crushed ice in the kitchen freezer at the baking station.",
                  "The mint box and the ginger box go into the fridge under the coffee machine, bottom shelf, above the 2 L orange juices. Lay them flat, not standing, or the door will not close.",
                  "Dishwasher station: sink cleared of rests and garnish, bin bag renewed.",
                  "Sort the empties: Coca-Cola in its own crate, Appelaere in its own crate, SPA red and blue in theirs.",
                  "The night before a Sligro delivery (Monday, Wednesday, Thursday, Friday), the crates with the empty bottles go behind the pass.",
-                 "Dishwasher: clean the filter under the spinning arm, take the separating surfaces out and clean them.",
+                 "Dishwasher: once the last dishes and glasses are done, close it down as in card 3.",
                  /* 10.12.26 */
                  "Blender: the jar goes through the dishwasher, then polish it with glass cleaner. Wash the base and the drive socket by hand with soap and water. The base never goes under water.",
                  "Grinders: take the bean hoppers off and clean them. Fill them again only once they are clean. Wipe the displays and the body.",
@@ -8922,21 +9022,22 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             nl: ["Barmats, witte matten en jiggers gaan een keer door de vaatwasser, met de pour sets, barlepels, muddlers en de snijplank. Daarna alles goed drogen.",
                  "Leg alle instrumenten op een schoon zwart dienblad, zoals hieronder. Dan staan de cobbler-tins bij opening klaar om zo op het station te zetten.",
                  "Het dienblad gaat in de tas links van het oplaadstation voor de telefoons, dat links van de blender staat.",
-                 "Controleer de kannen van 3 L vlindererwt- en hibiscusthee, FRA1 onderste plank, en maak wat er voor morgen nodig is.",
+                 "Controleer de kan van 3 L hibiscusthee en de 1 L vlindererwtthee, FRA1 onderste plank, en maak wat er voor morgen nodig is.",
                  "Was de twee witte ijsbakken en laat ze een nacht drogen.",
                  "Controleer of er genoeg crushed ice in de vriezer bij het bakstation in de keuken ligt.",
                  "De muntbak en de gemberbak gaan in de koeling onder de koffiemachine, onderste plank, boven de sinaasappelsap van 2 L. Plat leggen, niet rechtop, anders gaat de deur niet dicht.",
                  "Afwasstation: spoelbak vrij van resten en garnering, vuilniszak vernieuwd.",
                  "Sorteer het leeggoed: Coca-Cola in het eigen krat, Appelaere in het eigen krat, SPA rood en blauw in die van hen.",
                  "De avond voor een Sligro-levering (maandag, woensdag, donderdag, vrijdag) gaan de kratten met de lege flessen achter de pass.",
-                 "Afwasmachine: maak het filter onder de draaiarm schoon, haal de scheidingsvlakken eruit en maak ze schoon.",
+                 "Afwasmachine: zodra de laatste borden en glazen klaar zijn, sluit je hem af zoals in kaart 3.",
                  "Blender: de kan gaat door de vaatwasser, poets hem daarna op met glasreiniger. Was de voet en de aandrijfkoppeling met de hand, met zeep en water. De voet gaat nooit onder water.",
                  "Molens: haal de bonenreservoirs eraf en maak ze schoon. Vul ze pas weer als ze schoon zijn. Veeg de displays en de behuizing af.",
                  "Speedrail-bay: haal de pour sets eraf, het halsdeel gaat in de vaatwasser, controleer de labeldatum en gooi weg wat over datum is.",
                  "Veeg het hele oppervlak af. Pico bello.",
                  "Koffiestation: druk op rinse en de meest linkse knop bij alle drie, maak de espressohouders schoon. Het rubberen handvat gaat NIET in het chemische water.",
                  "Dweil de vloer."] },
-          go: [null, null, null, [{ id: "prep-butterfly-pea-tea", label: { en: "Butterfly pea tea", nl: "Vlindererwtthee" } }, { id: "prep-hibiscus-tea-strong", label: { en: "Hibiscus tea", nl: "Hibiscusthee" } }]],
+          go: [null, null, null, [{ id: "prep-butterfly-pea-tea", label: { en: "Butterfly pea tea", nl: "Vlindererwtthee" } }, { id: "prep-hibiscus-tea-strong", label: { en: "Hibiscus tea", nl: "Hibiscusthee" } }],
+               null, null, null, null, null, null, { card: 2, label: { en: "Go to 3, the dishwasher", nl: "Naar 3, de vaatwasser" } }],
           extra: function () {
             var TRAY = [
               { en: "The 2 big cobbler tins, with the Hawthorne strainer, fine strainer, muddler and bar spoon", nl: "De 2 grote cobbler-tins, met de Hawthorne-zeef, fijne zeef, muddler en barlepel" },
@@ -8949,7 +9050,20 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             return '<div class="dry"><div class="dry-c"><div class="dry-n">' +
               et({ en: "On the clean black tray", nl: "Op het schone zwarte dienblad" }) + "</div>" +
               '<div class="dry-r">' + TRAY.map(function (x) { return '<span class="dry-i">' + et(x) + "</span>"; }).join(" ") + "</div></div></div>";
-          } }
+          } },
+        /* 11.12.26: the dishwasher at closing, as the bar does it */
+        { title: { en: "Close down the dishwasher", nl: "De vaatwasser afsluiten" },
+          items: {
+            en: ["Once the last dishes and glasses are done, take out the two flat filter plates. Careful: no food debris may fall into the sump below.",
+                 "Take out the cylindrical filter and rinse it thoroughly too.",
+                 "Press the buttons from left to right: the display shows - - -. Then press the pink START button: it shows DR, for drain.",
+                 "When the water has gone down, check the bottom of the sump for leftover debris, carefully: the tiny bits are hard to see. Wipe the edges clean.",
+                 "Twice a week: clean the bottom of the sump and remove the limescale, with the yellow sponge (Schwamm). It is on the cleaning list."],
+            nl: ["Zodra de laatste borden en glazen klaar zijn: haal de twee platte filterplaten eruit. Let op: er mag geen etensresten in de pomp-put eronder vallen.",
+                 "Haal het cilindervormige filter eruit en spoel het ook goed af.",
+                 "Druk de knoppen van links naar rechts in: het display toont - - -. Druk dan op de roze STARTknop: het toont DR, van drain (leegpompen).",
+                 "Als het water weg is, kijk dan goed op de bodem van de pomp-put of er nog resten liggen: de kleine stukjes zie je slecht. Veeg de randen schoon.",
+                 "Twee keer per week: maak de bodem van de pomp-put schoon en ontkalk hem, met de gele spons (Schwamm). Het staat op de schoonmaaklijst."] } }
       ] },
 
     { key: "between",
@@ -8960,11 +9074,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         { title: { en: "Butterfly pea and hibiscus tea", nl: "Vlindererwt- en hibiscusthee" },
           lead: true,
           items: {
-            en: ["There is always a 3 L pitcher of each, butterfly pea and hibiscus, on the bottom shelf of FRA1. Both often run out during service, so check them between drinks.",
-                 "Butterfly pea tea. 2.5 L, boiled water, 10 to 15 g, steep 20 minutes, then drain only into the squeeze bottles.",
+            en: ["There is always a 3 L pitcher of hibiscus and 1 L of butterfly pea on the bottom shelf of FRA1. Both often run out during service, so check them between drinks.",
+                 "Butterfly pea tea. 1 L, boiled water, 4 to 6 g, steep 20 minutes, then drain only into the squeeze bottles.",
                  "Hibiscus tea. Two 2.5 L pitchers, 10 g each, 5 L in all. WARM water, not hot, left to macerate overnight so it does not draw bitter."],
-            nl: ["Er staat altijd een kan van 3 L van allebei, vlindererwt en hibiscus, op de onderste plank van FRA1. Ze raken tijdens de service vaak op, dus controleer ze tussen de drankjes door.",
-                 "Vlindererwtthee. 2,5 L, gekookt water, 10 tot 15 g, 20 minuten laten trekken, dan alleen afgieten in de knijpflessen.",
+            nl: ["Er staat altijd een kan van 3 L hibiscus en 1 L vlindererwt op de onderste plank van FRA1. Ze raken tijdens de service vaak op, dus controleer ze tussen de drankjes door.",
+                 "Vlindererwtthee. 1 L, gekookt water, 4 tot 6 g, 20 minuten laten trekken, dan alleen afgieten in de knijpflessen.",
                  "Hibiscusthee. Twee kannen van 2,5 L, 10 g per kan, 5 L in totaal. WARM water, niet heet, een nacht laten macereren zodat hij niet bitter trekt."] },
           go: [null, "prep-butterfly-pea-tea", "prep-hibiscus-tea-strong"] },
         { title: { en: "Clean as you go", nl: "Schoonhouden tijdens de service" },
@@ -9014,10 +9128,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var SOFTFR = [
     ["FRB1", [["top", "San Pellegrino 75 cl", "san-pellegrino-75-cl"], ["bottom", "Acqua Panna", "acqua-panna-25-cl"]]],
     ["FRB2", [["top", "Sprite", "sprite-or-red-bull"], ["middle", "Appelaere", "de-appelaere-200-ml"], ["bottom", "Red Bull", "red-bull"]]],
-    ["FRB3", [["top", "Spa Blauw", "spa-blauw-still"], ["middle", "Spa Rood", "spa-rood-sparkling"], ["bottom", "Tonic", "tonic-water"]]],
+    ["FRB3", [["top", "Spa Blauw", "spa-blauw-still"], ["middle", "Spa Rood", "spa-rood-sparkling"]]],
     ["FRC1", [["top", "Coca-Cola", "coca-cola"], ["middle", "Iced tea peach", "lipton-iced-tea-peach-still"], ["bottom", "Ginger ale", "royal-bliss-ginger-ale"]]],
     ["FRC2", [["top", "Coke Zero", "cola-zero"], ["middle", "Iced tea sparkling", "lipton-iced-tea-lemon-sparkling"], ["bottom", "Fanta Cassis", "fanta-cassis"]]],
-    ["FRC3", [["top", "Bitter lemon", "royal-club-bitter-lemon"], ["middle", "Ginger beer", "ginger-beer-royal-bliss-20-cl"], ["bottom", "Fanta Orange", "fanta"]]]
+    /* 11.12.26: the tonic moved here, sharing the middle shelf with the ginger beer */
+    ["FRC3", [["top", "Bitter lemon", "royal-club-bitter-lemon"], ["middle", "Ginger beer", "ginger-beer-royal-bliss-20-cl"], ["middle", "Tonic", "tonic-water"], ["bottom", "Fanta Orange", "fanta"]]]
   ];
   var SHELF_W = { top: { en: "Top", nl: "Boven" }, middle: { en: "Middle", nl: "Midden" }, bottom: { en: "Bottom", nl: "Onder" } };
   /* The dry bar storage, as the bar photographed and labelled it on 05.12.26.
@@ -9037,13 +9152,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
               { en: "Left stack, bottom: 1 crate ginger beer", nl: "Linker stapel, onder: 1 krat ginger beer" },
               { en: "Right stack: the Sprite, Fanta Orange and Fanta Cassis from photo 2", nl: "Rechter stapel: de Sprite, Fanta Orange en Fanta Cassis van foto 2" }] },
     { n: 4, where: { en: "Storage at the back of the bar", nl: "Berging achter de bar" },
-      items: [{ en: "Left: San Pellegrino sparkling, 75 cl. Always at least 8 boxes", nl: "Links: San Pellegrino bruisend, 75 cl. Altijd minstens 8 dozen" },
-              { en: "Right: Acqua Panna still, 75 cl. Always at least 10 boxes", nl: "Rechts: Acqua Panna plat, 75 cl. Altijd minstens 10 dozen" }] }
+      /* 11.12.26: at least 2 boxes, at most 4 */
+      items: [{ en: "Left: San Pellegrino sparkling, 75 cl. Always at least 2 boxes, at most 4", nl: "Links: San Pellegrino bruisend, 75 cl. Altijd minstens 2 dozen, hooguit 4" },
+              { en: "Right: Acqua Panna still, 75 cl. Always at least 2 boxes, at most 4", nl: "Rechts: Acqua Panna plat, 75 cl. Altijd minstens 2 dozen, hooguit 4" }] }
   ];
   /* Where each fridge shelf is refilled from: the photo, and the place on it */
   var REFILL = {
-    "San Pellegrino 75 cl": [4, { en: "Back of the bar, left. At least 8 boxes", nl: "Achter de bar, links. Minstens 8 dozen" }],
-    "Acqua Panna":          [4, { en: "Back of the bar, right. At least 10 boxes", nl: "Achter de bar, rechts. Minstens 10 dozen" }],
+    "San Pellegrino 75 cl": [4, { en: "Back of the bar, left. At least 2 boxes, at most 4", nl: "Achter de bar, links. Minstens 2 dozen, hooguit 4" }],
+    "Acqua Panna":          [4, { en: "Back of the bar, right. At least 2 boxes, at most 4", nl: "Achter de bar, rechts. Minstens 2 dozen, hooguit 4" }],
     "Sprite":               [2, { en: "Stack of red crates, top", nl: "Stapel rode kratten, boven" }],
     "Appelaere":            [3, { en: "With the bitter lemon crates", nl: "Bij de kratten bitter lemon" }],
     "Spa Blauw":            [2, { en: "Blue crate in front of the stack", nl: "Blauw krat voor de stapel" }],
@@ -9109,9 +9225,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   function softFridgeHTML() {
     return '<div class="sf">' + SOFTFR.map(function (f) {
-      return '<div class="sf-c" data-sfdoor="' + esc(f[0]) + '"><div class="sf-n">' + esc(f[0]) + "</div>" + f[1].map(function (x) {
-        return '<div class="sf-s"><span class="sf-l">' + et(SHELF_W[x[0]]) + "</span>" +
-          '<button type="button" class="sf-b" data-sfgo="' + esc(x[2]) + '">' + esc(x[1]) + "</button></div>";
+      /* Drinks that share a shelf sit on one line (FRC3 middle: ginger beer and tonic). */
+      var rows = [];
+      f[1].forEach(function (x) {
+        var last = rows[rows.length - 1];
+        if (last && last.sh === x[0]) last.d.push(x); else rows.push({ sh: x[0], d: [x] });
+      });
+      return '<div class="sf-c" data-sfdoor="' + esc(f[0]) + '"><div class="sf-n">' + esc(f[0]) + "</div>" + rows.map(function (r) {
+        return '<div class="sf-s"><span class="sf-l">' + et(SHELF_W[r.sh]) + "</span>" + r.d.map(function (x) {
+          return '<button type="button" class="sf-b" data-sfgo="' + esc(x[2]) + '">' + esc(x[1]) + "</button>";
+        }).join(" ") + "</div>";
       }).join("") + "</div>";
     }).join("") + "</div>" +
     '<p class="sf-h">' + et({ en: "Tap a drink to go to its line in Inventory.", nl: "Tik op een drankje om naar de regel in Voorraad te gaan." }) + "</p>";
@@ -9195,7 +9318,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                        nl: "Lege en leeggedronken glazen van de bar halen, direct in de spoelbak. De spoelbak staat aan het begin van de bar, voor eiland 1." }) + "</p>") +
         step(2, { en: "Polish glasses", nl: "Glazen poleren" },
           "<p>" + et({ en: "Polish the clean glasses and put them back with the glassware, after island 3.",
-                       nl: "Poleer de schone glazen en zet ze terug bij het glaswerk, na eiland 3." }) + "</p>") +
+                       nl: "Poleer de schone glazen en zet ze terug bij het glaswerk, na eiland 3." }) + "</p>" +
+          /* 11.12.26: how, on Opening card 5 */
+          '<button type="button" class="ops-go" data-opsphase="0" data-opscard="4">' + et({ en: "How to polish: Opening, card 5", nl: "Zo poleer je: Opening, kaart 5" }) + " &darr;</button>") +
         step(3, { en: "Refill the soft drinks fridges, FRB and FRC", nl: "De frisdrankkoelingen bijvullen, FRB en FRC" },
           '<ol class="bb-sub">' +
             "<li>" + et({ en: "Go door by door, FRB1 to FRC3, each door top to bottom. Every drink has one shelf: it goes back on that shelf, nowhere else.",
@@ -9207,8 +9332,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           "</ol>" + softFridgeHTML() + refill + photos) +
         step(4, { en: "Check the stock", nl: "De voorraad controleren" },
           '<ol class="bb-sub">' +
-            "<li>" + et({ en: "Look at what is left in the dry bar storage. San Pellegrino 75 cl: always at least 8 boxes. Acqua Panna 75 cl: always at least 10 boxes.",
-                          nl: "Kijk wat er nog in de droge barvoorraad staat. San Pellegrino 75 cl: altijd minstens 8 dozen. Acqua Panna 75 cl: altijd minstens 10 dozen." }) + "</li>" +
+            "<li>" + et({ en: "Look at what is left in the dry bar storage. San Pellegrino 75 cl and Acqua Panna 75 cl: always at least 2 boxes each, at most 4.",
+                          nl: "Kijk wat er nog in de droge barvoorraad staat. San Pellegrino 75 cl en Acqua Panna 75 cl: altijd minstens 2 dozen van elk, hooguit 4." }) + "</li>" +
             "<li>" + et({ en: "Count the soft drinks and the water in Inventory, with the buttons below.",
                           nl: "Tel de frisdranken en het water in Voorraad, met de knoppen hieronder." }) + "</li>" +
             "<li>" + et({ en: "Anything below its minimum, or a crate that is nearly empty: tell the bar before you go back to the floor.",
@@ -9252,13 +9377,13 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             var g = c.go && c.go[i];
             var gs = !g ? [] : Array.isArray(g) ? g : [g];
             var ids = gs.map(function (x) { return x.card != null || x.tab ? "" : (x.id || x); }), pids = ids.filter(Boolean);
-            return "<li" + (pids.length ? ' data-opsgo="' + esc(pids.join(" ")) + '"' : "") + ">" + esc(it) +
+            return "<li" + (pids.length ? ' data-opsgo="' + esc(pids.join(" ")) + '"' : "") + ">" + chefIn(esc(it)) +
               (ids.length > 1 ? '<span class="ops-gos">' : "") +
               gs.map(function (x, j) {
                 /* 09.12.26: to another card of the same step */
                 if (x.card != null) return '<button type="button" class="ops-go" data-opscard="' + x.card + '">' + et(x.label) + " &darr;</button>";
                 /* 10.12.26: to another tab */
-                if (x.tab) return '<button type="button" class="ops-go" data-opstab="' + esc(x.tab) + '" data-opsat="' + esc(x.at || "") + '">' + et(x.label) +
+                if (x.tab) return '<button type="button" class="ops-go" data-opstab="' + esc(x.tab) + '" data-opsat="' + esc(x.at || "") + '" data-opssel="' + esc(x.sel || "") + '">' + et(x.label) +
                   '<span class="ops-go-t"> &middot; ' + esc(ui(x.tab)) + "</span> &rarr;</button>";
                 return '<button type="button" class="ops-go" data-goprep="' + esc(ids[j]) + '">' +
                   et(x.label || { en: "How to make it", nl: "Zo maak je het" }) + '<span class="ops-go-t"> &middot; ' + esc(ui("prep")) + "</span> &rarr;</button>";
@@ -9313,10 +9438,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (g) { goPrep(g.getAttribute("data-goprep")); return; }
     var ot = t.closest("[data-opstab]");
     if (ot) {
-      var at = ot.getAttribute("data-opsat");
+      var at = ot.getAttribute("data-opsat"), sel = ot.getAttribute("data-opssel");
       if (!openTab(ot.getAttribute("data-opstab"))) return;
       setTimeout(function () {
-        var el = at && document.getElementById(at); if (!el) { window.scrollTo(0, 0); return; }
+        var el = null; try { el = sel ? document.querySelector(sel) : at ? document.getElementById(at) : null; } catch (_) {}
+        if (!el) { window.scrollTo(0, 0); return; }
         var bar = document.querySelector(".topbar"), bh = bar ? bar.getBoundingClientRect().bottom : 0;
         window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - Math.max(0, bh) - 10);
         el.classList.add("iv-flash"); setTimeout(function () { el.classList.remove("iv-flash"); }, 2600);
@@ -9324,6 +9450,15 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       return;
     }
     var oc = t.closest("[data-opscard]");
+    /* 11.12.26: a card of another step, e.g. from the bar-back box to Opening */
+    if (oc && oc.hasAttribute("data-opsphase") && +oc.getAttribute("data-opsphase") !== OPSTEP) {
+      var pb = document.querySelector('#root [data-ops="' + oc.getAttribute("data-opsphase") + '"]');
+      if (pb) { pb.click(); var n2c = oc.getAttribute("data-opscard"); setTimeout(function () { var cd2 = document.querySelectorAll("#root .ops-grid > .ops-c")[+n2c];
+        if (!cd2) return; var bar2 = document.querySelector(".topbar"), bh2 = bar2 ? bar2.getBoundingClientRect().bottom : 0;
+        window.scrollTo(0, cd2.getBoundingClientRect().top + window.scrollY - Math.max(0, bh2) - 10);
+        cd2.classList.add("iv-flash"); setTimeout(function () { cd2.classList.remove("iv-flash"); }, 2600); }, 80); }
+      return;
+    }
     if (oc) {
       /* the card's title just under the bar, even when the card is taller than the screen */
       var cd = document.querySelectorAll("#root .ops-grid > .ops-c")[+oc.getAttribute("data-opscard")];
@@ -9895,7 +10030,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ["blender", "day", { en: "Blender: the jar goes through the dishwasher, then polish it with glass cleaner. Wash the base and the drive socket by hand with soap and water. The base never goes under water.",
                          nl: "Blender: de kan gaat door de vaatwasser, poets hem daarna op met glasreiniger. Was de voet en de aandrijfkoppeling met de hand, met zeep en water. De voet gaat nooit onder water." }, "blender", "close"],
     ["hoppers", "day", { en: "Grinders: take the bean hoppers off and clean them. Fill them again only once they are clean. Wipe the displays and the body.",
-                         nl: "Molens: haal de bonenreservoirs eraf en maak ze schoon. Vul ze pas weer als ze schoon zijn. Veeg de displays en de behuizing af." }, "grinders", "close"]
+                         nl: "Molens: haal de bonenreservoirs eraf en maak ze schoon. Vul ze pas weer als ze schoon zijn. Veeg de displays en de behuizing af." }, "grinders", "close"],
+    /* 11.12.26 */
+    ["sump", "twice", { en: "Dishwasher: clean the bottom of the sump and remove the limescale, with the yellow sponge (Schwamm).",
+                        nl: "Vaatwasser: maak de bodem van de pomp-put schoon en ontkalk hem, met de gele spons (Schwamm)." }, "dishwasher", "close"]
   ];
   var CL_CAT = { quiet: { en: "When it's quiet", nl: "Als het rustig is" }, close: { en: "At closing", nl: "Bij sluiting" } };
   /* the names of the parts, so everyone means the same thing */
@@ -9906,7 +10044,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     [{ en: "Portafilter fork", nl: "Portafiltervork" }, { en: "also the cradle: the metal rest on the grinder that holds the portafilter", nl: "ook de houder: de metalen steun op de molen waar de portafilter in rust" }],
     [{ en: "Bean hoppers", nl: "Bonenreservoirs" }, { en: "the bean boxes on top of the grinders", nl: "de bonenbakken boven op de molens" }],
     [{ en: "Pegs", nl: "Pinnen" }, { en: "also the tines: the prongs in the dishwasher rack", nl: "de uitsteeksels in het vaatwasrek" }],
-    [{ en: "Sliding door track", nl: "Schuifdeurrail" }, { en: "the metal rail at the bottom of the fridge doors", nl: "de metalen rail onder aan de koelkastdeuren" }]
+    [{ en: "Sliding door track", nl: "Schuifdeurrail" }, { en: "the metal rail at the bottom of the fridge doors", nl: "de metalen rail onder aan de koelkastdeuren" }],
+    [{ en: "Tamper", nl: "Tamper" }, { en: "the tool that presses the coffee flat in the portafilter; doing it is called tamping", nl: "het gereedschap dat de koffie in de portafilter platdrukt; dat heet tampen" }]
   ];
   function clWordsHTML() {
     return '<details class="cl-words"><summary>📖 ' + et({ en: "Names of the parts", nl: "Namen van de onderdelen" }) + "</summary><dl>" +
@@ -9915,8 +10054,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var CL_LOC = { glass: { en: "Glass racks, left of the sink", nl: "Glasrekken, links van de spoelbak" }, rack: { en: "Bar top and the drying rack", nl: "Bar en het droogrek" },
                  fridges: { en: "The bar fridges", nl: "De koelingen van de bar" },
                  dw: { en: "The dishwasher racks", nl: "De vaatwasrekken" }, grinders: { en: "Coffee station, the two grinders", nl: "Koffiestation, de twee molens" },
-                 blender: { en: "The blender", nl: "De blender" } };
-  var CLFR = [["day", { en: "Daily", nl: "Dagelijks" }, 1], ["week", { en: "Weekly", nl: "Wekelijks" }, 7], ["month", { en: "Monthly", nl: "Maandelijks" }, 30]];
+                 blender: { en: "The blender", nl: "De blender" }, dishwasher: { en: "The dishwasher", nl: "De vaatwasser" } };
+  var CLFR = [["day", { en: "Daily", nl: "Dagelijks" }, 1], ["twice", { en: "Twice a week", nl: "Twee keer per week" }, 3], ["week", { en: "Weekly", nl: "Wekelijks" }, 7], ["month", { en: "Monthly", nl: "Maandelijks" }, 30]];
   var LS_CLF = "quatro-clean-freq-v1", LS_CLT = "quatro-clean-tasks-v1", LS_STAFF = "quatro-staff-v1", LS_CLWHO = "quatro-clean-who";
   var CLF = load(LS_CLF, {}), CLT = load(LS_CLT, {}), STAFF = load(LS_STAFF, {}), CL_OWNER = false;
   var CLV = { who: "", f: { cat: "", bar: "", loc: "" }, edit: null, adding: false, msg: "", note: null, ntext: "" };
@@ -11387,7 +11526,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-staff-v1":         ["map", function (v) { STAFF = v || {}; }, 1],
     "quatro-sligro-orders-v1": ["map", function (v) { SLO = v || {}; }, 1],
     "quatro-sligro-ordered-v1": ["map", function (v) { SLM = v || {}; }, 1],
-    "quatro-feat-parked-v1":   ["map", function (v) { FPARK = v || {}; }, 1]
+    "quatro-feat-parked-v1":   ["map", function (v) { FPARK = v || {}; }, 1],
+    "quatro-house-v1":         ["map", function (v) { HOUSE = v || {}; }, 1],
+    "quatro-dry-layout-v1":    ["val", function (v) { DRYLAY = v || null; }, 0]
   };
   var SYDB = null, SYSNAP = false, SYR = {}, SYQ = {}, SYFLY = {}, SYT = {}, SYWAIT = {}, SYWT = null, SYBADK = {}, SYCHG = false;
   var SYM = load("quatro-sync-v1", {}), SYB = load("quatro-sync-base-v1", {});
@@ -11574,7 +11715,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       basis: tln("Made here: 10 g dried hibiscus per 2.5 L pitcher", "Hier gemaakt: 10 g gedroogde hibiscus per kan van 2,5 L") };
     /* 05.12.26: 10 to 15 g a batch; priced at the 15, so the cost is not shown low */
     if (k === "bpt") return { ml: bp == null ? null : bp * 15 / 2500,
-      basis: tln("Made here: 10 to 15 g dried butterfly pea per 2.5 L, priced at 15 g", "Hier gemaakt: 10 tot 15 g gedroogde vlindererwt per 2,5 L, gerekend met 15 g") };
+      basis: tln("Made here: 4 to 6 g dried butterfly pea per 1 L, priced at 6 g", "Hier gemaakt: 4 tot 6 g gedroogde vlindererwt per 1 L, gerekend met 6 g") };
     /* 05.12.26: 1 box of mint (200 g) and 500 g sugar; the batch size is the
        one last written in the history, 1.8 L until someone measures one */
     var yl = phLitres("prep-jade-s-homemade-mint-syrup"), L = yl || 1.8;
