@@ -1789,8 +1789,6 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                              note:"Carried to the table in a brute and poured over the indigo. Current workaround: poured from a jigger." },
     "bpt-infused coconut water": { t:"house", from:"Butterfly pea flower infused into coconut water, not into water", yield:"NOT SET IN THE FILE", keeps:"NOT SET IN THE FILE", home:"FRA2 top tier",
                              warn:"The Lychee Siren changed from a float of butterfly pea tea to coconut water infused with the flower, and nothing says how much flower, how much coconut water, how long it steeps or how long it keeps. Write that down before anyone batches it." },
-    "coco lopez": { t:"buy", shop:"NOT YET DECIDED", pack:"NOT PRICED YET", home:"During the shift: FRA1, bottom shelf, refrigerated. Otherwise second tier, FRA3",
-                             warn:"New in the Pina Colada, 45 ml a drink, about 6.3 L a week. No supplier and no price on file, so it does not show in the weekly order total yet." },
     "pineapple chunks, big": { t:"house", from:"The Albert Heijn pineapple garnish", yield:"Cut to order", keeps:"Same day", home:"F2A top tier, garnish tub",
                              note:"Three big chunks on a garnish stick per Pina Colada, from the back of the pineapple box. This replaced the cocktail cherry." },
     "lychees, from the can": { t:"buy", shop:"Sligro 119699", pack:"Grand Gérard, 3 x 567 g cans, 6.42", home:"Dry store, open can FRA3 bottom tier",
@@ -1868,7 +1866,6 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var NL_ING = {
     "lycheesap": "lychee juice",
     "lycheecordial": "lychee cordial",
-    "coco lopez": "coco lopez",
     "ananasstukken, groot": "pineapple chunks, big",
     "kokoswater met vlindererwt": "bpt-infused coconut water",
     "lychees, uit blik": "lychees, from the can",
@@ -2419,8 +2416,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ["Juices","Pineapple juice, carton","AH",21,U.L,2.59,"","Ananassap, pak",""],
     ["Canned fruit","Pineapple chunks, canned","AH",4,U.C,2.15,"Garnish only.","Ananasstukjes, uit blik","Alleen voor de garnering."],
     ["Canned fruit","Pineapple tidbits, Grand Gérard","Sligro",null,U.C,null,"The small chunks for the Pina Colada, 2 tablespoons a drink, from the front of the pineapple box.","Ananasstukjes, Grand Gérard","De kleine stukjes voor de Pina Colada, 2 eetlepels per drankje, voorin de ananasbak."],
-    ["Dairy and creams","Coconut cream","AO",7,U.L,4.73,"","Kokosroom",""],
-    ["Dairy and creams","Coco Lopez, cream of coconut","TBD",6.3,U.L,null,"No longer in the Pina Colada since 11.12.26. Use up what is left; do not reorder.","Coco Lopez, kokosroom","Sinds 11.12.26 niet meer in de Pina Colada. Gebruik op wat er is; niet bijbestellen."],
+    ["Dairy and creams","Coconut cream","AO",7,U.L,4.73,"The Pina Colada's coconut milk: 120 ml a drink. Kept cold during the shift, FRA1 bottom shelf.","Kokosroom","De kokosmelk van de Pina Colada: 120 ml per drankje. Tijdens de dienst gekoeld, FRA1 onderste plank."],
     ["Juices","Cranberry juice","AH",11.2,U.L,2.49,"","Cranberrysap",""],
     ["Juices","Passion fruit juice","AH",5.6,U.L,6.78,"","Passievruchtensap",""],
     ["Soft drinks","Ginger beer, Royal Club","AH",21,U.L,3.32,"1 L bottles are 300 mm. They lie down in FRA2 bottom.","Ginger beer, Royal Club","Flessen van 1 L zijn 300 mm. Die liggen plat in FRA2 onderin."],
@@ -2452,7 +2448,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     ["Dry goods","Fee Foam or aquafaba","TBD",1,U.B,3.19,"This is the foam. No eggs are stocked.","Fee Foam of aquafaba","Dit is de schuimer. Er liggen geen eieren op voorraad."],
     ["Dry goods","Fine sea salt","TBD",1,U.PK,3.69,"Goes into the rosemary-lemon rim mix.","Fijn zeezout","Gaat in het rozemarijn-citroenzout voor de rand."],
     ["Dairy and creams","Alpro Barista oat milk","AH",10,U.L,2.79,"Coffee only. No mocktail uses it.","Alpro Barista havermelk","Alleen voor koffie. Geen enkele mocktail gebruikt het."],
-    ["Dairy and creams","Coconut milk, Alpro Barista","Sligro",null,U.L,null,"Coffee, and the Pina Colada: 120 ml a drink.","Kokosmelk, Alpro Barista","Koffie, en de Pina Colada: 120 ml per drankje."],
+    ["Dairy and creams","Coconut milk, Alpro Barista","Sligro",null,U.L,null,"Coffee.","Kokosmelk, Alpro Barista","Koffie."],
     ["Dairy and creams","Whole milk, Campina","Sligro",null,U.L,null,"Coffee.","Volle melk, Campina","Koffie."],
     ["Dairy and creams","Egg white, Danaeg","Sligro",null,U.L,null,"Free-range egg white, 1 L bottle. The squeeze bottle on the station.","Eiwit, Danaeg","Scharreleiwit, fles van 1 L. De knijpfles op het station."],
     ["Coffee and tea","Tea, Lipton Feel Good Selection","Sligro",null,"boxes",null,"108 bags.","Thee, Lipton Feel Good Selection","108 zakjes."],
@@ -2906,7 +2902,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     });
     var gone = { "Straws, cloths, wipes": 1, "Ice, cubed and crushed": 1,
                  /* 25.11.26: on no shopping list and in no drink any more */
-                 "Condensed milk": 1, "Pears, Conference": 1, "Cocktail cherries": 1 };
+                 "Condensed milk": 1, "Pears, Conference": 1, "Cocktail cherries": 1,
+                 /* 11.12.26: the Pina Colada no longer takes it */
+                 "Coco Lopez, cream of coconut": 1 };
     var kept = ROWS.filter(function (r) { return !gone[r.key]; });
     if (kept.length !== ROWS.length) { ROWS = kept; patched = true; }
 
@@ -2951,9 +2949,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       ["SPA Rood, sparkling", "the soda for Forest Fairy and Ocean Mojito", "the soda for the Ocean Mojito",
                               "het bruiswater voor de Forest Fairy en de Ocean Mojito", "het bruiswater voor de Ocean Mojito"],
       /* 11.12.26 */
-      ["Coco Lopez, cream of coconut", "NEW, from the Pina Colada rebuild. 45 ml a drink. NO PRICE AND NO SUPPLIER YET.", "No longer in the Pina Colada since 11.12.26. Use up what is left; do not reorder.",
-                                       "NIEUW, uit de herbouwde Pina Colada. 45 ml per drankje. NOG GEEN PRIJS EN GEEN LEVERANCIER.", "Sinds 11.12.26 niet meer in de Pina Colada. Gebruik op wat er is; niet bijbestellen."],
-      ["Coconut milk, Alpro Barista", "Coffee.", "Coffee, and the Pina Colada: 120 ml a drink.", "Koffie.", "Koffie, en de Pina Colada: 120 ml per drankje."],
+      /* 11.12.26: the Alpro is for coffee only; the Pina Colada takes the Kara */
+      ["Coconut milk, Alpro Barista", "Coffee, and the Pina Colada: 120 ml a drink.", "Coffee.", "Koffie, en de Pina Colada: 120 ml per drankje.", "Koffie."],
       ["Ginger", "In the ginger box by the sink, island 1.", "In the ginger box, island 4.", "In de gemberbak bij de spoelbak, eiland 1.", "In de gemberbak, eiland 4."]
     ];
     ROWS.forEach(function (r) {
@@ -2962,6 +2959,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         if (r.note && r.note.indexOf(f[1]) !== -1) { r.note = r.note.replace(f[1], f[2]); changed = true; }
         if (r.noteNl && r.noteNl.indexOf(f[3]) !== -1) { r.noteNl = r.noteNl.replace(f[3], f[4]); changed = true; }
       });
+      /* 11.12.26: the Kara is the Pina Colada's coconut milk */
+      if (r.key === "Coconut cream" && !r.note && !r.noteNl) {
+        r.note = "The Pina Colada's coconut milk: 120 ml a drink. Kept cold during the shift, FRA1 bottom shelf.";
+        r.noteNl = "De kokosmelk van de Pina Colada: 120 ml per drankje. Tijdens de dienst gekoeld, FRA1 onderste plank."; changed = true;
+      }
       /* 700 wedges at 8 a lime was 88; 560 is 70. Only an untouched par moves. */
       if (r.key === "Limes" && r.need === 88) { r.need = 70; changed = true; }
     });
@@ -6320,7 +6322,6 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       "pineapple-chunks-canned": ["3 days", CAN],
       "butterfly-pea-dried": ["6 months", DRIED], "hibiscus-dried": ["6 months", DRIED],
       "fee-foam-or-aquafaba": ["30 days", B("Fee Brothers gives no number once opened; the bottle only says keep refrigerated, so the open bottle stands in FRA3, bottom shelf. 30 days to be safe. Smell it before use: an old bottle can turn rancid.", "Fee Brothers geeft geen termijn na openen; op de fles staat alleen gekoeld bewaren, dus de aangebroken fles staat in FRA3, onderste plank. 30 dagen om veilig te zijn. Ruik eraan voor gebruik: een oude fles kan ranzig worden.")],
-      "coco-lopez-cream-of-coconut": ["5 days", B("Coco López: refrigerate after opening, no day count on the can. 5 days to be safe.", "Coco López: na openen gekoeld bewaren, geen termijn op het blik. 5 dagen om veilig te zijn.")],
       "tea-lipton-feel-good-selection": 0, "crystal-sugar": 0, "de-appelaere-200-ml": 0, "red-bull": 0
     };
     /* Single-serve bottles: opened is poured. */
@@ -6343,7 +6344,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "simple syrup": "monin-sugar-syrup", "mint": "mint", "strawberries": "strawberries", "jalapeno": "jalapenos",
     "fresh passion fruit": "passion-fruit-fresh", "ginger beer": "ginger-beer-royal-club", "sparkling water": "soda-water-spa-rood",
     "lime juice": "boiron-lime-puree-pasteurised", "lemon juice": "boiron-lemon-puree-pasteurised",
-    "coco lopez": "coco-lopez-cream-of-coconut", "foam drops": "fee-foam-or-aquafaba",
+    "foam drops": "fee-foam-or-aquafaba",
     /* the small chunks for the Pina Colada are the canned tidbits */
     "pineapple chunks, small": "pineapple-tidbits-grand-g-rard", "pineapple-chunks-small": "pineapple-tidbits-grand-g-rard" };
   function srcKeeps(key) {
@@ -11548,11 +11549,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     passionpuree:   { pb: "sl-passion-puree" },
     pineapple:      { pb: "sl-pineapple" },
     coconutcream:   { pb: "sl-coconut-cream" },
-    /* 11.12.26: the Pina Colada's coconut milk, priced as the only one on the inventory */
-    coconutmilk:    { pb: "sl-alpro-coconut" },
-    /* 05.12.26: not bought yet. Priced from the cheapest Dutch shop seen
-       online with it in stock, until the bar's own price is typed in */
-    cocolopez:      { est: { price: 5.49, g: 425, shop: "Tokogembira.nl", seen: "05.12.26" } },
+    /* 11.12.26: the Pina Colada's coconut milk is the Kara Zuivere kokosroom, Sligro 416507 */
+    coconutmilk:    { pb: "sl-coconut-cream" },
     ice:            { free: 1 },
     gingerbeer:     { pb: "sl-gingerbeer", zero: { q: 150, u: "ml", note: { en: "About 150 ml, half the glass. The build gives no amount.", nl: "Ongeveer 150 ml, half glas. De opbouw noemt geen hoeveelheid." } } },
     jalapeno:       { pb: "sl-jalapeno", zero: { q: 5, u: "g", note: { en: "4 to 5 thick slices, about 5 g together", nl: "4 tot 5 dikke schijfjes, samen ongeveer 5 g" } } },

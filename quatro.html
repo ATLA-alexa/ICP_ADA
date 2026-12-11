@@ -466,7 +466,6 @@ var ING = {
   whitechoc:    { name: { en: "White chocolate sauce", nl: "Witte chocoladesaus" }, pack: "In house", cost: null, supplier: "In house", home: "FR3 door C", inStock: true, prep: false },
   sparklemon:   { name: { en: "Sparkling lemonade", nl: "Bruisende limonade" }, pack: "1 L", cost: null, supplier: "TODO", home: "FRA1", inStock: true, prep: false },
   lycheecordial:{ name: { en: "Lychee cordial", nl: "Lycheecordial" }, pack: "700 ml", cost: null, supplier: "TODO", home: "FRA2", inStock: false, prep: true },
-  cocolopez:    { name: { en: "Coco Lopez, cream of coconut", nl: "Coco Lopez, kokosroom" }, pack: "NOT PRICED YET", cost: null, supplier: "TBD", home: "Second tier, FRA3", inStock: false, prep: false },
   pineapplechunk: { name: { en: "Pineapple chunks, small", nl: "Ananasstukjes, klein" }, pack: "Grand Gerard, Sligro", cost: null, supplier: "Sligro", home: "Pineapple box, front, left of the left holder", inStock: true, prep: false },
   pineapplewedge:{ name: { en: "Pineapple chunks, big, garnish", nl: "Ananasstukken, groot, garnering" }, pack: "AH garnish", cost: null, supplier: "AH", home: "FR2 door C, garnish tub", inStock: true, prep: true },
   lycheescan:   { name: { en: "Lychees, from the can", nl: "Lychees, uit blik" }, pack: "567 g can", cost: null, supplier: "AO, or Sligro 119699", home: "Dry store, open can FRA3", inStock: true, prep: false },
@@ -1005,7 +1004,7 @@ var SECTIONS = [
       build: [
         { ref: "pineapple", ml: 150, col: "#F0DFA8", pre: { en: "Blender", nl: "Blender" } },
         /* 11.12.26: the recipe without Coco Lopez */
-        { ref: "coconutmilk", ml: 120, pre: { en: "Blender", nl: "Blender" } },
+        { ref: "coconutmilk", ml: 120, pre: { en: "Blender", nl: "Blender" }, note: { en: "Kara, Zuivere kokosroom, Sligro 416507", nl: "Kara, Zuivere kokosroom, Sligro 416507" } },
         { ref: "simple", ml: 30, pre: { en: "Blender", nl: "Blender" }, note: { en: "Monin sugar syrup", nl: "Monin suikersiroop" } },
         { ref: "pineapplechunk", ml: 0, in: true, note: { en: "A scoop of fresh pineapple, into the blender", nl: "Een schep verse ananas, in de blender" } },
         { ref: "ice", ml: 0, in: true, note: { en: "100 g ice cubes, or 1 blue scoop, into the blender", nl: "100 g ijsblokjes, of 1 blauwe schep, in de blender" } },
