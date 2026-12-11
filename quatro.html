@@ -996,34 +996,35 @@ var SECTIONS = [
       swatch: "#E7DFCF", glass: { en: "Hurricane", nl: "Hurricane" }, ice: { en: "Blended in", nl: "Meegeblend" },
       method: { en: "Blend", nl: "Blenden" },
       desc: {
-        en: "Pineapple against coconut cream and Coco Lopez, blended with ice until it pours thick and cold.",
-        nl: "Ananas tegen kokosroom en Coco Lopez, geblend met ijs tot het dik en koud uitschenkt."
+        en: "Pineapple juice and coconut milk with fresh pineapple, blended with ice until it pours thick and cold.",
+        nl: "Ananassap en kokosmelk met verse ananas, geblend met ijs tot het dik en koud uitschenkt."
       },
       flavour: { en: "Thick, cold and creamy, the sweetest of the ten",
                  nl: "Dik, koud en romig, de zoetste van de tien" },
       tag: null,
       build: [
         { ref: "pineapple", ml: 150, col: "#F0DFA8", pre: { en: "Blender", nl: "Blender" } },
-        { ref: "coconutcream", ml: 50, pre: { en: "Blender", nl: "Blender" } },
-        { ref: "cocolopez", ml: 45, pre: { en: "Blender", nl: "Blender" } },
-        { ref: "pineapplechunk", ml: 0, in: true, note: { en: "2 tablespoons of the small chunks, Grand Gerard from Sligro, into the blender", nl: "2 eetlepels van de kleine stukjes, Grand Gerard van Sligro, in de blender" } },
+        /* 11.12.26: the recipe without Coco Lopez */
+        { ref: "coconutmilk", ml: 120, pre: { en: "Blender", nl: "Blender" } },
+        { ref: "simple", ml: 30, pre: { en: "Blender", nl: "Blender" }, note: { en: "Monin sugar syrup", nl: "Monin suikersiroop" } },
+        { ref: "pineapplechunk", ml: 0, in: true, note: { en: "A scoop of fresh pineapple, into the blender", nl: "Een schep verse ananas, in de blender" } },
         { ref: "ice", ml: 0, in: true, note: { en: "100 g ice cubes, or 1 blue scoop, into the blender", nl: "100 g ijsblokjes, of 1 blauwe schep, in de blender" } },
         { ref: "pineapplewedge", ml: 0, note: { en: "3 big chunks on a garnish stick, from the back of the pineapple box", nl: "3 grote stukken op een garneerprikker, achter uit de ananasbak" } }
       ],
       bar: { en: [
-        "Everything into the blender: 150 pineapple, 50 coconut cream, 45 Coco Lopez, then 2 tablespoons of the small pineapple chunks, then 100 g ice or 1 blue scoop.",
+        "Everything into the blender: 150 pineapple juice, 120 coconut milk, 30 Monin sugar syrup, a scoop of fresh pineapple, then the ice cubes: 100 g or 1 blue scoop.",
         "Blend until creamy.",
         "Pour into the hurricane glass.",
         "Three big pineapple chunks on a garnish stick."
       ], nl: [
-        "Alles in de blender: 150 ananas, 50 kokosroom, 45 Coco Lopez, dan 2 eetlepels van de kleine ananasstukjes, dan 100 g ijs of 1 blauwe schep.",
+        "Alles in de blender: 150 ananassap, 120 kokosmelk, 30 Monin suikersiroop, een schep verse ananas, dan de ijsblokjes: 100 g of 1 blauwe schep.",
         "Blend tot het romig is.",
         "Schenk in het hurricaneglas.",
         "Drie grote stukken ananas op een garneerprikker."
       ]},
       table: null,
-      say: { en: ["It is blended, not shaken, so it comes out thick. The coconut cream and the Coco Lopez are what carry it, and there is fresh pineapple in the blender as well as juice."],
-             nl: ["Hij is geblend, niet geshaket, dus hij komt er dik uit. De kokosroom en de Coco Lopez dragen hem, en er gaat ook echte ananas mee in de blender, niet alleen sap."] }
+      say: { en: ["It is blended, not shaken, so it comes out thick. The coconut milk carries it, and there is fresh pineapple in the blender as well as juice."],
+             nl: ["Hij is geblend, niet geshaket, dus hij komt er dik uit. De kokosmelk draagt hem, en er gaat ook echte ananas mee in de blender, niet alleen sap."] }
     }
   ]
 },
