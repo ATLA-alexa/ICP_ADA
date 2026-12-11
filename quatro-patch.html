@@ -859,6 +859,59 @@ body.so-open #so-sheet { display: block; position: fixed; inset: 0; z-index: 90;
 .cl-t::before { content: counter(cl); position: absolute; inset-inline-start: 0; top: 10px; width: 24px; height: 24px; border-radius: 999px; background: var(--ink); color: #fff;
   font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 [dir="rtl"] .cl-t { padding: 10px 34px 10px 0; }
+/* 11.12.26: the cleaning list, in three steps: who, what, notes */
+.cl-sh { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 18px 0 6px; font-size: 16px; font-weight: 700; }
+.cl-sn { flex: none; width: 26px; height: 26px; border-radius: 999px; background: var(--gold); color: #fff; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+.cl-cred { margin-inline-start: auto; font: inherit; font-size: 13px; font-weight: 600; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--ink); background: #fff; cursor: pointer; }
+.cl-cred[aria-expanded="true"] { background: var(--ink); color: #fff; }
+.cl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.cl-chip { font: inherit; font-size: 15px; min-height: 42px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--gold-pale); background: #fff; color: var(--ink); cursor: pointer; }
+.cl-chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 700; }
+.cl-cn { font-size: 12px; font-weight: 700; color: #2F6B3A; }
+.cl-chip[aria-pressed="true"] .cl-cn { color: #BFE3C6; }
+.cl-hint { font-size: 13px; color: var(--ink-soft); margin: 4px 0 6px; line-height: 1.45; }
+.cl-sum { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 8px; font-size: 14px; font-weight: 700; }
+.cl-sok { color: #2F6B3A; }
+.cl-stodo { color: #fff; background: #B3261E; border-radius: 999px; padding: 1px 10px; }
+.cl-sall { color: #2F6B3A; }
+.cl-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 6px; font-size: 12.5px; color: var(--ink-soft); }
+.cl-grp button { font: inherit; font-size: 13px; min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; color: var(--ink); cursor: pointer; }
+.cl-grp button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cl-gc { font-size: 11px; letter-spacing: .04em; color: var(--ink-soft); }
+.cl-ch.has-due .cl-gc { color: #B3261E; font-weight: 700; }
+.cl-sheet .cl-t::before { content: ""; width: 20px; height: 20px; top: 12px; background: #fff; border: 2px solid var(--limestone-deep); box-sizing: border-box; }
+.cl-sheet .cl-t.due::before { border: 3px solid #B3261E; }
+.cl-sheet .cl-t.ok::before { content: "✓"; background: #2F6B3A; border-color: #2F6B3A; color: #fff; font-size: 12px; }
+.cl-sheet .cl-t.wait { opacity: .72; }
+.cl-sheet .cl-t.due .cl-s { color: #B3261E; font-weight: 700; }
+.cl-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.cl-gocard { font: inherit; font-size: 12px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--gold-pale); background: var(--limestone); color: var(--ink); cursor: pointer; }
+.cl-bs { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-inline-start: auto; }
+.cl-bs .cl-b { margin-inline-start: 4px; }
+.cl-b.cl-due, .cl-t.due .cl-b.cl-due { background: #B3261E; color: #fff; border-color: #B3261E; font-weight: 700; font-size: 13.5px; min-height: 40px; padding: 0 18px; }
+.cl-later, .cl-ayg, .cl-set { margin: 10px 0; }
+.cl-later summary, .cl-ayg summary, .cl-set summary, .cl-pat summary { cursor: pointer; font-weight: 600; font-size: 14px; padding: 8px 0; }
+.cl-ayg { font-size: 13.5px; background: var(--limestone); border-radius: 10px; padding: 0 12px; }
+.cl-ayg ul { margin: 0 0 10px; padding-inline-start: 18px; }
+.cl-ayg li + li { margin-top: 4px; }
+.cl-lockt { font-size: 11.5px; font-weight: 400; color: var(--ink-soft); }
+.cl-dn { margin-top: 8px; }
+.cl-dn > .cl-b { margin-top: 4px; }
+.cl-pat { margin: 16px 0 10px; padding: 0 12px 10px; border-radius: 12px; background: #EEF1FB; border: 1px solid #C9CFEF; }
+.cl-pt { font-size: 13.5px; border-collapse: collapse; width: 100%; margin: 4px 0 8px; }
+.cl-pt th, .cl-pt td { padding: 5px 6px; border-bottom: 1px solid #D6DBF2; text-align: start; }
+.cl-pt .num { text-align: end; }
+.cl-red { color: #B3261E; font-weight: 700; }
+.cl-q { flex-basis: 100%; margin: 6px 0 0; }
+.cl-qi { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 6px 8px; margin: 4px 0 0; border-radius: 8px; background: #EEF1FB; border-inline-start: 3px solid #3F4FB8; font-size: 13.5px; }
+.cl-qt { flex: 1 1 100%; font-size: 12.5px; color: var(--ink-soft); font-style: italic; }
+.cl-qf { margin: 8px 0 4px; }
+.cl-qc { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.cl-qc .cl-chip { font-size: 14px; min-height: 40px; padding: 0 12px; }
+.cl-qf textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid #3F4FB8; border-radius: 10px; }
+.cl-ql { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 600; margin: 4px 0; }
+.cl-ql select { font: inherit; font-size: 16px; min-height: 40px; border-radius: 10px; border: 1px solid var(--ink); background: #fff; padding: 0 8px; max-width: 280px; }
+.cl-lock { font-size: 12px; color: var(--ink-soft); margin: 6px 0 0; }
 .cl-tx { display: block; }
 .cl-m { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; font-size: 12.5px; }
 .cl-f { padding: 2px 10px; border-radius: 999px; background: var(--limestone-deep); font-weight: 600; }
@@ -880,7 +933,7 @@ body.so-open #so-sheet { display: block; position: fixed; inset: 0; z-index: 90;
 .cl-fl select { font: inherit; font-size: 13px; letter-spacing: 0; text-transform: none; min-height: 34px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; color: var(--ink); }
 .cl-form { display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
 .cl-form label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); font-weight: 600; flex: 1 1 140px; }
-.cl-form input, .cl-form textarea, .cl-form select { font: inherit; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 400; border: 1px solid var(--gold-pale); border-radius: 8px; padding: 7px 9px; background: #fff; }
+.cl-form input, .cl-form textarea, .cl-form select { font: inherit; font-size: 16px; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 400; border: 1px solid var(--gold-pale); border-radius: 8px; padding: 7px 9px; background: #fff; }
 .cl-fr { display: flex; flex-wrap: wrap; gap: 8px; }
 .cl-fa { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .cl-go { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -895,7 +948,7 @@ body.so-open #so-sheet { display: block; position: fixed; inset: 0; z-index: 90;
 .cl-p button { border: 0; background: none; font-size: 15px; cursor: pointer; padding: 0 6px; color: var(--ink-soft); border-radius: 999px; }
 .cl-p button.is-armed { background: #9E2B3B; color: #fff; font-size: 11px; }
 .cl-pa { display: flex; gap: 8px; }
-.cl-pa input { flex: 1; min-width: 0; font: inherit; font-size: 14px; border: 1px solid var(--gold-pale); border-radius: 8px; padding: 7px 9px; }
+.cl-pa input { flex: 1; min-width: 0; font: inherit; font-size: 16px; border: 1px solid var(--gold-pale); border-radius: 8px; padding: 7px 9px; }
 .ops-gos { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .ops-go:hover, .ops-back:hover { background: rgba(168,134,60,.16); }
 .ops-go-t { color: var(--ink-soft); }
@@ -1001,6 +1054,8 @@ body.iv-qon .iv-state { display: none; }
 .mk-out.none { color: var(--ink-soft); }
 .mk-na { color: var(--ink-soft); }
 .ol-p summary { cursor: pointer; }
+.ol-sub { display: block; margin-top: 2px; font-size: 13px; font-weight: 600; color: var(--gold); }
+.ol-log { margin: 10px 0 6px; padding: 8px 12px; border-radius: 10px; border-left: 4px solid var(--gold); background: #FFF8EA; font-size: 14px; line-height: 1.45; }
 .ol-t td:nth-child(2) { white-space: nowrap; }
 .ol-t td.ol-dot { min-width: 230px; }
 .ol-t td.ol-dot .mk { flex-wrap: wrap; }
@@ -6687,12 +6742,15 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         "</td><td>" + et(w[1]) + "</td></tr>";
     }).join("");
     return '<details class="panel ol-p"><summary><b>' +
-      et({ en: "Once open: how long each bought-in line keeps", nl: "Na openen: hoe lang elke ingekochte regel goed blijft" }) + "</b></summary>" +
+      et({ en: "Once open: how long each bought-in line keeps", nl: "Na openen: hoe lang elke ingekochte regel goed blijft" }) + "</b>" +
+      /* 11.12.26: say up front that Today is the log, before the panel is opened */
+      '<span class="ol-sub">' + et({ en: "Tap Today when you open one: that logs it.", nl: "Tik op Vandaag als je er een opent: zo wordt het vastgelegd." }) + "</span></summary>" +
+      '<p class="ol-log">' + et({
+        en: "Tap Today on a line's day dot the moment you open a carton or bottle. That logs the opening: the use-by date shows here and on its Inventory line, and the carton or bottle is counted on Lists, Opened, and in Reports, so there is a record to check. A typed date counts too.",
+        nl: "Tik op Vandaag bij de dagsticker van een regel zodra je een pak of fles opent. Zo wordt het openen vastgelegd: de houdbaarheidsdatum staat dan hier en op de Voorraad-regel, en het pak of de fles telt mee op Lijsten, Geopend, en in Rapporten, zodat er iets na te kijken is. Een getypte datum telt ook." }) + "</p>" +
       '<p class="legend" style="margin:8px 0">' +
       et({ en: "The day dot on an Inventory line says when it has to go, from these windows: the maker's own where the maker gives one, the house rule where the bar set one, the safe end of general guidance where the pack only says limited. Refrigerated once open, unless the line says otherwise.",
-           nl: "De dagsticker op een Voorraad-regel zegt wanneer het weg moet, op basis van deze termijnen: die van de maker als de maker er een geeft, de huisregel als de bar er een heeft, de veilige kant van de richtlijn als op het pak alleen beperkt houdbaar staat. Gekoeld na openen, tenzij de regel iets anders zegt." }) + " " +
-      et({ en: "Tap Today when you open one: the use-by date shows here and on its Inventory line.",
-           nl: "Tik op Vandaag als je er een opent: de houdbaarheidsdatum staat dan hier en op de Voorraad-regel." }) + "</p>" +
+           nl: "De dagsticker op een Voorraad-regel zegt wanneer het weg moet, op basis van deze termijnen: die van de maker als de maker er een geeft, de huisregel als de bar er een heeft, de veilige kant van de richtlijn als op het pak alleen beperkt houdbaar staat. Gekoeld na openen, tenzij de regel iets anders zegt." }) + "</p>" +
       '<div class="tablewrap"><table class="wide ol-t"><thead><tr><th>' + et({ en: "Line", nl: "Regel" }) + "</th><th>" +
       et({ en: "Once open", nl: "Na openen" }) + "</th><th>" + et({ en: "Day dot", nl: "Dagsticker" }) + "</th><th>" +
       et({ en: "Why", nl: "Waarom" }) + "</th></tr></thead><tbody>" + rows +
@@ -10014,28 +10072,57 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      taps Done; each tick is a line of its own in the shared log, beside the
      waste list and the closing drinks, so the Reports can say who cleaned
      what, when and where. Kept online in the main app. */
+  /* [id, how often, the task, where, when, [step on Order of operations, card]].
+     11.12.26: every cleaning job of the day is here, grouped the way the
+     day runs: Opening, Production (when it's quiet), Closing. Each points
+     back to its card on Order of operations, where the full how-to is. */
   var CL_SEED = [
-    ["polish", "day",  { en: "Polish glasses.", nl: "Glazen poleren." }, "glass"],
+    ["polopen", "day", { en: "Before the dinner shift, every glass polished: the mocktail glasses, the soft drink glasses, and the latte macchiato glasses, which are also the tea glasses.",
+                         nl: "Voor de dinerdienst elk glas gepoleerd: de mocktailglazen, de frisdrankglazen en de latte-macchiatoglazen, die ook de theeglazen zijn." }, "glass", "open", [0, 4]],
+    ["polish", "day",  { en: "Polish glasses.", nl: "Glazen poleren." }, "glass", "quiet", [2, 2]],
     ["surf",   "day",  { en: "All glasses polished? Clean the surfaces, and the inside of the drying rack for the dishwasher racks.",
-                         nl: "Alle glazen gepoleerd? Maak de oppervlakken schoon, en de binnenkant van het droogrek voor de vaatwasrekken." }, "rack"],
+                         nl: "Alle glazen gepoleerd? Maak de oppervlakken schoon, en de binnenkant van het droogrek voor de vaatwasrekken." }, "rack", "quiet", [2, 2]],
     ["fridge", "week", { en: "Clean all the fridges: all-purpose cleaner (Allesreiniger) inside, glass cleaner (Glasreiniger) on the glass.",
-                         nl: "Maak alle koelingen schoon: allesreiniger van binnen, glasreiniger op het glas." }, "fridges"],
+                         nl: "Maak alle koelingen schoon: allesreiniger van binnen, glasreiniger op het glas." }, "fridges", "quiet", [2, 2]],
     ["track",  "week", { en: "Clean the bottom sliding-door track of the fridges: the metal rail the glass doors slide along. Both grooves fill up with dirt from the mocktails.",
-                         nl: "Maak de onderste schuifdeurrail van de koelingen schoon: de metalen rail waarover de glazen deuren schuiven. Beide groeven lopen vol met vuil van de mocktails." }, "fridges"],
+                         nl: "Maak de onderste schuifdeurrail van de koelingen schoon: de metalen rail waarover de glazen deuren schuiven. Beide groeven lopen vol met vuil van de mocktails." }, "fridges", "quiet", [2, 2]],
     /* 10.12.26: the blender, the grinders and the dishwasher racks */
     ["dwrack", "week", { en: "Clean the dishwasher racks, especially between the pegs.",
-                         nl: "Maak de vaatwasrekken schoon, vooral tussen de pinnen." }, "dw"],
+                         nl: "Maak de vaatwasrekken schoon, vooral tussen de pinnen." }, "dw", "quiet", [2, 2]],
     ["forks",  "week", { en: "Grinders: wipe the portafilter forks, the metal rest the portafilter sits in. Coffee dust builds up there.",
-                         nl: "Molens: veeg de portafiltervorken af, de metalen steun waar de portafilter in rust. Daar hoopt koffiestof zich op." }, "grinders"],
+                         nl: "Molens: veeg de portafiltervorken af, de metalen steun waar de portafilter in rust. Daar hoopt koffiestof zich op." }, "grinders", "quiet", [2, 2]],
+    /* 11.12.26: Closing, from the three closing cards */
+    ["lids", "day",    { en: "Pre-closing: the squeeze bottle lids and the speedrail necks through the dishwasher. The necks dry overnight in the dishwasher crate holder.",
+                         nl: "Voorsluiting: de knijpflesdoppen en de speedrailhalzen door de vaatwasser. De halzen drogen een nacht in het kratrek van de vaatwasser." }, "station", "close", [1, 0]],
+    ["tools", "day",   { en: "Bar mats, white mats and jiggers through the dishwasher once, with the pour sets, bar spoons, muddlers and the cutting board. Dried properly, then laid on a clean black tray.",
+                         nl: "Barmats, witte matten en jiggers een keer door de vaatwasser, met de pour sets, barlepels, muddlers en de snijplank. Goed gedroogd, dan op een schoon zwart dienblad." }, "station", "close", [1, 1]],
+    ["buckets", "day", { en: "Wash the two white ice buckets and leave them to dry overnight.",
+                         nl: "Was de twee witte ijsbakken en laat ze een nacht drogen." }, "station", "close", [1, 1]],
+    ["sink", "day",    { en: "Dishwasher station: sink cleared of rests and garnish, bin bag renewed.",
+                         nl: "Afwasstation: spoelbak vrij van resten en garnering, vuilniszak vernieuwd." }, "dwst", "close", [1, 1]],
     ["blender", "day", { en: "Blender: the jar goes through the dishwasher, then polish it with glass cleaner. Wash the base and the drive socket by hand with soap and water. The base never goes under water.",
-                         nl: "Blender: de kan gaat door de vaatwasser, poets hem daarna op met glasreiniger. Was de voet en de aandrijfkoppeling met de hand, met zeep en water. De voet gaat nooit onder water." }, "blender", "close"],
+                         nl: "Blender: de kan gaat door de vaatwasser, poets hem daarna op met glasreiniger. Was de voet en de aandrijfkoppeling met de hand, met zeep en water. De voet gaat nooit onder water." }, "blender", "close", [1, 1]],
     ["hoppers", "day", { en: "Grinders: take the bean hoppers off and clean them. Fill them again only once they are clean. Wipe the displays and the body.",
-                         nl: "Molens: haal de bonenreservoirs eraf en maak ze schoon. Vul ze pas weer als ze schoon zijn. Veeg de displays en de behuizing af." }, "grinders", "close"],
+                         nl: "Molens: haal de bonenreservoirs eraf en maak ze schoon. Vul ze pas weer als ze schoon zijn. Veeg de displays en de behuizing af." }, "grinders", "close", [1, 1]],
+    ["dwclose", "day", { en: "Close down the dishwasher: the two flat filter plates out without debris falling into the sump, the cylindrical filter rinsed, drained (DR), the bottom of the sump checked and the edges wiped.",
+                         nl: "De vaatwasser afsluiten: de twee platte filterplaten eruit zonder dat er resten in de pomp-put vallen, het cilinderfilter gespoeld, leeggepompt (DR), de bodem van de pomp-put nagekeken en de randen schoongeveegd." }, "dishwasher", "close", [1, 2]],
     /* 11.12.26 */
     ["sump", "twice", { en: "Dishwasher: clean the bottom of the sump and remove the limescale, with the yellow sponge (Schwamm).",
-                        nl: "Vaatwasser: maak de bodem van de pomp-put schoon en ontkalk hem, met de gele spons (Schwamm)." }, "dishwasher", "close"]
+                        nl: "Vaatwasser: maak de bodem van de pomp-put schoon en ontkalk hem, met de gele spons (Schwamm)." }, "dishwasher", "close", [1, 2]]
   ];
-  var CL_CAT = { quiet: { en: "When it's quiet", nl: "Als het rustig is" }, close: { en: "At closing", nl: "Bij sluiting" } };
+  /* when a task comes round, in the order of the day */
+  var CL_PH = ["open", "quiet", "close"];
+  var CL_CAT = { open: { en: "Opening", nl: "Opening" }, quiet: { en: "Production: when it's quiet", nl: "Productie: als het rustig is" }, close: { en: "Closing", nl: "Sluiting" } };
+  /* what the owner's own tasks were filed under before 11.12.26 */
+  var CL_CAT_OLD = { quiet: [{ en: "When it's quiet", nl: "Als het rustig is" }], close: [{ en: "At closing", nl: "Bij sluiting" }] };
+  function clPhOf(cat) {
+    var c = String(cat || "").trim().toLowerCase(), hit = "";
+    if (!c) return "";
+    CL_PH.forEach(function (k) {
+      [CL_CAT[k]].concat(CL_CAT_OLD[k] || []).forEach(function (l) { [l.en, l.nl, tt(l)].forEach(function (s) { if (s && String(s).toLowerCase() === c) hit = k; }); });
+    });
+    return hit;
+  }
   /* the names of the parts, so everyone means the same thing */
   var CL_WORDS = [
     [{ en: "Blender base", nl: "Blendervoet" }, { en: "also the housing: the motor part, the bottom of the blender", nl: "ook de behuizing: het motordeel, de onderkant van de blender" }],
@@ -10054,28 +10141,37 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var CL_LOC = { glass: { en: "Glass racks, left of the sink", nl: "Glasrekken, links van de spoelbak" }, rack: { en: "Bar top and the drying rack", nl: "Bar en het droogrek" },
                  fridges: { en: "The bar fridges", nl: "De koelingen van de bar" },
                  dw: { en: "The dishwasher racks", nl: "De vaatwasrekken" }, grinders: { en: "Coffee station, the two grinders", nl: "Koffiestation, de twee molens" },
-                 blender: { en: "The blender", nl: "De blender" }, dishwasher: { en: "The dishwasher", nl: "De vaatwasser" } };
+                 blender: { en: "The blender", nl: "De blender" }, dishwasher: { en: "The dishwasher", nl: "De vaatwasser" },
+                 station: { en: "The station", nl: "Het station" }, dwst: { en: "Dishwasher station and sink", nl: "Afwasstation en spoelbak" } };
   var CLFR = [["day", { en: "Daily", nl: "Dagelijks" }, 1], ["twice", { en: "Twice a week", nl: "Twee keer per week" }, 3], ["week", { en: "Weekly", nl: "Wekelijks" }, 7], ["month", { en: "Monthly", nl: "Maandelijks" }, 30]];
   var LS_CLF = "quatro-clean-freq-v1", LS_CLT = "quatro-clean-tasks-v1", LS_STAFF = "quatro-staff-v1", LS_CLWHO = "quatro-clean-who";
-  var CLF = load(LS_CLF, {}), CLT = load(LS_CLT, {}), STAFF = load(LS_STAFF, {}), CL_OWNER = false;
-  var CLV = { who: "", f: { cat: "", bar: "", loc: "" }, edit: null, adding: false, msg: "", note: null, ntext: "" };
+  /* 11.12.26: who works which day; the owner sets it, kept online */
+  var LS_CREW = "quatro-crew-day-v1", LS_CLGRP = "quatro-clean-grp";
+  var CLF = load(LS_CLF, {}), CLT = load(LS_CLT, {}), STAFF = load(LS_STAFF, {}), CREWD = load(LS_CREW, {}), CL_OWNER = false;
+  var CLV = { who: "", grp: "when", edit: null, adding: false, msg: "", note: null, ntext: "", crewEd: false, gnote: false, gtext: "",
+              rate: null, rv: null, rtext: "", pname: "", det: {} };
   try { CLV.who = localStorage.getItem(LS_CLWHO) || ""; } catch (e) {}
+  try { var clg = localStorage.getItem(LS_CLGRP); if (clg === "where" || clg === "who") CLV.grp = clg; } catch (e) {}
   (function () {
     if (!window.claude || typeof window.claude.use !== "function") return;
     window.claude.use("user").then(function (u) { return u && typeof u.isOwner === "function" ? u.isOwner() : false; })
-      .then(function (y) { if (y === true) { CL_OWNER = true; clPaint(); if (typeof lgRender === "function" && LOGV.open) lgRender(); } }, function () {});
+      .then(function (y) { if (y === true) { CL_OWNER = true; clPaint(); if (typeof lgRender === "function" && LOGV.open) { if (LOGV.list === "clean") clqLoad(); lgRender(); } } }, function () {});
   })();
   /* the tasks the list comes with; the owner's own changes win */
   function clTasks() {
     var out = {};
     CL_SEED.forEach(function (s, i) {
-      out[s[0]] = { id: s[0], t: tt(s[2]), cat: tt(CL_CAT[s[4] || "quiet"]), bar: "Bar", loc: tt(CL_LOC[s[3]]), f: CLF[s[0]] || s[1], o: i, seed: 1 };
+      var ph = s[4] || "quiet";
+      out[s[0]] = { id: s[0], t: tt(s[2]), ph: ph, cat: tt(CL_CAT[ph]), bar: "Bar", loc: tt(CL_LOC[s[3]]), f: CLF[s[0]] || s[1], o: i, seed: 1, go: s[5] || null };
     });
     Object.keys(CLT).forEach(function (id) {
       var x = CLT[id]; if (!x) return;
       if (x.off) { delete out[id]; return; }
       var b = out[id] || { id: id, o: 100 };
       ["t", "cat", "bar", "loc", "f"].forEach(function (k) { if (x[k] != null && x[k] !== "") b[k] = x[k]; });
+      if (x.ph && CL_CAT[x.ph]) { b.ph = x.ph; b.cat = tt(CL_CAT[x.ph]); }
+      else if (x.cat) { var p = clPhOf(x.cat); if (p) { b.ph = p; b.cat = tt(CL_CAT[p]); } else b.ph = "other"; }
+      else if (!b.ph) b.ph = "other";
       if (x.o != null) b.o = x.o;
       b.id = id; out[id] = b;
     });
@@ -10088,6 +10184,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (typeof lgNames === "function") lgNames().forEach(function (k) { if (!(STAFF[k] && STAFF[k].off)) n[k] = 1; });
     return Object.keys(n).sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
   }
+  function crewOf(day) { var c = CREWD[day]; return c && c.n && c.n.length ? c.n.slice() : []; }
+  function crewSet(day, names) { CREWD[day] = { n: names, at: new Date().toISOString() }; save(LS_CREW, CREWD); }
+  /* who is ticking: your name, if it is on that day's crew (or no crew is set) */
+  function clMe(day) { var c = crewOf(day); return CLV.who && (!c.length || c.indexOf(CLV.who) !== -1) ? CLV.who : ""; }
   function clEvery(f) { return CLFR.filter(function (x) { return x[0] === f; })[0] || CLFR[0]; }
   function clLast(id, upto) {
     var L = (LOG.clean || []).filter(function (e) { return e.task === id && e.day <= upto && !e.k; });
@@ -10100,29 +10200,62 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var ago = phDays(lgDate(last.day), lgDate(day));
     return { due: ago >= ev[2], today: last.day === day, last: last };
   }
-  function clWhoHTML() {
-    var ppl = clPeople();
-    return '<label class="cl-who"><span>' + et({ en: "Who is cleaning?", nl: "Wie maakt schoon?" }) + '</span><select data-clwho="1">' +
-      '<option value="">' + et({ en: "Choose your name", nl: "Kies je naam" }) + "</option>" +
-      ppl.map(function (n) { return '<option value="' + esc(n) + '"' + (n === CLV.who ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") +
-      (CLV.who && ppl.indexOf(CLV.who) === -1 ? '<option value="' + esc(CLV.who) + '" selected>' + esc(CLV.who) + "</option>" : "") +
-      "</select></label>";
+  function clHM(iso) { var d = new Date(iso); return isNaN(d) ? "" : ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+  function clDoneBy(day) { var n = {}; (LOG.clean || []).forEach(function (e) { if (e.day === day && !e.k && e.name) n[e.name] = (n[e.name] || 0) + 1; }); return n; }
+  function clGoLabel(g) {
+    var p = OPS[g[0]];
+    return (p ? tt(p.label) : "") + ", " + tt({ en: "card {n}", nl: "kaart {n}" }).replace("{n}", g[1] + 1);
+  }
+  /* ---- 1. Who is working (11.12.26) ----
+     The owner sets the crew of the day. Everyone taps their own name, and
+     every tick and note carries it. With no crew set, every name shows. */
+  function clCrewHTML(day, compact) {
+    var crew = crewOf(day), done = clDoneBy(day), isT = day === lgToday(), pick = crew.length ? crew : clPeople(), me = clMe(day);
+    var h = '<div class="cl-crew">';
+    if (!compact) h += '<div class="cl-sh"><span class="cl-sn">1</span><span>' +
+      (isT ? et({ en: "Who is working today?", nl: "Wie werkt er vandaag?" }) : et({ en: "Who worked that day?", nl: "Wie werkte er die dag?" })) + "</span>" +
+      (CL_OWNER ? '<button type="button" class="cl-cred" data-clcrew="1" aria-expanded="' + !!CLV.crewEd + '">' +
+        (CLV.crewEd ? "✓ " + et({ en: "Done", nl: "Klaar" }) : "✎ " + et({ en: "Set the crew", nl: "Ploeg instellen" })) + "</button>" : "") + "</div>";
+    if (CL_OWNER && CLV.crewEd && !compact) {
+      var ppl = clPeople(); crew.forEach(function (n) { if (ppl.indexOf(n) === -1) ppl.push(n); });
+      return h + '<p class="cl-hint">' + et({ en: "Tap the names of who is working. Tap again to take someone off.", nl: "Tik op de namen van wie er werkt. Tik nog eens om iemand eraf te halen." }) + "</p>" +
+        '<div class="cl-chips">' + ppl.map(function (n) {
+          return '<button type="button" class="cl-chip" data-clcrewt="' + esc(n) + '" aria-pressed="' + (crew.indexOf(n) !== -1) + '">' + (crew.indexOf(n) !== -1 ? "✓ " : "") + esc(n) + "</button>";
+        }).join("") + "</div>" +
+        '<div class="cl-pa"><input type="text" id="cl-pname" autocomplete="off" placeholder="' + et({ en: "A new name", nl: "Een nieuwe naam" }) + '"><button type="button" class="cl-b" data-clpadd="1">' +
+        et({ en: "Add", nl: "Toevoegen" }) + "</button></div></div>";
+    }
+    if (!crew.length && !compact) h += '<p class="cl-hint">' + (CL_OWNER
+      ? et({ en: "No crew set for this day yet. Tap Set the crew.", nl: "Nog geen ploeg voor deze dag. Tik op Ploeg instellen." })
+      : et({ en: "The owner has not set the crew for this day yet. Tap your name below.", nl: "De eigenaar heeft de ploeg voor deze dag nog niet ingesteld. Tik hieronder op je naam." })) + "</p>";
+    if (!pick.length) return h + (CL_OWNER ? "" : '<p class="cl-hint">' + et({ en: "No names yet. The owner adds the staff.", nl: "Nog geen namen. De eigenaar voegt het personeel toe." }) + "</p>") + "</div>";
+    h += '<div class="cl-chips">' + pick.map(function (n) {
+      var k = done[n] || 0;
+      return '<button type="button" class="cl-chip cl-me" data-clme="' + esc(n) + '" aria-pressed="' + (n === me) + '">' + esc(n) +
+        (k ? ' <span class="cl-cn">' + k + " ✓</span>" : "") + "</button>";
+    }).join("") + "</div>";
+    h += '<p class="cl-hint">' + (me ? tt({ en: "You are ticking as {name}.", nl: "Je vinkt af als {name}." }).split("{name}").map(esc).join("<b>" + esc(me) + "</b>")
+      : et({ en: "Tap your own name, then tick off what you clean.", nl: "Tik op je eigen naam en vink dan af wat je schoonmaakt." })) + "</p>";
+    return h + "</div>";
   }
   function clRowHTML(t, day, owner) {
     var st = clState(t, day), ev = clEvery(t.f);
-    var s = st.today ? tt({ en: "Done", nl: "Gedaan" }) + (st.last.name ? " · " + st.last.name : "")
-      : st.due ? (st.last ? tt({ en: "Due now, last done ", nl: "Nu aan de beurt, laatst gedaan " }) + dotOf(lgDate(st.last.day)) + (st.last.name ? " · " + st.last.name : "")
-                          : tt({ en: "Due now, not done yet", nl: "Nu aan de beurt, nog niet gedaan" }))
-      : tt({ en: "Last done ", nl: "Laatst gedaan " }) + dotOf(lgDate(st.last.day)) + (st.last.name ? " · " + st.last.name : "");
-    var tags = [t.bar, t.loc].filter(Boolean).join(" · ");
     if (owner && CLV.edit === t.id) return '<li class="cl-t cl-ed">' + clFormHTML(t) + "</li>";
-    return '<li class="cl-t' + (st.today ? " ok" : st.due ? " due" : "") + '"><span class="cl-tx">' + esc(t.t) + "</span>" +
-      (tags ? '<span class="cl-tags">' + esc(tags) + "</span>" : "") +
-      '<span class="cl-m"><span class="cl-f">' + et(ev[1]) + '</span><span class="cl-s">' + esc(s) + "</span>" +
-      (owner ? '<button type="button" class="cl-e" data-cledit="' + esc(t.id) + '">' + et({ en: "Edit", nl: "Aanpassen" }) + "</button>" : "") +
-      '<button type="button" class="cl-e cl-nb" data-clnote="' + esc(t.id) + '" aria-expanded="' + (CLV.note === t.id) + '">📝 ' + et({ en: "Note", nl: "Notitie" }) + "</button>" +
-      '<button type="button" class="cl-b" data-cldone="' + esc(t.id) + '" data-clday="' + day + '">' + (st.today ? et({ en: "Undo", nl: "Ongedaan" }) : et({ en: "Done", nl: "Gedaan" })) + "</button></span>" +
-      clNotesHTML(t.id, day) + "</li>";
+    var who = st.last && st.last.name ? " · " + st.last.name : "";
+    var s = st.today ? "✓ " + tt({ en: "Done", nl: "Gedaan" }) + who + (st.last.at ? " · " + clHM(st.last.at) : "")
+      : st.due ? (st.last ? tt({ en: "Not done yet. Last done ", nl: "Nog niet gedaan. Laatst gedaan " }) + dotOf(lgDate(st.last.day)) + who
+                          : tt({ en: "Not done yet", nl: "Nog niet gedaan" }))
+      : tt({ en: "Last done ", nl: "Laatst gedaan " }) + dotOf(lgDate(st.last.day)) + who;
+    return '<li class="cl-t ' + (st.today ? "ok" : st.due ? "due" : "wait") + '"><span class="cl-tx">' + esc(t.t) + "</span>" +
+      '<span class="cl-tags">' + (t.loc ? '<span class="cl-wh">📍 ' + esc(t.loc) + "</span>" : "") + '<span class="cl-f">' + et(ev[1]) + "</span>" +
+        (t.go ? '<button type="button" class="cl-gocard" data-clgo="' + t.go[0] + "|" + t.go[1] + '">' + esc(clGoLabel(t.go)) + " →</button>" : "") + "</span>" +
+      '<span class="cl-m"><span class="cl-s">' + esc(s) + "</span>" +
+        '<span class="cl-bs"><button type="button" class="cl-e cl-nb" data-clnote="' + esc(t.id) + '" aria-expanded="' + (CLV.note === t.id) + '">📝 ' + et({ en: "Note", nl: "Notitie" }) + "</button>" +
+        (owner ? '<button type="button" class="cl-e" data-cledit="' + esc(t.id) + '">✎ ' + et({ en: "Edit", nl: "Aanpassen" }) + "</button>" : "") +
+        (owner && st.today ? '<button type="button" class="cl-e" data-clrate="' + esc(st.last.id) + '" aria-expanded="' + (CLV.rate === st.last.id) + '">★ ' + et({ en: "Rate", nl: "Beoordelen" }) + "</button>" : "") +
+        '<button type="button" class="cl-b' + (st.today ? "" : st.due ? " cl-due" : "") + '" data-cldone="' + esc(t.id) + '" data-clday="' + day + '">' +
+          (st.today ? et({ en: "Undo", nl: "Ongedaan" }) : et({ en: "Done", nl: "Gedaan" })) + "</button></span></span>" +
+      (owner && st.today ? clRateHTML(st.last) : "") + clNotesHTML(t.id, day) + "</li>";
   }
   /* ---- Notes on a task (10.12.26) ----
      Anyone who has chosen their name, and the owner, can leave a note on a
@@ -10135,78 +10268,227 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     return (LOG.clean || []).filter(function (e) { return e.k === "n" && e.task === id && e.day >= from && e.day <= day; })
       .sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : (a.at < b.at ? 1 : -1); });
   }
+  function clNoteLi(n, mine) {
+    return '<li class="cl-n' + (n.own ? " own" : "") + '"><span class="cl-nw">📝 <b>' + esc(n.own ? tt({ en: "Owner", nl: "Eigenaar" }) + (n.name ? " · " + n.name : "") : n.name || "") + "</b> · " +
+      esc(n.day === lgToday() ? tt({ en: "today", nl: "vandaag" }) : dotOf(lgDate(n.day))) + (n.at ? " · " + esc(clHM(n.at)) : "") + '</span><span class="cl-nt">' + esc(n.note || "") + "</span>" +
+      (mine ? '<button type="button" class="cl-nx" data-clnrm="' + esc(n.id) + '" aria-label="' + et({ en: "Remove this note", nl: "Deze notitie weghalen" }) + '">&times;</button>' : "") + "</li>";
+  }
+  function clMine(n) { return CL_OWNER || (CLV.who && n.name === CLV.who && !n.own); }
   function clNotesHTML(id, day) {
     var ns = clNotes(id, day), open = CLV.note === id;
     if (!ns.length && !open) return "";
-    return '<div class="cl-notes">' + (ns.length ? '<ul class="cl-nl">' + ns.slice(0, 6).map(function (n) {
-        var mine = CL_OWNER || (CLV.who && n.name === CLV.who && !n.own);
-        return '<li class="cl-n' + (n.own ? " own" : "") + '"><span class="cl-nw">📝 <b>' + esc(n.own ? tt({ en: "Owner", nl: "Eigenaar" }) + (n.name ? " · " + n.name : "") : n.name || "") + "</b> · " +
-          esc(n.day === lgToday() ? tt({ en: "today", nl: "vandaag" }) : dotOf(lgDate(n.day))) + '</span><span class="cl-nt">' + esc(n.note || "") + "</span>" +
-          (mine ? '<button type="button" class="cl-nx" data-clnrm="' + esc(n.id) + '" aria-label="' + et({ en: "Remove this note", nl: "Deze notitie weghalen" }) + '">&times;</button>' : "") + "</li>";
-      }).join("") + "</ul>" : "") +
+    return '<div class="cl-notes">' + (ns.length ? '<ul class="cl-nl">' + ns.slice(0, 6).map(function (n) { return clNoteLi(n, clMine(n)); }).join("") + "</ul>" : "") +
       (open ? '<div class="cl-ne"><textarea class="cl-ntext" rows="2" data-clntext="' + esc(id) + '" placeholder="' +
           et({ en: "What should the team or the owner know?", nl: "Wat moet het team of de eigenaar weten?" }) + '">' + esc(CLV.ntext) + "</textarea>" +
           '<div class="cl-nbt"><button type="button" class="cl-b cl-go" data-clnsave="' + esc(id) + '" data-clday="' + day + '">' + et({ en: "Save note", nl: "Notitie bewaren" }) + "</button>" +
           '<button type="button" class="cl-e" data-clncancel="1">' + et({ en: "Cancel", nl: "Annuleren" }) + "</button></div></div>" : "") + "</div>";
   }
+  /* ---- 3. Notes for the day (11.12.26) ----
+     What happened that is not about one task. A line of its own in the
+     shared log, task "_day", with the name and the time. */
+  function clDayNotes(day) {
+    return (LOG.clean || []).filter(function (e) { return e.k === "g" && e.day === day; }).sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+  }
+  function clDayNotesHTML(day) {
+    var ns = clDayNotes(day);
+    return '<div class="cl-dn"><div class="cl-sh"><span class="cl-sn">3</span><span>' + et({ en: "Notes for the day", nl: "Notities van de dag" }) + "</span></div>" +
+      '<p class="cl-hint">' + et({ en: "Anything that happened that is not about one task: a leak, a broken rack, out of cleaner.", nl: "Alles wat er gebeurde en niet over één taak gaat: een lek, een kapot rek, geen schoonmaakmiddel meer." }) + "</p>" +
+      (ns.length ? '<ul class="cl-nl">' + ns.map(function (n) { return clNoteLi(n, clMine(n)); }).join("") + "</ul>" : "") +
+      (CLV.gnote ? '<div class="cl-ne"><textarea rows="3" data-clgtext="1" placeholder="' + et({ en: "What happened?", nl: "Wat gebeurde er?" }) + '">' + esc(CLV.gtext) + "</textarea>" +
+          '<div class="cl-nbt"><button type="button" class="cl-b cl-go" data-clgsave="' + day + '">' + et({ en: "Save note", nl: "Notitie bewaren" }) + "</button>" +
+          '<button type="button" class="cl-e" data-clgcancel="1">' + et({ en: "Cancel", nl: "Annuleren" }) + "</button></div></div>"
+        : '<button type="button" class="cl-b" data-clgnew="1">+ ' + et({ en: "Write a note for the day", nl: "Een notitie voor de dag schrijven" }) + "</button>") + "</div>";
+  }
+  /* ---- How well it was cleaned (11.12.26) ----
+     Only the owner rates and writes these, and only the owner can read
+     them: they live in brief/cleanq, never in the shared log. Over a month
+     they show who cleans thoroughly and who does not. */
+  var CLQ = { items: null, on: false, q: null };
+  var CL_RV = [[1, "👍", { en: "Thorough", nl: "Grondig" }], [0, "👌", { en: "OK", nl: "Oké" }], [-1, "👎", { en: "Not thorough", nl: "Niet grondig" }]];
+  function clqLoad() {
+    if (!CL_OWNER || CLQ.on || !window.claude || typeof window.claude.use !== "function") return;
+    CLQ.on = true;
+    window.claude.use("db").then(function (db) {
+      if (!db) throw new Error("no db");
+      db.doc("brief/cleanq").onSnapshot(function (s) {
+        var d = s && s.exists ? s.data() : null; CLQ.items = (d && d.items) || {};
+        if (LOGV.open && LOGV.list === "clean") lgRenderKeep();
+      }, function () { CLQ.on = false; });
+    }).catch(function () { CLQ.on = false; });
+  }
+  function clqPut(id, body) {
+    CLQ.items = CLQ.items || {}; CLQ.items[id] = body;
+    var job = function () {
+      return window.claude.use("db").then(function (db) {
+        if (!db) throw new Error("no db");
+        var ref = db.doc("brief/cleanq"), it = {}; it[id] = body;
+        return ref.update({ items: it }).catch(function (e) { return ref.get().then(function (s) { if (s.exists) throw e; return ref.set({ items: it }); }); });
+      });
+    };
+    CLQ.q = (CLQ.q || Promise.resolve()).then(job, job).then(function () {}, function () { CLV.msg = tt({ en: "Not saved. Check the connection and try again.", nl: "Niet bewaard. Controleer de verbinding en probeer het opnieuw." }); lgRenderKeep(); });
+  }
+  function clqList() {
+    var it = CLQ.items || {};
+    return Object.keys(it).map(function (id) { return Object.assign({ id: id }, it[id]); }).filter(function (x) { return !x.gone && x.day; })
+      .sort(function (a, b) { return a.day < b.day ? 1 : a.day > b.day ? -1 : (a.at < b.at ? 1 : -1); });
+  }
+  function clRv(r) { return CL_RV.filter(function (x) { return x[0] === r; })[0] || null; }
+  function clqLi(q) {
+    var v = clRv(q.r);
+    return '<li class="cl-qi"><span class="cl-nw">' + (v ? v[1] + " <b>" + et(v[2]) + "</b> · " : "") + esc(q.name || "") + " · " + esc(dotOf(lgDate(q.day))) + "</span>" +
+      (q.tx ? '<span class="cl-qt">' + esc(q.tx) + "</span>" : "") + (q.note ? '<span class="cl-nt">' + esc(q.note) + "</span>" : "") +
+      '<button type="button" class="cl-nx" data-clqrm="' + esc(q.id) + '" aria-label="' + et({ en: "Remove", nl: "Verwijderen" }) + '">&times;</button></li>';
+  }
+  function clqFormHTML(key, withName) {
+    var ppl = clPeople();
+    return '<div class="cl-qf" data-clqform="' + esc(key) + '">' +
+      (withName ? '<label class="cl-ql">' + et({ en: "Who", nl: "Wie" }) + '<select data-clpname="1"><option value="">' + et({ en: "Choose a name", nl: "Kies een naam" }) + "</option>" +
+        ppl.map(function (n) { return '<option value="' + esc(n) + '"' + (n === CLV.pname ? " selected" : "") + ">" + esc(n) + "</option>"; }).join("") + "</select></label>" : "") +
+      '<div class="cl-qc">' + CL_RV.map(function (x) { return '<button type="button" class="cl-chip" data-clqv="' + x[0] + '" aria-pressed="' + (CLV.rv === x[0]) + '">' + x[1] + " " + et(x[2]) + "</button>"; }).join("") + "</div>" +
+      '<textarea rows="2" data-clqtext="1" placeholder="' + et({ en: "What did you see?", nl: "Wat zag je?" }) + '">' + esc(CLV.rtext) + "</textarea>" +
+      '<div class="cl-nbt"><button type="button" class="cl-b cl-go" data-clqsave="1">' + et({ en: "Save", nl: "Opslaan" }) + "</button>" +
+      '<button type="button" class="cl-e" data-clqcancel="1">' + et({ en: "Cancel", nl: "Annuleren" }) + "</button></div>" +
+      '<p class="cl-lock">🔒 ' + et({ en: "Only you can see this.", nl: "Alleen jij kunt dit zien." }) + "</p></div>";
+  }
+  function clRateHTML(e) {
+    var qs = clqList().filter(function (q) { return q.ref === e.id; }), open = CLV.rate === e.id;
+    if (!qs.length && !open) return "";
+    return '<div class="cl-q">' + (qs.length ? '<ul class="cl-nl">' + qs.map(clqLi).join("") + "</ul>" : "") + (open ? clqFormHTML(e.id, false) : "") + "</div>";
+  }
+  function clPatternHTML(day) {
+    var from = slAdd(day, -29), qs = clqList().filter(function (q) { return q.day >= from && q.day <= day; }), P = {};
+    var row = function (n) { return P[n] = P[n] || { done: 0, r1: 0, r0: 0, rm: 0 }; };
+    (LOG.clean || []).forEach(function (e) { if (!e.k && e.name && e.day >= from && e.day <= day) row(e.name).done++; });
+    qs.forEach(function (q) { if (!q.name) return; var r = row(q.name); if (q.r === 1) r.r1++; else if (q.r === 0) r.r0++; else if (q.r === -1) r.rm++; });
+    var names = Object.keys(P).sort(function (a, b) { return a.toLowerCase() < b.toLowerCase() ? -1 : 1; });
+    return '<details class="cl-pat" data-cldet="pat"' + (CLV.rate === "_p" || CLV.det.pat ? " open" : "") + '><summary>🔒 ' + et({ en: "Who cleans how", nl: "Wie maakt hoe schoon" }) +
+      ' <span class="cl-lockt">' + et({ en: "only you see this", nl: "alleen jij ziet dit" }) + "</span></summary>" +
+      '<p class="cl-hint">' + et({ en: "The last 30 days. Rate a task once it is done (★ Rate), or write a note about someone here.", nl: "De laatste 30 dagen. Beoordeel een taak als hij gedaan is (★ Beoordelen), of schrijf hier een notitie over iemand." }) + "</p>" +
+      (names.length ? '<div class="tablewrap"><table class="cl-pt"><thead><tr><th>' + et({ en: "Name", nl: "Naam" }) + '</th><th class="num">' + et({ en: "Done", nl: "Gedaan" }) +
+        '</th><th class="num" title="' + et(CL_RV[0][2]) + '">👍</th><th class="num" title="' + et(CL_RV[1][2]) + '">👌</th><th class="num" title="' + et(CL_RV[2][2]) + '">👎</th></tr></thead><tbody>' +
+        names.map(function (n) { var r = P[n]; return "<tr><td>" + esc(n) + '</td><td class="num">' + r.done + '</td><td class="num">' + (r.r1 || "") + '</td><td class="num">' + (r.r0 || "") + '</td><td class="num' + (r.rm ? " cl-red" : "") + '">' + (r.rm || "") + "</td></tr>"; }).join("") +
+        "</tbody></table></div>" : '<p class="lg-none">' + et({ en: "Nothing done or rated yet in these 30 days.", nl: "Nog niets gedaan of beoordeeld in deze 30 dagen." }) + "</p>") +
+      (CLV.rate === "_p" ? clqFormHTML("_p", true) : '<button type="button" class="cl-b" data-clrate="_p">+ ' + et({ en: "Note about someone", nl: "Notitie over iemand" }) + "</button>") +
+      (qs.length ? '<ul class="cl-nl">' + qs.slice(0, 15).map(clqLi).join("") + "</ul>" : "") + "</details>";
+  }
   function clFormHTML(t) {
-    var all = clTasks(), opts = function (k) { var s = {}; all.forEach(function (x) { if (x[k]) s[x[k]] = 1; }); return Object.keys(s).sort(); };
-    var dl = function (id, k) { return '<datalist id="' + id + '">' + opts(k).map(function (v) { return '<option value="' + esc(v) + '">'; }).join("") + "</datalist>"; };
-    t = t || { t: "", cat: "", bar: "", loc: "", f: "week" };
+    var all = clTasks(), locs = {}; all.forEach(function (x) { if (x.loc) locs[x.loc] = 1; });
+    t = t || { t: "", ph: "quiet", loc: "", f: "week" };
     return '<div class="cl-form" data-clform="' + esc(t.id || "") + '">' +
       '<label>' + et({ en: "Task", nl: "Taak" }) + '<textarea rows="2" data-clff="t">' + esc(t.t) + "</textarea></label>" +
-      '<div class="cl-fr"><label>' + et({ en: "Category", nl: "Categorie" }) + '<input list="cl-dl-cat" data-clff="cat" value="' + esc(t.cat) + '"></label>' +
-      '<label>' + et({ en: "Bar", nl: "Bar" }) + '<input list="cl-dl-bar" data-clff="bar" value="' + esc(t.bar) + '"></label></div>' +
-      '<div class="cl-fr"><label>' + et({ en: "Location", nl: "Plek" }) + '<input list="cl-dl-loc" data-clff="loc" value="' + esc(t.loc) + '"></label>' +
+      '<div class="cl-fr"><label>' + et({ en: "When", nl: "Wanneer" }) + '<select data-clff="ph">' + CL_PH.map(function (k) {
+          return '<option value="' + k + '"' + (k === t.ph ? " selected" : "") + ">" + et(CL_CAT[k]) + "</option>"; }).join("") + "</select></label>" +
       '<label>' + et({ en: "How often", nl: "Hoe vaak" }) + '<select data-clff="f">' + CLFR.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === t.f ? " selected" : "") + ">" + et(x[1]) + "</option>"; }).join("") + "</select></label></div>" +
-      dl("cl-dl-cat", "cat") + dl("cl-dl-bar", "bar") + dl("cl-dl-loc", "loc") +
+      '<label>' + et({ en: "Where", nl: "Waar" }) + '<input list="cl-dl-loc" data-clff="loc" value="' + esc(t.loc) + '"></label>' +
+      '<datalist id="cl-dl-loc">' + Object.keys(locs).sort().map(function (v) { return '<option value="' + esc(v) + '">'; }).join("") + "</datalist>" +
       '<div class="cl-fa"><button type="button" class="cl-b cl-go" data-clsave="1">' + et({ en: "Save", nl: "Opslaan" }) + '</button><button type="button" class="cl-b" data-clcancel="1">' + et({ en: "Cancel", nl: "Annuleren" }) + "</button>" +
       (t.id ? '<button type="button" class="cl-del" data-clrm="' + esc(t.id) + '">' + et({ en: "Delete this task", nl: "Deze taak verwijderen" }) + "</button>" : "") + "</div></div>";
   }
+  /* the rules of the shift itself, from Production on Order of operations: nothing to tick */
+  function clAsYouGoHTML() {
+    var c = null;
+    OPS.forEach(function (p) { (p.cards || []).forEach(function (x) { if (x.title && x.title.en === "Clean as you go") c = x; }); });
+    if (!c || !c.items) return "";
+    return '<details class="cl-ayg" data-cldet="ayg"' + (CLV.det.ayg ? " open" : "") + "><summary>" + et({ en: "Clean as you go, all shift", nl: "Schoonhouden tijdens de service" }) + ' <span class="cl-lockt">' + et({ en: "nothing to tick", nl: "niets af te vinken" }) + "</span></summary><ul>" +
+      c.items.en.map(function (s, i) { return "<li>" + et({ en: s, nl: (c.items.nl || [])[i] || s }) + "</li>"; }).join("") + "</ul></details>";
+  }
+  /* the groups: by when (the order of the day), by where, or by who did it */
+  function clGroups(ts, day, how) {
+    var g = [], add = function (k, title) { var x = g.filter(function (y) { return y.k === k; })[0]; if (!x) { x = { k: k, title: title, ts: [] }; g.push(x); } return x; };
+    if (how === "who") {
+      var crew = crewOf(day);
+      crew.forEach(function (n) { add("p:" + n, n); });
+      ts.forEach(function (t) { var s = clState(t, day); if (s.today) add("p:" + (s.last.name || ""), s.last.name || tt({ en: "No name", nl: "Zonder naam" })).ts.push(t); });
+      var todo = add("todo", tt({ en: "Not done yet", nl: "Nog niet gedaan" }));
+      ts.forEach(function (t) { var s = clState(t, day); if (s.due && !s.today) todo.ts.push(t); });
+      g.push(g.splice(g.indexOf(todo), 1)[0]);
+      return g;
+    }
+    if (how === "where") {
+      ts.forEach(function (t) { add("l:" + (t.loc || ""), t.loc || tt({ en: "No place given", nl: "Geen plek opgegeven" })).ts.push(t); });
+      return g;
+    }
+    CL_PH.forEach(function (k) { add(k, tt(CL_CAT[k])); });
+    ts.forEach(function (t) { (t.ph === "other" ? add("c:" + (t.cat || ""), t.cat || tt({ en: "Other", nl: "Overig" })) : add(t.ph, tt(CL_CAT[t.ph]))).ts.push(t); });
+    return g;
+  }
   /* the Lists tab */
   function clListHTML() {
-    var day = lgDay(), isToday = day === lgToday(), all = clTasks(), F = CLV.f;
-    var vals = function (k) { var s = {}; all.forEach(function (x) { if (x[k]) s[x[k]] = 1; }); return Object.keys(s).sort(); };
-    var ts = all.filter(function (t) { return (!F.cat || t.cat === F.cat) && (!F.bar || t.bar === F.bar) && (!F.loc || t.loc === F.loc); });
-    var cats = []; ts.forEach(function (t) { if (cats.indexOf(t.cat || "") === -1) cats.push(t.cat || ""); });
-    var sel = function (k, label) { return '<label class="cl-fl">' + label + '<select data-clfilt="' + k + '"><option value="">' + et({ en: "All", nl: "Alles" }) + "</option>" +
-      vals(k).map(function (v) { return '<option value="' + esc(v) + '"' + (F[k] === v ? " selected" : "") + ">" + esc(v) + "</option>"; }).join("") + "</select></label>"; };
-    return '<div class="lg-box" role="dialog" aria-modal="true" aria-label="' + et(LG_LIST.clean) + '">' +
+    var day = lgDay(), isToday = day === lgToday(), all = clTasks(), how = CLV.grp;
+    if (CL_OWNER) clqLoad();
+    var now = [], later = [];
+    all.forEach(function (t) { var s = clState(t, day); (s.due || s.today ? now : later).push(t); });
+    var nDone = now.filter(function (t) { return clState(t, day).today; }).length, nTodo = now.length - nDone;
+    var groups = clGroups(now, day, how);
+    var grpBtn = function (k, l) { return '<button type="button" data-clgrp="' + k + '" aria-pressed="' + (how === k) + '">' + et(l) + "</button>"; };
+    return '<div class="lg-box cl-sheet" role="dialog" aria-modal="true" aria-label="' + et(LG_LIST.clean) + '">' +
       '<div class="lg-head"><b>' + et(LG_LIST.clean) + '</b><button type="button" id="lg-close" aria-label="' + et({ en: "Close", nl: "Sluiten" }) + '">&times;</button></div>' +
       lgTabsHTML(day) +
       '<div class="lg-day"><button type="button" class="lg-ar" data-lgday="-1" aria-label="' + et({ en: "Day before", nl: "Dag ervoor" }) + '">&lsaquo;</button>' +
       '<span class="lg-dd">' + esc(lgStamp(day)) + "</span>" +
       '<button type="button" class="lg-ar" data-lgday="1"' + (isToday ? " disabled" : "") + ' aria-label="' + et({ en: "Day after", nl: "Dag erna" }) + '">&rsaquo;</button>' +
       (isToday ? "" : '<button type="button" class="lg-today" data-lgday="0">' + et({ en: "Today", nl: "Vandaag" }) + "</button>") + "</div>" +
-      clWhoHTML() + (CLV.msg ? '<p class="cl-msg">' + esc(CLV.msg) + "</p>" : "") +
-      '<div class="cl-filts">' + sel("cat", et({ en: "Category", nl: "Categorie" })) + sel("bar", et({ en: "Bar", nl: "Bar" })) + sel("loc", et({ en: "Location", nl: "Plek" })) + "</div>" +
-      '<div class="cl-box">' + (ts.length ? cats.map(function (c) {
-        return '<h4 class="cl-ch">' + esc(c || tt({ en: "No category", nl: "Zonder categorie" })) + '</h4><ol class="cl-l">' +
-          ts.filter(function (t) { return (t.cat || "") === c; }).map(function (t) { return clRowHTML(t, day, CL_OWNER); }).join("") + "</ol>";
-      }).join("") : '<p class="lg-none">' + et({ en: "No tasks match.", nl: "Geen taken die passen." }) + "</p>") + "</div>" + clWordsHTML() +
-      (CL_OWNER ? (CLV.adding ? '<div class="cl-add">' + clFormHTML(null) + "</div>"
-          : '<button type="button" class="cl-b cl-go cl-addb" data-cladd="1">' + et({ en: "+ Add a task", nl: "+ Taak toevoegen" }) + "</button>") +
-        '<div class="cl-staff"><h4 class="cl-ch">' + et({ en: "Staff", nl: "Personeel" }) + "</h4>" +
+      clCrewHTML(day, false) + (CLV.msg ? '<p class="cl-msg">' + esc(CLV.msg) + "</p>" : "") +
+      '<div class="cl-sh"><span class="cl-sn">2</span><span>' + et({ en: "What needs cleaning", nl: "Wat moet er schoon" }) + "</span></div>" +
+      '<p class="cl-sum"><span class="cl-sok">' + tt({ en: "{n} done", nl: "{n} gedaan" }).replace("{n}", nDone) + "</span>" +
+        (nTodo ? '<span class="cl-stodo">' + tt({ en: "{n} to do", nl: "{n} te doen" }).replace("{n}", nTodo) + "</span>" : '<span class="cl-sall">' + et({ en: "All done. Well done.", nl: "Alles gedaan. Goed gedaan." }) + "</span>") + "</p>" +
+      '<div class="cl-grp" role="group" aria-label="' + et({ en: "Group by", nl: "Groeperen op" }) + '"><span>' + et({ en: "Group by", nl: "Groeperen op" }) + "</span>" +
+        grpBtn("when", { en: "When", nl: "Wanneer" }) + grpBtn("where", { en: "Where", nl: "Waar" }) + grpBtn("who", { en: "Who did it", nl: "Wie het deed" }) + "</div>" +
+      '<div class="cl-list">' + groups.map(function (x) {
+        var d = x.ts.filter(function (t) { return clState(t, day).today; }).length, open = x.ts.length - d;
+        if (!x.ts.length && !(how === "who" && x.k !== "todo") && x.k !== "quiet") return "";
+        return '<h4 class="cl-ch' + (how !== "who" && open ? " has-due" : "") + '">' + esc(x.title) +
+          (how === "who" ? (x.k === "todo" ? "" : ' <span class="cl-gc">' + x.ts.length + " ✓</span>") : ' <span class="cl-gc">' + d + "/" + x.ts.length + "</span>") + "</h4>" +
+          (how === "when" && x.k === "quiet" ? clAsYouGoHTML() : "") +
+          (x.ts.length ? '<ol class="cl-l">' + x.ts.map(function (t) { return clRowHTML(t, day, CL_OWNER); }).join("") + "</ol>"
+            : '<p class="cl-hint">' + (how === "who" ? et({ en: "Nothing ticked yet.", nl: "Nog niets afgevinkt." }) : et({ en: "Nothing due.", nl: "Niets aan de beurt." })) + "</p>");
+      }).join("") +
+      (later.length ? '<details class="cl-later" data-cldet="later"' + (CLV.det.later ? " open" : "") + "><summary>" + tt({ en: "Not due this day ({n})", nl: "Deze dag niet aan de beurt ({n})" }).replace("{n}", later.length) + "</summary>" +
+        '<ol class="cl-l">' + later.map(function (t) { return clRowHTML(t, day, CL_OWNER); }).join("") + "</ol></details>" : "") + "</div>" +
+      clDayNotesHTML(day) +
+      (CL_OWNER ? clPatternHTML(day) +
+        '<details class="cl-set" data-cldet="set"' + (CLV.adding || CLV.det.set ? " open" : "") + "><summary>⚙ " + et({ en: "Tasks and staff", nl: "Taken en personeel" }) + "</summary>" +
+          (CLV.adding ? '<div class="cl-add">' + clFormHTML(null) + "</div>"
+            : '<button type="button" class="cl-b cl-go cl-addb" data-cladd="1">' + et({ en: "+ Add a task", nl: "+ Taak toevoegen" }) + "</button>") +
+          '<div class="cl-staff"><h4 class="cl-ch">' + et({ en: "Staff", nl: "Personeel" }) + "</h4>" +
           '<p class="lg-hint">' + et({ en: "Everyone named in the waste list and the closing drinks is here too.", nl: "Iedereen die in de wastelijst en de sluitingsdrankjes staat, staat hier ook." }) + "</p>" +
           '<div class="cl-ppl">' + clPeople().map(function (n) { return '<span class="cl-p">' + esc(n) + '<button type="button" data-clprm="' + esc(n) + '" aria-label="' + et({ en: "Remove", nl: "Verwijderen" }) + '">&times;</button></span>'; }).join("") + "</div>" +
-          '<div class="cl-pa"><input type="text" id="cl-pname" placeholder="' + et({ en: "Name", nl: "Naam" }) + '"><button type="button" class="cl-b" data-clpadd="1">' + et({ en: "Add", nl: "Toevoegen" }) + "</button></div></div>"
+          (CLV.crewEd ? "" : '<div class="cl-pa"><input type="text" id="cl-pname" autocomplete="off" placeholder="' + et({ en: "Name", nl: "Naam" }) + '"><button type="button" class="cl-b" data-clpadd="1">' + et({ en: "Add", nl: "Toevoegen" }) + "</button></div>") +
+          "</div></details>"
         : '<p class="lg-hint">' + et({ en: "Tasks, how often and the staff are set by the owner.", nl: "De taken, hoe vaak en het personeel stelt de eigenaar in." }) + "</p>") +
+      clWordsHTML() +
       '<p class="lg-hint">' + et({ en: "Every Done is kept with the day and the name. Reports, Cleaning shows them by day, week or month.", nl: "Elke Gedaan wordt bewaard met de dag en de naam. Rapporten, Schoonmaak toont ze per dag, week of maand." }) + "</p>" +
       lgStatus() + "</div>";
   }
-  /* the card on Order of operations: what is due, from the same list */
+  /* the card on Order of operations, under When it's quiet: what is due there now */
   function cleanHTML() {
     if (window.QUATRO_CREW) {
-      return '<div class="cl-box"><ol class="cl-l">' + CL_SEED.map(function (s) { return '<li class="cl-t"><span class="cl-tx">' + et(s[2]) + "</span></li>"; }).join("") + "</ol>" + clWordsHTML() +
+      return '<div class="cl-box"><ol class="cl-l">' + CL_SEED.filter(function (s) { return (s[4] || "quiet") === "quiet"; }).map(function (s) { return '<li class="cl-t"><span class="cl-tx">' + et(s[2]) + "</span></li>"; }).join("") + "</ol>" + clWordsHTML() +
         '<a class="lg-go" href="' + LG_MAIN + '" target="_blank" rel="noopener">' + et({ en: "Tick them off in the main app's cleaning list", nl: "Vink ze af in de schoonmaaklijst van de hoofdapp" }) + "</a></div>";
     }
     return '<div class="cl-box">' + cleanInner() + "</div>";
   }
   function cleanInner() {
-    var day = lgToday(), ts = clTasks().filter(function (t) { var s = clState(t, day); return s.due || s.today; });
-    return clWhoHTML() + (CLV.msg ? '<p class="cl-msg">' + esc(CLV.msg) + "</p>" : "") + (ts.length ? '<ol class="cl-l">' + ts.map(function (t) { return clRowHTML(t, day, false); }).join("") + "</ol>"
+    var day = lgToday(), ts = clTasks().filter(function (t) { var s = clState(t, day); return t.ph === "quiet" && (s.due || s.today); });
+    return clCrewHTML(day, true) + (CLV.msg ? '<p class="cl-msg">' + esc(CLV.msg) + "</p>" : "") + (ts.length ? '<ol class="cl-l">' + ts.map(function (t) { return clRowHTML(t, day, false); }).join("") + "</ol>"
         : '<p class="cl-h">' + et({ en: "Nothing is due. Well done.", nl: "Niets is aan de beurt. Goed gedaan." }) + "</p>") +
       clWordsHTML() + '<button type="button" class="cl-b cl-open" data-clopen="1">' + et({ en: "The whole cleaning list", nl: "De hele schoonmaaklijst" }) + "</button>";
+  }
+  /* from a task to its card on Order of operations */
+  function clGoCard(ph, card) {
+    LOGV.open = false; LOGV.undo = null; lgRender();
+    OPSTEP = ph;
+    if (!openTab("ops")) return;
+    setTimeout(function () {
+      var pb = document.querySelector('#root [data-ops="' + ph + '"]');
+      if (pb && pb.getAttribute("aria-pressed") !== "true") pb.click();
+      setTimeout(function () {
+        var cd = document.querySelectorAll("#root .ops-grid > .ops-c")[card]; if (!cd) return;
+        var bar = document.querySelector(".topbar"), bh = bar ? bar.getBoundingClientRect().bottom : 0;
+        window.scrollTo(0, cd.getBoundingClientRect().top + window.scrollY - Math.max(0, bh) - 10);
+        cd.classList.add("iv-flash"); setTimeout(function () { cd.classList.remove("iv-flash"); }, 2600);
+      }, 80);
+    }, 60);
   }
   function clPaint() { Array.prototype.forEach.call(document.querySelectorAll("#root .cl-box"), function (b) { b.outerHTML = cleanHTML(); }); }
   function clRefresh() { clPaint(); if (LOGV.open && LOGV.list === "clean") lgRender(); }
@@ -10225,18 +10507,38 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   })();
   function clFormRead(f) {
     var v = function (k) { var x = f.querySelector('[data-clff="' + k + '"]'); return x ? String(x.value).trim() : ""; };
-    return { t: v("t"), cat: v("cat"), bar: v("bar"), loc: v("loc"), f: v("f") || "week" };
+    var ph = CL_CAT[v("ph")] ? v("ph") : "quiet";
+    return { t: v("t"), ph: ph, cat: CL_CAT[ph].en, loc: v("loc"), f: v("f") || "week" };
   }
+  /* a folded part stays as you left it when the list redraws */
+  document.addEventListener("toggle", function (e) { var d = e.target; if (d && d.getAttribute && d.getAttribute("data-cldet")) CLV.det[d.getAttribute("data-cldet")] = d.open; }, true);
+  function clFocus(sel) { var n = document.querySelector((LOGV.open ? "#log-sheet " : "#root ") + sel) || document.querySelector(sel); if (n) n.focus(); }
   document.addEventListener("change", function (e) {
     var t = e.target; if (!t || !t.getAttribute) return;
     if (t.hasAttribute("data-clwho")) { CLV.who = t.value; CLV.msg = ""; try { localStorage.setItem(LS_CLWHO, CLV.who); } catch (x) {} clRefresh(); return; }
-    var k = t.getAttribute("data-clfilt"); if (k) { CLV.f[k] = t.value; lgRender(); }
+    if (t.hasAttribute("data-clpname")) { CLV.pname = t.value; return; }
   });
-  document.addEventListener("input", function (e) { var t = e.target; if (t && t.getAttribute && t.getAttribute("data-clntext") != null) CLV.ntext = t.value; });
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!t || !t.getAttribute) return;
+    if (t.getAttribute("data-clntext") != null) CLV.ntext = t.value;
+    else if (t.getAttribute("data-clgtext") != null) CLV.gtext = t.value;
+    else if (t.getAttribute("data-clqtext") != null) CLV.rtext = t.value;
+  });
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t || !t.closest) return;
     var b;
     if (t.closest("[data-clopen]")) { LOGV.open = true; LOGV.list = "clean"; LOGV.day = null; lgRender(); return; }
+    /* 11.12.26: tap your own name */
+    if ((b = t.closest("[data-clme]"))) {
+      CLV.who = b.getAttribute("data-clme"); CLV.msg = "";
+      try { localStorage.setItem(LS_CLWHO, CLV.who); } catch (x) {}
+      clRefresh(); return;
+    }
+    if ((b = t.closest("[data-clgrp]"))) {
+      CLV.grp = b.getAttribute("data-clgrp"); try { localStorage.setItem(LS_CLGRP, CLV.grp); } catch (x) {}
+      lgRender(); return;
+    }
+    if ((b = t.closest("[data-clgo]"))) { var gq = b.getAttribute("data-clgo").split("|"); clGoCard(+gq[0], +gq[1]); return; }
     if ((b = t.closest("[data-cldone]"))) {
       var id = b.getAttribute("data-cldone"), day = b.getAttribute("data-clday") || lgToday(), st = clState(clTask(id) || { id: id, f: "day" }, day);
       LOG.clean = LOG.clean || [];
@@ -10244,8 +10546,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         var L = LOG.clean;
         for (var i = L.length - 1; i >= 0; i--) if (L[i].task === id && L[i].day === day && !L[i].k) { var gone = L.splice(i, 1)[0]; lgGone(gone); break; }
       } else {
-        if (!CLV.who) { CLV.msg = tt({ en: "Choose your name first.", nl: "Kies eerst je naam." }); clRefresh(); var s = document.querySelector("[data-clwho]"); if (s) s.focus(); return; }
-        var tk = clTask(id), en = { id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), day: day, task: id, tx: tk ? tk.t : "", name: CLV.who, at: new Date().toISOString() };
+        var me = clMe(day);
+        if (!me) { CLV.msg = tt({ en: "Tap your name first.", nl: "Tik eerst op je naam." }); clRefresh(); clFocus("[data-clme]"); return; }
+        var tk = clTask(id), en = { id: "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), day: day, task: id, tx: tk ? tk.t : "", name: me, at: new Date().toISOString() };
         LOG.clean.push(en); lgPut("clean", en);
       }
       CLV.msg = ""; clRefresh(); return;
@@ -10258,14 +10561,28 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }
     if (t.closest("[data-clncancel]")) { CLV.note = null; CLV.ntext = ""; clRefresh(); return; }
     if ((b = t.closest("[data-clnsave]"))) {
-      var sid = b.getAttribute("data-clnsave"), ta = b.closest(".cl-ne").querySelector("textarea"), txt = String(ta ? ta.value : CLV.ntext).trim();
+      var sid = b.getAttribute("data-clnsave"), sday = b.getAttribute("data-clday") || lgToday(), ta = b.closest(".cl-ne").querySelector("textarea"), txt = String(ta ? ta.value : CLV.ntext).trim();
       if (!txt) { if (ta) ta.focus(); return; }
-      if (!CLV.who && !CL_OWNER) { CLV.ntext = txt; CLV.msg = tt({ en: "Choose your name first.", nl: "Kies eerst je naam." }); clRefresh(); var sw = document.querySelector("[data-clwho]"); if (sw) sw.focus(); return; }
-      var stk = clTask(sid), ne = { id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), day: b.getAttribute("data-clday") || lgToday(), task: sid,
-        tx: stk ? stk.t : "", name: CLV.who || "", at: new Date().toISOString(), k: "n", note: txt.slice(0, 600) };
+      var nme = clMe(sday);
+      if (!nme && !CL_OWNER) { CLV.ntext = txt; CLV.msg = tt({ en: "Tap your name first.", nl: "Tik eerst op je naam." }); clRefresh(); clFocus("[data-clme]"); return; }
+      var stk = clTask(sid), ne = { id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), day: sday, task: sid,
+        tx: stk ? stk.t : "", name: nme || "", at: new Date().toISOString(), k: "n", note: txt.slice(0, 600) };
       if (CL_OWNER) ne.own = 1;
       LOG.clean = LOG.clean || []; LOG.clean.push(ne); lgPut("clean", ne);
       CLV.note = null; CLV.ntext = ""; CLV.msg = ""; clRefresh(); return;
+    }
+    /* notes for the day */
+    if (t.closest("[data-clgnew]")) { CLV.gnote = true; CLV.msg = ""; lgRender(); clFocus("[data-clgtext]"); return; }
+    if (t.closest("[data-clgcancel]")) { CLV.gnote = false; CLV.gtext = ""; lgRender(); return; }
+    if ((b = t.closest("[data-clgsave]"))) {
+      var gday = b.getAttribute("data-clgsave") || lgToday(), gta = document.querySelector("[data-clgtext]"), gtx = String(gta ? gta.value : CLV.gtext).trim();
+      if (!gtx) { if (gta) gta.focus(); return; }
+      var gme = clMe(gday);
+      if (!gme && !CL_OWNER) { CLV.gtext = gtx; CLV.msg = tt({ en: "Tap your name first.", nl: "Tik eerst op je naam." }); lgRender(); clFocus("[data-clme]"); return; }
+      var ge = { id: "g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), day: gday, task: "_day", tx: "", name: gme || "", at: new Date().toISOString(), k: "g", note: gtx.slice(0, 1000) };
+      if (CL_OWNER) ge.own = 1;
+      LOG.clean = LOG.clean || []; LOG.clean.push(ge); lgPut("clean", ge);
+      CLV.gnote = false; CLV.gtext = ""; CLV.msg = ""; lgRender(); return;
     }
     if ((b = t.closest("[data-clnrm]"))) {
       if (!armed(b, tt({ en: "Remove?", nl: "Weg?" }))) return;
@@ -10274,12 +10591,51 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       clRefresh(); return;
     }
     if (!CL_OWNER) return;
+    /* the crew of the day */
+    if (t.closest("[data-clcrew]")) { CLV.crewEd = !CLV.crewEd; lgRender(); return; }
+    if ((b = t.closest("[data-clcrewt]"))) {
+      var cn = b.getAttribute("data-clcrewt"), cday = lgDay(), crew = crewOf(cday), ci = crew.indexOf(cn);
+      if (ci === -1) crew.push(cn); else crew.splice(ci, 1);
+      crewSet(cday, crew); lgRender(); return;
+    }
+    /* how well it was cleaned: owner only, kept in brief/cleanq */
+    if ((b = t.closest("[data-clrate]"))) {
+      var rk = b.getAttribute("data-clrate");
+      CLV.rate = CLV.rate === rk ? null : rk; CLV.rv = null; CLV.rtext = ""; CLV.pname = ""; lgRender();
+      if (CLV.rate) clFocus("[data-clqform] [data-clqv]");
+      return;
+    }
+    if ((b = t.closest("[data-clqv]"))) {
+      var v = +b.getAttribute("data-clqv"); CLV.rv = CLV.rv === v ? null : v;
+      Array.prototype.forEach.call(b.parentNode.querySelectorAll("[data-clqv]"), function (x) { x.setAttribute("aria-pressed", String(+x.getAttribute("data-clqv") === CLV.rv)); });
+      return;
+    }
+    if (t.closest("[data-clqcancel]")) { CLV.rate = null; CLV.rv = null; CLV.rtext = ""; lgRender(); return; }
+    if ((b = t.closest("[data-clqsave]"))) {
+      var f = b.closest("[data-clqform]"), key = f.getAttribute("data-clqform"), qta = f.querySelector("[data-clqtext]"), qtx = String(qta ? qta.value : CLV.rtext).trim();
+      var body = { r: CLV.rv, note: qtx.slice(0, 1000), at: new Date().toISOString() };
+      if (key === "_p") {
+        var ps = f.querySelector("[data-clpname]"), pn = ps ? ps.value : CLV.pname;
+        if (!pn) { CLV.msg = ""; if (ps) ps.focus(); return; }
+        body.name = pn; body.day = lgDay(); body.task = ""; body.tx = "";
+      } else {
+        var le = (LOG.clean || []).filter(function (x) { return x.id === key; })[0]; if (!le) { CLV.rate = null; lgRender(); return; }
+        body.name = le.name || ""; body.day = le.day; body.task = le.task; body.tx = le.tx || ((clTask(le.task) || {}).t || ""); body.ref = le.id;
+      }
+      if (body.r == null && !body.note) { var fq = f.querySelector("[data-clqv]"); if (fq) fq.focus(); return; }
+      clqPut("q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), body);
+      CLV.rate = null; CLV.rv = null; CLV.rtext = ""; CLV.pname = ""; lgRender(); return;
+    }
+    if ((b = t.closest("[data-clqrm]"))) {
+      if (!armed(b, tt({ en: "Remove?", nl: "Weg?" }))) return;
+      clqPut(b.getAttribute("data-clqrm"), { gone: 1, at: new Date().toISOString() }); lgRender(); return;
+    }
     if ((b = t.closest("[data-cledit]"))) { CLV.edit = b.getAttribute("data-cledit"); CLV.adding = false; lgRender(); return; }
-    if (t.closest("[data-cladd]")) { CLV.adding = true; CLV.edit = null; lgRender(); var ta = document.querySelector('.cl-add [data-clff="t"]'); if (ta) ta.focus(); return; }
+    if (t.closest("[data-cladd]")) { CLV.adding = true; CLV.edit = null; lgRender(); var ta2 = document.querySelector('.cl-add [data-clff="t"]'); if (ta2) ta2.focus(); return; }
     if (t.closest("[data-clcancel]")) { CLV.edit = null; CLV.adding = false; lgRender(); return; }
     if ((b = t.closest("[data-clsave]"))) {
-      var f = b.closest("[data-clform]"), d = clFormRead(f), tid = f.getAttribute("data-clform");
-      if (!d.t) { var tx = f.querySelector('[data-clff="t"]'); if (tx) tx.focus(); return; }
+      var fm = b.closest("[data-clform]"), d = clFormRead(fm), tid = fm.getAttribute("data-clform");
+      if (!d.t) { var tx = fm.querySelector('[data-clff="t"]'); if (tx) tx.focus(); return; }
       if (!tid) { tid = "t" + Date.now().toString(36); d.o = 100 + clTasks().length; }
       CLT[tid] = Object.assign({}, CLT[tid] || {}, d, { at: new Date().toISOString() }); delete CLT[tid].off;
       save(LS_CLT, CLT); CLV.edit = null; CLV.adding = false; clRefresh(); return;
@@ -10290,7 +10646,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }
     if (t.closest("[data-clpadd]")) {
       var inp = document.getElementById("cl-pname"), nm = inp && inp.value.trim(); if (!nm) { if (inp) inp.focus(); return; }
-      STAFF[nm] = { at: new Date().toISOString() }; save(LS_STAFF, STAFF); lgRender(); return;
+      STAFF[nm] = { at: new Date().toISOString() }; save(LS_STAFF, STAFF);
+      /* a name added while setting the crew is on the crew too */
+      if (CLV.crewEd) { var pc = crewOf(lgDay()); if (pc.indexOf(nm) === -1) { pc.push(nm); crewSet(lgDay(), pc); } }
+      lgRender(); return;
     }
     if ((b = t.closest("[data-clprm]"))) {
       if (!armed(b, tt({ en: "Remove?", nl: "Weg?" }))) return;
@@ -10304,7 +10663,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function lgBody(L, e) {
     if (L === "clean") {
       var cb = { list: L, day: e.day, task: e.task, tx: e.tx || "", name: e.name || "", at: e.at || "" };
-      if (e.k === "n") { cb.k = "n"; cb.note = e.note || ""; cb.own = !!e.own; }
+      if (e.k === "n" || e.k === "g") { cb.k = e.k; cb.note = e.note || ""; cb.own = !!e.own; }
       return cb;
     }
     var b = { list: L, day: e.day, drink: e.drink, grp: e.grp || "", name: e.name || "", at: e.at || "", paid: !!e.paid };
@@ -10352,7 +10711,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         var cm = mine[d.id];
         if (cm && cm[0] === "clean" && cm[1].d) { next.clean.push(cm[1]); if (sure && !LGFL[d.id]) up.push(cm); return; }
         var ce = { id: d.id, day: cd, task: ct, tx: String(b.tx || ""), name: String(b.name || ""), at: String(b.at || ""), s: 1 };
-        if (b.k === "n") { ce.k = "n"; ce.note = String(b.note || ""); if (b.own) ce.own = 1; }
+        if (b.k === "n" || b.k === "g") { ce.k = b.k; ce.note = String(b.note || ""); if (b.own) ce.own = 1; }
         next.clean.push(ce);
         return;
       }
@@ -10420,7 +10779,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   function lgRenderKeep() {
     var a = document.activeElement, k = null;
     if (a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA") && a.closest && a.closest("#log-sheet"))
-      k = { q: ["data-lgnm", "data-lgtb", "data-lgcm", "data-clntext"].reduce(function (q, at) { return q || (a.getAttribute(at) ? "[" + at + '="' + a.getAttribute(at) + '"]' : ""); }, "") ||
+      k = { q: ["data-lgnm", "data-lgtb", "data-lgcm", "data-clntext", "data-clgtext", "data-clqtext"].reduce(function (q, at) { return q || (a.getAttribute(at) ? "[" + at + '="' + a.getAttribute(at) + '"]' : ""); }, "") ||
                (a.id ? "#" + a.id : ".lg-in"), v: a.value, s: a.selectionStart, e: a.selectionEnd };
     lgRender();
     if (k) { var n = document.querySelector("#log-sheet " + k.q); if (n) { n.value = k.v; n.focus(); try { n.setSelectionRange(k.s, k.e); } catch (_) {} } }
@@ -10835,10 +11194,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       /* 09.12.26: who cleaned what, where */
       var tm = {}; clTasks().forEach(function (t) { tm[t.id] = t; });
       (LOG.clean || []).forEach(function (e) {
-        var tk = tm[e.task] || { t: e.tx || e.task, cat: "", bar: "", loc: "", f: "" };
+        var tk = e.k === "g" ? { t: tt({ en: "Note for the day", nl: "Notitie van de dag" }), cat: "", bar: "", loc: "", f: "" } : tm[e.task] || { t: e.tx || e.task, cat: "", bar: "", loc: "", f: "" };
         out.push({ key: "clean:" + e.id, day: e.day, taskK: e.task, task: tk.t || e.tx || e.task, cat: tk.cat || "", bar: tk.bar || "", loc: tk.loc || "",
                    who: e.own ? tt({ en: "Owner", nl: "Eigenaar" }) + (e.name ? " · " + e.name : "") : e.name || "", often: tk.f || "",
-                   what: e.k === "n" ? "note" : "done", note: e.k === "n" ? e.note || "" : "" });
+                   what: e.k ? "note" : "done", note: e.k ? e.note || "" : "" });
       });
     } else {
       (LOG[T] || []).forEach(function (e) {
@@ -11528,6 +11887,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-sligro-ordered-v1": ["map", function (v) { SLM = v || {}; }, 1],
     "quatro-feat-parked-v1":   ["map", function (v) { FPARK = v || {}; }, 1],
     "quatro-house-v1":         ["map", function (v) { HOUSE = v || {}; }, 1],
+    "quatro-crew-day-v1":      ["map", function (v) { CREWD = v || {}; }, 1],
     "quatro-dry-layout-v1":    ["val", function (v) { DRYLAY = v || null; }, 0]
   };
   var SYDB = null, SYSNAP = false, SYR = {}, SYQ = {}, SYFLY = {}, SYT = {}, SYWAIT = {}, SYWT = null, SYBADK = {}, SYCHG = false;
