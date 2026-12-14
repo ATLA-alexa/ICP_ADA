@@ -316,6 +316,87 @@
   #dlg .nkrow p { margin: 3px 0; font-size: 14px; }
   #dlg .nkrow .hint { font-size: 12.5px; }
   #dlg .nkti { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+
+  /* ---------- Theorie overlay (dark, like a stage) ---------- */
+  #dock .gdb, #dock .thdb { white-space: nowrap; }
+  @media (max-width: 900px) { #dock .gdb .gdl { display: none; } }
+  #theory { position: fixed; top: var(--bar-h); left: 0; right: 0; bottom: 0; z-index: 40; background: #15131b; color: #ece6f3; display: flex; flex-direction: column; }
+  #theory[hidden] { display: none; }
+  #theory .thbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #2c2836; flex-wrap: wrap; }
+  #theory .thbar h3 { margin: 0; font-size: 17px; }
+  #theory .thtabs { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+  #theory button { font: inherit; color: #ece6f3; background: #262230; border: 1px solid #3a3446; border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor: pointer; }
+  #theory button:hover { background: #312b3e; }
+  #theory button.on { background: #ece6f3; color: #15131b; border-color: #ece6f3; }
+  #theory button[disabled] { opacity: .55; cursor: default; }
+  #theory .thx { font-size: 22px; line-height: 1; padding: 4px 12px; }
+  #theory .thbody { flex: 1; overflow-y: auto; padding: 10px 16px 60px; -webkit-overflow-scrolling: touch; }
+  #theory .thh { margin: 8px 0 2px; font-size: 24px; }
+  #theory .thh3 { margin: 26px 0 6px; font-size: 18px; }
+  #theory .thsub { margin: 0 0 10px; color: #b5abc4; }
+  #theory .thsub2 { color: #b5abc4; font-size: 14px; margin: 8px 0; line-height: 1.5; }
+  #theory .thsub2 b { color: #ece6f3; }
+  #theory .thtext { max-width: 760px; font-size: 15px; line-height: 1.55; color: #d9d2e3; }
+  #theory .thtext p { margin: 6px 0; }
+  #theory .thtext summary { cursor: pointer; font-weight: 700; color: #ece6f3; margin: 4px 0; }
+  #theory .thpick { margin: 12px 0 6px; }
+  #theory .throws, #theory .thscs, #theory .thsecs { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0; }
+  #theory .throws button { min-width: 44px; padding: 6px 8px; border-bottom: 3px solid var(--kc); }
+  #theory .thscs button { font-size: 13px; padding: 5px 10px; }
+  #theory .thkeyline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0 6px; font-size: 20px; }
+  #theory .thkeyline small, #theory h4 small { color: #b5abc4; font-size: 14px; }
+  #theory .seg button { border-radius: 0; }
+  #theory .seg button:first-child { border-radius: 999px 0 0 999px; }
+  #theory .seg button:last-child { border-radius: 0 999px 999px 0; }
+  #theory .thctl { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
+  #theory .thplay { min-width: 46px; font-size: 16px; }
+  #theory .thplay.on { background: #6dbe45; border-color: #6dbe45; color: #10200a; }
+  #theory .thwide { border-radius: 12px; }
+  #theory .thscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  #theory .thg { display: block; background: #1b1922; border-radius: 12px; }
+  #theory .thg .thc.pl .hl { opacity: .14; }
+  #theory .thpw { overflow-x: auto; margin: 10px 0 4px; }
+  #theory .thpiano { display: block; background: #0f0d13; border-radius: 8px; padding: 2px; }
+  #theory .thleg { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13.5px; margin: 10px 0; color: #d9d2e3; }
+  #theory .thleg .lt { font-weight: 700; color: #ece6f3; }
+  #theory .thleg i { display: inline-block; width: 20px; height: 20px; border-radius: 50%; color: #fff; font-style: normal; font-weight: 800; font-size: 12px; text-align: center; line-height: 20px; margin-right: 4px; }
+  #theory .thleg b { display: inline-block; width: 18px; height: 6px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+  #theory .thleg .sep { width: 1px; height: 18px; background: #3a3446; }
+  #theory .threl { border: 1px solid #2c2836; border-radius: 14px; padding: 10px 12px; margin: 10px 0; background: #18161e; }
+  #theory .threl h4 { margin: 0; font-size: 16px; font-weight: 600; }
+  #theory .threl h4 b { font-size: 18px; }
+  #theory .thchip { border-width: 1px 1px 1px 4px; border-radius: 8px; padding: 4px 9px; font-size: 13.5px; display: inline-block; margin: 2px 0; }
+  #theory span.thchip { border: 1px solid #3a3446; border-left-width: 4px; background: #262230; }
+  #theory .thadd { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; font-size: 14px; }
+  #theory select { font: inherit; font-size: 14px; background: #262230; color: #ece6f3; border: 1px solid #3a3446; border-radius: 8px; padding: 5px 6px; }
+  #theory .thonly { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+  #theory .thcmpw { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 10px 0; }
+  #theory .thcmp { border-collapse: separate; border-spacing: 0; font-size: 14px; min-width: 100%; }
+  #theory .thcmp th, #theory .thcmp td { padding: 5px 6px; border-bottom: 1px solid #2c2836; vertical-align: middle; text-align: center; min-width: 128px; }
+  #theory .thcmp th:first-child, #theory .thcmp td.rl { position: sticky; left: 0; z-index: 1; background: #15131b; min-width: 0; text-align: left; font-weight: 700; color: #d9d2e3; white-space: nowrap; }
+  #theory .thcmp td.rl i { display: inline-block; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-style: normal; text-align: center; line-height: 26px; font-weight: 800; }
+  #theory .thcard { background: #211e2a; border: 1px solid #3a3446; border-radius: 12px; padding: 8px 6px; display: flex; flex-direction: column; gap: 2px; align-items: center; }
+  #theory .thcard.ref { border-color: #ece6f3; }
+  #theory .thcard b { font-size: 15px; }
+  #theory .thcard small { color: #b5abc4; }
+  #theory .thcard .acts { display: flex; gap: 4px; }
+  #theory .thcard .acts button { padding: 2px 9px; font-size: 14px; }
+  #theory .thcmp td.sc { line-height: 1.9; }
+  #theory .thcmp .nt { display: inline-block; border-bottom: 3px solid var(--c); margin: 0 3px; padding: 0 1px; }
+  #theory .thcmp .nt.diff { background: #f2a024; color: #1a1205; border-radius: 4px; padding: 0 4px; }
+  #theory .thcell { width: 100%; border-radius: 10px; border-left: 5px solid var(--q); text-align: left; padding: 5px 8px; display: flex; flex-direction: column; font-size: 14.5px; }
+  #theory .thcell b { font-family: Georgia, serif; font-size: 17px; margin-right: 4px; }
+  #theory .thcell small { color: #b5abc4; font-size: 12px; }
+  #theory .thcell.all { background: #1d2a1d; border-color: #3d5b3a; border-left-color: var(--q); }
+  #theory .thcell.own { background: #3a2810; border-color: #8a5d1e; border-left-color: var(--q); }
+  @media (max-width: 600px) {
+    #theory .thbody { padding: 8px 10px 60px; }
+    #theory .thh { font-size: 21px; }
+    #theory .thbar h3 { display: none; }
+    #theory .thtabs { flex-wrap: nowrap; overflow-x: auto; }
+    #theory .thtabs button { padding: 6px 10px; font-size: 13.5px; white-space: nowrap; flex: none; }
+    #theory .thcmp th, #theory .thcmp td { min-width: 112px; }
+  }
   /* ---------- Toolbar ---------- */
   #toolbar {
     position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 20;
@@ -1584,6 +1665,7 @@
       <div class="pctl">
         <span class="seg"><button data-dir="up" class="${up ? "on" : ""}">${t.up}</button><button data-dir="down" class="${up ? "" : "on"}">${t.down}</button></span>
         <button data-act="play">${t.play}</button>
+        ${rollReady && state.root != null ? thPanelBtn() : ""}
         ${twin ? `<span>${t.spellLbl}:</span><span class="seg">${[1, -1].map(f => { const k = scaleSpelling(r, steps, up, f); return `<button data-spell="${f}" class="${spl.a0 === f ? "on" : ""}">${cap(k.key)} ${f === 1 ? "♯" : "♭"}</button>`; }).join("")}</span>` : ""}
       </div>
       <div class="scales"><span>${t.grpScale}</span>${["chrom", "ionian", "aeolian", "harmonic", "melodic", "phrygdom"].map(k => chip(k, t.sc[k])).join("")}</div>
@@ -1844,6 +1926,7 @@
       else if (b0.dataset.spell) { state.spell = +b0.dataset.spell; renderPanel(); placePanel(); }
       else if (b0.dataset.scale) { state.scale = b0.dataset.scale; stopPlay(); renderPanel(); placePanel(); }
       else if (b0.dataset.act === "play") playScale();
+      else if (b0.dataset.act === "theory") openTheory("basic", { r: state.root, sc: state.scale });
       return;
     }
     const b = e.target.closest(".blk");
@@ -2125,9 +2208,10 @@
   $("#btnSound").onclick = () => { state.sound = !state.sound; $("#btnSound").classList.toggle("on", state.sound); applyTexts(); };
 
   window.addEventListener("keydown", e => {
-    if (e.target.closest && e.target.closest("input, textarea, select, #editor, #dlg, #lib, #dmenu")) return;
+    if (e.target.closest && e.target.closest("input, textarea, select, #editor, #dlg, #lib, #dmenu, #theory")) return;
     if (rollReady && !dlg.hidden) { if (e.key === "Escape") closeDlg(); return; }
     if (rollReady && e.key === "Escape" && !dmenu.hidden) { closeMenu(); return; }
+    if (rollReady && e.key === "Escape" && thEl && !thEl.hidden) { closeTheory(); return; }
     if (rollReady && e.key === "Escape" && libEl.classList.contains("open")) { toggleLib(false); return; }
     if (e.target.closest && e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
     switch (e.key) {
@@ -2421,7 +2505,7 @@
       hint: "Raster anklicken = Ton · ziehen = länger · Ton anklicken = löschen · ⇧+Klick = ♯/♭ · Akkordleiste anklicken = Akkord · Zahlen links = Stufen der Abschnitt-Tonart · Strg+Mausrad = Breite · Leertaste = Play/Pause · oben „▶ Abspielen“ = Klick spielt ab der Stelle · ✦ = Vorschlag von Claude",
       hintTouch: "Tippen = Ton · gedrückt halten, dann ziehen = länger · Ton antippen = löschen · Akkordleiste antippen = Akkord · zwei Finger = Breite (zusammendrücken = ganzer Song) · Zahlen links = Stufen der Abschnitt-Tonart · oben „▶ Abspielen“ = Tippen spielt ab der Stelle · ✦ = Vorschlag von Claude",
       fit: "⤢ Einpassen", fitTip: "Ganzen Song bzw. Abschnitt in die Breite einpassen (an/aus) – oder mit zwei Fingern zusammendrücken", zoomIn: "Breiter (Strg + Mausrad)", zoomOut: "Schmaler (Strg + Mausrad)",
-      colKsTip: "Farbe nach Tonhöhe, wie auf der Klangsäule: jeder Ton behält seine Säulenfarbe, in jeder Tonart", colDegTip: "Farbe nach Stufe 1–7 der Abschnitt-Tonart, wie bei Hooktheory: die 1 ist immer lila",
+      colKsTip: "Farbe nach Tonhöhe, wie auf der Klangsäule: jeder Ton behält seine Säulenfarbe, in jeder Tonart", guides: "Guides", guidesTip: "Guides: Unter jedem Akkord leuchten die Zeilen seiner Akkordtöne auf – so siehst du sofort, welche Melodietöne zum Akkord passen (Grundton am hellsten).", colDegTip: "Farbe nach Stufe 1–7 der Abschnitt-Tonart, wie bei Hooktheory: die 1 ist immer lila",
       zoom: "BREITE", statsBtn: "Stats", undo: "Rückgängig (Strg+Z)", loop: "Akkord-Loop",
       layers: "SPUREN", lMel: "♪ Melodie", lAcc: "♬ Begleitung", kbShows: "KLAVIATUR", accShort: "Begleitung", clearAcc: "Begleitung entfernen",
       lMelTip: "Melodie ein- oder ausblenden – auf dem Bildschirm und beim Abspielen",
@@ -2491,7 +2575,7 @@
       hint: "Click the grid = note · drag = longer · click a note = delete · ⇧+click = ♯/♭ · click the chord lane = chord · numbers = degrees of the section's key · Ctrl+wheel = width · space = play/pause · “▶ Play” at the top = a click plays from there · ✦ = Claude's suggestion",
       hintTouch: "Tap = note · hold, then drag = longer · tap a note = delete · tap the chord lane = chord · two fingers = width (pinch = whole song) · numbers = degrees of the section's key · “▶ Play” at the top = a tap plays from there · ✦ = Claude's suggestion",
       fit: "⤢ Fit", fitTip: "Fit the whole song or section into the width (on/off) – or pinch with two fingers", zoomIn: "Wider (Ctrl + wheel)", zoomOut: "Narrower (Ctrl + wheel)",
-      colKsTip: "Colour by pitch, as on the Klangsäule: every note keeps its column colour in every key", colDegTip: "Colour by scale degree 1–7 of the section's key, as on Hooktheory: 1 is always purple",
+      colKsTip: "Colour by pitch, as on the Klangsäule: every note keeps its column colour in every key", guides: "Guides", guidesTip: "Guides: under every chord the rows of its chord tones light up – so you see at once which melody notes fit the chord (root brightest).", colDegTip: "Colour by scale degree 1–7 of the section's key, as on Hooktheory: 1 is always purple",
       zoom: "WIDTH", statsBtn: "Stats", undo: "Undo (Ctrl+Z)", loop: "Chord loop",
       layers: "TRACKS", lMel: "♪ Melody", lAcc: "♬ Accompaniment", kbShows: "KEYBOARD", accShort: "Accomp.", clearAcc: "Remove accompaniment",
       lMelTip: "Show or hide the melody – on screen and in playback",
@@ -2561,7 +2645,7 @@
       hint: "Клик по сетке = нота · тянуть = длиннее · клик по ноте = удалить · ⇧+клик = ♯/♭ · клик по полосе аккордов = аккорд · цифры = ступени тональности части · Ctrl+колесо = ширина · пробел = старт/пауза · «▶ Слушать» сверху = клик играет с этого места · ✦ = предложение Claude",
       hintTouch: "Касание = нота · удерживать, потом тянуть = длиннее · коснуться ноты = удалить · коснуться полосы аккордов = аккорд · два пальца = ширина (свести = вся песня) · цифры = ступени тональности части · «▶ Слушать» сверху = касание играет с этого места · ✦ = предложение Claude",
       fit: "⤢ Вместить", fitTip: "Вместить всю песню или часть по ширине (вкл/выкл) – или свести двумя пальцами", zoomIn: "Шире (Ctrl + колесо)", zoomOut: "Уже (Ctrl + колесо)",
-      colKsTip: "Цвет по высоте звука, как на Klangsäule: у каждой ноты свой цвет колонны в любой тональности", colDegTip: "Цвет по ступени 1–7 тональности части, как в Hooktheory: 1 всегда фиолетовая",
+      colKsTip: "Цвет по высоте звука, как на Klangsäule: у каждой ноты свой цвет колонны в любой тональности", guides: "Подсказки", guidesTip: "Подсказки: под каждым аккордом подсвечиваются строки его звуков – сразу видно, какие ноты мелодии подходят к аккорду (основной тон ярче всего).", colDegTip: "Цвет по ступени 1–7 тональности части, как в Hooktheory: 1 всегда фиолетовая",
       zoom: "ШИРИНА", statsBtn: "Stats", undo: "Отменить (Ctrl+Z)", loop: "Цикл аккордов",
       layers: "ДОРОЖКИ", lMel: "♪ Мелодия", lAcc: "♬ Аккомпанемент", kbShows: "КЛАВИАТУРА", accShort: "Аккомп.", clearAcc: "Удалить аккомпанемент",
       lMelTip: "Показать или скрыть мелодию – на экране и при воспроизведении",
@@ -3883,7 +3967,7 @@
   window.addEventListener("focus", () => cloudRefresh());
   window.addEventListener("pageshow", e => { if (e.persisted) cloudRefresh(); });
 
-  const R_DEF = { colors: "ks", show: "melody", lmel: true, lacc: true, loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0, tap: "note" };
+  const R_DEF = { colors: "ks", show: "melody", lmel: true, lacc: true, loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0, tap: "note", guides: false };
   let R0 = {};
   try { R0 = JSON.parse(localStorage.getItem(R_KEY) || "{}") || {}; } catch (e) { R0 = {}; }
   const R = Object.assign({}, R_DEF);
@@ -4121,9 +4205,17 @@
     // row bands: in Klangsäule colours every section uses its own key, so after a key change the rows match the notes again
     const bands = deg || oneKey ? [{ x0: 0, n: tot, sec: sg[0].sec }] : sg;
     for (let k = hi; k >= lo; k--) {
-      const y = rowY(k), op = mod7(k) === 0 ? .22 : .11;
+      const y = rowY(k), op = R.guides ? (mod7(k) === 0 ? .08 : .04) : mod7(k) === 0 ? .22 : .11;
       bands.forEach(q => { g += `<rect x="${X(q.x0)}" y="${y}" width="${fmt(q.n * CW)}" height="${RH}" fill="${deg ? DEG_COL[mod7(k)] : col(kSemi(q.sec.key, k))}" opacity="${op}"/>`; });
     }
+    // Guides: under every chord the rows of its chord tones light up, so you see which melody notes belong to the chord
+    if (R.guides) sg.forEach(q => q.sec.chords.forEach(c => {
+      if (c.s >= q.n) return;
+      const key = q.sec.key, x = X(q.x0 + c.s), w = fmt(Math.min(c.len, q.n - c.s) * CW), tones = new Map();
+      chordTones(key, c).forEach(t => tones.set(mod7(t.ld), mod12(t.p)));
+      for (let k = hi; k >= lo; k--) { const pc = tones.get(mod7(k)); if (pc == null) continue;
+        g += `<rect class="guide" x="${x}" y="${rowY(k)}" width="${w}" height="${RH}" fill="${deg ? DEG_COL[mod7(k)] : col(pc)}" opacity="${mod7(k) === mod7(chordInfo(key, c).ld) ? .42 : .3}"/>`; }
+    }));
     // the row labels live in their own SVG that stays at the left edge while the roll scrolls
     let lab = `<svg id="rollLbl" width="${LBL}" height="${H}" viewBox="0 0 ${LBL} ${H}" font-family="inherit" style="margin-right:-${LBL}px"><rect x="0" y="0" width="${LBL}" height="${H}" fill="#15131b"/><rect x="0" y="0" width="${LBL}" height="${RUL}" fill="#1d1a24"/>`;
     for (let k = hi; k >= lo; k--) {
@@ -4328,6 +4420,7 @@
       <span class="grp"><button data-act="key">${keyLabel()}</button>
       <button data-act="bpm"><small>BPM</small>${s.bpm}${s.swing ? ` · ${t.dkSwing} ${s.swAmt}%` : ""}</button></span>
       <span class="grp"><button data-act="copy">${ts.copy} ▾</button><button data-act="paste">${ts.paste} ▾</button></span>
+      <span class="grp"><button data-act="guides" class="gdb${R.guides ? " on" : ""}" aria-pressed="${R.guides}" title="${esc(ts.guidesTip)}">▤<span class="gdl"> ${esc(ts.guides)}</span></button><button data-act="theory" class="thdb" title="${esc(THT().tip)}">📐</button></span>
       ${acc ? `<span class="grp lyrs"><span class="lbl">${ts.layers}</span>${lyr("mel", R.lmel, ts.lMel, ts.lMelTip)}${lyr("acc", R.lacc, ts.lAcc, ts.lAccTip)}</span>` : ""}
       <span class="grp"><span class="lbl">${t.dkCol}</span>${seg("colors", "ks", t.dkColKs, ts.colKsTip)}${seg("colors", "deg", t.dkColDeg, ts.colDegTip)}</span>
       <span class="grp zm"><span class="lbl">${ts.zoom}</span><button data-act="zout" title="${esc(ts.zoomOut)}">−</button><button data-act="zfit" class="${R.fit ? "on" : ""}" title="${esc(ts.fitTip)}">${ts.fit}</button><button data-act="zin" title="${esc(ts.zoomIn)}">+</button></span>
@@ -4660,6 +4753,8 @@
       case "zout": zoomStep(0.8); break;
       case "zfit": setFit(!R.fit); break;
       case "kb": R.kb = !R.kb; saveR(); renderDock(); break;
+      case "guides": R.guides = !R.guides; saveR(); renderDock(); break;
+      case "theory": openTheory("song"); break;
       case "lyr": { const k = b.dataset.l === "acc" ? "lacc" : "lmel"; R[k] = !R[k]; saveR(); wantCenter = true; renderDock(); break; }
       case "lib": toggleLib(true); break;
       case "songmenu": openMenu(songMenuHTML(), b, { type: "song" }); break;
@@ -4834,7 +4929,7 @@
     if (R.fit && !dock.hidden) { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(() => { renderRollOnly(); dockSize(); }); }
   });
   $("#btnDock").onclick = e => { e.stopPropagation(); toggleDock(); };
-  function onLang() { if (libEl.classList.contains("open")) renderLib(); if (!dlg.hidden) closeDlg(); if (cxCtx) cxRender(); }
+  function onLang() { if (libEl.classList.contains("open")) renderLib(); if (!dlg.hidden) closeDlg(); if (cxCtx) cxRender(); thOnLang(); }
 
   /* ---------- chord explained: a card next to the intervals, filled by a click on a chord in the roll ---------- */
   const CX_T = {
@@ -5659,6 +5754,373 @@
       <div class="acts"><button data-dlg="close">${esc(lt.close)}</button></div></div>`;
     showDlg(h, { on: { nkinfo: b => openInfo(b.dataset.id), nkfix: b => { nkAdopt(b.dataset.id); openKeyCheck(); } } });
   }
+
+  /* =========================================================
+     Theorie: the basic chords of any key on a grid of scale degrees (rows 1–7, one column per chord),
+     its relative and parallel keys, a side-by-side comparison of keys, and the chords of the current song on the same grid.
+     ========================================================= */
+  const TH_T = {
+    de: { btn: "📐 Theorie", tip: "Theorie: Grundakkorde jeder Tonart auf den Stufen, Parallel- und Varianttonart, Tonarten vergleichen, dein Song in Stufen",
+      tBasic: "Grundakkorde", tCmp: "Vergleichen", tSong: "Dein Song",
+      h: "Grundakkorde", how: "Wie entstehen die Grundakkorde?", sub: "Die Akkorde, die schon in der Tonart stecken",
+      text: ["Eine Tonleiter hat sieben Stufen. Setzt du auf jede Stufe einen Dreiklang, indem du immer eine Stufe überspringst – 1·3·5, 2·4·6, 3·5·7 … (Terzen stapeln) –, entstehen sieben Akkorde, die nur Töne dieser Tonleiter benutzen.",
+        "Römische Zahlen zeigen die Stufe: groß = Dur (I, IV, V), klein = Moll (ii, iii, vi), ° = vermindert, + = übermäßig. Diese Zahlen bleiben in jeder Tonart gleich – nur die Notennamen ändern sich. Darum lässt sich ein Song mit Stufen in jede Tonart mitnehmen.",
+        "Die I ist das Zuhause (Tonika). IV und V bauen Spannung auf und führen zur I zurück – das ist eine Kadenz. In Moll heißt das Zuhause i; die V wird dort oft mit dem erhöhten 7. Ton zu Dur (harmonisches Moll)."],
+      key: "Tonart", scale: "Tonleiter", tri: "Dreiklänge", sev: "Vierklänge (7)", play: "Abspielen", stop: "Stopp", prev: "Zum Anfang", loop: "Wiederholen", guides: "Guides",
+      guidesTip: "Guides: die Zeilen der Akkordtöne leuchten, darunter die gestapelten Terzen in Halbtönen (4 = große, 3 = kleine Terz)", copy: "Kopieren", copied: "Kopiert: ",
+      kbHide: "Klaviatur ausblenden", kbShow: "Klaviatur zeigen", deg: "Stufe", legDeg: "Stufen → Töne", legQ: "Klang", q: { M: "Dur", m: "Moll", o: "vermindert", "+": "übermäßig", x: "anders" },
+      thirds: "Terzen", chrom: "schraffiert = Ton außerhalb der Tonleiter",
+      relH: "Verwandte Tonarten", rel: "Paralleltonart", relSub: "engl. relative: gleiche Töne und Vorzeichen, anderer Grundton", par: "Varianttonart", parSub: "engl. parallel: gleicher Grundton, andere Töne",
+      borrow: "Daraus geliehen (Modal Interchange)", none: "keine", useMain: "Als Haupttonart", addCmp: "+ Vergleich", inCmp: "✓ im Vergleich",
+      near: "Nachbarn im Quintenzirkel", dom: "Dominant-Tonart", sdom: "Subdominant-Tonart",
+      cH: "Tonarten vergleichen", cSub: "Wie beim Produktvergleich: jede Spalte eine Tonart, jede Zeile eine Stufe. Grün = der Akkord steckt in allen Tonarten, grau = in einigen (z. B. 2/3), orange = nur in dieser. Antippen = anhören.",
+      cAdd: "Tonart hinzufügen", cAddBtn: "+ Hinzufügen", cOnly: "Nur Unterschiede", cRemove: "entfernen", cSig: "Vorzeichen", cScale: "Tonleiter", cNotes: "Gemeinsame Töne", cChords: "Gemeinsame Akkorde", cRef: "verglichen mit",
+      cEmpty: "Wähle mindestens zwei Tonarten.", cMax: "Höchstens 4 Tonarten nebeneinander.", cQuick: "Schnell dazu",
+      sH: "Dein Song in Stufen", sNone: "Dieser Song hat noch keine Akkorde. Öffne einen Song mit Akkorden (📚 Songs) oder trag welche ins Instrument ein.",
+      sAll: "Alle Abschnitte", sOpen: "Im Instrument zeigen (Stufen-Farben + Guides)", sVocab: "Welche Grundakkorde der Song benutzt", sUsed: "benutzt", sOther: "Akkorde außerhalb der Grundakkorde",
+      sHint: "Jede Spalte ist ein Akkord des Songs, in der Reihenfolge, wie er klingt. Die Zeilen sind die Stufen der Abschnitt-Tonart – genau wie bei den Grundakkorden oben.", close: "Schließen" },
+    en: { btn: "📐 Theory", tip: "Theory: basic chords of every key on the scale degrees, relative and parallel keys, compare keys, your song in degrees",
+      tBasic: "Basic chords", tCmp: "Compare", tSong: "Your song",
+      h: "Basic chords", how: "How do the basic chords come about?", sub: "The chords that are already inside the key",
+      text: ["A scale has seven degrees. Put a triad on every degree by always skipping one degree – 1·3·5, 2·4·6, 3·5·7 … (stacking thirds) – and you get seven chords that use only notes of that scale.",
+        "Roman numerals show the degree: upper case = major (I, IV, V), lower case = minor (ii, iii, vi), ° = diminished, + = augmented. The numerals stay the same in every key – only the note names change. That is why a song written in degrees travels to any key.",
+        "I is home (the tonic). IV and V build tension and lead back to I – that is a cadence. In minor, home is i; there V is often made major with the raised 7th note (harmonic minor)."],
+      key: "Key", scale: "Scale", tri: "Triads", sev: "Sevenths (7)", play: "Play", stop: "Stop", prev: "To the start", loop: "Repeat", guides: "Guides",
+      guidesTip: "Guides: the rows of the chord tones light up, and below, the stacked thirds in half steps (4 = major, 3 = minor third)", copy: "Copy", copied: "Copied: ",
+      kbHide: "Hide keyboard", kbShow: "Show keyboard", deg: "Degree", legDeg: "Degrees → notes", legQ: "Quality", q: { M: "major", m: "minor", o: "diminished", "+": "augmented", x: "other" },
+      thirds: "Thirds", chrom: "hatched = note outside the scale",
+      relH: "Related keys", rel: "Relative key", relSub: "same notes and key signature, different home note", par: "Parallel key", parSub: "same home note, different notes",
+      borrow: "Borrowed from it (modal interchange)", none: "none", useMain: "Make it the main key", addCmp: "+ Compare", inCmp: "✓ in comparison",
+      near: "Neighbours on the circle of fifths", dom: "Dominant key", sdom: "Subdominant key",
+      cH: "Compare keys", cSub: "Like comparing products: every column is a key, every row a degree. Green = the chord is in all keys, grey = in some (e.g. 2/3), orange = only in this one. Tap to listen.",
+      cAdd: "Add a key", cAddBtn: "+ Add", cOnly: "Differences only", cRemove: "remove", cSig: "Key signature", cScale: "Scale", cNotes: "Notes in common", cChords: "Chords in common", cRef: "compared with",
+      cEmpty: "Pick at least two keys.", cMax: "At most 4 keys side by side.", cQuick: "Quick add",
+      sH: "Your song in degrees", sNone: "This song has no chords yet. Open a song with chords (📚 Songs) or enter some in the instrument.",
+      sAll: "All sections", sOpen: "Show in the instrument (degree colours + Guides)", sVocab: "Which basic chords the song uses", sUsed: "used", sOther: "Chords outside the basic chords",
+      sHint: "Every column is a chord of the song, in the order it sounds. The rows are the degrees of the section's key – just like the basic chords above.", close: "Close" },
+    ru: { btn: "📐 Теория", tip: "Теория: основные аккорды каждой тональности по ступеням, параллельная и одноимённая тональности, сравнение, твоя песня по ступеням",
+      tBasic: "Основные аккорды", tCmp: "Сравнить", tSong: "Твоя песня",
+      h: "Основные аккорды", how: "Как получаются основные аккорды?", sub: "Аккорды, которые уже есть в тональности",
+      text: ["В гамме семь ступеней. Если на каждой ступени построить трезвучие, всегда пропуская одну ступень – 1·3·5, 2·4·6, 3·5·7 … (складывая терции), – получится семь аккордов только из звуков этой гаммы.",
+        "Римские цифры обозначают ступень: большие = мажор (I, IV, V), маленькие = минор (ii, iii, vi), ° = уменьшённый, + = увеличенный. Цифры одинаковы в любой тональности – меняются только названия нот. Поэтому песню в ступенях можно перенести в любую тональность.",
+        "I – это дом (тоника). IV и V создают напряжение и ведут обратно к I – это каденция. В миноре дом – i; V там часто делают мажорной с повышенной 7-й ступенью (гармонический минор)."],
+      key: "Тональность", scale: "Гамма", tri: "Трезвучия", sev: "Септаккорды (7)", play: "Играть", stop: "Стоп", prev: "В начало", loop: "Повтор", guides: "Подсказки",
+      guidesTip: "Подсказки: строки звуков аккорда подсвечены, внизу – сложенные терции в полутонах (4 = большая, 3 = малая терция)", copy: "Копировать", copied: "Скопировано: ",
+      kbHide: "Скрыть клавиатуру", kbShow: "Показать клавиатуру", deg: "Ступень", legDeg: "Ступени → ноты", legQ: "Звучание", q: { M: "мажор", m: "минор", o: "уменьшённый", "+": "увеличенный", x: "другой" },
+      thirds: "Терции", chrom: "штриховка = звук вне гаммы",
+      relH: "Родственные тональности", rel: "Параллельная тональность", relSub: "англ. relative: те же звуки и знаки, другая тоника", par: "Одноимённая тональность", parSub: "англ. parallel: та же тоника, другие звуки",
+      borrow: "Заимствованные аккорды (modal interchange)", none: "нет", useMain: "Сделать основной", addCmp: "+ Сравнить", inCmp: "✓ в сравнении",
+      near: "Соседи по квинтовому кругу", dom: "Тональность доминанты", sdom: "Тональность субдоминанты",
+      cH: "Сравнить тональности", cSub: "Как сравнение товаров: каждый столбец – тональность, каждая строка – ступень. Зелёный = аккорд есть во всех тональностях, серый = в некоторых (напр. 2/3), оранжевый = только в этой. Нажми, чтобы послушать.",
+      cAdd: "Добавить тональность", cAddBtn: "+ Добавить", cOnly: "Только различия", cRemove: "убрать", cSig: "Ключевые знаки", cScale: "Гамма", cNotes: "Общие звуки", cChords: "Общие аккорды", cRef: "по сравнению с",
+      cEmpty: "Выбери хотя бы две тональности.", cMax: "Не больше 4 тональностей рядом.", cQuick: "Быстро добавить",
+      sH: "Твоя песня по ступеням", sNone: "В этой песне ещё нет аккордов. Открой песню с аккордами (📚 Песни) или введи их в инструменте.",
+      sAll: "Все разделы", sOpen: "Показать в инструменте (цвета ступеней + подсказки)", sVocab: "Какие основные аккорды использует песня", sUsed: "используется", sOther: "Аккорды вне основных",
+      sHint: "Каждый столбец – аккорд песни, в том порядке, как он звучит. Строки – ступени тональности раздела, как у основных аккордов выше.", close: "Закрыть" }
+  };
+  let thEl = null;
+  const THT = () => TH_T[state.lang] || TH_T.de;
+  const TH_QC = { M: "#4aa3f0", m: "#e8609a", o: "#a07be8", "+": "#f2a024", x: "#8d8798" }; // major, minor, diminished, augmented, other
+  const TH_SCALES = ["ionian", "aeolian", "harmonic", "melodic", "dorian", "phrygian", "lydian", "mixolydian", "locrian", "phrygdom"];
+  const TH = { tab: "basic", key: null, sev: false, guides: true, loop: false, kb: true, cmp: [], only: false, sec: -1, sel: {}, playing: null };
+  const scName = sc => L().sc[sc] || L().md[sc] || sc;
+  const thIdx = (r, sc) => { sc = okSc(sc); return FIFTHS.indexOf(mod12(r - (sc in MODE_OFF ? MODE_OFF[sc] : sc === "phrygdom" ? 4 : 9))); };
+  const thSp = (r, sc) => thIdx(r, sc) > 6 ? -1 : 1; // spell the key the way its signature has fewer accidentals (D♯ major → E♭ major)
+  const thKey = (r, sc) => { r = mod12(r); sc = okSc(sc); return { r, sc, sp: thSp(r, sc) }; };
+  const thSame = (a, b) => mod12(a.r) === mod12(b.r) && okSc(a.sc) === okSc(b.sc);
+  const TH_MAJ = ["ionian", "lydian", "mixolydian", "phrygdom"];
+  function thRel(k) {
+    const sc = okSc(k.sc);
+    if (sc === "ionian") return thKey(k.r + 9, "aeolian");
+    if (sc === "aeolian" || sc === "harmonic" || sc === "melodic") return thKey(k.r + 3, "ionian");
+    if (sc === "phrygdom") return thKey(k.r + 5, "harmonic");
+    return thKey(k.r - MODE_OFF[sc], "ionian");
+  }
+  const thPar = k => thKey(k.r, TH_MAJ.includes(okSc(k.sc)) ? "aeolian" : "ionian");
+  const thQual = ty => ["M", "7", "maj7", "6", "add9"].includes(ty) ? "M" : ["m", "m7", "mmaj7", "m6", "madd9"].includes(ty) ? "m" : ["o", "ø7", "°7"].includes(ty) ? "o" : ["+", "+7"].includes(ty) ? "+" : "x";
+  function thCol(key, c, extra) {
+    const ci = chordInfo(key, c), set = scalePcs(key), ty = cxTypeOf(ci.iv);
+    const tones = chordTones(key, c).map((t, i) => ({ d: mod7(t.ld), p: t.p, chrom: !set.has(mod12(t.p)), root: i === 0 }));
+    return Object.assign({ key, c, rn: chordRN(key, c), nm: chordName(key, c), ty, qual: thQual(ty), tones, pcs: tones.map(t => mod12(t.p)).sort((a, b) => a - b).join() }, extra || {});
+  }
+  const thChords = (key, sev) => [0, 1, 2, 3, 4, 5, 6].map(d => thCol(key, sev ? { s: 0, len: 4, d, x: "7" } : { s: 0, len: 4, d }));
+  const thSig = key => { const i = thIdx(key.r, key.sc), f = i === 6 ? (key.sp < 0 ? -6 : 6) : i > 6 ? i - 12 : i; return f === 0 ? "0 ♯/♭" : `${Math.abs(f)}${f > 0 ? "♯" : "♭"}`; };
+  const thNote = (key, d) => cap(degName(key, d, 0));
+
+  /* ---------- the grid: rows = degrees 1–7 (1 at the bottom), one column per chord ---------- */
+  function thGrid(cols, o) {
+    const n = cols.length, LW = o.key ? 62 : 34, HD = 58, RH = 28, CWd = o.cw || 76, FT = o.guides ? 24 : 4, foot = o.foot ? 20 : 0;
+    const W = LW + n * CWd, H = HD + 7 * RH + FT + foot;
+    let s = `<svg class="thg" data-g="${o.id}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="inherit"><defs><pattern id="thh${o.id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.4" height="6" fill="#000" opacity=".38"/></pattern></defs>`;
+    for (let d = 0; d < 7; d++) {
+      const y = HD + (6 - d) * RH;
+      s += `<rect x="${LW}" y="${y}" width="${n * CWd}" height="${RH}" fill="${d % 2 ? "#1b1922" : "#211f29"}"/>`;
+      s += `<g class="thrl" data-deg="${d}" style="cursor:pointer"><rect x="0" y="${y}" width="${LW}" height="${RH}" fill="transparent"/><circle cx="15" cy="${y + RH / 2}" r="11" fill="${DEG_COL[d]}"/>
+        <text x="15" y="${y + RH / 2 + 4.5}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">${d + 1}</text>${o.key ? `<text x="31" y="${y + RH / 2 + 4.5}" font-size="12.5" font-weight="600" fill="#d9d2e3">${esc(thNote(o.key, d))}</text>` : ""}</g>`;
+    }
+    cols.forEach((c, i) => {
+      const x = LW + i * CWd, on = o.sel === i;
+      s += `<g class="thc${on ? " on" : ""}" data-i="${i}" style="cursor:pointer"><rect class="hl" x="${x}" y="0" width="${CWd}" height="${H}" rx="8" fill="#fff" opacity="${on ? .08 : 0}"/>`;
+      if (o.guides) c.tones.forEach(t => { s += `<rect x="${x + 1}" y="${HD + (6 - t.d) * RH}" width="${CWd - 2}" height="${RH}" fill="${DEG_COL[t.d]}" opacity=".17"/>`; });
+      s += `<text x="${x + CWd / 2}" y="22" text-anchor="middle" font-size="${fitFont(c.rn, CWd, 20)}" font-weight="700" font-family="Georgia, serif" fill="#fff">${esc(c.rn)}</text>
+        <text x="${x + CWd / 2}" y="39" text-anchor="middle" font-size="${fitFont(c.nm, CWd, 13)}" fill="#d9d2e3">${esc(c.nm)}</text>
+        <rect x="${x + 10}" y="46" width="${CWd - 20}" height="4" rx="2" fill="${TH_QC[c.qual]}"/>`;
+      c.tones.forEach(t => {
+        const y = HD + (6 - t.d) * RH + 4;
+        s += `<rect x="${x + 6}" y="${y}" width="${CWd - 12}" height="${RH - 8}" rx="6" fill="${DEG_COL[t.d]}"${t.root ? ` stroke="#fff" stroke-width="1.6"` : ""}/>`;
+        if (t.chrom) s += `<rect x="${x + 6}" y="${y}" width="${CWd - 12}" height="${RH - 8}" rx="6" fill="url(#thh${o.id})"/>`;
+      });
+      if (o.guides) {
+        const st = c.tones.slice(1).map((t, k) => mod12(t.p - c.tones[k].p)).filter(v => v).join("+");
+        s += `<text x="${x + CWd / 2}" y="${HD + 7 * RH + 17}" text-anchor="middle" font-size="12" font-weight="700" fill="#a99fbb">${esc(st)}</text>`;
+      }
+      if (o.foot) s += `<text x="${x + CWd / 2}" y="${H - 5}" text-anchor="middle" font-size="11.5" fill="${c.used ? "#8fd49a" : "#6f6880"}">${esc(c.foot || "")}</text>`;
+      s += `</g>`;
+    });
+    return s + `</svg>`;
+  }
+  /* a dark keyboard: notes of the key softly in their degree colours, the sounding chord bright */
+  function thPiano(key, lit) {
+    const t0 = Math.floor(tonicSemi(key) / 12) * 12 + (tonicSemi(key) < 0 ? 0 : 0), lo = t0 - (t0 > tonicSemi(key) ? 12 : 0), hi = lo + 29;
+    const set = new Map(); for (let d = 0; d < 7; d++) set.set(mod12(kSemi(key, d)), d);
+    const litM = new Map((lit || []).map(x => [x.p, x.d]));
+    const isB = p => IS_ACC[mod12(p)], WW = 24, WH = 92, BH = 58, BW = 15;
+    let wx = 0, white = "", black = "";
+    for (let p = lo; p <= hi; p++) {
+      const d = set.get(mod12(p)), on = litM.has(p), dc = on ? DEG_COL[litM.get(p)] : d != null ? DEG_COL[d] : null;
+      if (!isB(p)) {
+        white += `<rect x="${wx}" y="0" width="${WW - 1}" height="${WH}" rx="3" fill="${on ? dc : "#f4f1f7"}" stroke="#2b2733"/>${d != null && !on ? `<rect x="${wx + 3}" y="${WH - 14}" width="${WW - 7}" height="9" rx="3" fill="${dc}" opacity=".75"/>` : ""}${d != null ? `<text x="${wx + WW / 2 - .5}" y="${WH - 18}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${on ? textOn(dc) : "#4b4458"}">${d + 1}</text>` : ""}`;
+        wx += WW;
+      } else {
+        const x = wx - BW / 2 - .5;
+        black += `<rect x="${x}" y="0" width="${BW}" height="${BH}" rx="2.5" fill="${on ? dc : "#24212b"}" stroke="#111"/>${d != null && !on ? `<rect x="${x + 2.5}" y="${BH - 11}" width="${BW - 5}" height="7" rx="2" fill="${dc}"/>` : ""}${d != null ? `<text x="${x + BW / 2}" y="${BH - 14}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${on ? textOn(dc) : "#cfc6d8"}">${d + 1}</text>` : ""}`;
+      }
+    }
+    return `<svg class="thpiano" viewBox="0 0 ${wx} ${WH + 2}" width="${wx}" height="${WH + 2}">${white}${black}</svg>`;
+  }
+  function thLegend(key) {
+    const t = THT();
+    return `<div class="thleg"><span class="lt">${esc(t.legDeg)}</span>${[0, 1, 2, 3, 4, 5, 6].map(d => `<span><i style="background:${DEG_COL[d]}">${d + 1}</i>${esc(thNote(key, d))}</span>`).join("")}
+      <span class="sep"></span><span class="lt">${esc(t.legQ)}</span>${["M", "m", "o", "+"].map(q => `<span><b style="background:${TH_QC[q]}"></b>${esc(t.q[q])}</span>`).join("")}</div>`;
+  }
+
+  /* ---------- sound: one chord, or a row of chords with a moving highlight ---------- */
+  function thSound(col, at, dur) {
+    const ps = col.tones.map(t => t.p), root = ps[0];
+    voice(root - 12, at, dur, 0.08);
+    ps.forEach(p => voice(p, at, dur, 0.075));
+  }
+  function thStop() { if (TH.playing) { clearTimeout(TH.playing.t); TH.playing = null; } thEl && thEl.querySelectorAll(".thc.pl").forEach(g => g.classList.remove("pl")); thCtl(); }
+  function thMark(id, i, cols) {
+    if (!thEl) return;
+    thEl.querySelectorAll(`.thg[data-g="${id}"] .thc`).forEach(g => { const on = +g.dataset.i === i; g.classList.toggle("pl", on); g.querySelector(".hl").setAttribute("opacity", on ? .14 : TH.sel[id] === +g.dataset.i ? .08 : 0); });
+    const pw = thEl.querySelector(`.thpw[data-g="${id}"]`), c = cols[i];
+    if (pw && c) pw.innerHTML = thPiano(c.key, c.tones.map(t => ({ p: t.p, d: t.d })));
+    const g = thEl.querySelector(`.thg[data-g="${id}"] .thc[data-i="${i}"]`), sc = g && g.closest(".thscroll");
+    if (sc) { const r = g.getBoundingClientRect(), b = sc.getBoundingClientRect(); if (r.left < b.left + 30 || r.right > b.right - 10) sc.scrollLeft += r.left - b.left - 60; }
+  }
+  function thPlay(id, cols, durs, from) {
+    thStop();
+    const step = i => {
+      if (i >= cols.length) { if (TH.loop) i = 0; else { thStop(); return; } }
+      const d = durs ? durs[i] : 0.9;
+      thSound(cols[i], ctxNow() + 0.02, d * 0.92); thMark(id, i, cols);
+      TH.playing = { id, i, t: setTimeout(() => step(i + 1), d * 1000) };
+    };
+    TH.playing = { id, i: from || 0, t: 0 }; thCtl(); step(from || 0);
+  }
+  function thCtl() {
+    if (!thEl) return; const t = THT();
+    thEl.querySelectorAll("[data-th=play]").forEach(b => { const on = TH.playing && TH.playing.id === b.dataset.g; b.textContent = on ? "❚❚" : "▶"; b.title = on ? t.stop : t.play; b.classList.toggle("on", !!on); });
+  }
+
+  /* ---------- tab 1: basic chords of a key, its relative and parallel keys ---------- */
+  function thKeyPicker(key) {
+    const n = N(), sp = key.sp;
+    const roots = [...Array(12).keys()].map(r => { const lab = IS_ACC[r] ? `${cap(n.sharp[r])}/${cap(n.flat[r])}` : cap(n.sharp[r]);
+      return `<button data-th="root" data-r="${r}" class="${r === key.r ? "on" : ""}" style="--kc:${col(r)}">${esc(lab)}</button>`; }).join("");
+    const scs = TH_SCALES.map(sc => `<button data-th="sc" data-sc="${sc}" class="${sc === okSc(key.sc) ? "on" : ""}">${esc(scName(sc))}</button>`).join("");
+    return `<div class="thpick"><div class="throws">${roots}</div><div class="thscs">${scs}</div></div>`;
+  }
+  function thCtlRow(id, withKb) {
+    const t = THT(), on = TH.playing && TH.playing.id === id;
+    return `<div class="thctl"><button class="thplay${on ? " on" : ""}" data-th="play" data-g="${id}" title="${esc(on ? t.stop : t.play)}">${on ? "❚❚" : "▶"}</button>
+      <button data-th="prev" data-g="${id}" title="${esc(t.prev)}">⏮</button>
+      <button data-th="loop" class="${TH.loop ? "on" : ""}" title="${esc(t.loop)}">🔁</button>
+      <button data-th="guides" class="${TH.guides ? "on" : ""}" title="${esc(t.guidesTip)}">▤ ${esc(t.guides)}</button>
+      <button data-th="copy" data-g="${id}">⧉ ${esc(t.copy)}</button>
+      ${withKb ? `<button data-th="kb">${TH.kb ? "⌄ " + esc(t.kbHide) : "⌃ " + esc(t.kbShow)}</button>` : ""}</div>`;
+  }
+  const thCols = {}; // the columns of every grid on screen, by grid id
+  function thBlock(id, key, cols, opts) {
+    thCols[id] = cols;
+    const sel = TH.sel[id] != null ? TH.sel[id] : -1, c = cols[sel >= 0 ? sel : 0];
+    return `<div class="thscroll">${thGrid(cols, Object.assign({ id, key, guides: TH.guides, sel }, opts || {}))}</div>
+      ${opts && opts.noKb ? "" : TH.kb ? `<div class="thpw" data-g="${id}">${thPiano(key, sel >= 0 && c ? c.tones.map(x => ({ p: x.p, d: x.d })) : [])}</div>` : ""}`;
+  }
+  function thRelBlock(kind, main) {
+    const t = THT(), k = kind === "rel" ? thRel(main) : thPar(main), id = kind, cols = thChords(k, TH.sev), mainCols = thChords(main, TH.sev);
+    const own = new Set(mainCols.map(c => c.pcs)), bor = cols.filter(c => !own.has(c.pcs));
+    const inC = TH.cmp.some(x => thSame(x, k));
+    return `<section class="threl"><h4>${esc(kind === "rel" ? t.rel : t.par)}: <b>${esc(fullKey(k))}</b> <small>${esc(thSig(k))}</small></h4><p class="thsub2">${esc(kind === "rel" ? t.relSub : t.parSub)}</p>
+      <div class="thctl"><button data-th="play" data-g="${id}">▶</button><button data-th="main" data-r="${k.r}" data-sc="${k.sc}">${esc(t.useMain)}</button><button data-th="cmpadd" data-r="${k.r}" data-sc="${k.sc}"${inC ? " disabled" : ""}>${esc(inC ? t.inCmp : t.addCmp)}</button></div>
+      ${thBlock(id, k, cols, { cw: 64, noKb: true })}
+      ${kind === "par" ? `<p class="thsub2"><b>${esc(t.borrow)}:</b> ${bor.length ? bor.map(c => `<button class="thchip" data-th="one" data-g="${id}" data-i="${cols.indexOf(c)}" style="border-color:${TH_QC[c.qual]}">${esc(c.rn)} · ${esc(c.nm)}</button>`).join(" ") : esc(t.none)}</p>` : ""}</section>`;
+  }
+  function thBasicHTML() {
+    const t = THT(), key = TH.key, cols = thChords(key, TH.sev);
+    const nb = [thKey(key.r + 7, key.sc), thKey(key.r + 5, key.sc)];
+    return `<h2 class="thh">${esc(t.h)}</h2><p class="thsub">${esc(t.sub)}</p>
+      <details class="thtext"${TH.textOpen ?? innerWidth > 700 ? " open" : ""}><summary>${esc(t.how)}</summary>${t.text.map(p => `<p>${esc(p)}</p>`).join("")}</details>
+      ${thKeyPicker(key)}
+      <div class="thkeyline"><b>${esc(fullKey(key))}</b> <small>${esc(thSig(key))}</small>
+        <span class="seg"><button data-th="tri" class="${TH.sev ? "" : "on"}">${esc(t.tri)}</button><button data-th="sev" class="${TH.sev ? "on" : ""}">${esc(t.sev)}</button></span>
+        <button data-th="cmpadd" data-r="${key.r}" data-sc="${key.sc}"${TH.cmp.some(x => thSame(x, key)) ? " disabled" : ""}>${esc(TH.cmp.some(x => thSame(x, key)) ? t.inCmp : t.addCmp)}</button></div>
+      ${thCtlRow("basic", true)}
+      ${thBlock("basic", key, cols)}
+      ${thLegend(key)}${TH.guides ? `<p class="thsub2">${esc(t.thirds)}: 4 = ${esc(L().ivName(4))}, 3 = ${esc(L().ivName(3))} · ${esc(t.chrom)}</p>` : `<p class="thsub2">${esc(t.chrom)}</p>`}
+      <h3 class="thh3">${esc(t.relH)}</h3>
+      ${thRelBlock("rel", key)}${thRelBlock("par", key)}
+      <p class="thsub2"><b>${esc(t.near)}:</b> ${nb.map((k, i) => `<button class="thchip" data-th="main" data-r="${k.r}" data-sc="${k.sc}">${esc(i ? t.sdom : t.dom)}: ${esc(fullKey(k))}</button>`).join(" ")}</p>`;
+  }
+
+  /* ---------- tab 2: compare keys side by side, like products ---------- */
+  function thCmpHTML() {
+    const t = THT(), ks = TH.cmp;
+    const picker = `<div class="thadd"><span>${esc(t.cAdd)}:</span><select data-th="addr">${[...Array(12).keys()].map(r => `<option value="${r}">${esc(IS_ACC[r] ? `${cap(N().sharp[r])}/${cap(N().flat[r])}` : cap(N().sharp[r]))}</option>`).join("")}</select>
+      <select data-th="addsc">${TH_SCALES.map(sc => `<option value="${sc}">${esc(scName(sc))}</option>`).join("")}</select><button data-th="cmpadd2"${ks.length >= 4 ? " disabled" : ""}>${esc(t.cAddBtn)}</button>
+      <label class="thonly"><input type="checkbox" data-th="only"${TH.only ? " checked" : ""}> ${esc(t.cOnly)}</label></div>`;
+    const ref = ks[0], quick = ref ? [thRel(ref), thPar(ref), thKey(ref.r + 7, ref.sc), thKey(ref.r + 5, ref.sc)].filter(k => !ks.some(x => thSame(x, k))) : [];
+    let h = `<h2 class="thh">${esc(t.cH)}</h2><p class="thsub">${esc(t.cSub)}</p>${picker}
+      ${quick.length && ks.length < 4 ? `<p class="thsub2"><b>${esc(t.cQuick)}:</b> ${quick.map(k => `<button class="thchip" data-th="cmpadd" data-r="${k.r}" data-sc="${k.sc}">+ ${esc(fullKey(k))}</button>`).join(" ")}</p>` : ""}`;
+    if (ks.length < 2) return h + `<p class="thsub2">${esc(t.cEmpty)}</p>`;
+    const chords = ks.map(k => thChords(k, TH.sev)), inN = p => chords.filter(cs => cs.some(c => c.pcs === p)).length;
+    const pcsOf = k => [...scalePcs(k)];
+    const head = `<tr><th></th>${ks.map((k, j) => `<th><div class="thcard${j ? "" : " ref"}"><b>${esc(fullKey(k))}</b><small>${esc(thSig(k))}</small>
+      <span class="acts"><button data-th="main" data-r="${k.r}" data-sc="${k.sc}" title="${esc(t.useMain)}">📐</button><button data-th="cmpdel" data-j="${j}" title="${esc(t.cRemove)}">×</button></span></div></th>`).join("")}</tr>`;
+    let rows = `<tr><td class="rl">${esc(t.cSig)}</td>${ks.map(k => `<td>${esc(thSig(k))}</td>`).join("")}</tr>`;
+    rows += `<tr><td class="rl">${esc(t.cScale)}</td>${ks.map(k => `<td class="sc">${[0, 1, 2, 3, 4, 5, 6].map(d => { const p = mod12(kSemi(k, d)), shared = ks.every(x => scalePcs(x).has(p));
+      return `<span class="nt${shared ? "" : " diff"}" style="--c:${DEG_COL[d]}">${esc(thNote(k, d))}</span>`; }).join("")}</td>`).join("")}</tr>`;
+    for (let d = 0; d < 7; d++) {
+      const same = chords.every(cs => cs[d].pcs === chords[0][d].pcs);
+      if (TH.only && same) continue;
+      rows += `<tr><td class="rl"><i style="background:${DEG_COL[d]}">${d + 1}</i></td>${chords.map((cs, j) => { const c = cs[d], n = inN(c.pcs), cls = n === ks.length ? "all" : n === 1 ? "own" : "some";
+        return `<td><button class="thcell ${cls}" data-th="cell" data-j="${j}" data-d="${d}" style="--q:${TH_QC[c.qual]}"><span><b>${esc(c.rn)}</b> ${esc(c.nm)}</span><small>${esc(t.q[c.qual])}${cls === "some" ? ` · ${n}/${ks.length}` : ""}</small></button></td>`; }).join("")}</tr>`;
+    }
+    rows += `<tr><td class="rl">${esc(t.cNotes)}</td>${ks.map((k, j) => { const n = pcsOf(k).filter(p => scalePcs(ref).has(p)).length; return `<td>${j ? `${n}/7 <small>${esc(t.cRef)} ${esc(shortKey(ref))}</small>` : "–"}</td>`; }).join("")}</tr>`;
+    rows += `<tr><td class="rl">${esc(t.cChords)}</td>${chords.map((cs, j) => { if (!j) return "<td>–</td>"; const sh = cs.filter(c => chords[0].some(x => x.pcs === c.pcs));
+      return `<td>${sh.length}/7<br><small>${sh.map(c => esc(c.nm)).join(" · ") || esc(t.none)}</small></td>`; }).join("")}</tr>`;
+    return h + `<div class="thcmpw"><table class="thcmp">${head}${rows}</table></div>`;
+  }
+
+  /* ---------- tab 3: the current song on the degree grid ---------- */
+  function thSongCols() {
+    const s = song(), sg = allSegs(s).filter(g => TH.sec < 0 || g.i === TH.sec), cols = [], durs = [];
+    sg.forEach(g => {
+      const sec = g.sec, per = 60 / Math.max(30, s.bpm || 100) / beatLen(sec);
+      sec.chords.slice().sort((a, b) => a.s - b.s).forEach(c => {
+        if (c.s >= g.n) return;
+        const len = Math.min(c.len, g.n - c.s), last = cols[cols.length - 1];
+        if (last && last.sec === sec && last.c.d === c.d && last.c.a === c.a && last.c.q === c.q && last.c.x === c.x && last.c.ap === c.ap && last.c.inv === c.inv && last.end === c.s) { last.end += len; durs[durs.length - 1] += len * per; return; }
+        cols.push(thCol(sec.key, c, { sec, end: c.s + len })); durs.push(len * per);
+      });
+    });
+    return { cols, durs: durs.map(d => clamp(d, 0.35, 4)), sg };
+  }
+  function thSongHTML() {
+    const t = THT(), s = song(), ss = s.sections;
+    const chips = `<div class="thsecs"><button data-th="sec" data-i="-1" class="${TH.sec < 0 ? "on" : ""}">${esc(t.sAll)}</button>${ss.map((x, i) => `<button data-th="sec" data-i="${i}" class="${TH.sec === i ? "on" : ""}">${esc(x.name)}</button>`).join("")}</div>`;
+    let h = `<h2 class="thh">${esc(t.sH)}</h2><p class="thsub"><b>${esc(songTitle(s))}</b>${s.a ? " – " + esc(s.a) : ""}</p>${ss.length > 1 ? chips : ""}`;
+    const { cols, durs, sg } = thSongCols();
+    TH.songDurs = durs;
+    if (!cols.length) return h + `<p class="thsub2">${esc(t.sNone)}</p>`;
+    const keys = []; sg.forEach(g => { if (!keys.some(k => sameKey(k, g.sec.key))) keys.push(g.sec.key); });
+    const key = keys.length === 1 ? keys[0] : null;
+    h += `<p class="thsub2">${esc(t.sHint)} ${keys.map(k => `<b>${esc(fullKey(k))}</b>`).join(" → ")}</p>${thCtlRow("song", true)}
+      <p><button class="thwide" data-th="toroll">${esc(t.sOpen)}</button></p>
+      ${thBlock("song", key || keys[0], cols, { cw: 66, key })}`;
+    // the basic chords of the (first) key, with how much the song uses each
+    const k0 = keys[0], base = thChords(k0, false), tot = durs.reduce((a, b, i) => a + (sameKey(cols[i].key, k0) ? b : 0), 0) || 1, other = new Map();
+    const use = base.map(() => 0);
+    cols.forEach((c, i) => { if (!sameKey(c.key, k0)) return; const tri = c.tones.slice(0, 3).map(x => mod12(x.p)).sort((a, b) => a - b).join(), j = base.findIndex(b => b.pcs === tri);
+      if (j >= 0) use[j] += durs[i]; else other.set(c.nm, (other.get(c.nm) || { c, n: 0 })), other.get(c.nm).n += durs[i]; });
+    base.forEach((c, j) => { c.used = use[j] > 0; c.foot = use[j] > 0 ? `${Math.round(100 * use[j] / tot)} %` : "–"; });
+    h += `<h3 class="thh3">${esc(t.sVocab)} · ${esc(fullKey(k0))}</h3><div class="thscroll">${thGrid(base, { id: "vocab", key: k0, guides: false, sel: -1, cw: 64, foot: true })}</div>`;
+    thCols.vocab = base;
+    if (other.size) h += `<p class="thsub2"><b>${esc(t.sOther)}:</b> ${[...other.values()].map(o => `<span class="thchip" style="border-color:${TH_QC[o.c.qual]}">${esc(o.c.rn)} · ${esc(o.c.nm)} <small>${Math.round(100 * o.n / tot)} %</small></span>`).join(" ")}</p>`;
+    return h;
+  }
+
+  /* ---------- the overlay ---------- */
+  function thRender() {
+    if (!thEl) return;
+    const t = THT(), y = thEl.querySelector(".thbody") ? thEl.querySelector(".thbody").scrollTop : 0;
+    thEl.innerHTML = `<div class="thbar"><h3>${esc(t.btn)}</h3><nav class="thtabs">${[["basic", t.tBasic], ["cmp", t.tCmp], ["song", t.tSong]].map(([k, l]) => `<button data-th="tab" data-tab="${k}" class="${TH.tab === k ? "on" : ""}">${esc(l)}${k === "cmp" && TH.cmp.length ? ` <small>${TH.cmp.length}</small>` : ""}</button>`).join("")}</nav>
+      <button class="thx" data-th="close" aria-label="${esc(t.close)}">×</button></div>
+      <div class="thbody">${TH.tab === "cmp" ? thCmpHTML() : TH.tab === "song" ? thSongHTML() : thBasicHTML()}</div>`;
+    const b = thEl.querySelector(".thbody"); if (b) b.scrollTop = y;
+  }
+  function openTheory(tab, key) {
+    if (!thEl) return;
+    if (key && key.r != null) TH.key = thKey(key.r, TH_SCALES.includes(key.sc) ? key.sc : "ionian");
+    if (!TH.key) { const k = state.root != null ? { r: state.root, sc: state.scale } : rollReady ? secs()[0].key : { r: 0, sc: "ionian" }; TH.key = thKey(k.r, TH_SCALES.includes(k.sc) ? k.sc : "ionian"); }
+    if (!TH.cmp.length) TH.cmp = [TH.key, thRel(TH.key), thPar(TH.key)];
+    if (tab) TH.tab = tab;
+    thEl.hidden = false; $("#btnTheory").classList.add("on"); thRender();
+  }
+  function closeTheory() { thStop(); if (thEl) thEl.hidden = true; const b = $("#btnTheory"); if (b) b.classList.remove("on"); }
+  function thPanelBtn() { return `<button data-act="theory">${esc(THT().btn)}</button>`; }
+  function thOnLang() { const b = $("#btnTheory"); if (b) { b.textContent = THT().btn; b.title = THT().tip; } if (thEl && !thEl.hidden) thRender(); }
+  (() => {
+    thEl = document.createElement("aside"); thEl.id = "theory"; thEl.hidden = true; document.body.appendChild(thEl);
+    const tb = document.createElement("button"); tb.id = "btnTheory"; $("#btnLib").after(tb); thOnLang();
+    tb.onclick = e => { e.stopPropagation(); if (thEl.hidden) openTheory(); else closeTheory(); };
+    thEl.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); closeTheory(); } });
+    thEl.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("thtext")) TH.textOpen = e.target.open; }, true);
+    thEl.addEventListener("change", e => { const ds = e.target.dataset; if (ds.th === "only") { TH.only = e.target.checked; thRender(); } });
+    thEl.addEventListener("click", e => {
+      const cg = e.target.closest(".thc"), rl = e.target.closest(".thrl"), b = e.target.closest("[data-th]");
+      if (cg && !b) { // a chord column: hear it, see it on the keyboard
+        const id = cg.closest(".thg").dataset.g, i = +cg.dataset.i, cols = thCols[id]; if (!cols || !cols[i]) return;
+        thStop(); TH.sel[id] = i; thSound(cols[i], ctxNow() + 0.02, 1.3); thMark(id, i, cols);
+        cg.closest(".thg").querySelectorAll(".thc").forEach(g => g.classList.toggle("on", g === cg));
+        return;
+      }
+      if (rl && !b) { const g = rl.closest(".thg"), cols = thCols[g.dataset.g], k = cols && cols[0] && cols[0].key; if (k) voice(kSemi(k, +rl.dataset.deg), ctxNow() + 0.02, 0.9, 0.1); return; }
+      if (!b) return;
+      const ds = b.dataset, act = ds.th;
+      if (act === "close") closeTheory();
+      else if (act === "tab") { thStop(); TH.tab = ds.tab; thRender(); thEl.querySelector(".thbody").scrollTop = 0; }
+      else if (act === "root") { thStop(); TH.key = thKey(+ds.r, TH.key.sc); TH.sel = {}; thRender(); }
+      else if (act === "sc") { thStop(); TH.key = thKey(TH.key.r, ds.sc); TH.sel = {}; thRender(); }
+      else if (act === "main") { thStop(); TH.key = thKey(+ds.r, ds.sc); TH.sel = {}; TH.tab = "basic"; thRender(); thEl.querySelector(".thbody").scrollTop = 0; }
+      else if (act === "tri" || act === "sev") { thStop(); TH.sev = act === "sev"; thRender(); }
+      else if (act === "guides") { TH.guides = !TH.guides; thRender(); }
+      else if (act === "loop") { TH.loop = !TH.loop; b.classList.toggle("on", TH.loop); }
+      else if (act === "kb") { TH.kb = !TH.kb; thRender(); }
+      else if (act === "play") {
+        const id = ds.g, cols = thCols[id]; if (!cols) return;
+        if (TH.playing && TH.playing.id === id) { thStop(); return; }
+        thPlay(id, cols, id === "song" ? TH.songDurs : null, 0);
+      }
+      else if (act === "prev") { const id = ds.g, cols = thCols[id], was = TH.playing && TH.playing.id === id; thStop(); if (cols && was) thPlay(id, cols, id === "song" ? TH.songDurs : null, 0); else if (cols) { TH.sel[id] = 0; thMark(id, 0, cols); } }
+      else if (act === "one") { const cols = thCols[ds.g]; if (cols) { thSound(cols[+ds.i], ctxNow() + 0.02, 1.3); thMark(ds.g, +ds.i, cols); } }
+      else if (act === "copy") {
+        const cols = thCols[ds.g] || [], txt = cols.map(c => c.nm).join(" – ") + "\n" + cols.map(c => c.rn).join(" – ");
+        try { navigator.clipboard.writeText(txt).then(() => toastMsg(THT().copied + cols.map(c => c.nm).join(" – "), 3000), () => toastMsg(txt, 6000)); } catch (err) { toastMsg(txt, 6000); }
+      }
+      else if (act === "cmpadd" || act === "cmpadd2") {
+        const k = act === "cmpadd" ? thKey(+ds.r, ds.sc) : thKey(+thEl.querySelector("[data-th=addr]").value, thEl.querySelector("[data-th=addsc]").value);
+        if (TH.cmp.some(x => thSame(x, k))) return;
+        if (TH.cmp.length >= 4) { toastMsg(THT().cMax, 3000); return; }
+        TH.cmp.push(k); thRender();
+      }
+      else if (act === "cmpdel") { TH.cmp.splice(+ds.j, 1); thRender(); }
+      else if (act === "cell") { const k = TH.cmp[+ds.j]; if (k) thSound(thChords(k, TH.sev)[+ds.d], ctxNow() + 0.02, 1.3); }
+      else if (act === "sec") { thStop(); TH.sec = +ds.i; TH.sel = {}; thRender(); }
+      else if (act === "toroll") { closeTheory(); R.colors = "deg"; R.guides = true; saveR(); if (dock.hidden) toggleDock(true); else renderDock(); }
+    });
+  })();
 
   rollReady = true;
   if (R.open) toggleDock(true);
