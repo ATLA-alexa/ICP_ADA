@@ -407,6 +407,122 @@
     #theory .thtabs button { padding: 6px 10px; font-size: 13.5px; white-space: nowrap; flex: none; }
     #theory .thcmp th, #theory .thcmp td { min-width: 112px; }
   }
+
+  /* dock keyboard C1–C7: a bar with hands, colours, labels; the keyboard scrolls sideways */
+  #dock .kbbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px 0; font-size: 12.5px; }
+  #dock .kbbar button { font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: inherit; cursor: pointer; }
+  #dock .kbbar button.on { background: #f2a024; color: #1b1822; border-color: #f2a024; }
+  #dock .kbbar .kbl { display: inline-flex; gap: 4px; align-items: center; }
+  #dock .kbbar .lbl { font-size: 10.5px; letter-spacing: .06em; opacity: .7; margin-right: 2px; }
+  #dock .kbbar .kbleg { opacity: .85; font-size: 12px; }
+  #dock .kbbar .kbleg i { display: none; }
+  #dock .kbwrap { display: block; overflow-x: auto; overflow-y: hidden; text-align: center; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  #dock .kbwrap svg { display: inline-block; vertical-align: top; }
+  /* ---- Üben ---- */
+  #btnPlay.on { background: #ece6f3; color: #15131b; }
+  #play { position: fixed; top: var(--bar-h); left: 0; right: 0; bottom: 0; z-index: 42; background: #121018; color: #ece6f3; display: flex; flex-direction: column; }
+  #play[hidden] { display: none; }
+  #play button { font: inherit; color: #ece6f3; background: #262230; border: 1px solid #3a3446; border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor: pointer; }
+  #play button:hover { background: #312b3e; }
+  #play button.on { background: #ece6f3; color: #15131b; border-color: #ece6f3; }
+  #play button[disabled] { opacity: .45; cursor: default; }
+  #play .plgo { background: #f2a024; color: #1b1822; border-color: #f2a024; font-weight: 700; }
+  #play .plgo:hover { background: #ffb43e; }
+  #play .hint { color: #b5abc4; font-size: 14px; line-height: 1.45; margin: 6px 0; }
+  #play .lbl { color: #b5abc4; font-size: 13px; margin-right: 2px; }
+  #play .plbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #2c2836; flex-wrap: wrap; }
+  #play .plbar h3 { margin: 0; font-size: 17px; }
+  #play .pltabs { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+  #play .plx { font-size: 22px; line-height: 1; padding: 4px 12px; }
+  #play .plbody { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 16px 60px; -webkit-overflow-scrolling: touch; }
+  #play .plbody.t-play { overflow: hidden; padding: 0; display: flex; flex-direction: column; }
+  #play .plbody.t-sheet { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  #play section { margin: 0 0 26px; }
+  #play section h4 { margin: 14px 0 4px; font-size: 18px; }
+  #play .plgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 8px; margin-top: 8px; }
+  #play .plcard { display: flex; align-items: center; gap: 8px; background: #1d1a25; border: 1px solid #2f2a3a; border-radius: 12px; padding: 10px 10px 10px 12px; cursor: pointer; }
+  #play .plcard:hover { border-color: #4a4258; }
+  #play .plcard.lock { opacity: .5; cursor: default; }
+  #play .plct { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  #play .plct b { font-size: 15px; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  #play .plct small { color: #b5abc4; font-size: 12px; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  #play .plcb { display: flex; align-items: center; gap: 6px; flex: none; }
+  #play .plcb small { color: #b5abc4; font-size: 12px; }
+  #play .plcb button { padding: 5px 10px; }
+  #play .plok { color: #6fd08c; font-size: 13px; font-weight: 600; }
+  #play .plkeys, #play .plprogs, #play .plgtabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; align-items: center; }
+  #play .plkeys button { min-width: 42px; padding: 5px 8px; border-bottom: 3px solid var(--kc, #3a3446); }
+  #play .plgtabs button small { opacity: .7; }
+  #play .plgr { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; font-weight: 800; font-size: 14px; color: #15131b; background: #8d8798; }
+  #play .plgr.gS { background: #f2d024; } #play .plgr.gA { background: #6fd08c; } #play .plgr.gB { background: #4aa3f0; } #play .plgr.gC { background: #c9a0f0; } #play .plgr.gD { background: #e0533f; color: #fff; }
+  #play .plhead { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #2c2836; }
+  #play .pltitle { display: flex; flex-direction: column; min-width: 140px; }
+  #play .pltitle small { color: #b5abc4; font-size: 12px; }
+  #play .pltools { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; flex: 1; }
+  #play .pltools .grp { display: inline-flex; gap: 3px; align-items: center; flex-wrap: wrap; }
+  #play .pltools button { padding: 5px 10px; font-size: 13px; }
+  #play .pltools .tempo b { min-width: 42px; text-align: center; font-size: 14px; }
+  #play .plmore { display: none; }
+  #play .plmain { flex: 1; min-height: 0; display: flex; }
+  #play .plstage { position: relative; flex: 1; min-width: 0; min-height: 300px; }
+  #play .plstage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #play .plmain.split .plstage { flex: 1 1 50%; }
+  #play .plmain.split .plsheet { flex: 1 1 50%; border-left: 1px solid #2c2836; }
+  #play .plfoot { display: flex; align-items: center; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid #2c2836; flex-wrap: wrap; }
+  #play .plcount { display: inline-flex; gap: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  #play .plcount .k.perfect { color: #f2d024; } #play .plcount .k.good { color: #6fd08c; } #play .plcount .k.late { color: #f2a024; } #play .plcount .k.miss { color: #e0533f; }
+  #play .pllat { margin-left: auto; color: #8d8798; font-size: 12px; }
+  #play .plres { position: absolute; inset: 0; background: rgba(18, 16, 24, .94); overflow-y: auto; padding: 16px; z-index: 2; }
+  #play .plres[hidden] { display: none; }
+  #play .plrin { max-width: 620px; margin: 0 auto; }
+  #play .plrin h3 { margin: 4px 0 12px; }
+  #play .plrin h4 { margin: 16px 0 6px; }
+  #play .plbig { display: flex; gap: 14px; align-items: center; }
+  #play .plbig .plgr { width: 64px; height: 64px; font-size: 34px; border-radius: 14px; }
+  #play .plbig b { font-size: 26px; }
+  #play .plhs { margin: 4px 0; font-size: 14px; line-height: 1.5; }
+  #play .plhs b.R, #play .plbr em.R { color: #3d7be0; } #play .plhs b.L, #play .plbr em.L { color: #e0782e; }
+  #play .plbars { display: flex; flex-direction: column; gap: 2px; margin: 6px 0; }
+  #play .plbr { display: flex; gap: 6px; align-items: center; font-size: 11px; color: #8d8798; }
+  #play .plbr > span { width: 24px; text-align: right; }
+  #play .plbr i.z { position: relative; flex: 1; height: 8px; background: #1d1a25; border-radius: 3px; }
+  #play .plbr i.z::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 1px; background: #4a4258; }
+  #play .plbr em { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: currentColor; opacity: .85; }
+  #play .placts { display: flex; gap: 8px; margin-top: 16px; }
+  #play .plcal { position: absolute; inset: 0; background: rgba(10, 9, 14, .9); display: grid; place-items: center; z-index: 5; }
+  #play .plcin { background: #1d1a25; border: 1px solid #3a3446; border-radius: 16px; padding: 18px; max-width: 420px; text-align: center; }
+  #play .plctap { width: 180px; height: 180px; border-radius: 50%; font-size: 18px; font-weight: 700; margin: 10px auto; display: block; touch-action: none; }
+  #play .plctap.hit { background: #f2a024; color: #1b1822; }
+  #play .plsheet { display: flex; flex-direction: column; min-width: 0; min-height: 0; flex: 1; background: #1a1720; }
+  #play .shbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 10px; border-bottom: 1px solid #2c2836; }
+  #play .shbar .grp { display: inline-flex; gap: 3px; }
+  #play .shbar button { padding: 4px 10px; font-size: 13px; }
+  #play .shbar select { font: inherit; font-size: 13px; background: #262230; color: #ece6f3; border: 1px solid #3a3446; border-radius: 8px; padding: 4px 6px; max-width: 200px; }
+  #play .shname { font-size: 13px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #play .shup { display: inline-block; background: #f2a024; color: #1b1822; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  #play .shcol button { width: 24px; height: 24px; min-width: 0; flex: none; border-radius: 50%; padding: 0; background: var(--c); border: 2px solid #3a3446; }
+  #play .shcol button.on { border-color: #ece6f3; box-shadow: 0 0 0 2px #121018 inset; }
+  #play .shview { flex: 1; min-height: 0; overflow: auto; padding: 8px; -webkit-overflow-scrolling: touch; }
+  #play .shview.drawing .shp { touch-action: none; cursor: crosshair; }
+  #play .shp { position: relative; margin: 0 auto 10px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+  #play .shp canvas { position: absolute; left: 0; top: 0; display: block; }
+  #play .shno { position: absolute; right: 6px; bottom: 4px; font-size: 11px; color: #6a6474; }
+  #play .shwhere { padding: 0 10px 6px; margin: 0; font-size: 12px; }
+  #theory .thwarm { background: #3a2a14; border-color: #f2a024; }
+  @media (max-width: 640px) {
+    #play .plbody { padding: 8px 10px 60px; }
+    #play .plgrid { grid-template-columns: 1fr; }
+    #play .plhead { padding: 6px 8px; flex-direction: column; align-items: stretch; gap: 4px; }
+    #play .pltools { gap: 4px 6px; }
+    #play .pltools button { padding: 4px 8px; font-size: 12px; }
+    #play .pltools .lbl { display: none; }
+    #play .plmore { display: inline-block; }
+    #play .pltools .grp.opt { display: none; }
+    #play .pltools.more .grp.opt { display: inline-flex; }
+    #play .pltitle small { display: none; }
+    #play .shbar button { padding: 4px 8px; font-size: 12px; }
+    #play .plstage { min-height: 260px; }
+  }
   /* ---------- Toolbar ---------- */
   #toolbar {
     position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 20;
@@ -2218,7 +2334,8 @@
   $("#btnSound").onclick = () => { state.sound = !state.sound; $("#btnSound").classList.toggle("on", state.sound); applyTexts(); };
 
   window.addEventListener("keydown", e => {
-    if (e.target.closest && e.target.closest("input, textarea, select, #editor, #dlg, #lib, #dmenu, #theory")) return;
+    if (e.target.closest && e.target.closest("input, textarea, select, #editor, #dlg, #lib, #dmenu, #theory, #play")) return;
+    if (rollReady && plEl && !plEl.hidden) return;
     if (rollReady && !dlg.hidden) { if (e.key === "Escape") closeDlg(); return; }
     if (rollReady && e.key === "Escape" && !dmenu.hidden) { closeMenu(); return; }
     if (rollReady && e.key === "Escape" && thEl && !thEl.hidden) { closeTheory(); return; }
@@ -2517,7 +2634,7 @@
       fit: "⤢ Einpassen", fitTip: "Ganzen Song bzw. Abschnitt in die Breite einpassen (an/aus) – oder mit zwei Fingern zusammendrücken", zoomIn: "Breiter (Strg + Mausrad)", zoomOut: "Schmaler (Strg + Mausrad)",
       colKsTip: "Farbe nach Tonhöhe, wie auf der Klangsäule: jeder Ton behält seine Säulenfarbe, in jeder Tonart", guides: "Guides", guidesTip: "Guides: Unter jedem Akkord leuchten die Zeilen seiner Akkordtöne auf – so siehst du sofort, welche Melodietöne zum Akkord passen (Grundton am hellsten).", colDegTip: "Farbe nach Stufe 1–7 der Abschnitt-Tonart, wie bei Hooktheory: die 1 ist immer lila",
       zoom: "BREITE", statsBtn: "Stats", undo: "Rückgängig (Strg+Z)", loop: "Akkord-Loop",
-      layers: "SPUREN", lMel: "♪ Melodie", lAcc: "♬ Begleitung", kbShows: "KLAVIATUR", accShort: "Begleitung", clearAcc: "Begleitung entfernen",
+      layers: "SPUREN", lMel: "♪ Melodie", lAcc: "♬ Begleitung", kbShows: "KLAVIATUR", kbBoth: "🤲 Beide Hände", kbBothTip: "Rechte Hand = Melodie, linke Hand = Begleitung (oder die Akkorde eine Oktave tiefer) – beide gleichzeitig auf der Klaviatur", kbColors: "🎨 Farben", kbColTip: "Aus: rechte Hand blau, linke Hand orange statt der Tonfarben", kbLabL: "BESCHRIFTUNG", kbLabs: { name: "Namen", deg: "Stufen", off: "aus" }, kbRH: "● rechte Hand: Melodie", kbLHacc: "■ linke Hand: Begleitung", kbLHch: "■ linke Hand: Akkorde", accShort: "Begleitung", clearAcc: "Begleitung entfernen",
       lMelTip: "Melodie ein- oder ausblenden – auf dem Bildschirm und beim Abspielen",
       lAccTip: "Begleitung aus der importierten Datei ein- oder ausblenden – auf dem Bildschirm und beim Abspielen. Solange sie spielt, schweigen die Akkordblöcke.",
       melHidden: "Die Melodie ist ausgeblendet – unter „Spuren“ einblenden, um sie zu bearbeiten.",
@@ -2592,7 +2709,7 @@
       fit: "⤢ Fit", fitTip: "Fit the whole song or section into the width (on/off) – or pinch with two fingers", zoomIn: "Wider (Ctrl + wheel)", zoomOut: "Narrower (Ctrl + wheel)",
       colKsTip: "Colour by pitch, as on the Klangsäule: every note keeps its column colour in every key", guides: "Guides", guidesTip: "Guides: under every chord the rows of its chord tones light up – so you see at once which melody notes fit the chord (root brightest).", colDegTip: "Colour by scale degree 1–7 of the section's key, as on Hooktheory: 1 is always purple",
       zoom: "WIDTH", statsBtn: "Stats", undo: "Undo (Ctrl+Z)", loop: "Chord loop",
-      layers: "TRACKS", lMel: "♪ Melody", lAcc: "♬ Accompaniment", kbShows: "KEYBOARD", accShort: "Accomp.", clearAcc: "Remove accompaniment",
+      layers: "TRACKS", lMel: "♪ Melody", lAcc: "♬ Accompaniment", kbShows: "KEYBOARD", kbBoth: "🤲 Both hands", kbBothTip: "Right hand = melody, left hand = accompaniment (or the chords an octave lower) – both at once on the keyboard", kbColors: "🎨 Colours", kbColTip: "Off: right hand blue, left hand orange instead of the note colours", kbLabL: "LABELS", kbLabs: { name: "Names", deg: "Degrees", off: "off" }, kbRH: "● right hand: melody", kbLHacc: "■ left hand: accompaniment", kbLHch: "■ left hand: chords", accShort: "Accomp.", clearAcc: "Remove accompaniment",
       lMelTip: "Show or hide the melody – on screen and in playback",
       lAccTip: "Show or hide the accompaniment from the imported file – on screen and in playback. While it plays, the chord blocks stay silent.",
       melHidden: "The melody is hidden – show it under “Tracks” to edit it.",
@@ -2667,7 +2784,7 @@
       fit: "⤢ Вместить", fitTip: "Вместить всю песню или часть по ширине (вкл/выкл) – или свести двумя пальцами", zoomIn: "Шире (Ctrl + колесо)", zoomOut: "Уже (Ctrl + колесо)",
       colKsTip: "Цвет по высоте звука, как на Klangsäule: у каждой ноты свой цвет колонны в любой тональности", guides: "Подсказки", guidesTip: "Подсказки: под каждым аккордом подсвечиваются строки его звуков – сразу видно, какие ноты мелодии подходят к аккорду (основной тон ярче всего).", colDegTip: "Цвет по ступени 1–7 тональности части, как в Hooktheory: 1 всегда фиолетовая",
       zoom: "ШИРИНА", statsBtn: "Stats", undo: "Отменить (Ctrl+Z)", loop: "Цикл аккордов",
-      layers: "ДОРОЖКИ", lMel: "♪ Мелодия", lAcc: "♬ Аккомпанемент", kbShows: "КЛАВИАТУРА", accShort: "Аккомп.", clearAcc: "Удалить аккомпанемент",
+      layers: "ДОРОЖКИ", lMel: "♪ Мелодия", lAcc: "♬ Аккомпанемент", kbShows: "КЛАВИАТУРА", kbBoth: "🤲 Обе руки", kbBothTip: "Правая рука = мелодия, левая = аккомпанемент (или аккорды октавой ниже) – обе сразу на клавиатуре", kbColors: "🎨 Цвета", kbColTip: "Выкл.: правая рука синяя, левая оранжевая вместо цветов нот", kbLabL: "ПОДПИСИ", kbLabs: { name: "Названия", deg: "Ступени", off: "выкл." }, kbRH: "● правая рука: мелодия", kbLHacc: "■ левая рука: аккомпанемент", kbLHch: "■ левая рука: аккорды", accShort: "Аккомп.", clearAcc: "Удалить аккомпанемент",
       lMelTip: "Показать или скрыть мелодию – на экране и при воспроизведении",
       lAccTip: "Показать или скрыть аккомпанемент из импортированного файла – на экране и при воспроизведении. Пока он звучит, блоки аккордов молчат.",
       melHidden: "Мелодия скрыта – включи её в «Дорожках», чтобы редактировать.",
@@ -3993,7 +4110,7 @@
   window.addEventListener("focus", () => cloudRefresh());
   window.addEventListener("pageshow", e => { if (e.persisted) cloudRefresh(); });
 
-  const R_DEF = { colors: "ks", show: "melody", lmel: true, lacc: true, loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0, tap: "note", guides: false };
+  const R_DEF = { colors: "ks", show: "melody", kbCol: true, kbLab: "name", lmel: true, lacc: true, loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0, tap: "note", guides: false };
   let R0 = {};
   try { R0 = JSON.parse(localStorage.getItem(R_KEY) || "{}") || {}; } catch (e) { R0 = {}; }
   const R = Object.assign({}, R_DEF);
@@ -4327,7 +4444,7 @@
     const strip = (cls, h, bg, body, st) => `<div class="rollin ${cls}" style="${st}"><svg class="rcorner" width="${LBL}" height="${h}" viewBox="0 0 ${LBL} ${h}" style="margin-right:-${LBL}px"><rect width="${LBL}" height="${h}" fill="${bg}"/>${cls === "rbot" ? `<line x1="0" y1=".5" x2="${LBL}" y2=".5" stroke="#3a3446"/><line x1="${LBL - .5}" y1="0" x2="${LBL - .5}" y2="${LY + LANE - 4}" stroke="#3a3446"/>` : ""}</svg><svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" font-family="inherit">${body}</svg></div>`;
     return strip("rtop", RUL, "#1d1a24", rt, `margin-bottom:-${RUL}px`) + `<div class="rollin">${lab}${g}</div>` + strip("rbot", HB, "#15131b", lb, `margin-top:-${HB}px`);
   }
-  const KB_LO = -12, KB_HI = 24, WK = 30, WH = 92, BK = 19, BH = 56;
+  const KB_LO = -36, KB_HI = 36, WK = 30, WH = 92, BK = 19, BH = 56;
   function kbSvg() {
     const whites = []; for (let s = KB_LO; s <= KB_HI; s++) if (!IS_ACC[mod12(s)]) whites.push(s);
     const W = whites.length * WK + 2;
@@ -4345,27 +4462,67 @@
     const out = new Map(); if (!rp.sg || step < 0) return out;
     const g = segAt(rp.sg, step); if (!g) return out;
     const ls = step - g.x0, sec = g.sec;
-    const show = kbShow();
-    if (show === "melody") sec.notes.forEach(n => { if (ls >= n.s && ls < n.s + n.len) { const p = kSemi(sec.key, n.k, n.a); out.set(p, { c: R.colors === "deg" ? DEG_COL[mod7(n.k)] : col(p), lbl: degName(sec.key, n.k, n.a) }); } });
-    else if (show === "acc") (sec.acc || []).forEach(z => { if (ls >= z.s && ls < z.s + z.len) { const d = degOf(sec.key, z.p); out.set(z.p, { c: R.colors === "deg" ? DEG_COL[mod7(d.k)] : col(z.p), lbl: degName(sec.key, d.k, d.a) }); } });
-    else {
-      const c = sec.chords.find(c => ls >= c.s && ls < c.s + c.len);
-      if (c) { const r0 = mod12(chordInfo(sec.key, c).root) - chordInfo(sec.key, c).root; chordTones(sec.key, c).forEach(t => { const p = t.p + r0; out.set(p, { c: R.colors === "deg" ? DEG_COL[mod7(t.ld)] : col(p), lbl: letterName(sec.key, t.ld, t.p) }); }); }
-    }
+    kbNotes(sec, ls, ls + 1, true).forEach(v => { if (!out.has(v.p) || v.h === "R") out.set(v.p, v); });
     return out;
   }
-  let lit = [];
+  /* the keyboard's notes in steps [a, b) of a section: melody = right hand, accompaniment (or the chords, an octave down) = left hand */
+  const HAND_COL = { R: "#3d7be0", L: "#e0782e" };
+  function kbNotes(sec, a, b, sounding) {
+    const show = kbShow(), out = [], key = sec.key, both = show === "both";
+    const hit = (s, len) => sounding ? a >= s && a < s + len : s >= a && s < b;
+    const put = (p, k, ac, h) => {
+      const c = !R.kbCol ? HAND_COL[h] : R.colors === "deg" ? DEG_COL[mod7(k)] : col(p);
+      const lbl = R.kbLab === "off" ? "" : R.kbLab === "deg" ? (ac < 0 ? "♭" : ac > 0 ? "♯" : "") + (mod7(k) + 1) : letterName(key, k, p);
+      out.push({ p, c, lbl, h: both ? h : "R" });
+    };
+    const mel = () => sec.notes.forEach(n => { if (hit(n.s, n.len)) put(kSemi(key, n.k, n.a), n.k, n.a, "R"); });
+    const acc = () => (sec.acc || []).forEach(z => { if (hit(z.s, z.len)) { const d = degOf(key, z.p); put(z.p, d.k, d.a, "L"); } });
+    const chd = oct => sec.chords.forEach(c => {
+      if (!hit(c.s, c.len)) return;
+      const ci = chordInfo(key, c), r0 = mod12(ci.root) - ci.root + oct;
+      chordTones(key, c).forEach(t => { const p = t.p + r0, d = degOf(key, p); put(p, t.ld, d.a, "L"); });
+    });
+    if (show === "melody") mel(); else if (show === "acc") acc(); else if (show === "chords") chd(0);
+    else { mel(); if (sec.acc && sec.acc.length) acc(); else chd(-12); }
+    return out;
+  }
+  /* what starts within the next two beats: small marks under the keys */
+  function nextAt(step) {
+    const out = new Map(); if (!rp.sg || step < 0) return out;
+    const g = segAt(rp.sg, step), ls = step - g.x0;
+    kbNotes(g.sec, ls + 1, ls + 1 + 2 * beatLen(g.sec), false).forEach(v => { if (!out.has(v.p)) out.set(v.p, v); });
+    return out;
+  }
+  function kbFollow(keys, force) {
+    const wrap = dock.querySelector(".kbwrap"), svg = $("#kbSvg"); if (!wrap || !svg || wrap.scrollWidth <= wrap.clientWidth + 4) return;
+    const off = svg.getBoundingClientRect().left - wrap.getBoundingClientRect().left + wrap.scrollLeft;
+    const sc = svg.getBoundingClientRect().width / (svg.viewBox.baseVal.width || 1);
+    const xs = keys.map(keyGeom).filter(Boolean).map(gk => off + (gk.x + gk.w / 2) * sc); if (!xs.length) return;
+    const lo = Math.min(...xs), hi = Math.max(...xs), sl = wrap.scrollLeft, cw = wrap.clientWidth;
+    if (force || lo < sl + 16 || hi > sl + cw - 16) wrap.scrollLeft = Math.max(0, (lo + hi) / 2 - cw / 2);
+  }
+  let lit = [], kbLast = "";
   function markNow() {
     const step = Math.max(0, rp.playing ? rp.cur : rp.pos);
     lit.forEach(s => { const r = $("#kk" + s), d = $("#kd" + s); if (r) r.setAttribute("fill", IS_ACC[mod12(s)] ? "#1b1822" : "#f4f1ea"); if (d) d.innerHTML = ""; });
     lit = [];
-    activeAt(step).forEach((v, s) => {
+    const on = activeAt(step), was = kbLast; kbLast = [...on.keys()].join();
+    on.forEach((v, s) => {
       const gk = keyGeom(s); if (!gk) return;
       $("#kk" + s).setAttribute("fill", gk.black ? mix(v.c, "#000000", .15) : mix(v.c, "#ffffff", .25));
-      const cy = gk.h - 12, cx = gk.x + gk.w / 2;
-      $("#kd" + s).innerHTML = `<circle cx="${cx}" cy="${cy}" r="${gk.black ? 8 : 10}" fill="${v.c}" stroke="#fff" stroke-width="1.5"/><text x="${cx}" y="${cy + 3.5}" font-size="${gk.black ? 7.5 : 9.5}" font-weight="700" text-anchor="middle" fill="${textOn(v.c)}">${esc(v.lbl)}</text>`;
+      const cy = gk.h - 12, cx = gk.x + gk.w / 2, r = gk.black ? 8 : 10, lh = v.h === "L";
+      $("#kd" + s).innerHTML = (lh ? `<rect x="${cx - r}" y="${cy - r}" width="${2 * r}" height="${2 * r}" rx="3" fill="${v.c}" stroke="#fff" stroke-width="1.5"/>` : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${v.c}" stroke="#fff" stroke-width="1.5"/>`)
+        + (v.lbl ? `<text x="${cx}" y="${cy + 3.5}" font-size="${gk.black ? 7.5 : 9.5}" font-weight="700" text-anchor="middle" fill="${textOn(v.c)}">${esc(v.lbl)}</text>` : "");
       lit.push(s);
     });
+    nextAt(step).forEach((v, s) => {
+      if (on.has(s)) return; const gk = keyGeom(s), d = $("#kd" + s); if (!gk || !d) return;
+      const w = Math.min(gk.w - 4, 16), y = gk.black ? gk.h - 9 : gk.h - 30;
+      d.innerHTML = `<rect x="${gk.x + gk.w / 2 - w / 2}" y="${y}" width="${w}" height="5" rx="2" fill="${v.c}" opacity=".9"/>`
+        + (v.lbl && !gk.black ? `<text x="${gk.x + gk.w / 2}" y="${y + 15}" font-size="8.5" font-weight="700" text-anchor="middle" fill="#3a3346">${esc(v.lbl)}</text>` : "");
+      lit.push(s);
+    });
+    if (kbLast && kbLast !== was) kbFollow([...on.keys()]);
     const lc = $("#laneCur");
     if (lc && rp.sg && geo) {
       const g = segAt(rp.sg, step), ls = step - g.x0, c = g.sec.chords.find(c => ls >= c.s && ls < c.s + c.len);
@@ -4454,6 +4611,28 @@
       ${R.kb ? `<span class="grp kbg"><span class="lbl">${ts.kbShows}</span>${seg("show", "melody", t.dkMel, "", kbShow())}${acc ? seg("show", "acc", ts.accShort, "", kbShow()) : ""}${seg("show", "chords", t.dkChd, "", kbShow())}<button data-act="kb" title="${esc(t.dkHideKb)}" aria-label="${esc(t.dkHideKb)}">⌄<span class="kbt"> ${t.dkHideKb}</span><span class="kbi"> 🎹</span></button></span>`
         : `<button data-act="kb">⌃ ${t.dkShowKb}</button>`}`;
   }
+  function kbBarHTML() {
+    const ts = LS(), sh = kbShow(), acc = songHasAcc();
+    const b = (attr, on, l, tip) => `<button ${attr} class="${on ? "on" : ""}" aria-pressed="${on}"${tip ? ` title="${esc(tip)}"` : ""}>${l}</button>`;
+    return `${b('data-act="kbboth"', sh === "both", esc(ts.kbBoth), ts.kbBothTip)}${b('data-act="kbcol"', R.kbCol, esc(ts.kbColors), ts.kbColTip)}
+      <span class="kbl"><span class="lbl">${esc(ts.kbLabL)}</span>${["name", "deg", "off"].map(v => b(`data-set="kbLab" data-val="${v}"`, R.kbLab === v, esc(ts.kbLabs[v]))).join("")}</span>
+      ${sh === "both" ? `<span class="kbleg"><i class="r" style="background:${R.kbCol ? "#888" : HAND_COL.R}"></i>${esc(ts.kbRH)} · <i class="l" style="background:${R.kbCol ? "#888" : HAND_COL.L}"></i>${esc(acc ? ts.kbLHacc : ts.kbLHch)}</span>` : ""}`;
+  }
+  /* where the keyboard starts: around the song's notes, else middle C */
+  function kbHome() {
+    let lo = Infinity, hi = -Infinity;
+    (rp.sg || []).forEach(g => kbNotes(g.sec, 0, g.n, false).forEach(v => { lo = Math.min(lo, v.p); hi = Math.max(hi, v.p); }));
+    if (lo > hi) return [-5, 7];
+    return [clamp(lo, KB_LO, KB_HI), clamp(hi, KB_LO, KB_HI)].map(p => IS_ACC[mod12(p)] ? p - 1 : p);
+  }
+  /* key width: the song's range (a few keys either side, at least two octaves) fills the width, 11–30 px a white key */
+  function kbFit() {
+    const wrap = dock.querySelector(".kbwrap"), svg = $("#kbSvg"); if (!wrap || !svg) return;
+    const [lo, hi] = kbHome(); let n = 0; for (let p = lo - 4; p <= hi + 4; p++) if (!IS_ACC[mod12(p)]) n++;
+    let all = 0; for (let p = KB_LO; p <= KB_HI; p++) if (!IS_ACC[mod12(p)]) all++;
+    const px = clamp(wrap.clientWidth / Math.max(n, 15), 11, WK);
+    svg.style.width = Math.round(all * px + 2) + "px"; svg.style.height = "auto"; svg.style.maxWidth = "none";
+  }
   function updateDockHead() { const h = dock.querySelector(".dhead"); if (h) h.innerHTML = headHTML(); }
   function renderDock() {
     if (dock.hidden) return;
@@ -4463,13 +4642,13 @@
     dock.innerHTML = `<div class="dsong">${songBarHTML()}</div><div class="dhead">${headHTML()}</div>
       ${R.stats ? `<div class="dstats">${statsHTML()}</div>` : ""}
       <div class="rollwrap">${rollSvg()}</div>
-      ${R.kb ? `<div class="kbwrap">${kbSvg()}</div>` : ""}
+      ${R.kb ? `<div class="kbbar">${kbBarHTML()}</div><div class="kbwrap">${kbSvg()}</div>` : ""}
       <p class="dhint">${R.tap === "play" ? LS().hintPlay : coarse() ? LS().hintTouch : LS().hint}</p>`;
     const w = dock.querySelector(".rollwrap");
     if (R.fit) w.innerHTML = rollSvg();
     w.scrollLeft = sl; w.scrollTop = st;
     if (wantCenter) { wantCenter = false; centerRows(w); }
-    moveHead(rp.pos); markNow(); dockSize();
+    kbLast = ""; moveHead(rp.pos); markNow(); kbFit(); kbFollow(kbLast ? [...activeAt(Math.max(0, rp.pos)).keys()] : kbHome(), true); dockSize();
     if (!bpmPop.hidden) renderBpm();
   }
   let dockT = 0;
@@ -4789,6 +4968,8 @@
       case "zout": zoomStep(0.8); break;
       case "zfit": setFit(!R.fit); break;
       case "kb": R.kb = !R.kb; saveR(); renderDock(); break;
+      case "kbboth": R.show = R.show === "both" ? "melody" : "both"; saveR(); renderDock(); break;
+      case "kbcol": R.kbCol = !R.kbCol; saveR(); renderDock(); break;
       case "guides": R.guides = !R.guides; saveR(); renderDock(); break;
       case "theory": openTheory("song"); break;
       case "lyr": { const k = b.dataset.l === "acc" ? "lacc" : "lmel"; R[k] = !R[k]; saveR(); wantCenter = true; renderDock(); break; }
@@ -4848,7 +5029,7 @@
   }
   dock.addEventListener("pointerdown", e => {
     const key = e.target.closest(".key");
-    if (key) { voice(+key.dataset.s, ctxNow(), 0.8, 0.2); return; }
+    if (key) { if (e.pointerType === "mouse") voice(+key.dataset.s, ctxNow(), 0.8, 0.2); else ktap = { id: e.pointerId, s: +key.dataset.s, x: e.clientX }; return; }
     if (!geo || !e.target.closest(".rollwrap") || e.button > 0) return;
     if (e.pointerType === "mouse") { rollAct(e.target, e.clientX, e.clientY, "mouse", e.shiftKey, e.pointerId); return; }
     if (tap || rpinch || ndrag) { cancelTap(); return; }                // a second finger: zooming, not a tap
@@ -4866,7 +5047,9 @@
     const len = clamp(step - ndrag.s0 + 1, 1, ndrag.g.n - ndrag.s0);
     if (ndrag.n.len !== len) { ndrag.n.len = len; renderRollOnly(); }
   });
+  let ktap = null;
   window.addEventListener("pointerup", e => {
+    if (ktap && e.pointerId === ktap.id) { const k = ktap; ktap = null; if (Math.abs(e.clientX - k.x) < 10) voice(k.s, ctxNow(), 0.8, 0.2); return; }
     if (tap && e.pointerId === tap.id) { const t = tap; cancelTap(); rollAct(t.t, t.x, t.y, "tap", false, t.id); return; }
     endDrag(false);
   });
@@ -4965,7 +5148,7 @@
     if (R.fit && !dock.hidden) { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(() => { renderRollOnly(); dockSize(); }); }
   });
   $("#btnDock").onclick = e => { e.stopPropagation(); toggleDock(); };
-  function onLang() { if (libEl.classList.contains("open")) renderLib(); if (!dlg.hidden) closeDlg(); if (cxCtx) cxRender(); thOnLang(); }
+  function onLang() { if (libEl.classList.contains("open")) renderLib(); if (!dlg.hidden) closeDlg(); if (cxCtx) cxRender(); thOnLang(); if (typeof plOnLang === "function") plOnLang(); }
 
   /* ---------- chord explained: a card next to the intervals, filled by a click on a chord in the roll ---------- */
   const CX_T = {
@@ -6060,7 +6243,8 @@
       ${thKeyPicker(key)}
       <div class="thkeyline"><b>${esc(fullKey(key))}</b> <small>${esc(thSig(key))}</small>
         <span class="seg"><button data-th="tri" class="${TH.sev ? "" : "on"}">${esc(t.tri)}</button><button data-th="sev" class="${TH.sev ? "on" : ""}">${esc(t.sev)}</button></span>
-        <button data-th="cmpadd" data-r="${key.r}" data-sc="${key.sc}"${TH.cmp.some(x => thSame(x, key)) ? " disabled" : ""}>${esc(TH.cmp.some(x => thSame(x, key)) ? t.inCmp : t.addCmp)}</button></div>
+        <button data-th="cmpadd" data-r="${key.r}" data-sc="${key.sc}"${TH.cmp.some(x => thSame(x, key)) ? " disabled" : ""}>${esc(TH.cmp.some(x => thSame(x, key)) ? t.inCmp : t.addCmp)}</button>
+        ${typeof plWarm === "function" ? `<button class="thwarm" data-th="warm" title="${esc(PLT().warmTip)}">${esc(PLT().warm)}</button>` : ""}</div>
       ${thCtlRow("basic", true)}
       ${thBlock("basic", key, cols)}
       ${thLegend(key)}${TH.guides ? `<p class="thsub2">${esc(t.thirds)}: 4 = ${esc(L().ivName(4))}, 3 = ${esc(L().ivName(3))} · ${esc(t.chrom)}</p>` : `<p class="thsub2">${esc(t.chrom)}</p>`}
@@ -6175,6 +6359,7 @@
       if (!b) return;
       const ds = b.dataset, act = ds.th;
       if (act === "close") closeTheory();
+      else if (act === "warm") { const k = TH.key; closeTheory(); plWarm(k); }
       else if (act === "tab") { thStop(); TH.tab = ds.tab; thRender(); thEl.querySelector(".thbody").scrollTop = 0; }
       else if (act === "root") { thStop(); TH.key = thKey(+ds.r, TH.key.sc); TH.sel = {}; thRender(); }
       else if (act === "sc") { thStop(); TH.key = thKey(TH.key.r, ds.sc); TH.sel = {}; thRender(); }
@@ -6205,6 +6390,961 @@
       else if (act === "sec") { thStop(); TH.sec = +ds.i; TH.sel = {}; thRender(); }
       else if (act === "toroll") { closeTheory(); R.colors = "deg"; R.guides = true; saveR(); if (dock.hidden) toggleDock(true); else renderDock(); }
     });
+  })();
+
+  /* =========================================================
+     Üben: falling notes over a C1–C7 keyboard for the right hand, the left hand or both;
+     patterns (left-hand grooves, walking basses, chord rhythms, right-hand figures) and technique
+     (scales, five-finger positions, chords with inversions) in all 12 keys over 9 progressions;
+     every tap graded in milliseconds; your own sheet music (PDF or photo) beside it, with your notes.
+     ========================================================= */
+  const PL_T = {
+    de: { btn: "🎹 Üben", tip: "Üben: Fallnoten mit beiden Händen, Muster, Technik und deine Noten", more: "Mehr Einstellungen", close: "Schließen",
+      tLib: "Auswahl", tPlay: "Spielen", tSheet: "Noten",
+      gTut: "Einführung", gTech: "Technik", gLh: "Linke Hand: Grooves", gWalk: "Walking Bass", gChd: "Akkord-Rhythmen", gRh: "Rechte Hand: Figuren", gSongs: "Deine Songs", gLadder: "Stücke – leicht bis schwer",
+      gTechSub: "Tonleitern, Fünffinger-Lagen und Akkorde mit Umkehrungen – in allen 12 Tonarten, mit Fingersatz.",
+      gPatSub: n => `${n} Muster, wie echte Songs gespielt werden – jedes in allen 12 Tonarten über 9 Akkordfolgen.`,
+      gSongSub: "Rechte Hand = Melodie, linke Hand = Begleitung (oder die Akkorde). Nur Songs mit Transkription.",
+      gLadSub: "Gemeinfreie Stücke, für Klavier vereinfacht. Spiel ein Stück mit beiden Händen mit mindestens 70 % – dann gehen die nächsten drei auf.",
+      key: "Tonart", major: "Dur", minor: "Moll", prog: "Akkordfolge", bars: "Takte",
+      R: "Rechte Hand", L: "Linke Hand", wait: "Warte auf mich", waitTip: "Das Stück wartet, bis du jede Note der eingeschalteten Hände spielst.",
+      handOff: "Eine Hand, die aus ist, wird gedimmt und nicht gespielt; „Warte auf mich“ wartet nur auf die Hände, die an sind.",
+      tempo: "Tempo", colors: "Farben", labels: "Namen", fingers: "Finger", kb: "Klaviatur", full: "C1–C7",
+      input: "Eingabe", side: "Seiten tippen", sideTip: "Links tippen = linke Hand, rechts = rechte Hand (Tasten F und J). Trainiert Timing und Unabhängigkeit der Hände.",
+      keys: "Tasten", keysTip: "Die richtige Taste treffen – Bildschirm, Computer-Tastatur (Z–M und Q–U) oder ein MIDI-Klavier.",
+      midi: "MIDI-Klavier", midiOk: n => `🎹 MIDI verbunden: ${n}`, midiNo: "Kein MIDI-Zugriff in diesem Browser oder in dieser Ansicht. Bildschirm und Tastatur gehen immer.",
+      micNo: "Mikrofon: Diese Seite darf in Claude nicht aufs Mikrofon zugreifen. Deshalb: Seiten tippen, Tasten oder ein MIDI-Klavier.",
+      listen: "▶ Anhören", go: "● Los", pause: "❚❚", again: "↺ Von vorn", stop: "■", count: "Einzählen …",
+      lhSrc: "Linke Hand", lhAcc: "Begleitung", lhRoot: "Grundtöne", lhChd: "Akkorde", lhNone: "–",
+      perfect: "Perfekt", good: "Gut", late: "Spät", early: "Früh", miss: "Verpasst", stray: "daneben",
+      res: "Ergebnis", acc: "Genauigkeit", score: "Punkte", best: "Bestwert", newBest: "Neuer Bestwert!", grade: "Note",
+      brk: "Timing pro Hand", avg: ms => `im Schnitt ${ms > 0 ? "+" : ""}${ms} ms`, early2: "zu früh", late2: "zu spät", perBar: "Takt für Takt (links = zu früh, rechts = zu spät)",
+      drift: (h, b, ms) => `${h}: Takt ${b} ${ms > 0 ? "zu spät" : "zu früh"} (${ms > 0 ? "+" : ""}${ms} ms)`, steady: "Kein Takt fällt aus der Reihe – sauber!",
+      mode: { R: "rechts", L: "links", RL: "beide" }, cleared: "✓ geschafft", unlocked: n => `🔓 ${n} neue Stücke frei`,
+      calib: "⏱ Latenz", calibTip: "Tippe 8× genau auf die Klicks. Die Verzögerung deines Geräts wird danach abgezogen, damit Perfekt wirklich perfekt ist.",
+      calibGo: "Tippe hier im Takt der Klicks", calibDone: ms => `Latenz gemessen: ${ms} ms – wird ab jetzt abgezogen.`, calibFail: "Zu wenige Taps – bitte noch einmal.", lat: ms => `Latenz ${ms} ms`,
+      lock: "🔒 Noch gesperrt: spiel das vorige Stück mit beiden Händen mit mindestens 70 %.",
+      warm: "🔥 Aufwärmen", warmT: k => `Aufwärmen in ${k}`, warmTip: "Fünffinger-Lage, Tonleiter und Umkehrungen in dieser Tonart – direkt zum Mitspielen.",
+      noSongs: "Noch keine transkribierten Songs. Öffne einen Song, trage Melodie und Begleitung ein oder importiere Noten.",
+      empty: "In dieser Auswahl gibt es für die eingeschalteten Hände keine Noten.",
+      tut: ["Rechte Hand: Daumen auf C, die fünf Finger auf C D E F G. Tippe rechts, wenn ein Block die Linie erreicht.", "Linke Hand: kleiner Finger auf C, dann bis G. Tippe links.", "Beide Hände: die linke hält Grundtöne, die rechte spielt die Melodie. Spür, wie sich die zwei Rhythmen trennen."],
+      tutT: ["1 · Rechte Hand", "2 · Linke Hand", "3 · Beide Hände"],
+      tech: { scale: "Tonleiter (auf und ab)", five: "Fünffinger-Lage", inv: "Akkord + Umkehrungen", invb: "Umkehrungen gebrochen", cad: "Kadenz I–IV–V–I" },
+      fingNote: "Fingersatz: die üblichen Sätze (1 = Daumen). Ohne Zahl = frei wählen.",
+      sheet: "Noten", upload: "📄 PDF oder Foto hochladen", sNone: "Noch keine Noten für dieses Stück. Lade ein PDF oder ein Foto hoch – dann kannst du hineinschreiben.",
+      pen: "✏️ Stift", hl: "🖍 Marker", erase: "⌫ Radierer", text: "T Text", move: "✋ Blättern", undo: "↶", clearPg: "🗑 Seite leeren", del: "Noten entfernen", textQ: "Notiz:",
+      sCloud: "☁︎ in deinem Claude-Konto gespeichert", sLocal: "nur in diesem Browser gespeichert", sLoad: "Noten werden geladen …", sErr: "Die Datei konnte nicht geöffnet werden.", sBig: "Die Datei ist zu groß (höchstens 20 MB).",
+      split: "📄 daneben", page: (i, n) => `Seite ${i} / ${n}`, delQ: n => `„${n}“ von diesem Stück entfernen? Deine Notizen darauf gehen auch.` },
+    en: { btn: "🎹 Practice", tip: "Practice: falling notes with both hands, patterns, technique and your sheet music", more: "More settings", close: "Close",
+      tLib: "Choose", tPlay: "Play", tSheet: "Sheet",
+      gTut: "Getting started", gTech: "Technique", gLh: "Left hand: grooves", gWalk: "Walking bass", gChd: "Chord rhythms", gRh: "Right hand: figures", gSongs: "Your songs", gLadder: "Pieces – easy to hard",
+      gTechSub: "Scales, five-finger positions and chords with inversions – in all 12 keys, with fingering.",
+      gPatSub: n => `${n} patterns the way real songs are played – each in all 12 keys over 9 chord progressions.`,
+      gSongSub: "Right hand = melody, left hand = accompaniment (or the chords). Only songs with a transcription.",
+      gLadSub: "Public-domain pieces, simplified for piano. Clear a piece with both hands at 70% or better and the next three unlock.",
+      key: "Key", major: "major", minor: "minor", prog: "Progression", bars: "bars",
+      R: "Right hand", L: "Left hand", wait: "Wait for me", waitTip: "The piece waits until you play each note of the hands that are on.",
+      handOff: "A hand that's off is dimmed and not played; Wait for me waits only for the hands that are on.",
+      tempo: "Tempo", colors: "Colours", labels: "Names", fingers: "Fingers", kb: "Keyboard", full: "C1–C7",
+      input: "Input", side: "Tap sides", sideTip: "Tap left = left hand, right = right hand (keys F and J). Trains timing and hand independence.",
+      keys: "Keys", keysTip: "Hit the right key – screen, computer keyboard (Z–M and Q–U) or a MIDI piano.",
+      midi: "MIDI piano", midiOk: n => `🎹 MIDI connected: ${n}`, midiNo: "No MIDI access in this browser or view. Screen and keyboard always work.",
+      micNo: "Microphone: this page may not use the microphone inside Claude. So: tap sides, keys or a MIDI piano.",
+      listen: "▶ Listen", go: "● Go", pause: "❚❚", again: "↺ Restart", stop: "■", count: "Count-in …",
+      lhSrc: "Left hand", lhAcc: "Accomp.", lhRoot: "Roots", lhChd: "Chords", lhNone: "–",
+      perfect: "Perfect", good: "Good", late: "Late", early: "Early", miss: "Miss", stray: "off",
+      res: "Result", acc: "Accuracy", score: "Score", best: "Best", newBest: "New best!", grade: "Grade",
+      brk: "Timing per hand", avg: ms => `average ${ms > 0 ? "+" : ""}${ms} ms`, early2: "early", late2: "late", perBar: "Bar by bar (left = early, right = late)",
+      drift: (h, b, ms) => `${h}: bar ${b} ${ms > 0 ? "late" : "early"} (${ms > 0 ? "+" : ""}${ms} ms)`, steady: "No bar stands out – clean!",
+      mode: { R: "right", L: "left", RL: "both" }, cleared: "✓ cleared", unlocked: n => `🔓 ${n} new pieces unlocked`,
+      calib: "⏱ Latency", calibTip: "Tap 8× exactly on the clicks. Your device's delay is then subtracted, so Perfect really means perfect.",
+      calibGo: "Tap here with the clicks", calibDone: ms => `Latency measured: ${ms} ms – subtracted from now on.`, calibFail: "Too few taps – please try again.", lat: ms => `Latency ${ms} ms`,
+      lock: "🔒 Locked: clear the previous piece with both hands at 70% or better.",
+      warm: "🔥 Warm up", warmT: k => `Warm-up in ${k}`, warmTip: "Five-finger position, scale and inversions in this key – ready to play along.",
+      noSongs: "No transcribed songs yet. Open a song, enter melody and accompaniment or import sheet music.",
+      empty: "There are no notes for the hands that are on.",
+      tut: ["Right hand: thumb on C, five fingers on C D E F G. Tap the right side when a block reaches the line.", "Left hand: little finger on C, up to G. Tap the left side.", "Both hands: the left holds roots, the right plays the melody. Feel the two rhythms separate."],
+      tutT: ["1 · Right hand", "2 · Left hand", "3 · Both hands"],
+      tech: { scale: "Scale (up and down)", five: "Five-finger position", inv: "Chord + inversions", invb: "Broken inversions", cad: "Cadence I–IV–V–I" },
+      fingNote: "Fingering: the usual fingerings (1 = thumb). No number = your choice.",
+      sheet: "Sheet", upload: "📄 Upload a PDF or photo", sNone: "No sheet music for this piece yet. Upload a PDF or a photo – then you can write on it.",
+      pen: "✏️ Pen", hl: "🖍 Marker", erase: "⌫ Eraser", text: "T Text", move: "✋ Scroll", undo: "↶", clearPg: "🗑 Clear page", del: "Remove sheet", textQ: "Note:",
+      sCloud: "☁︎ saved in your Claude account", sLocal: "saved in this browser only", sLoad: "Loading the sheet …", sErr: "The file couldn't be opened.", sBig: "The file is too large (20 MB at most).",
+      split: "📄 beside", page: (i, n) => `Page ${i} / ${n}`, delQ: n => `Remove “${n}” from this piece? Your notes on it go too.` },
+    ru: { btn: "🎹 Практика", tip: "Практика: падающие ноты двумя руками, паттерны, техника и твои ноты", more: "Ещё настройки", close: "Закрыть",
+      tLib: "Выбор", tPlay: "Играть", tSheet: "Ноты",
+      gTut: "Начало", gTech: "Техника", gLh: "Левая рука: грувы", gWalk: "Walking bass", gChd: "Ритмы аккордов", gRh: "Правая рука: фигуры", gSongs: "Твои песни", gLadder: "Пьесы – от лёгких к трудным",
+      gTechSub: "Гаммы, пятипальцевые позиции и аккорды с обращениями – во всех 12 тональностях, с аппликатурой.",
+      gPatSub: n => `${n} паттернов, как играют настоящие песни – каждый во всех 12 тональностях по 9 последовательностям.`,
+      gSongSub: "Правая рука = мелодия, левая = аккомпанемент (или аккорды). Только песни с транскрипцией.",
+      gLadSub: "Пьесы в общественном достоянии, упрощённые для фортепиано. Сыграй пьесу двумя руками на 70% и выше – откроются следующие три.",
+      key: "Тональность", major: "мажор", minor: "минор", prog: "Последовательность", bars: "такта",
+      R: "Правая рука", L: "Левая рука", wait: "Жди меня", waitTip: "Пьеса ждёт, пока ты сыграешь каждую ноту включённых рук.",
+      handOff: "Выключенная рука затемнена и не звучит; «Жди меня» ждёт только включённые руки.",
+      tempo: "Темп", colors: "Цвета", labels: "Названия", fingers: "Пальцы", kb: "Клавиатура", full: "C1–C7",
+      input: "Ввод", side: "Стороны", sideTip: "Слева = левая рука, справа = правая (клавиши F и J). Тренирует ритм и независимость рук.",
+      keys: "Клавиши", keysTip: "Попасть по нужной клавише – экран, клавиатура компьютера (Z–M и Q–U) или MIDI-пианино.",
+      midi: "MIDI-пианино", midiOk: n => `🎹 MIDI подключено: ${n}`, midiNo: "Нет доступа к MIDI в этом браузере или окне. Экран и клавиатура работают всегда.",
+      micNo: "Микрофон: эта страница не может использовать микрофон внутри Claude. Поэтому: стороны, клавиши или MIDI-пианино.",
+      listen: "▶ Послушать", go: "● Старт", pause: "❚❚", again: "↺ Сначала", stop: "■", count: "Отсчёт …",
+      lhSrc: "Левая рука", lhAcc: "Аккомп.", lhRoot: "Басы", lhChd: "Аккорды", lhNone: "–",
+      perfect: "Идеально", good: "Хорошо", late: "Поздно", early: "Рано", miss: "Мимо", stray: "мимо",
+      res: "Результат", acc: "Точность", score: "Очки", best: "Рекорд", newBest: "Новый рекорд!", grade: "Оценка",
+      brk: "Тайминг по рукам", avg: ms => `в среднем ${ms > 0 ? "+" : ""}${ms} мс`, early2: "рано", late2: "поздно", perBar: "По тактам (влево = рано, вправо = поздно)",
+      drift: (h, b, ms) => `${h}: такт ${b} ${ms > 0 ? "поздно" : "рано"} (${ms > 0 ? "+" : ""}${ms} мс)`, steady: "Ни один такт не выбивается – чисто!",
+      mode: { R: "правая", L: "левая", RL: "обе" }, cleared: "✓ пройдено", unlocked: n => `🔓 открыто новых пьес: ${n}`,
+      calib: "⏱ Задержка", calibTip: "Нажми 8 раз точно в щелчки. Задержка устройства будет вычитаться, чтобы «Идеально» было идеально.",
+      calibGo: "Нажимай здесь в такт щелчкам", calibDone: ms => `Задержка: ${ms} мс – теперь вычитается.`, calibFail: "Слишком мало нажатий – ещё раз.", lat: ms => `Задержка ${ms} мс`,
+      lock: "🔒 Закрыто: сыграй предыдущую пьесу двумя руками на 70% и выше.",
+      warm: "🔥 Разминка", warmT: k => `Разминка в ${k}`, warmTip: "Пятипальцевая позиция, гамма и обращения в этой тональности – сразу играть.",
+      noSongs: "Пока нет песен с транскрипцией. Открой песню, введи мелодию и аккомпанемент или импортируй ноты.",
+      empty: "Для включённых рук здесь нет нот.",
+      tut: ["Правая рука: большой палец на C, пять пальцев на C D E F G. Нажимай справа, когда блок дошёл до линии.", "Левая рука: мизинец на C, до G. Нажимай слева.", "Обе руки: левая держит басы, правая играет мелодию. Почувствуй, как расходятся два ритма."],
+      tutT: ["1 · Правая рука", "2 · Левая рука", "3 · Обе руки"],
+      tech: { scale: "Гамма (вверх и вниз)", five: "Пятипальцевая позиция", inv: "Аккорд + обращения", invb: "Обращения ломаные", cad: "Каденция I–IV–V–I" },
+      fingNote: "Аппликатура: обычная (1 = большой палец). Без цифры = на выбор.",
+      sheet: "Ноты", upload: "📄 Загрузить PDF или фото", sNone: "Для этой пьесы пока нет нот. Загрузи PDF или фото – и пиши в них.",
+      pen: "✏️ Ручка", hl: "🖍 Маркер", erase: "⌫ Ластик", text: "T Текст", move: "✋ Листать", undo: "↶", clearPg: "🗑 Очистить", del: "Убрать ноты", textQ: "Заметка:",
+      sCloud: "☁︎ сохранено в твоём аккаунте Claude", sLocal: "сохранено только в этом браузере", sLoad: "Ноты загружаются …", sErr: "Файл не удалось открыть.", sBig: "Файл слишком большой (не больше 20 МБ).",
+      split: "📄 рядом", page: (i, n) => `Стр. ${i} / ${n}`, delQ: n => `Убрать «${n}» из этой пьесы? Заметки на нём тоже пропадут.` }
+  };
+  const PLT = () => PL_T[state.lang] || PL_T.de;
+  const PLI = () => ({ de: 0, en: 1, ru: 2 }[state.lang] || 0);
+  const plNm = n => Array.isArray(n) ? n[PLI()] || n[0] : n;
+
+  /* ---------- the nine progressions (root in semitones above the tonic, quality) ---------- */
+  const PL_Q = { M: [0, 4, 7], m: [0, 3, 7], 7: [0, 4, 7, 10], m7: [0, 3, 7, 10], maj7: [0, 4, 7, 11], o: [0, 3, 6] };
+  const PL_PROG = [
+    { id: "pop", n: "I–V–vi–IV", mi: false, ch: [[0, "M"], [7, "M"], [9, "m"], [5, "M"]] },
+    { id: "axis", n: "vi–IV–I–V", mi: false, ch: [[9, "m"], [5, "M"], [0, "M"], [7, "M"]] },
+    { id: "fifties", n: "I–vi–IV–V", mi: false, ch: [[0, "M"], [9, "m"], [5, "M"], [7, "M"]] },
+    { id: "three", n: "I–IV–V–I", mi: false, ch: [[0, "M"], [5, "M"], [7, "M"], [0, "M"]] },
+    { id: "jazz", n: "ii7–V7–Imaj7", mi: false, ch: [[2, "m7"], [7, "7"], [0, "maj7"], [0, "maj7"]] },
+    { id: "blues", n: ["12-Takt-Blues", "12-bar blues", "12-тактовый блюз"], mi: false, ch: [[0, "7"], [0, "7"], [0, "7"], [0, "7"], [5, "7"], [5, "7"], [0, "7"], [0, "7"], [7, "7"], [5, "7"], [0, "7"], [7, "7"]] },
+    { id: "epic", n: "i–VI–III–VII", mi: true, ch: [[0, "m"], [8, "M"], [3, "M"], [10, "M"]] },
+    { id: "minor", n: "i–iv–V–i", mi: true, ch: [[0, "m"], [5, "m"], [7, "M"], [0, "m"]] },
+    { id: "andal", n: "i–VII–VI–V", mi: true, ch: [[0, "m"], [10, "M"], [8, "M"], [7, "M"]] }
+  ];
+
+  /* ---------- note helpers: pitches are semitones from middle C (0 = C4) ---------- */
+  const plLh = pc => mod12(pc) - 24;                                   // a root in the left hand: C2 … B2
+  /* a close voicing for the right hand, as near as possible to the previous one (lowest note B♭3 … A4) */
+  function plVoice(pcs, prev) {
+    const n = pcs.length, out = [];
+    for (let inv = 0; inv < n; inv++) {
+      const rot = pcs.slice(inv).concat(pcs.slice(0, inv)), v = [];
+      rot.forEach((pc, i) => { let p = mod12(pc); if (i === 0) { while (p < -2) p += 12; while (p > 9) p -= 12; } else { while (p <= v[i - 1]) p += 12; } v.push(p); });
+      out.push({ v, inv });
+    }
+    const ref = prev ? prev.reduce((a, b) => a + b, 0) / prev.length : 5;
+    out.sort((a, b) => Math.abs(a.v.reduce((x, y) => x + y, 0) / n - ref) - Math.abs(b.v.reduce((x, y) => x + y, 0) / n - ref));
+    return out[0];
+  }
+  const plFingR = (n, inv) => n === 4 ? [1, 2, 3, 5] : inv === 1 ? [1, 2, 5] : [1, 3, 5];
+  const plFingL = (n, inv) => n === 4 ? [5, 3, 2, 1] : inv === 2 ? [5, 2, 1] : [5, 3, 1];
+
+  /* ---------- patterns: each bar → notes {t, d, p, h, f} (t, d in beats) ----------
+     c = { r: root pitch class, pcs: chord pitch classes (root first), q, lo: left-hand root, nx: next bar's left-hand root,
+           v: right-hand voicing, inv, sc: the key's scale (pitch classes, tonic first) } */
+  const N0 = (t, d, p, h, f) => ({ t, d, p, h, f: f || 0 });
+  const rhHold = (c, B) => c.v.map((p, i) => N0(0, B, p, "R", plFingR(c.v.length, c.inv)[i]));
+  const rhHalf = (c, B) => [0, 2].filter(x => x < B).flatMap(t => c.v.map((p, i) => N0(t, Math.min(2, B - t), p, "R", plFingR(c.v.length, c.inv)[i])));
+  const lhHold = (c, B) => [N0(0, B, c.lo, "L", 5)];
+  const third = c => c.pcs[1] - c.pcs[0] < 0 ? c.pcs[1] - c.pcs[0] + 12 : c.pcs[1] - c.pcs[0];
+  const seq = (arr, step, h, fs, base) => arr.map((p, i) => N0((base || 0) + i * step, step, p, h, fs ? fs[i % fs.length] : 0));
+  const PL_PAT = [
+    // left-hand grooves (the right hand holds the chord)
+    ["lh", "lhw", ["Ganze Grundtöne", "Whole-note roots", "Целые басы"], (c, B) => lhHold(c, B).concat(rhHold(c, B))],
+    ["lh", "lh15h", ["Grundton – Quinte (Halbe)", "Root – fifth (halves)", "Бас – квинта (половинные)"], (c, B) => [N0(0, 2, c.lo, "L", 5), N0(2, 2, c.lo + 7, "L", 1)].concat(rhHold(c, B))],
+    ["lh", "lh18", ["Grundton + Oktave", "Root + octave", "Бас + октава"], (c, B) => [N0(0, 2, c.lo, "L", 5), N0(2, 2, c.lo + 12, "L", 1)].concat(rhHold(c, B))],
+    ["lh", "lh15q", ["1 – 5 – 1 – 5 (Viertel)", "1 – 5 – 1 – 5 (quarters)", "1 – 5 – 1 – 5 (четверти)"], (c, B) => seq([c.lo, c.lo + 7, c.lo, c.lo + 7], 1, "L", [5, 1]).concat(rhHold(c, B))],
+    ["lh", "lhpump", ["Pump-Achtel (Rock)", "Pumping eighths (rock)", "Восьмые (рок)"], (c, B) => seq(Array(8).fill(c.lo), .5, "L", [5]).concat(rhHalf(c, B))],
+    ["lh", "lhoct", ["Oktaven im Wechsel", "Alternating octaves", "Октавы по очереди"], (c, B) => seq([c.lo, c.lo + 12, c.lo, c.lo + 12, c.lo, c.lo + 12, c.lo, c.lo + 12], .5, "L", [5, 1]).concat(rhHold(c, B))],
+    ["lh", "lh158", ["1 – 5 – 8 gebrochen", "1 – 5 – 8 broken", "1 – 5 – 8 ломаный"], (c, B) => seq([c.lo, c.lo + 7, c.lo + 12, c.lo + 7, c.lo, c.lo + 7, c.lo + 12, c.lo + 7], .5, "L", [5, 2, 1, 2]).concat(rhHold(c, B))],
+    ["lh", "lhalb", ["Alberti-Bass", "Alberti bass", "Альбертиев бас"], (c, B) => { const t = c.lo + 12 + third(c), r = c.lo + 12, f = c.lo + 19; return seq([r, f, t, f, r, f, t, f], .5, "L", [5, 1, 3, 1]).concat(rhHold(c, B)); }],
+    ["lh", "lhboom", ["Boom-Chick", "Boom-chick", "Бум-чик"], (c, B) => { const ch = plVoice(c.pcs, null).v.map(p => p - 12); return [N0(0, 1, c.lo, "L", 5), ...ch.map((p, i) => N0(1, 1, p, "L", [3, 2, 1, 1][i])), N0(2, 1, c.lo + 7, "L", 5), ...ch.map((p, i) => N0(3, 1, p, "L", [3, 2, 1, 1][i]))].concat(rhHold(c, B)); }],
+    ["lh", "lhstride", ["Stride (Oktavbass + Akkord)", "Stride (octave bass + chord)", "Страйд (октава + аккорд)"], (c, B) => { const ch = plVoice(c.pcs, null).v.map(p => p - 12); return [N0(0, 1, c.lo - 12, "L", 5), N0(0, 1, c.lo, "L", 1), ...ch.map(p => N0(1, 1, p, "L")), N0(2, 1, c.lo - 5, "L", 5), N0(2, 1, c.lo + 7, "L", 1), ...ch.map(p => N0(3, 1, p, "L"))].concat(rhHold(c, B)); }],
+    ["lh", "lh332", ["3 + 3 + 2 (Pop-Synkope)", "3 + 3 + 2 (pop syncopation)", "3 + 3 + 2 (поп-синкопа)"], (c, B) => [N0(0, 1.5, c.lo, "L", 5), N0(1.5, 1.5, c.lo + 7, "L", 2), N0(3, 1, c.lo + 12, "L", 1)].concat(rhHold(c, B))],
+    ["lh", "lhboogie", ["Boogie-Woogie", "Boogie-woogie", "Буги-вуги"], (c, B) => { const t = c.lo + third(c); return seq([c.lo, t, c.lo + 7, c.lo + 9, c.lo + 10, c.lo + 9, c.lo + 7, t], .5, "L", [5, 4, 3, 2, 1, 2, 3, 4]).concat(rhHalf(c, B)); }],
+    ["lh", "lhhab", ["Habanera", "Habanera", "Хабанера"], (c, B) => [N0(0, .75, c.lo, "L", 5), N0(.75, .25, c.lo + 7, "L", 2), N0(1, .5, c.lo + 12, "L", 1), N0(1.5, .5, c.lo + 7, "L", 2), N0(2, .75, c.lo, "L", 5), N0(2.75, .25, c.lo + 7, "L", 2), N0(3, .5, c.lo + 12, "L", 1), N0(3.5, .5, c.lo + 7, "L", 2)].concat(rhHold(c, B))],
+    ["lh", "lhwaltz", ["Walzer (3/4)", "Waltz (3/4)", "Вальс (3/4)"], (c, B) => { const ch = plVoice(c.pcs, null).v.map(p => p - 12); return [N0(0, 1, c.lo, "L", 5), ...ch.map((p, i) => N0(1, 1, p, "L", [3, 2, 1, 1][i])), ...ch.map((p, i) => N0(2, 1, p, "L", [3, 2, 1, 1][i]))].concat(rhHold(c, B)); }, 3],
+    // walking basses (quarter notes; the last one leads into the next chord)
+    ["walk", "w135", ["1 – 3 – 5 – Annäherung von unten", "1 – 3 – 5 – approach from below", "1 – 3 – 5 – подход снизу"], (c, B) => seq([c.lo, c.lo + third(c), c.lo + 7, c.nx - 1], 1, "L").concat(rhHalf(c, B))],
+    ["walk", "wscale", ["Tonleiter aufwärts 1 – 2 – 3 – 5", "Scale up 1 – 2 – 3 – 5", "Гамма вверх 1 – 2 – 3 – 5"], (c, B) => seq([c.lo, c.lo + 2, c.lo + third(c), c.lo + 7], 1, "L").concat(rhHalf(c, B))],
+    ["walk", "wdown", ["Abwärts 8 – 7 – 6 – 5", "Down 8 – 7 – 6 – 5", "Вниз 8 – 7 – 6 – 5"], (c, B) => seq([c.lo + 12, c.lo + (c.q === "maj7" || c.q === "M" ? 11 : 10), c.lo + (third(c) === 3 ? 8 : 9), c.lo + 7], 1, "L").concat(rhHalf(c, B))],
+    ["walk", "wabove", ["1 – 5 – 8 – Annäherung von oben", "1 – 5 – 8 – approach from above", "1 – 5 – 8 – подход сверху"], (c, B) => seq([c.lo, c.lo + 7, c.lo + 12, c.nx + 1], 1, "L").concat(rhHalf(c, B))],
+    ["walk", "w156", ["1 – 5 – 6 – Annäherung", "1 – 5 – 6 – approach", "1 – 5 – 6 – подход"], (c, B) => seq([c.lo, c.lo + 7, c.lo + 9, c.nx - 1], 1, "L").concat(rhHalf(c, B))],
+    ["walk", "woct", ["Oktave + Quinte + Annäherung", "Octave + fifth + approach", "Октава + квинта + подход"], (c, B) => seq([c.lo, c.lo + 12, c.lo + 7, c.nx - 1], 1, "L").concat(rhHalf(c, B))],
+    ["walk", "wblues", ["Blues-Walk 1 – 3 – 5 – 6", "Blues walk 1 – 3 – 5 – 6", "Блюзовый ход 1 – 3 – 5 – 6"], (c, B) => seq([c.lo, c.lo + third(c), c.lo + 7, c.lo + 9], 1, "L").concat(rhHalf(c, B))],
+    ["walk", "wdom", ["1 – 5 unten – 1 – Dominante", "1 – low 5 – 1 – dominant", "1 – нижняя 5 – 1 – доминанта"], (c, B) => seq([c.lo, c.lo - 5, c.lo, c.nx + 7 > c.lo + 9 ? c.nx - 5 : c.nx + 7], 1, "L").concat(rhHalf(c, B))],
+    // chord rhythms (the right hand plays the chords, the left hand holds the root)
+    ["chd", "cwhole", ["Ganze Noten", "Whole notes", "Целые"], (c, B) => lhHold(c, B).concat(rhHold(c, B))],
+    ["chd", "chalf", ["Halbe", "Halves", "Половинные"], (c, B) => lhHold(c, B).concat(rhHalf(c, B))],
+    ["chd", "cquart", ["Viertel-Puls", "Quarter pulse", "Четверти"], (c, B) => lhHold(c, B).concat([0, 1, 2, 3].flatMap(t => c.v.map((p, i) => N0(t, 1, p, "R", plFingR(c.v.length, c.inv)[i]))))],
+    ["chd", "ceighth", ["Achtel-Puls", "Eighth pulse", "Восьмые"], (c, B) => lhHold(c, B).concat([0, .5, 1, 1.5, 2, 2.5, 3, 3.5].flatMap(t => c.v.map((p, i) => N0(t, .5, p, "R", plFingR(c.v.length, c.inv)[i]))))],
+    ["chd", "ccharl", ["Charleston", "Charleston", "Чарльстон"], (c, B) => lhHold(c, B).concat([[0, 1.5], [1.5, .5]].flatMap(([t, d]) => c.v.map(p => N0(t, d, p, "R"))))],
+    ["chd", "c332", ["3 + 3 + 2", "3 + 3 + 2", "3 + 3 + 2"], (c, B) => lhHold(c, B).concat([[0, 1.5], [1.5, 1.5], [3, 1]].flatMap(([t, d]) => c.v.map(p => N0(t, d, p, "R"))))],
+    ["chd", "cskank", ["Offbeat auf 2 und 4", "Offbeat on 2 and 4", "Слабые доли 2 и 4"], (c, B) => [N0(0, 1, c.lo, "L", 5), N0(2, 1, c.lo, "L", 5)].concat([1, 3].flatMap(t => c.v.map(p => N0(t, .5, p, "R"))))],
+    ["chd", "coff", ["Offbeat-Achtel", "Offbeat eighths", "Восьмые на слабые"], (c, B) => lhHold(c, B).concat([.5, 1.5, 2.5, 3.5].flatMap(t => c.v.map(p => N0(t, .5, p, "R"))))],
+    ["chd", "cballad", ["Ballade 1 – 3 – 4 und", "Ballad 1 – 3 – 4 and", "Баллада 1 – 3 – 4 и"], (c, B) => lhHold(c, B).concat([[0, 2], [2, 1.5], [3.5, .5]].flatMap(([t, d]) => c.v.map(p => N0(t, d, p, "R"))))],
+    ["chd", "cbossa", ["Bossa Nova", "Bossa nova", "Босса-нова"], (c, B) => [N0(0, 1.5, c.lo, "L", 5), N0(1.5, .5, c.lo + 7, "L", 1), N0(2, 1.5, c.lo + 7, "L", 1), N0(3.5, .5, c.lo, "L", 5)].concat((c.bar % 2 ? [1, 2.5] : [0, 1.5, 3]).flatMap(t => c.v.map(p => N0(t, .5, p, "R"))))],
+    ["chd", "cpush", ["Vorgezogen (Push auf 4 und)", "Anticipation (push on 4 and)", "Опережение (на 4 и)"], (c, B) => lhHold(c, B).concat([0, 1, 2].flatMap(t => c.v.map(p => N0(t, 1, p, "R"))), (c.nv || c.v).map(p => N0(3.5, .5, p, "R")))],
+    ["chd", "cwaltz", ["Walzer-Akkorde (3/4)", "Waltz chords (3/4)", "Вальсовые аккорды (3/4)"], (c, B) => [N0(0, 1, c.lo, "L", 5)].concat([1, 2].flatMap(t => c.v.map(p => N0(t, 1, p, "R")))), 3],
+    // right-hand figures (the left hand holds the root)
+    ["rh", "farp", ["Arpeggio aufwärts 1 – 3 – 5 – 8", "Arpeggio up 1 – 3 – 5 – 8", "Арпеджио вверх 1 – 3 – 5 – 8"], (c, B) => lhHold(c, B).concat(seq([...c.v.slice(0, 3), c.v[0] + 12, ...c.v.slice(0, 3), c.v[0] + 12], .5, "R", [1, 2, 3, 5]))],
+    ["rh", "farpud", ["Arpeggio auf und ab", "Arpeggio up and down", "Арпеджио вверх-вниз"], (c, B) => lhHold(c, B).concat(seq([c.v[0], c.v[1], c.v[2], c.v[0] + 12, c.v[2], c.v[1], c.v[0], c.v[1]], .5, "R", [1, 2, 3, 5, 3, 2, 1, 2]))],
+    ["rh", "falb", ["Alberti rechts", "Alberti right hand", "Альберти правой"], (c, B) => lhHold(c, B).concat(seq([c.v[0], c.v[2], c.v[1], c.v[2], c.v[0], c.v[2], c.v[1], c.v[2]], .5, "R", [1, 5, 3, 5]))],
+    ["rh", "fthirds", ["Wechselnde Zweiklänge", "Alternating dyads", "Чередование двузвучий"], (c, B) => lhHold(c, B).concat([0, .5, 1, 1.5, 2, 2.5, 3, 3.5].flatMap((t, i) => (i % 2 ? [c.v[1], c.v[2]] : [c.v[0], c.v[1]]).map(p => N0(t, .5, p, "R"))))],
+    ["rh", "fmel", ["Akkord + Oberstimme", "Chord + top voice", "Аккорд + верхний голос"], (c, B) => lhHold(c, B).concat(c.v.map(p => N0(0, 1, p, "R")), [N0(1, 1, c.v[2], "R", 5), N0(2, 1, c.v[1], "R", 3), N0(3, 1, c.v[2], "R", 5)])],
+    ["rh", "foct", ["Oktav-Pendel", "Octave rock", "Октавный маятник"], (c, B) => lhHold(c, B).concat(seq(Array(8).fill(0).map((_, i) => i % 2 ? c.v[0] + 12 : c.v[0]), .5, "R", [1, 5]))],
+    ["rh", "fsus", ["Sus4 → Terz", "Sus4 → third", "Sus4 → терция"], (c, B) => { const s = c.v.map(p => mod12(p - c.r) === mod12(third(c)) ? p + (third(c) === 3 ? 2 : 1) : p); return lhHold(c, B).concat(s.map(p => N0(0, 2, p, "R")), c.v.map(p => N0(2, 2, p, "R"))); }],
+    ["rh", "f56", ["5 – 6 – Pendel", "5 – 6 rock", "5 – 6 маятник"], (c, B) => { const s = c.v.map(p => mod12(p - c.r) === 7 ? p + 2 : p); return lhHold(c, B).concat([0, 2].flatMap(t => c.v.map(p => N0(t, 1, p, "R"))), [1, 3].flatMap(t => s.map(p => N0(t, 1, p, "R")))); }],
+    ["rh", "f16", ["Sechzehntel 1 – 3 – 5 – 3", "Sixteenths 1 – 3 – 5 – 3", "Шестнадцатые 1 – 3 – 5 – 3"], (c, B) => lhHold(c, B).concat(seq(Array(16).fill(0).map((_, i) => [c.v[0], c.v[1], c.v[2], c.v[1]][i % 4]), .25, "R", [1, 2, 4, 2]))],
+    ["rh", "ftrip", ["Triolen-Arpeggio", "Triplet arpeggio", "Триольное арпеджио"], (c, B) => lhHold(c, B).concat(seq(Array(12).fill(0).map((_, i) => c.v[i % 3]), 1 / 3, "R", [1, 2, 3]))]
+  ];
+  const PL_GROUPS = ["lh", "walk", "chd", "rh"];
+
+  /* ---------- scale fingerings (one octave up, 8 notes; 1 = thumb), the usual ones ---------- */
+  const PL_FS = {   // major by tonic pitch class: [right, left]
+    M: { 0: ["12312345", "54321321"], 7: ["12312345", "54321321"], 2: ["12312345", "54321321"], 9: ["12312345", "54321321"], 4: ["12312345", "54321321"],
+      11: ["12312345", "43214321"], 5: ["12341234", "54321321"], 10: ["41231234", "32143213"], 3: ["31234123", "32143213"], 8: ["34123123", "32143213"], 1: ["23123412", "32143213"], 6: ["23412312", "43213214"] },
+    m: { 9: ["12312345", "54321321"], 4: ["12312345", "54321321"], 11: ["12312345", "43214321"], 2: ["12312345", "54321321"], 7: ["12312345", "54321321"], 0: ["12312345", "54321321"],
+      5: ["12341234", "54321321"], 6: ["34123123", "43213214"], 1: ["34123123", "32143213"], 8: ["34123123", "32143213"], 3: ["31234123", "21432132"], 10: ["41231234", "21321432"] }
+  };
+  const PL_KEYNAME = (r, mi) => fullKey(thKey(r, mi ? "aeolian" : "ionian"));
+
+  /* ---------- building a piece: { title, bpm, beats per bar, notes [{t, d, p, h, f, lab}] } ---------- */
+  function plPattern(pid, r, progId, bars) {
+    const P = PL_PAT.find(x => x[1] === pid), pr = PL_PROG.find(x => x.id === progId) || PL_PROG[0], B = P[4] || 4;
+    const key = thKey(r, pr.mi ? "aeolian" : "ionian"), out = [];
+    const n = Math.max(bars || 0, pr.ch.length), chs = Array.from({ length: n }, (_, i) => pr.ch[i % pr.ch.length]);
+    let prev = null; const vs = chs.map(([o, q]) => { const pcs = PL_Q[q].map(x => mod12(r + o + x)), vv = plVoice(pcs, prev); prev = vv.v; return { pcs, q, vv, o }; });
+    chs.forEach((_, i) => {
+      const a = vs[i], nx = vs[(i + 1) % n], c = { r: a.pcs[0], pcs: a.pcs, q: a.q, lo: plLh(a.pcs[0]), nx: plLh(nx.pcs[0]), v: a.vv.v, inv: a.vv.inv, nv: nx.vv.v, bar: i };
+      P[3](c, B).forEach(x => out.push(Object.assign(x, { t: x.t + i * B })));
+    });
+    return { title: plNm(P[2]), sub: `${PL_KEYNAME(r, pr.mi)} · ${plNm(pr.n)}`, bpm: P[0] === "walk" ? 110 : B === 3 ? 120 : 90, B, key, notes: plLabel(out, key) };
+  }
+  function plScaleNotes(r, mi, sc) {
+    const st = sc ? STEPS[sc].slice(0, 7) : mi ? [0, 2, 3, 5, 7, 8, 11] : [0, 2, 4, 5, 7, 9, 11];
+    const base = mod12(r) > 6 ? mod12(r) - 12 : mod12(r);
+    return st.map(x => base + x).concat(base + 12);
+  }
+  function plTech(kind, r, mi, sc) {
+    const key = thKey(r, sc || (mi ? "aeolian" : "ionian")), up = plScaleNotes(r, mi, sc), out = [], t = PLT();
+    const fs = !sc || ["ionian", "aeolian", "harmonic"].includes(sc) ? PL_FS[mi ? "m" : "M"][mod12(r)] : null;
+    if (kind === "scale") {
+      const fr = fs ? fs[0].split("").map(Number) : [], fl = fs ? fs[1].split("").map(Number) : [];
+      const run = up.concat(up.slice(0, 7).reverse()), fR = fr.concat(fr.slice(0, 7).reverse()), fL = fl.concat(fl.slice(0, 7).reverse());
+      run.forEach((p, i) => { out.push(N0(i * .5, .5, p, "R", fR[i])); out.push(N0(i * .5, .5, p - 12, "L", fL[i])); });
+    } else if (kind === "five") {
+      const five = up.slice(0, 5), run = five.concat(five.slice(0, 4).reverse());
+      run.forEach((p, i) => { out.push(N0(i, 1, p, "R", [1, 2, 3, 4, 5, 4, 3, 2, 1][i])); out.push(N0(i, 1, p - 12, "L", [5, 4, 3, 2, 1, 2, 3, 4, 5][i])); });
+    } else if (kind === "inv" || kind === "invb") {
+      const tri = [up[0], up[2], up[4]], invs = [tri, [tri[1], tri[2], tri[0] + 12], [tri[2], tri[0] + 12, tri[1] + 12], [tri[0] + 12, tri[1] + 12, tri[2] + 12]];
+      const seqI = invs.concat(invs.slice(0, 3).reverse()), fi = [0, 1, 2, 0, 2, 1, 0];
+      seqI.forEach((v, i) => {
+        v.forEach((p, j) => {
+          const t0 = kind === "inv" ? i * 2 : i * 2 + j * .5, d = kind === "inv" ? 2 : 2 - j * .5;
+          out.push(N0(t0, d, p, "R", plFingR(3, fi[i])[j])); out.push(N0(t0, d, p - 12, "L", plFingL(3, fi[i])[2 - j] || 0));
+        });
+      });
+    } else if (kind === "cad") {
+      const cads = mi ? [[0, "m"], [5, "m"], [7, "M"], [0, "m"]] : [[0, "M"], [5, "M"], [7, "M"], [0, "M"]];
+      let prev = null; cads.forEach(([o, q], i) => { const pcs = PL_Q[q].map(x => mod12(r + o + x)), vv = plVoice(pcs, prev); prev = vv.v; vv.v.forEach((p, j) => out.push(N0(i * 4, 4, p, "R", plFingR(3, vv.inv)[j]))); out.push(N0(i * 4, 4, plLh(pcs[0]), "L", 5)); });
+    }
+    return { title: t.tech[kind], sub: fullKey(key), bpm: kind === "scale" ? 80 : 72, B: 4, key, notes: plLabel(out, key), fing: !!fs || kind !== "scale" };
+  }
+  function plWarmPiece(key) {
+    const mi = ["aeolian", "harmonic", "melodic", "dorian", "phrygian", "locrian", "phrygdom"].includes(okSc(key.sc));
+    const parts = [plTech("five", key.r, mi), plTech("scale", key.r, mi, okSc(key.sc) === "melodic" ? "harmonic" : okSc(key.sc)), plTech("inv", key.r, mi)];
+    const out = []; let t0 = 0;
+    parts.forEach(pc => { pc.notes.forEach(n => out.push(Object.assign({}, n, { t: n.t + t0 }))); t0 += Math.ceil((Math.max(...pc.notes.map(n => n.t + n.d)) + .01) / 4) * 4 + 4; });
+    return { title: PLT().warmT(shortKey(key)), sub: PLT().warmTip, bpm: 76, B: 4, key, notes: out, fing: true };
+  }
+  /* note names in the piece's key */
+  function plLabel(notes, key) { notes.forEach(n => { const d = degOf(key, n.p); n.lab = letterName(key, d.k, n.p); }); return notes; }
+
+  /* ---------- your songs: melody → right hand, accompaniment / roots / chords → left hand ---------- */
+  function plSong(id, lh) {
+    const s = SONGS[id]; if (!s) return null;
+    const out = []; let key0 = null;
+    allSegs(s).forEach(g => {
+      const sec = g.sec, key = sec.key; key0 = key0 || key;
+      sec.notes.forEach(n => out.push({ t: (g.x0 + n.s) / 4, d: n.len / 4, p: kSemi(key, n.k, n.a), h: "R", f: 0, lab: degName(key, n.k, n.a) }));
+      if (lh === "acc") (sec.acc || []).forEach(z => { const d = degOf(key, z.p); out.push({ t: (g.x0 + z.s) / 4, d: z.len / 4, p: z.p, h: "L", f: 0, lab: letterName(key, d.k, z.p) }); });
+      else if (lh === "root" || lh === "chd") sec.chords.forEach(c => {
+        if (sec.src === "claude" && !sec.notes.length) return;
+        const ci = chordInfo(key, c), lo = plLh(ci.root);
+        const ps = lh === "root" ? [lo] : [lo].concat(chordTones(key, c).slice(1, 3).map(x => lo + 12 + mod12(x.p - lo)));   // bass note, then 3rd and 5th in the octave above
+        ps.forEach(p => { const d = degOf(key, p); out.push({ t: (g.x0 + c.s) / 4, d: c.len / 4, p, h: "L", f: 0, lab: letterName(key, d.k, p) }); });
+      });
+    });
+    const m = meterOf(s.sections[0]);
+    return { title: songTitle(s), sub: s.a || "", bpm: s.bpm || 100, B: m[0] * 4 / m[1], key: key0, notes: out.sort((a, b) => a.t - b.t), song: id };
+  }
+  const plSongs = () => Object.values(SONGS).filter(s => s.id !== "sketch" && hasData(s) && s.sections.some(x => x.notes.length || (x.acc && x.acc.length)));
+
+  /* ---------- pieces: "E5:1 D#5:.5 r:1 C3+E3+G3:2" → notes, one after the other ---------- */
+  const plP = s => { const m = /^([A-G])([#b]?)(-?\d)$/.exec(s); return m ? ({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + 12 * (+m[3] - 4)) : null; };
+  function plMel(str, h, t0, fing) {
+    const out = []; let t = t0 || 0, i = 0;
+    str.replace(/\|/g, " ").trim().split(/\s+/).forEach(tok => {
+      const [ps, ds] = tok.split(":"), d = ds ? +ds : 1;
+      if (ps !== "r") ps.split("+").forEach(x => { const p = plP(x); if (p != null) out.push(N0(t, d, p, h, fing ? fing[i] || 0 : 0)); });
+      if (ps !== "r") i++;
+      t += d;
+    });
+    return out;
+  }
+  const C_MAJ = { r: 0, sc: "ionian", sp: 0 };
+  const PL_TUT = [
+    () => ({ notes: plMel("C4 D4 E4 F4 G4 F4 E4 D4 C4:2 r:2", "R", 0, [1, 2, 3, 4, 5, 4, 3, 2, 1]), bpm: 72 }),
+    () => ({ notes: plMel("C3 D3 E3 F3 G3 F3 E3 D3 C3:2 r:2", "L", 0, [5, 4, 3, 2, 1, 2, 3, 4, 5]), bpm: 72 }),
+    () => ({ notes: plMel("E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4:1.5 D4:.5 D4:2", "R", 0, [3, 3, 4, 5, 5, 4, 3, 2, 1, 1, 2, 3, 3, 2, 2]).concat(plMel("C3:4 G2:4 C3:4 G2:4", "L", 0, [5, 5, 5, 5])), bpm: 80 })
+  ];
+  const ODE = "E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4:1.5 D4:.5 D4:2 | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4:1.5 C4:.5 C4:2";
+  const TWINKLE = "C4 C4 G4 G4 | A4 A4 G4:2 | F4 F4 E4 E4 | D4 D4 C4:2 | G4 G4 F4 F4 | E4 E4 D4:2 | G4 G4 F4 F4 | E4 E4 D4:2 | C4 C4 G4 G4 | A4 A4 G4:2 | F4 F4 E4 E4 | D4 D4 C4:2";
+  const JAKOB = "C4 D4 E4 C4 | C4 D4 E4 C4 | E4 F4 G4:2 | E4 F4 G4:2 | G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 | G4:.5 A4:.5 G4:.5 F4:.5 E4 C4 | C4 G3 C4:2 | C4 G3 C4:2";
+  const oct = (str, n) => str.replace(/([A-G][#b]?)(-?\d)/g, (_, a, o) => a + (+o + n));
+  function plBach() {   // J. S. Bach, Prelude in C major BWV 846, bars 1–8
+    const bars = [["C3", "E3", "G3", "C4", "E4"], ["C3", "D3", "A3", "D4", "F4"], ["B2", "D3", "G3", "D4", "F4"], ["C3", "E3", "G3", "C4", "E4"], ["C3", "E3", "A3", "E4", "A4"], ["C3", "D3", "F#3", "A3", "D4"], ["B2", "D3", "G3", "D4", "G4"], ["B2", "C3", "E3", "G3", "C4"]];
+    const out = []; bars.forEach((b, i) => [0, 2].forEach(h => { const t = i * 4 + h, p = b.map(plP); out.push(N0(t, 2, p[0], "L", 5), N0(t + .25, 1.75, p[1], "L", 2)); [2, 3, 4, 2, 3, 4].forEach((k, j) => out.push(N0(t + .5 + j * .25, .25, p[k], "R", [1, 3, 5, 1, 3, 5][j]))); }));
+    out.push(N0(32, 4, plP("C3"), "L", 5), N0(32, 4, plP("C4"), "R", 1), N0(32, 4, plP("E4"), "R", 3), N0(32, 4, plP("G4"), "R", 5));
+    return out;
+  }
+  function plElise() {  // L. v. Beethoven, Für Elise, opening (3/8: a bar is 1.5 beats)
+    const out = plMel("E5:.25 D#5:.25 E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25", "R", 0);
+    const arp = (t, top, lh, rh) => { out.push(N0(t, .5, plP(top), "R")); lh.forEach((x, i) => out.push(N0(t + i * .25, .25, plP(x), "L", [5, 2, 1][i]))); rh.forEach((x, i) => out.push(N0(t + .75 + i * .25, .25, plP(x), "R"))); };
+    arp(2, "A4", ["A2", "E3", "A3"], ["C4", "E4", "A4"]); arp(3.5, "B4", ["E2", "E3", "G#3"], ["E4", "G#4", "B4"]); arp(5, "C5", ["A2", "E3", "A3"], ["E4", "E5", "D#5"]);
+    plMel("E5:.25 D#5:.25 E5:.25 B4:.25 D5:.25 C5:.25", "R", 6.5).forEach(n => out.push(n));
+    arp(8, "A4", ["A2", "E3", "A3"], ["C4", "E4", "A4"]); arp(9.5, "B4", ["E2", "E3", "G#3"], ["E4", "C5", "B4"]);
+    out.push(N0(11, 1.5, plP("A4"), "R"), N0(11, .25, plP("A2"), "L", 5), N0(11.25, .25, plP("E3"), "L", 2), N0(11.5, 1, plP("A3"), "L", 1));
+    return out;
+  }
+  function plSatie() {  // E. Satie, Gymnopédie No. 1, bars 1–10 (3/4)
+    const out = [];
+    for (let b = 0; b < 10; b++) { const g = b % 2 === 0; out.push(N0(b * 3, 1, plP(g ? "G2" : "D2"), "L", 5)); (g ? ["B3", "D4", "F#4"] : ["A3", "C#4", "F#4"]).forEach((x, i) => out.push(N0(b * 3 + 1, 2, plP(x), "L", [3, 2, 1][i]))); }
+    plMel("r:13 F#5 A5 | G5 F#5 C#5 | B4 C#5 D5 | A4:3 | F#4:6", "R", 0).forEach(n => out.push(n));
+    return out;
+  }
+  function plMoon() {   // L. v. Beethoven, "Moonlight" Sonata, 1st movement, bars 1–5
+    const out = [], tri = (t, ps, n) => { for (let i = 0; i < n; i++) ps.forEach((x, j) => out.push(N0(t + (i * 3 + j) / 3, 1 / 3, plP(x), "R", [1, 2, 5][j]))); };
+    const bass = (t, d, a) => a.forEach((x, i) => out.push(N0(t, d, plP(x), "L", i ? 1 : 5)));
+    bass(0, 4, ["C#2", "C#3"]); tri(0, ["G#3", "C#4", "E4"], 4);
+    bass(4, 4, ["B1", "B2"]); tri(4, ["G#3", "C#4", "E4"], 4);
+    bass(8, 2, ["A1", "A2"]); tri(8, ["A3", "C#4", "E4"], 2); bass(10, 2, ["F#1", "F#2"]); tri(10, ["A3", "D4", "F#4"], 2);
+    bass(12, 4, ["G#1", "G#2"]); tri(12, ["G#3", "C4", "F#4"], 1); tri(13, ["G#3", "C#4", "E4"], 1); tri(14, ["G#3", "C#4", "D#4"], 1); tri(15, ["F#3", "C4", "D#4"], 1);
+    bass(16, 4, ["C#2", "C#3"]); ["G#3", "C#4", "E4"].forEach((x, j) => out.push(N0(16, 4, plP(x), "R", [1, 2, 5][j])));
+    return out;
+  }
+  /* the ladder: easy to hard; [id, title, composer, notes(), bpm, beats per bar, key] */
+  const PL_LAD = [
+    ["entchen", ["Alle meine Entchen", "All My Little Ducklings", "Все мои утята"], ["Volkslied", "folk song", "народная"], () => plMel("C4 D4 E4 F4 | G4:2 G4:2 | A4 A4 A4 A4 | G4:4 | A4 A4 A4 A4 | G4:4 | F4 F4 F4 F4 | E4:2 E4:2 | D4 D4 D4 D4 | C4:4", "R"), 96, 4, C_MAJ],
+    ["haenschen", ["Hänschen klein", "Hänschen klein", "Гансик маленький"], ["Volkslied", "folk song", "народная"], () => plMel("G4 E4 E4:2 | F4 D4 D4:2 | C4 D4 E4 F4 | G4 G4 G4:2 | G4 E4 E4:2 | F4 D4 D4:2 | C4 E4 G4 G4 | C4:4", "R"), 100, 4, C_MAJ],
+    ["twinkle", ["Morgen kommt der Weihnachtsmann", "Twinkle, Twinkle, Little Star", "Ах, скажу я вам, мама"], ["Volkslied", "folk song", "народная"], () => plMel(TWINKLE, "R"), 100, 4, C_MAJ],
+    ["jakob", ["Bruder Jakob", "Frère Jacques", "Братец Яков"], ["Volkslied", "folk song", "народная"], () => plMel(JAKOB, "R"), 100, 4, C_MAJ],
+    ["ode1", ["Ode an die Freude (rechts)", "Ode to Joy (right hand)", "Ода к радости (правая)"], ["Beethoven", "Beethoven", "Бетховен"], () => plMel(ODE, "R"), 100, 4, C_MAJ],
+    ["ode2", ["Ode an die Freude (beide Hände)", "Ode to Joy (both hands)", "Ода к радости (обе руки)"], ["Beethoven", "Beethoven", "Бетховен"], () => plMel(ODE, "R").concat(plMel("C3:4 G2:4 C3:4 G2:4 C3:4 G2:4 C3:4 G2:2 C3:2", "L")), 96, 4, C_MAJ],
+    ["twinkle2", ["Morgen kommt der Weihnachtsmann (beide Hände)", "Twinkle, Twinkle (both hands)", "Ах, скажу я вам (обе руки)"], ["Volkslied", "folk song", "народная"], () => plMel(TWINKLE, "R").concat(plMel("C3:4 F3:2 C3:2 F3:2 C3:2 G2:2 C3:2 C3:2 F3:2 C3:2 G2:2 C3:2 F3:2 C3:2 G2:2 C3:4 F3:2 C3:2 F3:2 C3:2 G2:2 C3:2", "L")), 96, 4, C_MAJ],
+    ["kanon", ["Bruder Jakob als Kanon", "Frère Jacques as a round", "Братец Яков каноном"], ["Volkslied", "folk song", "народная"], () => plMel(JAKOB, "R").concat(plMel(oct(JAKOB, -1).split("|").slice(0, 6).join("|"), "L", 8)), 96, 4, C_MAJ],
+    ["bach", ["Präludium C-Dur (Takt 1–8)", "Prelude in C major (bars 1–8)", "Прелюдия до мажор (такты 1–8)"], ["J. S. Bach, BWV 846", "J. S. Bach, BWV 846", "И. С. Бах, BWV 846"], plBach, 60, 4, C_MAJ],
+    ["satie", ["Gymnopédie Nr. 1 (Anfang)", "Gymnopédie No. 1 (opening)", "Гимнопедия № 1 (начало)"], ["Erik Satie", "Erik Satie", "Эрик Сати"], plSatie, 72, 3, { r: 2, sc: "ionian", sp: 0 }],
+    ["moon", ["Mondscheinsonate (Anfang)", "Moonlight Sonata (opening)", "Лунная соната (начало)"], ["L. v. Beethoven, op. 27/2", "L. v. Beethoven, op. 27/2", "Л. ван Бетховен, op. 27/2"], plMoon, 54, 4, { r: 1, sc: "aeolian", sp: 1 }],
+    ["elise", ["Für Elise (Anfang)", "Für Elise (opening)", "К Элизе (начало)"], ["L. v. Beethoven, WoO 59", "L. v. Beethoven, WoO 59", "Л. ван Бетховен, WoO 59"], plElise, 66, 1.5, { r: 9, sc: "aeolian", sp: 0 }]
+  ];
+
+  /* ---------- settings, scores (this browser) ---------- */
+  const PL_DEF = { R: true, L: true, wait: false, tempo: 100, col: true, lab: true, fing: true, full: false, input: "side", lat: 0, key: 0, mi: false, prog: "pop", grp: "lh", lh: "acc", split: true, tab: "lib", best: {}, done: {} };
+  let PL;
+  try { PL = Object.assign({}, PL_DEF, JSON.parse(localStorage.getItem("klangsaeule-play") || "{}")); } catch (e) { PL = Object.assign({}, PL_DEF); }
+  if (!PL.best || typeof PL.best !== "object") PL.best = {}; if (!PL.done || typeof PL.done !== "object") PL.done = {};
+  const plSave = () => { try { localStorage.setItem("klangsaeule-play", JSON.stringify(PL)); } catch (e) {} };
+  let plEl = null, plSel = null, plPiece = null;
+
+  /* a selection → a piece, and the id its scores and sheet music are kept under */
+  function plBuild(sel) {
+    if (!sel) return null;
+    let pc = null;
+    if (sel.k === "pat") pc = plPattern(sel.id, sel.r, sel.prog);
+    else if (sel.k === "tech") pc = plTech(sel.id, sel.r, sel.mi);
+    else if (sel.k === "warm") pc = plWarmPiece(thKey(sel.r, sel.sc));
+    else if (sel.k === "tut") { const x = PL_TUT[sel.i](); pc = { title: PLT().tutT[sel.i], sub: PLT().tut[sel.i], bpm: x.bpm, B: 4, key: C_MAJ, notes: plLabel(x.notes, C_MAJ), fing: true }; }
+    else if (sel.k === "lad") { const e = PL_LAD.find(x => x[0] === sel.id); if (e) pc = { title: plNm(e[1]), sub: plNm(e[2]), bpm: e[4], B: e[5], key: e[6], notes: plLabel(e[3](), e[6]), fing: true }; }
+    else if (sel.k === "song") { const s0 = SONGS[sel.id], hasAcc = !!(s0 && s0.sections.some(x => x.acc && x.acc.length)); let lh = sel.lh || PL.lh; if (lh === "acc" && !hasAcc) lh = "chd"; pc = plSong(sel.id, lh); if (pc) pc.lh = lh; }
+    if (!pc) return null;
+    pc.id = sel.k === "pat" ? `pat:${sel.id}:${sel.r}:${sel.prog}` : sel.k === "tech" ? `tech:${sel.id}:${sel.r}:${sel.mi ? "m" : "M"}` : sel.k === "warm" ? `warm:${sel.r}:${sel.sc}`
+      : sel.k === "tut" ? `tut:${sel.i}` : sel.k === "lad" ? `lad:${sel.id}` : `song:${sel.id}`;
+    pc.sheetId = sel.k === "song" ? "song:" + sel.id : sel.k === "lad" ? "lad:" + sel.id : sel.k === "pat" ? "pat:" + sel.id : sel.k === "tech" ? "tech:" + sel.id : sel.k;
+    pc.hands = ["R", "L"].filter(h => pc.notes.some(n => n.h === h));
+    return pc;
+  }
+  const plGrade = a => a >= 95 ? "S" : a >= 90 ? "A" : a >= 80 ? "B" : a >= 70 ? "C" : "D";
+  const plModeOf = () => (PL.R ? "R" : "") + (PL.L ? "L" : "");
+  /* the ladder: the first three are open; clearing one with both hands opens the next three */
+  function plOpenUpTo() { let m = 2; PL_LAD.forEach((e, i) => { if (PL.done["lad:" + e[0]]) m = Math.max(m, i + 3); }); return m; }
+
+  /* ---------- the selection screen ---------- */
+  const plKeyRow = (withMi) => `<div class="plkeys">${[0, 7, 2, 9, 4, 11, 6, 1, 8, 3, 10, 5].map(r => `<button data-pl="key" data-r="${r}" class="${PL.key === r ? "on" : ""}">${esc(shortKey(thKey(r, PL.mi ? "aeolian" : "ionian")).replace(/-?(Dur|Moll|major|minor|мажор|минор)$/i, "").trim())}</button>`).join("")}
+    ${withMi ? `<span class="plsep"></span><button data-pl="mi" data-v="0" class="${!PL.mi ? "on" : ""}">${esc(PLT().major)}</button><button data-pl="mi" data-v="1" class="${PL.mi ? "on" : ""}">${esc(PLT().minor)}</button>` : ""}</div>`;
+  function plCard(sel, title, sub, extra, locked) {
+    const id = plIdOf(sel), b = ["RL", "R", "L"].map(m => PL.best[id + "|" + m]).find(Boolean);
+    return `<div class="plcard${locked ? " lock" : ""}" ${locked ? "" : `data-sel='${esc(JSON.stringify(sel))}'`}><div class="plct"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}${extra || ""}</div>
+      <div class="plcb">${b ? `<span class="plgr g${b.g}">${b.g}</span><small>${b.acc}%</small>` : ""}${locked ? "🔒" : `<button data-pl="hear" title="${esc(PLT().listen)}">▶</button><button data-pl="go" class="plgo">${esc(PLT().go)}</button>`}</div></div>`;
+  }
+  const plIdOf = sel => sel.k === "pat" ? `pat:${sel.id}:${sel.r}:${sel.prog}` : sel.k === "tech" ? `tech:${sel.id}:${sel.r}:${sel.mi ? "m" : "M"}` : sel.k === "tut" ? `tut:${sel.i}` : sel.k === "lad" ? `lad:${sel.id}` : sel.k === "song" ? `song:${sel.id}` : `warm:${sel.r}:${sel.sc}`;
+  function plLibHTML() {
+    const t = PLT(), i = PLI(), open = plOpenUpTo();
+    let h = `<p class="hint">${esc(t.micNo)}</p>`;
+    h += `<section><h4>${esc(t.gTut)}</h4><div class="plgrid">${PL_TUT.map((_, k) => plCard({ k: "tut", i: k }, t.tutT[k], t.tut[k])).join("")}</div></section>`;
+    h += `<section><h4>${esc(t.gTech)}</h4><p class="hint">${esc(t.gTechSub)} ${esc(t.fingNote)}</p>${plKeyRow(true)}
+      <div class="plgrid">${["five", "scale", "inv", "invb", "cad"].map(k => plCard({ k: "tech", id: k, r: PL.key, mi: PL.mi }, t.tech[k], PL_KEYNAME(PL.key, PL.mi))).join("")}</div></section>`;
+    const grpN = { lh: t.gLh, walk: t.gWalk, chd: t.gChd, rh: t.gRh }, pr = PL_PROG.find(x => x.id === PL.prog) || PL_PROG[0];
+    h += `<section><h4>${esc(state.lang === "ru" ? "Паттерны" : state.lang === "en" ? "Patterns" : "Muster")}</h4><p class="hint">${esc(t.gPatSub(PL_PAT.length))}</p>
+      <div class="plgtabs">${PL_GROUPS.map(g => `<button data-pl="grp" data-g="${g}" class="${PL.grp === g ? "on" : ""}">${esc(grpN[g])} <small>${PL_PAT.filter(p => p[0] === g).length}</small></button>`).join("")}</div>
+      ${plKeyRow(false)}<div class="plprogs"><span class="lbl">${esc(t.prog)}</span>${PL_PROG.map(p => `<button data-pl="prog" data-p="${p.id}" class="${PL.prog === p.id ? "on" : ""}">${esc(plNm(p.n))}</button>`).join("")}</div>
+      <div class="plgrid">${PL_PAT.filter(p => p[0] === PL.grp).map(p => plCard({ k: "pat", id: p[1], r: PL.key, prog: PL.prog }, plNm(p[2]), `${PL_KEYNAME(PL.key, pr.mi)} · ${plNm(pr.n)}${p[4] === 3 ? " · 3/4" : ""}`)).join("")}</div></section>`;
+    const ss = plSongs();
+    h += `<section><h4>${esc(t.gSongs)}</h4><p class="hint">${esc(t.gSongSub)}</p>${ss.length ? `<div class="plgrid">${ss.map(s => plCard({ k: "song", id: s.id }, songTitle(s), s.a || "")).join("")}</div>` : `<p class="hint">${esc(t.noSongs)}</p>`}</section>`;
+    h += `<section><h4>${esc(t.gLadder)}</h4><p class="hint">${esc(t.gLadSub)}</p><div class="plgrid">${PL_LAD.map((e, k) => plCard({ k: "lad", id: e[0] }, `${k + 1}. ${plNm(e[1])}`, plNm(e[2]), PL.done["lad:" + e[0]] ? ` <span class="plok">${esc(t.cleared)}</span>` : "", k > open)).join("")}</div>${open < PL_LAD.length - 1 ? `<p class="hint">${esc(t.lock)}</p>` : ""}</section>`;
+    return h;
+  }
+
+  /* ---------- the engine ---------- */
+  const E = { notes: [], groups: [], t: 0, spb: .6, playing: false, listen: false, waiting: null, waitAt: 0, last: 0, raf: 0, end: 0, fx: [], res: null, lo: -12, hi: 24, press: new Map(), sched: 0, ci: 0, B: 4 };
+  const plOn = h => PL[h] && (!plPiece || plPiece.hands.includes(h));
+  function plPrepare() {
+    const pc = plPiece; plStop(); E.res = null; E.fx = [];
+    if (!pc) return;
+    E.spb = 60 / (pc.bpm * PL.tempo / 100); E.B = pc.B || 4;
+    E.notes = pc.notes.map(n => Object.assign({}, n, { ts: n.t * E.spb, te: (n.t + n.d) * E.spb, hit: 0, g: null })).sort((a, b) => a.ts - b.ts || a.p - b.p);
+    const gs = []; E.notes.forEach(n => { const g = gs.find(x => x.h === n.h && Math.abs(x.ts - n.ts) < .012); if (g) { g.notes.push(n); n.g = g; } else { const ng = { h: n.h, ts: n.ts, t: n.t, notes: [n], st: 0 }; n.g = ng; gs.push(ng); } });
+    E.groups = gs.sort((a, b) => a.ts - b.ts);
+    E.end = E.notes.length ? Math.max(...E.notes.map(n => n.te)) : 0;
+    const ps = E.notes.map(n => n.p); let lo = Math.min(...ps, 0), hi = Math.max(...ps, 12);
+    if (PL.full) { lo = -36; hi = 36; } else { lo -= 2; hi += 2; while (hi - lo < 24) { lo--; hi++; } lo = Math.max(lo, -39); hi = Math.min(hi, 48); }
+    if (IS_ACC[mod12(lo)]) lo--; if (IS_ACC[mod12(hi)]) hi++;
+    E.lo = lo; E.hi = hi; E.t = -E.B * E.spb; E.sched = E.t; E.waiting = null; E.ci = 0;
+    E.res = { R: [], L: [], n: { R: 0, L: 0 } };
+    E.groups.forEach(g => { if (plOn(g.h)) E.res.n[g.h] += PL.input === "keys" ? g.notes.length : 1; });
+  }
+  function plStart(listen) {
+    if (!plPiece) return;
+    if (!E.playing && (E.t > E.end + .2 || E.res && E.res.done)) plPrepare();
+    try { ctxNow(); } catch (e) {}
+    E.listen = !!listen; E.playing = true; E.last = performance.now(); E.sched = Math.max(E.t, E.sched || -1e9);
+    cancelAnimationFrame(E.raf); E.raf = requestAnimationFrame(plTick); plCtl();
+  }
+  function plStop() { E.playing = false; cancelAnimationFrame(E.raf); plCtl(); plDraw(); }
+  function plRestart(listen) { plPrepare(); plStart(listen); }
+  function plTick(now) {
+    if (!E.playing) return;
+    const dt = Math.min(.1, (now - E.last) / 1000); E.last = now;
+    const wasT = E.t;
+    if (!E.waiting) E.t += dt;
+    // count-in clicks and, when listening, the notes themselves (scheduled a little ahead)
+    const ahead = E.t + .12, c0 = ctxNow();
+    if (E.sched < ahead) {
+      for (let b = Math.ceil(E.sched / E.spb - 1e-6); b * E.spb < ahead; b++) if (b * E.spb >= E.sched && b < 0) plClick(c0 + (b * E.spb - E.t), b % E.B === 0 || b === -E.B);
+      E.notes.forEach(n => { if (n.ts >= E.sched && n.ts < ahead && (E.listen ? plOn(n.h) || !PL.R && !PL.L : false)) voice(n.p, c0 + Math.max(0, n.ts - E.t), Math.max(.12, n.te - n.ts), .17); });
+      if (!E.waiting) E.sched = ahead;
+    }
+    if (!E.listen) {
+      // wait for me: stop at the first group of a hand that is on and not yet played
+      if (PL.wait && !E.waiting) { const g = E.groups.find(g => !g.st && plOn(g.h) && g.ts <= E.t); if (g) { E.waiting = g; E.t = g.ts; E.waitAt = now; E.sched = Math.min(E.sched, g.ts + .001); } }
+      if (!PL.wait) E.groups.forEach(g => { if (!g.st && plOn(g.h) && g.ts + .3 < E.t) plMiss(g); });
+    }
+    if (E.t > E.end + .6) { plFinish(); return; }
+    plDraw(); E.raf = requestAnimationFrame(plTick);
+  }
+  function plClick(at, strong) {
+    try { const a = actx, o = a.createOscillator(), g = a.createGain(), t = Math.max(at, a.currentTime); o.frequency.value = strong ? 1600 : 1100; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.25, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .06); o.connect(g).connect(a.destination); o.start(t); o.stop(t + .08); } catch (e) {}
+  }
+  const PL_W = { perfect: 100, good: 75, late: 40, early: 40, miss: 0 };
+  function plRec(h, kind, ms, n) {
+    E.res[h].push({ k: kind, ms, bar: Math.floor(n.t / E.B) + 1 });
+    plFx(kind, ms, h, n.p);
+    plCount();
+  }
+  function plMiss(g) {
+    if (PL.input === "keys") g.notes.forEach(n => { if (!n.hit) { n.hit = -1; plRec(g.h, "miss", null, n); } });
+    else plRec(g.h, "miss", null, g.notes[0]);
+    g.st = -1;
+  }
+  /* a tap: side mode = a hand, key mode = a pitch */
+  function plInput(h, p) {
+    if (!plPiece) return;
+    const now = performance.now();
+    if (!E.playing || E.listen) { if (p != null) voice(p, ctxNow(), .5, .18); else if (h) plFx("tap", null, h); return; }
+    const te = E.t - (E.waiting ? 0 : PL.lat / 1000);
+    let best = null, bd = 1e9;
+    E.groups.forEach(g => {
+      if (g.st || !plOn(g.h)) return;
+      if (p == null && h && g.h !== h && plPiece.hands.length > 1 && PL.R && PL.L) return;
+      if (p != null && !g.notes.some(n => n.p === p && !n.hit)) return;
+      const d = Math.abs(g.ts - te); if (d < bd && (d <= .3 || E.waiting === g)) { bd = d; best = g; }
+    });
+    if (!best) { if (p != null) voice(p, ctxNow(), .4, .12); plFx("stray", null, h || (p < 0 ? "L" : "R"), p); return; }
+    let ms = Math.round((te - best.ts) * 1000), kind;
+    if (E.waiting === best) { const w = now - E.waitAt; kind = w <= 120 ? "perfect" : w <= 300 ? "good" : "late"; ms = Math.round(w); }
+    else kind = Math.abs(ms) <= 50 ? "perfect" : Math.abs(ms) <= 110 ? "good" : ms > 0 ? "late" : "early";
+    const c = ctxNow();
+    if (p != null) {
+      const n = best.notes.find(n => n.p === p && !n.hit); n.hit = 1; voice(p, c, Math.max(.15, n.te - n.ts), .2); plRec(best.h, kind, ms, n);
+      if (best.notes.every(n => n.hit)) best.st = 1;
+    } else { best.notes.forEach(n => { n.hit = 1; voice(n.p, c, Math.max(.15, n.te - n.ts), .2 / Math.sqrt(best.notes.length)); }); best.st = 1; plRec(best.h, kind, ms, best.notes[0]); }
+    if (E.waiting && best.st) { E.waiting = null; E.last = performance.now(); }
+  }
+  function plFx(kind, ms, h, p) { E.fx.push({ kind, ms, h, p, at: performance.now() }); if (E.fx.length > 30) E.fx.shift(); if (!E.playing) plDraw(); }
+  function plStats(arr) {
+    const n = arr.length, pts = arr.reduce((a, x) => a + PL_W[x.k], 0), ms = arr.filter(x => x.ms != null && x.k !== "miss");
+    const avg = ms.length ? Math.round(ms.reduce((a, x) => a + x.ms, 0) / ms.length) : 0;
+    const c = k => arr.filter(x => x.k === k).length;
+    return { n, acc: n ? Math.round(pts / n) : 0, avg, perfect: c("perfect"), good: c("good"), late: c("late"), early: c("early"), miss: c("miss") };
+  }
+  function plCount() {
+    const box = plEl && plEl.querySelector(".plcount"); if (!box || !E.res) return;
+    const all = E.res.R.concat(E.res.L), s = plStats(all), t = PLT();
+    box.innerHTML = `<span class="k perfect">${esc(t.perfect)} ${s.perfect}</span><span class="k good">${esc(t.good)} ${s.good}</span><span class="k late">${esc(t.late)}/${esc(t.early)} ${s.late + s.early}</span><span class="k miss">${esc(t.miss)} ${s.miss}</span><b>${s.n ? s.acc + "%" : ""}</b>`;
+  }
+  function plFinish() {
+    E.playing = false; cancelAnimationFrame(E.raf);
+    E.groups.forEach(g => { if (!g.st && plOn(g.h) && !E.listen) plMiss(g); });
+    if (E.listen) { E.t = -E.B * E.spb; plPrepare(); plCtl(); plDraw(); return; }
+    const t = PLT(), all = E.res.R.concat(E.res.L), s = plStats(all), mode = plModeOf(), key = plPiece.id + "|" + mode;
+    const old = PL.best[key], g = plGrade(s.acc);
+    let nb = false, unl = 0;
+    if (s.n && (!old || s.acc > old.acc)) { PL.best[key] = { acc: s.acc, g, at: Date.now() }; nb = true; }
+    const allHands = plPiece.hands.every(h => PL[h]);
+    if (plSel && plSel.k === "lad" && allHands && s.acc >= 70 && !PL.done["lad:" + plSel.id]) { const before = plOpenUpTo(); PL.done["lad:" + plSel.id] = Date.now(); unl = Math.max(0, Math.min(PL_LAD.length - 1, plOpenUpTo()) - Math.min(PL_LAD.length - 1, before)); }
+    plSave();
+    E.res.done = true;
+    const hands = ["R", "L"].filter(h => E.res[h].length);
+    const bars = {}; hands.forEach(h => E.res[h].forEach(x => { if (x.ms == null || x.k === "miss") return; const b = bars[x.bar] = bars[x.bar] || { R: [], L: [] }; b[h].push(x.ms); }));
+    const mean = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null;
+    const drift = []; Object.keys(bars).forEach(b => hands.forEach(h => { const m = mean(bars[b][h]); if (m != null && Math.abs(m) >= 60) drift.push([h, +b, m]); }));
+    drift.sort((a, b) => Math.abs(b[2]) - Math.abs(a[2]));
+    const maxAbs = Math.max(120, ...Object.values(bars).flatMap(b => hands.map(h => Math.abs(mean(b[h]) || 0))));
+    const barRows = Object.keys(bars).map(Number).sort((a, b) => a - b).slice(0, 64).map(b => `<div class="plbr"><span>${b}</span>${hands.map(h => { const m = mean(bars[b][h]); if (m == null) return `<i class="z"></i>`; const w = Math.min(50, Math.abs(m) / maxAbs * 50); return `<i class="z"><em class="${h} ${m > 0 ? "lt" : "er"}" style="${m > 0 ? "left:50%" : `left:${50 - w}%`};width:${w}%"></em></i>`; }).join("")}</div>`).join("");
+    const box = plEl.querySelector(".plres"); if (!box) return;
+    box.hidden = false;
+    box.innerHTML = `<div class="plrin"><h3>${esc(t.res)} · ${esc(plPiece.title)}</h3>
+      <div class="plbig"><span class="plgr g${g}">${g}</span><div><b>${s.acc}%</b> ${esc(t.acc)}<br><small>${esc(t.best)}: ${PL.best[key] ? PL.best[key].acc + "%" : "–"} · ${esc(t.mode[mode] || mode)}${nb && old && s.acc > old.acc ? ` · <b>${esc(t.newBest)}</b>` : ""}</small></div></div>
+      ${unl ? `<p class="plok">${esc(t.unlocked(unl))}</p>` : ""}
+      <h4>${esc(t.brk)}</h4>${hands.map(h => { const x = plStats(E.res[h]); return `<p class="plhs"><b class="${h}">${esc(t[h])}</b> ${x.acc}% · ${esc(t.perfect)} ${x.perfect} · ${esc(t.good)} ${x.good} · ${esc(t.late)} ${x.late} · ${esc(t.early)} ${x.early} · ${esc(t.miss)} ${x.miss} · ${esc(t.avg(x.avg))}</p>`; }).join("")}
+      <p class="hint">${drift.length ? drift.slice(0, 3).map(d => esc(t.drift(t[d[0]], d[1], d[2]))).join("<br>") : esc(t.steady)}</p>
+      ${barRows ? `<p class="hint">${esc(t.perBar)}</p><div class="plbars">${barRows}</div>` : ""}
+      <div class="placts"><button data-pl="again">${esc(t.again)}</button><button data-pl="tab" data-tab="lib">${esc(t.tLib)}</button></div></div>`;
+    plCtl();
+  }
+
+  /* ---------- drawing: falling blocks over the keyboard ---------- */
+  const PL_HC = { R: "#3d7be0", L: "#e0782e" }, PL_FX = { perfect: "#6ee7a0", good: "#9fd0ff", late: "#ffb35c", early: "#ffb35c", miss: "#ff6b7a", stray: "#8d8798", tap: "#ece6f3" };
+  function plGeom(W, H) {
+    const whites = []; for (let p = E.lo; p <= E.hi; p++) if (!IS_ACC[mod12(p)]) whites.push(p);
+    const wx = W / whites.length, kh = Math.round(clamp(wx * 4.6, 54, Math.min(150, H * .3))), y0 = H - kh, bw = wx * .62;
+    const xOf = p => { if (!IS_ACC[mod12(p)]) return { x: whites.indexOf(p) * wx, w: wx, black: false }; return { x: (whites.indexOf(p - 1) + 1) * wx - bw / 2, w: bw, black: true }; };
+    return { whites, wx, kh, y0, xOf, W, H };
+  }
+  function plRR(x, a, b, w, h, r) { r = Math.min(r, w / 2, h / 2); x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  function plDraw() {
+    const cv = plEl && !plEl.hidden && plEl.querySelector("#plCv"); if (!cv || !plPiece) return;
+    const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1); if (!W || !H) return;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const G = plGeom(W, H), look = 2.6, pps = G.y0 / look, now = performance.now(), both = plPiece.hands.length > 1;
+    E.gm = G;
+    x.fillStyle = "#15131b"; x.fillRect(0, 0, W, H);
+    for (let p = E.lo; p <= E.hi; p++) { const k = G.xOf(p); if (IS_ACC[mod12(p)]) { x.fillStyle = "rgba(0,0,0,.25)"; x.fillRect(k.x, 0, k.w, G.y0); } else if (mod12(p) === 0) { x.fillStyle = "rgba(255,255,255,.07)"; x.fillRect(k.x, 0, 1, G.y0); } }
+    const barS = E.B * E.spb;
+    for (let b = Math.floor(E.t / barS); b < Math.floor(E.t / barS) + 64; b++) { const y = G.y0 - (b * barS - E.t) * pps; if (y < 0) break; if (y > G.y0) continue; x.fillStyle = "rgba(255,255,255,.13)"; x.fillRect(0, y, W, 1); if (b >= 0) { x.fillStyle = "rgba(255,255,255,.35)"; x.font = "10px system-ui, sans-serif"; x.fillText(String(b + 1), 4, y - 3); } }
+    const sideSplit = PL.input === "side" && both && PL.R && PL.L;
+    if (sideSplit) { x.fillStyle = "rgba(255,255,255,.08)"; x.fillRect(W / 2, 0, 1, G.y0); }
+    // the blocks
+    x.textAlign = "center";
+    for (const n of E.notes) {
+      if (n.ts > E.t + look) break;
+      if (n.te < E.t - .35) continue;
+      const k = G.xOf(n.p); if (k.x < -k.w || k.x > W) continue;
+      const yb = G.y0 - (n.ts - E.t) * pps, yt = G.y0 - (n.te - E.t) * pps, h = Math.max(6, yb - yt - 1), on = plOn(n.h);
+      const c = PL.col ? col(n.p) : PL_HC[n.h];
+      x.globalAlpha = !on ? .18 : n.hit === -1 ? .35 : 1;
+      plRR(x, k.x + 1, yb - h, k.w - 2, h, Math.min(5, k.w / 3)); x.fillStyle = c; x.fill();
+      if (both && PL.col) { x.fillStyle = PL_HC[n.h]; x.fillRect(k.x + 2, yb - h + 1, k.w - 4, Math.min(3, h / 3)); }
+      if (n.hit === 1) { x.lineWidth = 2; x.strokeStyle = "#fff"; x.stroke(); }
+      if (on && h >= 13 && k.w >= 10) {
+        const fs = Math.max(8, Math.min(12, k.w * .55));
+        if (PL.lab && n.lab) { x.fillStyle = textOn(c); x.font = `700 ${fs}px system-ui, sans-serif`; x.fillText(n.lab, k.x + k.w / 2, yb - 4); }
+        if (PL.fing && n.f && h >= (PL.lab ? 28 : 14)) { const cy = yb - (PL.lab ? fs + 12 : 9), r = Math.min(8, k.w / 2 - 1); x.beginPath(); x.arc(k.x + k.w / 2, cy, r, 0, 7); x.fillStyle = "#fff"; x.fill(); x.fillStyle = "#15131b"; x.font = `700 ${Math.round(r * 1.3)}px system-ui, sans-serif`; x.fillText(String(n.f), k.x + k.w / 2, cy + r * .45); }
+      }
+      x.globalAlpha = 1;
+    }
+    // the line, and which side is which hand
+    x.fillStyle = E.waiting ? "#f2a024" : "rgba(255,255,255,.9)"; x.fillRect(0, G.y0 - 2, W, 2);
+    if (sideSplit) { x.font = "600 12px system-ui, sans-serif"; x.fillStyle = PL_HC.L; x.fillText("◀ " + PLT().L, W * .25, G.y0 - 10); x.fillStyle = PL_HC.R; x.fillText(PLT().R + " ▶", W * .75, G.y0 - 10); }
+    // the keyboard: keys that sound now light up in their colour
+    const lit = new Map(); E.notes.forEach(n => { if (n.ts <= E.t && n.te > E.t && plOn(n.h) && (E.listen || n.hit === 1 || !E.playing)) lit.set(n.p, PL.col ? col(n.p) : PL_HC[n.h]); });
+    E.press.forEach((at, p) => { if (now - at < 180) lit.set(p, lit.get(p) || "#bdb6c8"); else E.press.delete(p); });
+    if (E.waiting) E.waiting.notes.forEach(n => { if (!n.hit) lit.set(n.p, lit.get(n.p) || "rgba(242,160,36,.55)"); });
+    G.whites.forEach((p, i) => { x.fillStyle = lit.has(p) ? mix(lit.get(p).startsWith("rgba") ? "#f2a024" : lit.get(p), "#ffffff", .2) : "#f4f1ea"; x.fillRect(i * G.wx + .5, G.y0, G.wx - 1, G.kh); if (mod12(p) === 0 && G.wx >= 9) { x.fillStyle = "#9a93a6"; x.font = `${Math.min(10, G.wx * .5)}px system-ui, sans-serif`; x.fillText("C" + (4 + Math.floor(p / 12)), i * G.wx + G.wx / 2, G.y0 + G.kh - 5); } });
+    for (let p = E.lo; p <= E.hi; p++) if (IS_ACC[mod12(p)]) { const k = G.xOf(p); x.fillStyle = lit.has(p) ? mix(lit.get(p).startsWith("rgba") ? "#f2a024" : lit.get(p), "#000000", .15) : "#1b1822"; plRR(x, k.x, G.y0, k.w, G.kh * .62, 3); x.fill(); }
+    // grades
+    E.fx = E.fx.filter(f => now - f.at < 750);
+    E.fx.forEach(f => {
+      const age = now - f.at, a = 1 - age / 750, t = PLT();
+      const fx = PL.input === "keys" && f.p != null ? (G.xOf(f.p).x + G.xOf(f.p).w / 2) : sideSplit ? (f.h === "L" ? W * .25 : W * .75) : W / 2;
+      x.globalAlpha = Math.max(0, a); x.fillStyle = PL_FX[f.kind] || "#fff"; x.font = "800 16px system-ui, sans-serif";
+      const lbl = f.kind === "tap" ? "•" : (t[f.kind] || "") + (f.ms != null && f.kind !== "miss" && Math.abs(f.ms) >= 1 && f.kind !== "perfect" ? ` ${f.ms > 0 ? "+" : ""}${f.ms} ms` : "");
+      x.fillText(lbl, clamp(fx, 60, W - 60), G.y0 - 30 - age * .05); x.globalAlpha = 1;
+    });
+    if (E.playing && E.t < 0) { x.fillStyle = "rgba(255,255,255,.85)"; x.font = "800 54px system-ui, sans-serif"; x.fillText(String(Math.ceil(-E.t / E.spb - 1e-6)), W / 2, G.y0 / 2); }
+    if (!E.playing && E.fx.length) requestAnimationFrame(() => plDraw());
+  }
+  function plKeyAt(px, py) {
+    const G = E.gm; if (!G) return null;
+    if (py < G.y0 + G.kh * .62) for (let p = E.lo; p <= E.hi; p++) if (IS_ACC[mod12(p)]) { const k = G.xOf(p); if (px >= k.x && px < k.x + k.w) return p; }
+    const i = Math.floor(px / G.wx); return G.whites[clamp(i, 0, G.whites.length - 1)];
+  }
+
+  /* ---------- the view ---------- */
+  function plCtl() {
+    if (!plEl) return; const t = PLT(), b = plEl.querySelector('[data-pl="play"]'), l = plEl.querySelector('[data-pl="listen"]');
+    if (b) b.textContent = E.playing && !E.listen ? t.pause : t.go;
+    if (l) l.textContent = E.playing && E.listen ? "■" : t.listen;
+  }
+  function plPlayHTML() {
+    const t = PLT(), pc = plPiece;
+    const b = (attr, on, l, tip, dis) => `<button ${attr} class="${on ? "on" : ""}" aria-pressed="${!!on}"${tip ? ` title="${esc(tip)}"` : ""}${dis ? " disabled" : ""}>${l}</button>`;
+    const hasSheet = plHasSheet(pc.sheetId), split = PL.split && hasSheet && window.innerWidth >= 900;
+    return `<div class="plhead"><div class="pltitle"><b>${esc(pc.title)}</b><small>${esc(pc.sub || "")}</small></div>
+      <div class="pltools">
+        <span class="grp">${b('data-pl="hand" data-h="R"', plOn("R"), "✋ " + esc(t.R), t.handOff, !pc.hands.includes("R"))}${b('data-pl="hand" data-h="L"', plOn("L"), "🤚 " + esc(t.L), t.handOff, !pc.hands.includes("L"))}</span>
+        <span class="grp">${b('data-pl="wait"', PL.wait, "⏳ " + esc(t.wait), t.waitTip)}</span>
+        <span class="grp tempo"><span class="lbl">${esc(t.tempo)}</span><button data-pl="tempo" data-d="-5" aria-label="−5 %">−</button><b>${PL.tempo}%</b><button data-pl="tempo" data-d="5" aria-label="+5 %">+</button></span>
+        <span class="grp"><span class="lbl">${esc(t.input)}</span>${b('data-pl="in" data-v="side"', PL.input === "side", esc(t.side), t.sideTip)}${b('data-pl="in" data-v="keys"', PL.input === "keys", esc(t.keys), t.keysTip)}</span>
+        <button class="plmore" data-pl="more" aria-expanded="false" title="${esc(t.more)}">⚙</button>
+        <span class="grp opt">${b('data-pl="col"', PL.col, "🎨 " + esc(t.colors))}${b('data-pl="lab"', PL.lab, "Aa " + esc(t.labels))}${b('data-pl="fing"', PL.fing, "① " + esc(t.fingers))}${b('data-pl="full"', PL.full, "🎹 " + esc(t.full))}</span>
+        ${pc.song ? `<span class="grp"><span class="lbl">${esc(t.lhSrc)}</span>${[["acc", t.lhAcc], ["root", t.lhRoot], ["chd", t.lhChd], ["none", t.lhNone]].map(([v, l]) => b(`data-pl="lh" data-v="${v}"`, plPiece.lh === v, esc(l))).join("")}</span>` : ""}
+        <span class="grp opt">${b('data-pl="calib"', false, esc(t.calib), t.calibTip)}${b('data-pl="midi"', !!plMidi, "MIDI", t.midi)}${hasSheet ? b('data-pl="split"', PL.split, esc(t.split)) : ""}</span>
+      </div></div>
+      <div class="plmain${split ? " split" : ""}"><div class="plstage"><canvas id="plCv"></canvas><div class="plres" hidden></div></div>${split ? `<div class="plsheet">${plSheetHTML()}</div>` : ""}</div>
+      <div class="plfoot"><button data-pl="listen">${esc(t.listen)}</button><button data-pl="play" class="plgo">${esc(t.go)}</button><button data-pl="again">${esc(t.again)}</button><span class="plcount"></span><span class="pllat">${PL.lat ? esc(t.lat(PL.lat)) : ""}</span></div>`;
+  }
+  function plRender() {
+    if (!plEl) return;
+    const t = PLT(), tab = plPiece ? PL.tab : "lib", y = plEl.querySelector(".plbody") ? plEl.querySelector(".plbody").scrollTop : 0;
+    plEl.innerHTML = `<div class="plbar"><h3>${esc(t.btn)}</h3><nav class="pltabs">${[["lib", t.tLib], ["play", t.tPlay], ["sheet", t.tSheet]].map(([k, l]) => `<button data-pl="tab" data-tab="${k}" class="${tab === k ? "on" : ""}"${k !== "lib" && !plPiece ? " disabled" : ""}>${esc(l)}</button>`).join("")}</nav>
+      <button class="plx" data-pl="close" aria-label="${esc(t.close)}">×</button></div>
+      <div class="plbody t-${tab}">${tab === "play" ? plPlayHTML() : tab === "sheet" ? `<div class="plsheet full">${plSheetHTML()}</div>` : plLibHTML()}</div>`;
+    const bd = plEl.querySelector(".plbody"); if (tab === "lib" && bd) bd.scrollTop = y;
+    if (tab === "play") { plCount(); requestAnimationFrame(() => plDraw()); }
+    if (plEl.querySelector(".plsheet")) plSheetMount();
+  }
+  function plOpenSel(sel, listen) {
+    const pc = plBuild(sel); if (!pc) return;
+    plSel = sel; plPiece = pc;
+    if (!pc.notes.length) { toastMsg(PLT().empty, 3500); }
+    PL.tab = "play"; plSave(); plPrepare(); openPlay(); plRender();
+    if (listen) plRestart(true);
+  }
+  function plRebuild() { if (!plSel) return; const was = E.playing; plStop(); plPiece = plBuild(plSel); plPrepare(); plRender(); if (was) plStart(E.listen); }
+  function openPlay() { if (!plEl) return; plEl.hidden = false; $("#btnPlay").classList.add("on"); if (typeof closeTheory === "function" && thEl && !thEl.hidden) closeTheory(); plRender(); }
+  function closePlay() { plStop(); plCalEnd(); if (plEl) plEl.hidden = true; const b = $("#btnPlay"); if (b) b.classList.remove("on"); }
+  function plOnLang() { const b = $("#btnPlay"); if (b) { b.textContent = PLT().btn; b.title = PLT().tip; } if (plEl && !plEl.hidden) { if (plSel) plPiece = plBuild(plSel); plRender(); } }
+  function plWarm(key) { plOpenSel({ k: "warm", r: mod12(key.r), sc: okSc(key.sc) }); }
+
+  /* ---------- latency: tap along with 8 clicks ---------- */
+  let plCal = null;
+  function plCalib() {
+    const t = PLT(); plStop(); plCalEnd();
+    const box = document.createElement("div"); box.className = "plcal";
+    box.innerHTML = `<div class="plcin"><p>${esc(t.calibTip)}</p><button class="plctap">${esc(t.calibGo)}</button><p class="plcst"></p><button data-pl="calx">${esc(t.close)}</button></div>`;
+    plEl.appendChild(box);
+    const c0 = ctxNow() + 1, p0 = performance.now() + 1000, iv = .6, clicks = [];
+    for (let i = 0; i < 8; i++) { plClick(c0 + i * iv, i % 4 === 0); clicks.push(p0 + i * iv * 1000); }
+    plCal = { box, clicks, taps: [], timer: 0 };
+    const tap = box.querySelector(".plctap");
+    tap.addEventListener("pointerdown", e => { e.preventDefault(); plCalTap(); });
+    plCal.timer = setTimeout(() => {
+      if (!plCal) return;
+      const offs = plCal.taps.map(x => { const c = clicks.reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a); return x - c; }).filter(o => Math.abs(o) < 300).sort((a, b) => a - b);
+      const st = box.querySelector(".plcst");
+      if (offs.length < 5) { st.textContent = t.calibFail; return; }
+      PL.lat = clamp(Math.round(offs[Math.floor(offs.length / 2)]), 0, 250); plSave();
+      st.textContent = t.calibDone(PL.lat); const l = plEl.querySelector(".pllat"); if (l) l.textContent = t.lat(PL.lat);
+    }, 1000 + 8 * 600 + 500);
+  }
+  function plCalTap() { if (!plCal) return; plCal.taps.push(performance.now()); const b = plCal.box.querySelector(".plctap"); b.classList.add("hit"); setTimeout(() => b.classList.remove("hit"), 90); }
+  function plCalEnd() { if (!plCal) return; clearTimeout(plCal.timer); plCal.box.remove(); plCal = null; }
+
+  /* ---------- MIDI piano (where the browser allows it) ---------- */
+  let plMidi = null;
+  async function plMidiOn() {
+    const t = PLT();
+    try {
+      if (!navigator.requestMIDIAccess) throw new Error("none");
+      const acc = await navigator.requestMIDIAccess(), ins = [...acc.inputs.values()];
+      if (!ins.length) throw new Error("none");
+      ins.forEach(i => { i.onmidimessage = m => { const d = m.data; if ((d[0] & 0xf0) === 0x90 && d[2] > 0) { E.press.set(d[1] - 60, performance.now()); plInput(null, d[1] - 60); if (!E.playing) plDraw(); } }; });
+      plMidi = ins.map(i => i.name).join(", "); toastMsg(t.midiOk(plMidi), 4000);
+      if (PL.input !== "keys") { PL.input = "keys"; plSave(); plPrepare(); }
+      plRender();
+    } catch (e) { toastMsg(t.midiNo, 5000); }
+  }
+  const PL_KM = { z: -12, s: -11, x: -10, d: -9, c: -8, v: -7, g: -6, b: -5, h: -4, n: -3, j: -2, m: -1, q: 0, 2: 1, w: 2, 3: 3, e: 4, r: 5, 5: 6, t: 7, 6: 8, y: 9, 7: 10, u: 11, i: 12, 9: 13, o: 14, 0: 15, p: 16 };
+  const plKOff = () => { const ns = E.notes.filter(n => plOn(n.h)); if (!ns.length) return 0; const m = ns.reduce((a, n) => a + n.p, 0) / ns.length; return 12 * Math.round((m - 2) / 12); };
+
+  /* ---------- your sheet music: a PDF or photo per piece, with your own notes on top ----------
+     The files go to the page's file store in your Claude account (else this browser's IndexedDB);
+     which file belongs to which piece, and your notes, are kept here and in your account (collection "sheets"). */
+  let SH = {};
+  try { SH = JSON.parse(localStorage.getItem("klangsaeule-sheets") || "{}") || {}; } catch (e) { SH = {}; }
+  const SHX = { col: null, tried: false, assets: undefined, read: {}, tool: "move", color: "#e0533f", undo: [], pdf: null, busy: false, cache: new Map() };
+  const shSaveLocal = () => { try { localStorage.setItem("klangsaeule-sheets", JSON.stringify(SH)); } catch (e) {} };
+  function plHasSheet(id) { return !!(id && SH[id] && SH[id].list && SH[id].list.length); }
+  async function shCloud() {
+    if (SHX.tried) return SHX.col; SHX.tried = true;
+    try {
+      if (window.claude && typeof window.claude.use === "function") {
+        const [d, u, a] = await Promise.all([window.claude.use("db"), window.claude.use("user"), window.claude.use("assets").catch(() => null)]);
+        SHX.assets = a || null;
+        const uid = u ? await u.id() : null;
+        if (d && uid) SHX.col = d.doc("data/users/" + uid + "/klangsaeule").collection("sheets");
+      }
+    } catch (e) { SHX.col = null; }
+    if (SHX.assets === undefined) SHX.assets = null;
+    return SHX.col;
+  }
+  async function shPull(id) {
+    if (SHX.read[id]) return; SHX.read[id] = 1;
+    const col = await shCloud(); if (!col) return;
+    try {
+      const d = await col.doc(cloudKey(id)).get(), b = d && d.exists !== false && typeof d.data === "function" ? d.data() : null;
+      if (b && typeof b.j === "string" && num(b.u, 0) > num(SH[id] && SH[id].u, 0)) { const v = JSON.parse(b.j); if (v && Array.isArray(v.list)) { SH[id] = v; shSaveLocal(); if (plEl && !plEl.hidden && plPiece && plPiece.sheetId === id) plRender(); } }
+    } catch (e) {}
+  }
+  let shPushT = 0;
+  function shTouch(id) {
+    SH[id].u = Date.now(); shSaveLocal();
+    clearTimeout(shPushT); shPushT = setTimeout(async () => {
+      const col = await shCloud(); if (!col || !SH[id]) return;
+      const j = JSON.stringify(SH[id]); if (j.length > 240000) return;
+      try { await col.doc(cloudKey(id)).set({ j, u: SH[id].u }); } catch (e) {}
+    }, 1200);
+  }
+  /* files in this browser when the account's file store is not there */
+  function shIdb(mode, key, blob) {
+    return new Promise((ok, no) => {
+      try {
+        const r = indexedDB.open("klangsaeule-sheets", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("f");
+        r.onerror = () => no(r.error);
+        r.onsuccess = () => { const tx = r.result.transaction("f", mode === "put" ? "readwrite" : "readonly"), st = tx.objectStore("f"), q = mode === "put" ? st.put(blob, key) : mode === "del" ? st.delete(key) : st.get(key); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); };
+      } catch (e) { no(e); }
+    });
+  }
+  async function shAdd(file) {
+    const t = PLT(), id = plPiece && plPiece.sheetId; if (!id || !file) return;
+    if (file.size > 20 * 1024 * 1024) { toastMsg(t.sBig, 4000); return; }
+    const ty = /pdf/i.test(file.type) || /\.pdf$/i.test(file.name) ? "pdf" : "img";
+    const ent = { id: "s" + Date.now().toString(36), name: String(file.name || ty).slice(0, 80), ty, ann: {} };
+    await shCloud();
+    let ok = false;
+    if (SHX.assets) { try { const r = await SHX.assets.upload(file); if (r && r.id) { ent.src = "asset"; ent.aid = String(r.id); ok = true; } } catch (e) {} }
+    if (!ok) { try { await shIdb("put", ent.id, file); ent.src = "idb"; ok = true; } catch (e) {} }
+    if (!ok) { toastMsg(t.sErr, 4000); return; }
+    SHX.cache.set(ent.id, file);
+    SH[id] = SH[id] || { list: [] }; SH[id].list.push(ent); SH[id].cur = SH[id].list.length - 1; shTouch(id);
+    plRender();
+  }
+  async function shBlob(ent) {
+    if (SHX.cache.has(ent.id)) return SHX.cache.get(ent.id);
+    let b = null;
+    if (ent.src === "asset" && ent.aid) { const r = await fetch("/_blob/" + encodeURIComponent(ent.aid)); if (!r.ok) throw new Error("http " + r.status); b = await r.blob(); }
+    else b = await shIdb("get", ent.id);
+    if (!b) throw new Error("missing");
+    SHX.cache.set(ent.id, b); return b;
+  }
+  /* pdf.js only when a PDF is opened, from cdnjs; the worker script runs on the page itself */
+  let shPdfLib = null;
+  function shLoadScript(src) { return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  async function shPdfjs() {
+    if (shPdfLib) return shPdfLib;
+    const base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+    if (!window.pdfjsLib) await shLoadScript(base + "pdf.min.js");
+    if (!window.pdfjsWorker) await shLoadScript(base + "pdf.worker.min.js");
+    shPdfLib = window.pdfjsLib; shPdfLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js";
+    return shPdfLib;
+  }
+  function plSheetHTML() {
+    const t = PLT(), id = plPiece && plPiece.sheetId, sh = id && SH[id], list = sh ? sh.list : [], cur = sh ? clamp(sh.cur || 0, 0, Math.max(0, list.length - 1)) : 0;
+    const tb = (tool, l) => `<button data-sh="tool" data-v="${tool}" class="${SHX.tool === tool ? "on" : ""}">${esc(l)}</button>`;
+    return `<div class="shbar">
+        ${list.length > 1 ? `<select data-sh="pick">${list.map((e, i) => `<option value="${i}"${i === cur ? " selected" : ""}>${esc(e.name)}</option>`).join("")}</select>` : list.length ? `<b class="shname">${esc(list[cur].name)}</b>` : ""}
+        <label class="shup">${esc(t.upload)}<input type="file" accept="application/pdf,image/*" data-sh="file" hidden></label>
+        ${list.length ? `<span class="grp">${tb("move", t.move)}${tb("pen", t.pen)}${tb("hl", t.hl)}${tb("erase", t.erase)}${tb("text", t.text)}</span>
+          <span class="grp shcol">${["#e0533f", "#3d7be0", "#2e9b58", "#1b1822"].map(c => `<button data-sh="color" data-v="${c}" class="${SHX.color === c ? "on" : ""}" style="--c:${c}" aria-label="${c}"></button>`).join("")}</span>
+          <button data-sh="undo" title="${esc(t.undo)}">${esc(t.undo)}</button><button data-sh="clear">${esc(t.clearPg)}</button><button data-sh="del">${esc(t.del)}</button>` : ""}
+      </div>
+      <div class="shview${SHX.tool !== "move" ? " drawing" : ""}">${list.length ? `<p class="hint shst">${esc(t.sLoad)}</p>` : `<p class="hint">${esc(t.sNone)}</p>`}</div>
+      ${list.length ? `<p class="hint shwhere">${esc(list[cur].src === "asset" ? t.sCloud : t.sLocal)}</p>` : ""}`;
+  }
+  async function plSheetMount() {
+    const id = plPiece && plPiece.sheetId; if (!id) return;
+    shPull(id);
+    const view = plEl.querySelector(".shview"), sh = SH[id]; if (!view || !sh || !sh.list.length) return;
+    const ent = sh.list[clamp(sh.cur || 0, 0, sh.list.length - 1)], t = PLT(), my = Symbol();
+    SHX.mount = my;
+    try {
+      const blob = await shBlob(ent); if (SHX.mount !== my) return;
+      const W = Math.max(200, view.clientWidth - 20), pages = [];
+      if (ent.ty === "pdf") {
+        const lib = await shPdfjs(), doc = SHX.pdf && SHX.pdf.id === ent.id ? SHX.pdf.doc : await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise;
+        SHX.pdf = { id: ent.id, doc };
+        if (SHX.mount !== my) return;
+        view.innerHTML = "";
+        for (let i = 1; i <= doc.numPages; i++) {
+          const pg = await doc.getPage(i); if (SHX.mount !== my) return;
+          const v0 = pg.getViewport({ scale: 1 }), sc = W / v0.width, dpr = Math.min(2, window.devicePixelRatio || 1), vp = pg.getViewport({ scale: sc * dpr });
+          const box = shPage(view, i, W, v0.height * sc, doc.numPages);
+          const cv = box.querySelector("canvas.shpg"); cv.width = vp.width; cv.height = vp.height;
+          await pg.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+          pages.push(box); shAnnDraw(box);
+        }
+      } else {
+        const url = URL.createObjectURL(blob), img = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = url; });
+        if (SHX.mount !== my) return;
+        view.innerHTML = "";
+        const h = img.naturalHeight * W / img.naturalWidth, box = shPage(view, 1, W, h, 1), cv = box.querySelector("canvas.shpg"), dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = W * dpr; cv.height = h * dpr; cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url); shAnnDraw(box);
+      }
+    } catch (e) { if (SHX.mount === my) view.innerHTML = `<p class="hint">${esc(t.sErr)}</p>`; }
+  }
+  function shPage(view, n, w, h, of) {
+    const box = document.createElement("div"); box.className = "shp"; box.dataset.pg = n; box.style.width = w + "px"; box.style.height = Math.round(h) + "px";
+    box.innerHTML = `<canvas class="shpg" style="width:${w}px;height:${Math.round(h)}px"></canvas><canvas class="shan" style="width:${w}px;height:${Math.round(h)}px"></canvas>${of > 1 ? `<span class="shno">${esc(PLT().page(n, of))}</span>` : ""}`;
+    const an = box.querySelector(".shan"), dpr = Math.min(2, window.devicePixelRatio || 1); an.width = w * dpr; an.height = Math.round(h) * dpr;
+    view.appendChild(box); return box;
+  }
+  const shEnt = () => { const id = plPiece && plPiece.sheetId, sh = id && SH[id]; return sh && sh.list.length ? sh.list[clamp(sh.cur || 0, 0, sh.list.length - 1)] : null; };
+  function shAnnDraw(box) {
+    const ent = shEnt(); if (!ent || !box) return;
+    const an = box.querySelector(".shan"), x = an.getContext("2d"), W = an.width, k = W;   // points are stored as fractions of the page width
+    x.clearRect(0, 0, an.width, an.height);
+    (ent.ann[box.dataset.pg] || []).forEach(s => {
+      if (s.t === "text") { x.fillStyle = s.c; x.font = `600 ${Math.round(.028 * k)}px system-ui, sans-serif`; x.textBaseline = "top"; String(s.s).split("\n").forEach((l, i) => x.fillText(l, s.p[0] * k, s.p[1] * k + i * .034 * k)); return; }
+      x.strokeStyle = s.c; x.lineWidth = s.w * k; x.lineCap = "round"; x.lineJoin = "round"; x.globalAlpha = s.t === "hl" ? .35 : 1;
+      x.beginPath(); for (let i = 0; i + 1 < s.p.length; i += 2) { const px = s.p[i] * k, py = s.p[i + 1] * k; if (i) x.lineTo(px, py); else x.moveTo(px, py); } x.stroke(); x.globalAlpha = 1;
+    });
+  }
+  let shDraw = null;
+  function shPt(e, box) { const r = box.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.width]; }
+  function shDown(e) {
+    const box = e.target.closest && e.target.closest(".shp"); if (!box || SHX.tool === "move") return;
+    const ent = shEnt(); if (!ent) return;
+    e.preventDefault();
+    const pg = box.dataset.pg, pt = shPt(e, box), arr = ent.ann[pg] = ent.ann[pg] || [];
+    if (SHX.tool === "text") { askText(PLT().textQ, "", v => { if (!v) return; const s = { t: "text", c: SHX.color, p: pt.map(v => +v.toFixed(4)), s: String(v).slice(0, 300) }; arr.push(s); SHX.undo.push([ent, pg, s]); shTouch(plPiece.sheetId); shAnnDraw(box); }); return; }
+    if (SHX.tool === "erase") { shErase(ent, pg, pt, box); shDraw = { box, ent, pg, erase: true, id: e.pointerId }; return; }
+    const s = { t: SHX.tool, c: SHX.tool === "hl" ? "#f2d024" : SHX.color, w: SHX.tool === "hl" ? .022 : .0035, p: pt.map(v => +v.toFixed(4)) };
+    arr.push(s); shDraw = { box, ent, pg, s, id: e.pointerId };
+  }
+  function shMove(e) {
+    if (!shDraw || e.pointerId !== shDraw.id) return;
+    e.preventDefault();
+    const pt = shPt(e, shDraw.box);
+    if (shDraw.erase) { shErase(shDraw.ent, shDraw.pg, pt, shDraw.box); return; }
+    shDraw.s.p.push(+pt[0].toFixed(4), +pt[1].toFixed(4)); shAnnDraw(shDraw.box);
+  }
+  function shUp(e) { if (!shDraw || e.pointerId !== shDraw.id) return; const d = shDraw; shDraw = null; if (!d.erase) SHX.undo.push([d.ent, d.pg, d.s]); shTouch(plPiece.sheetId); }
+  function shErase(ent, pg, pt, box) {
+    const arr = ent.ann[pg] || [], r = .02, before = arr.length;
+    ent.ann[pg] = arr.filter(s => { for (let i = 0; i + 1 < s.p.length; i += 2) if (Math.hypot(s.p[i] - pt[0], s.p[i + 1] - pt[1]) < r) return false; return true; });
+    if (ent.ann[pg].length !== before) shAnnDraw(box);
+  }
+  function shAct(b) {
+    const ds = b.dataset, id = plPiece && plPiece.sheetId, sh = id && SH[id], t = PLT();
+    if (ds.sh === "tool") { SHX.tool = ds.v; plEl.querySelectorAll('[data-sh="tool"]').forEach(x => x.classList.toggle("on", x.dataset.v === SHX.tool)); const v = plEl.querySelector(".shview"); if (v) v.classList.toggle("drawing", SHX.tool !== "move"); }
+    else if (ds.sh === "color") { SHX.color = ds.v; plEl.querySelectorAll('[data-sh="color"]').forEach(x => x.classList.toggle("on", x.dataset.v === SHX.color)); if (SHX.tool === "move" || SHX.tool === "erase") { SHX.tool = "pen"; plEl.querySelectorAll('[data-sh="tool"]').forEach(x => x.classList.toggle("on", x.dataset.v === "pen")); const v = plEl.querySelector(".shview"); if (v) v.classList.add("drawing"); } }
+    else if (ds.sh === "undo") { const u = SHX.undo.pop(); if (!u) return; const [ent, pg, s] = u, arr = ent.ann[pg] || [], i = arr.indexOf(s); if (i >= 0) arr.splice(i, 1); shTouch(id); const box = plEl.querySelector(`.shp[data-pg="${pg}"]`); if (box) shAnnDraw(box); }
+    else if (ds.sh === "clear") { const ent = shEnt(); if (!ent) return; const v = plEl.querySelector(".shview"), boxes = [...v.querySelectorAll(".shp")], vr = v.getBoundingClientRect(); const box = boxes.find(x => x.getBoundingClientRect().bottom > vr.top + 40) || boxes[0]; if (!box) return; ent.ann[box.dataset.pg] = []; shTouch(id); shAnnDraw(box); }
+    else if (ds.sh === "del") { const ent = shEnt(); if (!ent) return; askConfirm(t.delQ(ent.name), () => { sh.list.splice(sh.list.indexOf(ent), 1); sh.cur = 0; shTouch(id); if (ent.src === "idb") shIdb("del", ent.id).catch(() => {}); else if (ent.src === "asset" && SHX.assets) SHX.assets.delete(ent.aid).catch(() => {}); plRender(); }); }
+  }
+
+  /* ---------- wiring ---------- */
+  function plAct(b) {
+    const ds = b.dataset, a = ds.pl, t = PLT();
+    if (a === "close") closePlay();
+    else if (a === "tab") { if (ds.tab !== "play") plStop(); PL.tab = ds.tab; plSave(); plRender(); if (ds.tab === "lib") plEl.querySelector(".plbody").scrollTop = 0; }
+    else if (a === "key") { PL.key = +ds.r; plSave(); plRender(); }
+    else if (a === "mi") { PL.mi = ds.v === "1"; plSave(); plRender(); }
+    else if (a === "grp") { PL.grp = ds.g; plSave(); plRender(); }
+    else if (a === "prog") { PL.prog = ds.p; plSave(); plRender(); }
+    else if (a === "go" || a === "hear") { const c = b.closest(".plcard"); if (c && c.dataset.sel) plOpenSel(JSON.parse(c.dataset.sel), a === "hear"); }
+    else if (a === "play") { if (E.playing && !E.listen) plStop(); else { if (E.listen) plStop(); const box = plEl.querySelector(".plres"); if (box) box.hidden = true; if (E.res && E.res.done || E.t > E.end) plPrepare(); E.listen = false; plStart(false); } }
+    else if (a === "listen") { if (E.playing && E.listen) { plStop(); plPrepare(); plDraw(); } else { const box = plEl.querySelector(".plres"); if (box) box.hidden = true; plRestart(true); } }
+    else if (a === "again") { const box = plEl.querySelector(".plres"); if (box) box.hidden = true; plRestart(false); }
+    else if (a === "hand") { PL[ds.h] = !PL[ds.h]; if (!PL.R && !PL.L) PL[ds.h === "R" ? "L" : "R"] = true; plSave(); const was = E.playing; plStop(); plPrepare(); plRender(); if (was) plStart(E.listen); }
+    else if (a === "wait") { PL.wait = !PL.wait; plSave(); b.classList.toggle("on", PL.wait); b.setAttribute("aria-pressed", PL.wait); if (!PL.wait && E.waiting) { E.waiting = null; E.last = performance.now(); } }
+    else if (a === "tempo") { PL.tempo = clamp(PL.tempo + +ds.d, 60, 100); plSave(); const was = E.playing; plStop(); plPrepare(); plRender(); if (was) plStart(E.listen); }
+    else if (a === "in") { PL.input = ds.v; plSave(); plPrepare(); plRender(); }
+    else if (a === "col" || a === "lab" || a === "fing") { PL[a] = !PL[a]; plSave(); b.classList.toggle("on", PL[a]); b.setAttribute("aria-pressed", PL[a]); plDraw(); }
+    else if (a === "full") { PL.full = !PL.full; plSave(); const was = E.playing, tt = E.t; plStop(); plPrepare(); E.t = tt; plRender(); if (was) plStart(E.listen); }
+    else if (a === "lh") { plSel.lh = ds.v; PL.lh = ds.v; plSave(); plRebuild(); }
+    else if (a === "calib") plCalib();
+    else if (a === "calx") plCalEnd();
+    else if (a === "midi") plMidiOn();
+    else if (a === "more") { const tl = b.closest(".pltools"), on = !tl.classList.contains("more"); tl.classList.toggle("more", on); b.setAttribute("aria-expanded", on); requestAnimationFrame(() => plDraw()); }
+    else if (a === "split") { PL.split = !PL.split; plSave(); plRender(); }
+  }
+  (() => {
+    plEl = document.createElement("aside"); plEl.id = "play"; plEl.hidden = true; document.body.appendChild(plEl);
+    const tb = document.createElement("button"); tb.id = "btnPlay"; ($("#btnTheory") || $("#btnLib")).after(tb); plOnLang();
+    tb.onclick = e => { e.stopPropagation(); if (plEl.hidden) openPlay(); else closePlay(); };
+    plEl.addEventListener("click", e => {
+      const b = e.target.closest("[data-pl]"), s = e.target.closest("[data-sh]");
+      if (b && plEl.contains(b)) { plAct(b); return; }
+      if (s && s.tagName === "BUTTON") { shAct(s); return; }
+      const c = e.target.closest(".plcard"); if (c && c.dataset.sel && !e.target.closest("button")) plOpenSel(JSON.parse(c.dataset.sel));
+    });
+    plEl.addEventListener("change", e => {
+      const ds = e.target.dataset;
+      if (ds.sh === "file" && e.target.files && e.target.files[0]) shAdd(e.target.files[0]);
+      else if (ds.sh === "pick") { const id = plPiece.sheetId; SH[id].cur = +e.target.value; shSaveLocal(); plRender(); }
+    });
+    plEl.addEventListener("pointerdown", e => {
+      if (e.target.id === "plCv") {
+        e.preventDefault();
+        const r = e.target.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+        if (PL.input === "keys") { const p = plKeyAt(px, py); if (p != null) { E.press.set(p, performance.now()); plInput(null, p); if (!E.playing) plDraw(); } }
+        else { const hs = plPiece.hands.filter(h => PL[h]); plInput(hs.length === 1 ? hs[0] : px < r.width / 2 ? "L" : "R", null); }
+        return;
+      }
+      shDown(e);
+    });
+    plEl.addEventListener("pointermove", shMove);
+    window.addEventListener("pointerup", shUp);
+    window.addEventListener("pointercancel", shUp);
+    window.addEventListener("resize", () => { if (plEl && !plEl.hidden && PL.tab === "play") plDraw(); });
+    window.addEventListener("keydown", e => {
+      if (!plEl || plEl.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.closest && e.target.closest("input, textarea, select, #dlg")) return;
+      const dl = $("#dlg"); if (dl && !dl.hidden) return;
+      const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      e.stopImmediatePropagation();
+      if (k === "Escape") { if (plCal) plCalEnd(); else closePlay(); e.preventDefault(); return; }
+      if (plCal) { if (k === " " || /^[a-z;]$/.test(k)) { e.preventDefault(); if (!e.repeat) plCalTap(); } return; }
+      if (PL.tab !== "play" || !plPiece || e.repeat) return;
+      if (k === " ") { e.preventDefault(); plAct({ dataset: { pl: "play" } }); return; }
+      if (PL.input === "side") {
+        const hs = plPiece.hands.filter(h => PL[h]);
+        if ("asdf".includes(k)) { e.preventDefault(); plInput(hs.length === 1 ? hs[0] : "L", null); }
+        else if ("jkl;".includes(k)) { e.preventDefault(); plInput(hs.length === 1 ? hs[0] : "R", null); }
+      } else if (k in PL_KM) { e.preventDefault(); const p = PL_KM[k] + plKOff(); E.press.set(p, performance.now()); plInput(null, p); if (!E.playing) plDraw(); }
+    }, true);
+    /* another view from the toolbar (songs, theory, instrument) closes this one */
+    document.addEventListener("click", e => { if (!plEl.hidden && e.target.closest && e.target.closest("#toolbar button") && !e.target.closest("#btnPlay")) closePlay(); }, true);
+    document.addEventListener("visibilitychange", () => { if (document.hidden && E.playing) plStop(); });
   })();
 
   rollReady = true;
