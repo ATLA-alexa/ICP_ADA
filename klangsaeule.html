@@ -125,7 +125,9 @@
   #lib header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 8px; }
   #lib h3 { margin: 0; font-size: 20px; font-weight: 600; }
   #lib .sub, #lib .llist > .hint { margin: 6px 8px 8px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
-  #lib .lsearch { padding: 0 16px 6px; }
+  #lib .lsearch { padding: 0 16px 6px; display: flex; gap: 8px; align-items: center; }
+  #lib .lsearch input { flex: 1; min-width: 0; }
+  #lib .lsearch .newb { flex: none; white-space: nowrap; font-weight: 600; }
   #lib .lsearch input { width: 100%; box-sizing: border-box; font: inherit; font-size: 15px; padding: 8px 12px; border-radius: 12px; border: 1px solid rgba(90,70,40,.3); background: #fffdf7; color: var(--ink); }
   #lib .fl { display: flex; gap: 5px; padding: 0 16px 6px; overflow-x: auto; flex: none; }
   #lib .fch { flex: none; min-height: 28px; padding: 3px 10px; font-size: 12.5px; }
@@ -2540,6 +2542,10 @@
       split: "✂ Abschnitt teilen …", splitQ: n => `Ab welchem Takt beginnt der neue Abschnitt? (2–${n})`,
       impOk: (t, s, b) => `„${t}“ importiert: ${s} Abschnitt${s === 1 ? "" : "e"}, ${b} Takte.`, impEst: "Wo die Noten keine Akkordsymbole haben, sind die Akkorde automatisch geschätzt – bitte prüfen.", impErr: "Diese Datei konnte ich nicht lesen.", impMatch: t => `Zugeordnet zu „${t}“ aus deiner Liste.`,
       newSongQ: "Titel des neuen Songs:",
+      delTip: "Song löschen", delQOwn: t => `„${t}“ löschen? Noten und Akkorde sind dann weg – das lässt sich nicht rückgängig machen.`,
+      delQLib: t => `„${t}“ aus deiner Liste entfernen? Unter „🗑 Entfernt“ kannst du den Song zurückholen.`,
+      delQLibTr: t => `„${t}“ löschen? Deine Transkription (Noten und Akkorde) ist dann weg. Der Titel verschwindet aus der Liste und lässt sich unter „🗑 Entfernt“ zurückholen.`,
+      deleted: t => `🗑 „${t}“ gelöscht.`, fHid: n => `🗑 Entfernt (${n})`, restore: "Zurückholen", restored: t => `↺ „${t}“ ist wieder in der Liste.`,
       infoTitle: "Song-Infos & SONG STATS", fTitle: "Titel", fArtist: "Interpret / Komponist", fGenre: "Genre", fMood: "Stimmung (Tags)", fTempo: "Tempo (BPM)", fNote: "Notiz",
       ksLine: "Deine MuseScore-Sets", ksNone: "in keinem Vorzeichen-Set",
       candTitle: f => f === 0 ? "Kirchentonarten ohne Vorzeichen" : `Kirchentonarten mit ${Math.abs(f)} ${f > 0 ? "♯" : "♭"}`, candHint: "Gleiche Töne, anderer Grundton. Klick = als Tonart des aktuellen Abschnitts übernehmen.",
@@ -2610,6 +2616,10 @@
       split: "✂ Split section …", splitQ: n => `At which bar does the new section start? (2–${n})`,
       impOk: (t, s, b) => `Imported “${t}”: ${s} section${s === 1 ? "" : "s"}, ${b} bars.`, impEst: "Where the score has no chord symbols, the chords are estimated automatically – please check them.", impErr: "I couldn't read this file.", impMatch: t => `Matched to “${t}” from your list.`,
       newSongQ: "Title of the new song:",
+      delTip: "Delete song", delQOwn: t => `Delete “${t}”? Its notes and chords will be gone – this can't be undone.`,
+      delQLib: t => `Remove “${t}” from your list? You can bring it back under “🗑 Removed”.`,
+      delQLibTr: t => `Delete “${t}”? Your transcription (notes and chords) will be gone. The title leaves the list and can be brought back under “🗑 Removed”.`,
+      deleted: t => `🗑 “${t}” deleted.`, fHid: n => `🗑 Removed (${n})`, restore: "Bring back", restored: t => `↺ “${t}” is back in the list.`,
       infoTitle: "Song info & SONG STATS", fTitle: "Title", fArtist: "Artist / composer", fGenre: "Genre", fMood: "Mood (tags)", fTempo: "Tempo (BPM)", fNote: "Note",
       ksLine: "Your MuseScore sets", ksNone: "in no key-signature set",
       candTitle: f => f === 0 ? "Church modes without sharps or flats" : `Church modes with ${Math.abs(f)} ${f > 0 ? "♯" : "♭"}`, candHint: "Same notes, different root. Click = use as the key of the current section.",
@@ -2680,6 +2690,10 @@
       split: "✂ Разделить часть …", splitQ: n => `С какого такта начинается новая часть? (2–${n})`,
       impOk: (t, s, b) => `«${t}» импортировано: частей ${s}, тактов ${b}.`, impEst: "Где в нотах нет буквенных аккордов, аккорды подобраны автоматически – проверь их.", impErr: "Не удалось прочитать этот файл.", impMatch: t => `Привязано к «${t}» из твоего списка.`,
       newSongQ: "Название новой песни:",
+      delTip: "Удалить песню", delQOwn: t => `Удалить «${t}»? Ноты и аккорды пропадут – это нельзя отменить.`,
+      delQLib: t => `Убрать «${t}» из списка? Вернуть песню можно в разделе «🗑 Убранные».`,
+      delQLibTr: t => `Удалить «${t}»? Твоя транскрипция (ноты и аккорды) пропадёт. Название уйдёт из списка, вернуть его можно в разделе «🗑 Убранные».`,
+      deleted: t => `🗑 «${t}» удалена.`, fHid: n => `🗑 Убранные (${n})`, restore: "Вернуть", restored: t => `↺ «${t}» снова в списке.`,
       infoTitle: "О песне и SONG STATS", fTitle: "Название", fArtist: "Исполнитель / композитор", fGenre: "Жанр", fMood: "Настроение (теги)", fTempo: "Темп (BPM)", fNote: "Заметка",
       ksLine: "Твои наборы MuseScore", ksNone: "ни в одном наборе знаков",
       candTitle: f => f === 0 ? "Церковные лады без знаков" : `Церковные лады: ${Math.abs(f)} ${f > 0 ? "♯" : "♭"}`, candHint: "Те же звуки, другая тоника. Клик = взять как тональность текущей части.",
@@ -3781,18 +3795,19 @@
   /* ---------- storage: every song in this browser (automatic), all songs in the artifact on "Save for everyone" ---------- */
   const SONG_KEY = "klangsaeule-songs", R_KEY = "klangsaeule-roll";
   const TOMB = {};                                                      // deleted transcriptions: id → time
+  const HIDE = {}; // songs taken off her list (a tombstone that also hides the title): id → time
   function loadSongs() {
     const all = {};
     const add = m => { if (m && typeof m === "object") Object.keys(m).forEach(id => { const x = m[id]; if (!x || typeof x !== "object") return; if (!all[id] || num(x.u, 0) > num(all[id].u, 0)) all[id] = x; }); };
     add(saved.songs);
     try { add(JSON.parse(localStorage.getItem(SONG_KEY) || "null")); } catch (e) {}
     const out = {};
-    Object.keys(all).forEach(id => { const x = all[id]; if (x.del) TOMB[id] = num(x.u, 0); else { const s = cleanSong(Object.assign({}, x, { id })); if (s) out[s.id] = s; } });
+    Object.keys(all).forEach(id => { const x = all[id]; if (x.del) { TOMB[id] = num(x.u, 0); if (x.hide) HIDE[id] = TOMB[id]; } else { const s = cleanSong(Object.assign({}, x, { id })); if (s) out[s.id] = s; } });
     return out;
   }
   function songsForSave() {
     const out = {};
-    Object.keys(TOMB).forEach(id => { out[id] = { id, del: true, u: TOMB[id] }; });
+    Object.keys(TOMB).forEach(id => { out[id] = HIDE[id] ? { id, del: true, hide: true, u: TOMB[id] } : { id, del: true, u: TOMB[id] }; });
     Object.keys(SONGS).forEach(id => { const s = SONGS[id]; if (s.u > 0 && (!TOMB[id] || s.u > TOMB[id])) out[id] = s; });
     return out;
   }
@@ -3889,7 +3904,7 @@
       if (!b || typeof b.id !== "string" || !b.id) return;
       if (+b.i > 0) { parts[b.id + "@" + b.i + "@" + b.u] = b.j; pk.push([d.id, b.id, num(b.u, 0)]); } else main[b.id] = b;
     });
-    let got = 0, cur = false;
+    let got = 0, cur = false, lv = false;
     Object.keys(main).forEach(id => {
       const b = main[id], u = num(b.u, 0), n = b.del ? 1 : clamp(Math.round(num(b.n, 1)), 1, 999);
       CLOUD.U[id] = u; CLOUD.N[id] = n;
@@ -3898,11 +3913,11 @@
       let j = null;
       if (!b.del) { j = typeof b.j === "string" ? b.j : null; for (let i = 1; i < n && j != null; i++) { const p = parts[id + "@" + i + "@" + b.u]; j = typeof p === "string" ? j + p : null; } }
       if (u === lu) { if (!b.del && j == null) CLOUD.U[id] = 0; return; }   // our own version: if the account's copy is missing a part, write it again
-      if (b.del) { if (id === "sketch") return; TOMB[id] = u; if (SONGS[id]) { delete SONGS[id]; got++; cur = cur || R.song === id; } return; }
+      if (b.del) { if (id === "sketch") return; TOMB[id] = u; if (b.hide) HIDE[id] = u; else delete HIDE[id]; lv = true; if (SONGS[id]) { delete SONGS[id]; got++; cur = cur || R.song === id; } return; }
       let s = null;
       if (j != null) { try { s = cleanSong(Object.assign(unpackSong(j), { id })); } catch (e) { s = null; } }
       if (!s) return;   // newer but not readable (yet): keep ours here, and never write the older copy over it
-      s.u = u; SONGS[id] = s; delete TOMB[id]; got++; cur = cur || R.song === id;
+      s.u = u; SONGS[id] = s; delete TOMB[id]; delete HIDE[id]; got++; cur = cur || R.song === id;
     });
     pk.forEach(([k, id, u]) => { if (main[id] && u < num(main[id].u, 0)) CLOUD.junk.add(k); });   // parts of a version that has since been replaced
     if (got) {
@@ -3913,14 +3928,14 @@
         rollStop(); wantCenter = true; if (!dock.hidden) { syncKeyToView(); renderDock(); }
       }
       if (libEl.classList.contains("open")) renderLib();
-    }
+    } else if (lv && libEl.classList.contains("open")) renderLib();
     return got;
   }
   function cloudSoon(ms) { if (!CLOUD.ready) return; clearTimeout(CLOUD.t); CLOUD.t = setTimeout(cloudSync, ms == null ? 1000 : ms); }
   async function cloudPut(id, x) {
     const u = num(x.u, 0), key = cloudKey(id), ou = num(CLOUD.U[id], 0), on = CLOUD.N[id] || 1, doc = k => CLOUD.col.doc(k);
     let n = 1;
-    if (x.del) await doc(key).set({ id, u, del: true });
+    if (x.del) await doc(key).set(x.hide ? { id, u, del: true, hide: true } : { id, u, del: true });
     else {
       const j = packSong(x); n = Math.max(1, Math.ceil(j.length / PART));
       for (let i = 1; i < n; i++) await doc(key + "@" + u + "@" + i).set({ id, u, i, j: j.slice(i * PART, (i + 1) * PART) });
@@ -4699,6 +4714,14 @@
     for (let s = 0, j = 0; s < n; s += 2, j++) out.push({ s, k: seq[j % seq.length], len: Math.min(2, n - s) });
     return out;
   }
+  /* delete a song: her own songs go for good; a song of her list leaves the list (with its transcription) and can come back */
+  function deleteSong(id) {
+    if (id === "sketch") return;
+    const now = Date.now(); TOMB[id] = now; if (LIBMAP[id]) HIDE[id] = now; else delete HIDE[id];
+    delete SONGS[id]; persist();
+    if (R.song === id) openSong("sketch");
+  }
+  function restoreSong(id) { if (!HIDE[id]) return; delete HIDE[id]; TOMB[id] = Date.now(); persist(); }
   function recentSongs() { return Object.values(SONGS).filter(s => s.u > 0 || s.id === R.song).sort((a, b) => b.u - a.u); }
   function songMenuHTML() {
     const t = LS(), s = song(), rec = recentSongs().filter(x => x.id !== s.id).slice(0, 7);
@@ -4707,6 +4730,7 @@
       <button class="mi" data-sg="import">${t.importSheet}</button>
       <button class="mi" data-sg="lib">${t.openLib}</button>
       ${s.id !== "sketch" && (hasData(s) || s.u > 0) ? `<button class="mi" data-sg="reset">${t.resetSong}</button>` : ""}
+      ${s.id !== "sketch" ? `<button class="mi" data-sg="del">🗑 ${t.delTip}</button>` : ""}
       ${rec.length ? "<hr>" + rec.map(x => `<button class="mi" data-open="${esc(x.id)}">♪ ${esc(songTitle(x))}</button>`).join("") : ""}`;
   }
   function songAction(a) {
@@ -4715,6 +4739,7 @@
     else if (a === "info") openInfo(R.song);
     else if (a === "import") pickFile(R.song === "sketch" ? "" : R.song);
     else if (a === "lib") toggleLib(true);
+    else if (a === "del") askDel(R.song);
     else if (a === "reset") askConfirm(t.resetQ, () => { const id = R.song; snap(); TOMB[id] = Date.now(); delete SONGS[id]; persist(); openSong(LIBMAP[id] ? id : "sketch"); });
   }
   const copyMenuHTML = () => { const t = LS(); return [["mel", t.cpMel], ["chd", t.cpChd], ["all", t.cpAll]].map(([k, l]) => `<button class="mi" data-cp="${k}">${t.copyWhat(l)}</button>`).join(""); };
@@ -5150,7 +5175,7 @@
      Song library (her MuseScore sets): search, filters, per-song stats, church-mode candidates,
      Hooktheory SONG STATS, sheet-music import and "Save for everyone".
      ========================================================= */
-  const LF = { q: "", tr: false, th: "", ks: null, md: "" };
+  const LF = { q: "", tr: false, th: "", ks: null, md: "", hid: false };
   function sugKeyF(f, md) {                                             // key signature f (fifths) + mode guess → key
     const P = mod12(f * 7), sc = MD_SC[md] || "ionian";
     return { r: sc === "ionian" || sc === "mixolydian" ? P : mod12(P + 9), sc, sp: f < 0 ? -1 : f > 0 ? 1 : 0 };
@@ -5217,7 +5242,7 @@
       return chip(a, `<b>${ksLabel(f)}</b> ${esc(shortKey(a))} / ${esc(shortKey(b))}`, tip);
     }).join("");
   }
-  function libRowHTML(id) {
+  function libRowHTML(id, hid) {
     const t = LS(), e = LIBMAP[id], s = SONGS[id];
     const title = (s && s.t) || (e && e.t) || songTitle(s), artist = (s && s.a) || (e && e.a) || "";
     const stats = rowStats(id).map(([l, v, src]) => `<span title="${esc(l + (src && t.src[src] ? " · " + t.src[src] : ""))}">${esc(v)}${SRC_ICON[src] ? `<i>${SRC_ICON[src]}</i>` : ""}</span>`).join("");
@@ -5226,7 +5251,7 @@
       <div class="l1"><b>${esc(title)}</b>${artist ? `<span class="ar">${esc(artist)}</span>` : ""}${s && hasData(s) ? `<span class="trb">✎ ${esc(t.trans)}</span>` : ""}</div>
       <div class="l2">${libKeyChips(id)}${sets}</div>
       ${stats ? `<div class="l3">${stats}</div>` : ""}
-      <div class="la"><button data-la="open" title="${esc(t.open)}">▶</button><a href="${esc(hookUrl(title, artist))}" target="_blank" rel="noopener" title="${esc(t.hookTip)}">🔎</a><button data-la="about" title="${esc(ABT().tip)}">📖</button><button data-la="info" title="${esc(t.infoTip)}">✎</button><button data-la="imp" title="${esc(t.impTip)}">⬆</button></div>
+      <div class="la">${hid ? `<button data-la="restore">↺ ${esc(t.restore)}</button>` : `<button data-la="open" title="${esc(t.open)}">▶</button><a href="${esc(hookUrl(title, artist))}" target="_blank" rel="noopener" title="${esc(t.hookTip)}">🔎</a><button data-la="about" title="${esc(ABT().tip)}">📖</button><button data-la="info" title="${esc(t.infoTip)}">✎</button><button data-la="imp" title="${esc(t.impTip)}">⬆</button><button data-la="del" title="${esc(t.delTip)}">🗑</button>`}</div>
     </div>`;
   }
   function libMatch(id) {
@@ -5245,16 +5270,19 @@
   function renderLibList() {
     const box = $("#libList"); if (!box) return;
     const own = Object.values(SONGS).filter(s => !LIBMAP[s.id] && s.id !== "sketch").sort((a, b) => b.u - a.u).map(s => s.id);
-    const ids = own.concat(LIB.map(e => e.id)).filter(libMatch), t = LS(), x = Object.values(SONGS).filter(s => s.id !== "sketch" && hasData(s)).length;
-    box.innerHTML = `<p class="sub">${esc(t.libSub(LIB.length, x))}</p>` + (ids.length ? ids.map(libRowHTML).join("") : `<p class="hint">–</p>`) + `<p class="hint">${esc(t.saveHint)}</p>`;
+    const t = LS(), x = Object.values(SONGS).filter(s => s.id !== "sketch" && hasData(s)).length;
+    if (LF.hid) { const hid = LIB.filter(e => HIDE[e.id]).map(e => e.id); box.innerHTML = hid.length ? hid.map(id => libRowHTML(id, true)).join("") : `<p class="hint">–</p>`; return; }
+    const ids = own.concat(LIB.filter(e => !HIDE[e.id]).map(e => e.id)).filter(libMatch);
+    box.innerHTML = `<p class="sub">${esc(t.libSub(LIB.filter(e => !HIDE[e.id]).length, x))}</p>` + (ids.length ? ids.map(id => libRowHTML(id)).join("") : `<p class="hint">–</p>`) + `<p class="hint">${esc(t.saveHint)}</p>`;
   }
   function renderLib() {
     const t = LS();
+    const nHid = LIB.filter(e => HIDE[e.id]).length; if (!nHid) LF.hid = false;
     const kss = [...new Set(LIB.flatMap(e => e.ks))].sort((a, b) => a - b), ths = "atckfjsed".split("").filter(c => LIB.some(e => e.th.includes(c)));
     const chip = (attr, label, on, tip) => `<button class="fch${on ? " on" : ""}" ${attr}${tip ? ` title="${esc(tip)}"` : ""}>${label}</button>`;
     libEl.innerHTML = `<header><h3>${esc(t.libTitle)}</h3><button class="icon" data-lib="close" aria-label="${esc(t.close)}">×</button></header>
-      <div class="lsearch"><input id="libQ" type="search" placeholder="${esc(t.search)}" value="${esc(LF.q)}" autocomplete="off" spellcheck="false"></div>
-      <div class="fl">${chip('data-f="all"', esc(t.fAll), !LF.tr && !LF.th && LF.ks == null && !LF.md)}${chip('data-f="tr"', "✎ " + esc(t.fTrans), LF.tr)}${chip('data-lib="keycheck"', esc(NKT().chk), false, NKT().chkTip)}${ths.map(c => chip(`data-th="${c}"`, esc(t.themes[c]), LF.th === c)).join("")}</div>
+      <div class="lsearch"><input id="libQ" type="search" placeholder="${esc(t.search)}" value="${esc(LF.q)}" autocomplete="off" spellcheck="false"><button class="newb" data-lib="new">${esc(t.newSong)}</button></div>
+      <div class="fl">${chip('data-f="all"', esc(t.fAll), !LF.tr && !LF.th && LF.ks == null && !LF.md && !LF.hid)}${chip('data-f="tr"', "✎ " + esc(t.fTrans), LF.tr)}${chip('data-lib="keycheck"', esc(NKT().chk), false, NKT().chkTip)}${ths.map(c => chip(`data-th="${c}"`, esc(t.themes[c]), LF.th === c)).join("")}${nHid ? chip('data-f="hid"', esc(t.fHid(nHid)), LF.hid) : ""}</div>
       <div class="fl">${kss.map(f => chip(`data-ks="${f}"`, ksLabel(f), LF.ks === f, t.ksName(f))).join("")}${chip('data-ks="none"', esc(t.fNoKs), LF.ks === "none")}</div>
       <div class="fl">${["M", "m", "h", "D"].map(m => chip(`data-md="${m}"`, esc(L().sc[MD_SC[m]] || L().md[MD_SC[m]]) + " ✦", LF.md === m, t.src.claude)).join("")}</div>
       <div id="libList" class="llist"></div>
@@ -5276,7 +5304,8 @@
     else if (ds.lib === "import") pickFile("");
     else if (ds.lib === "new") songAction("new");
     else if (ds.lib === "keycheck") openKeyCheck();
-    else if (ds.f === "all") { LF.tr = false; LF.th = ""; LF.ks = null; LF.md = ""; renderLib(); }
+    else if (ds.f === "all") { LF.tr = false; LF.th = ""; LF.ks = null; LF.md = ""; LF.hid = false; renderLib(); }
+    else if (ds.f === "hid") { LF.hid = !LF.hid; renderLib(); }
     else if (ds.f === "tr") { LF.tr = !LF.tr; renderLib(); }
     else if (ds.th) { LF.th = LF.th === ds.th ? "" : ds.th; renderLib(); }
     else if (ds.ks != null) { const v = ds.ks === "none" ? "none" : +ds.ks; LF.ks = LF.ks === v ? null : v; renderLib(); }
@@ -5285,7 +5314,14 @@
     else if (id && ds.la === "info") openInfo(id);
     else if (id && ds.la === "about") openAbout(id);
     else if (id && ds.la === "imp") pickFile(id);
+    else if (id && ds.la === "del") askDel(id);
+    else if (id && ds.la === "restore") { restoreSong(id); toastMsg(LS().restored(libTitle(id)), 3500); renderLib(); }
   });
+  const libTitle = id => { const s = SONGS[id], e = LIBMAP[id]; return (s && s.t) || (e && e.t) || songTitle(s || { id }); };
+  function askDel(id) {
+    const t = LS(), s = SONGS[id], name = libTitle(id);
+    askConfirm(LIBMAP[id] ? (s && hasData(s) ? t.delQLibTr(name) : t.delQLib(name)) : t.delQOwn(name), () => { deleteSong(id); toastMsg(t.deleted(name), 3500); if (libEl.classList.contains("open")) renderLib(); });
+  }
   libEl.addEventListener("input", e => { if (e.target.id === "libQ") { LF.q = e.target.value; renderLibList(); } });
   libEl.addEventListener("keydown", e => { if (e.key === "Escape") { e.stopPropagation(); toggleLib(false); } });
   $("#btnLib").onclick = e => { e.stopPropagation(); toggleLib(); };
