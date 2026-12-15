@@ -2527,7 +2527,7 @@
       cm: { quality: "Art", diat: "leitereigen", maj: "Dur", min: "Moll", dim: "verm.", aug: "überm.", sev: "Zusatz", inv: "Umkehrung", inv0: "Grundst.", root: "Grundton", sec: "Zwischendominante", len: "Länge", beat1: "1 Schlag", beat2: "2 Schläge", half: "½ Takt", bar1: "1 Takt", bar2: "2 Takte", del: "Akkord löschen" },
       libTitle: "Meine Songs",
       libSub: (n, x) => `${n} Songs aus deinen MuseScore-Sets, Doppelte zusammengefasst. Die Vorzeichen zeigen, in welcher Tonart deine Noten stehen. ✦ = Vorschlag von Claude (Modus, Tempo, Takt, Akkord-Loop) – ungeprüft, denn Hooktheory ist von hier aus gesperrt. ${x} Song${x === 1 ? "" : "s"} mit Transkription.`,
-      search: "Titel oder Interpret suchen …", fAll: "Alle", fTrans: "transkribiert", fNoKs: "ohne Vorzeichen-Set",
+      search: "Titel oder Interpret suchen …", fAll: "Alle", fTrans: "transkribiert", fNoTrans: n => `noch nicht transkribiert (${n})`, fNoKs: "ohne Vorzeichen-Set",
       themes: { a: "ABBA", t: "ATLA / LOK", c: "Crazy Ex-Girlfriend", k: "Klassik", f: "Famous Songs", j: "Jazz", s: "Succession", e: "Techno / Electric", d: "Детство" },
       genres: { pop: "Pop", rock: "Rock", musical: "Musical (TV)", film: "Filmmusik", tv: "Serienmusik", game: "Spielemusik", classical: "Klassik", folk: "Volkslied", sov: "Sowjetisches Lied", jazz: "Jazz", latin: "Latin", dance: "Dance / Electronic", rnb: "R&B / Hip-Hop", soul: "Soul / Funk / Disco", xmas: "Weihnachten", march: "Hymne / Marsch", ex: "Übung", swing: "Electro-Swing", chanson: "Chanson", estrada: "Estrada", country: "Country", triphop: "Trip-Hop", afro: "Afrobeats" },
       open: "▶ Öffnen", hookTip: "Auf Hooktheory suchen (Websuche in neuem Tab)", infoTip: "Song-Infos, Kirchentonarten, Hooktheory-Stats einfügen", impTip: "Noten (MusicXML / MIDI) für diesen Song importieren",
@@ -2602,7 +2602,7 @@
       cm: { quality: "Quality", diat: "diatonic", maj: "major", min: "minor", dim: "dim", aug: "aug", sev: "Add", inv: "Inversion", inv0: "root", root: "Root", sec: "Secondary dominant", len: "Length", beat1: "1 beat", beat2: "2 beats", half: "½ bar", bar1: "1 bar", bar2: "2 bars", del: "Delete chord" },
       libTitle: "My songs",
       libSub: (n, x) => `${n} songs from your MuseScore sets, duplicates merged. The key signatures show which key your sheet is in. ✦ = Claude's suggestion (mode, tempo, meter, chord loop) – unverified, because Hooktheory is blocked from here. ${x} song${x === 1 ? "" : "s"} transcribed.`,
-      search: "Search title or artist …", fAll: "All", fTrans: "transcribed", fNoKs: "no key-signature set",
+      search: "Search title or artist …", fAll: "All", fTrans: "transcribed", fNoTrans: n => `not transcribed yet (${n})`, fNoKs: "no key-signature set",
       themes: { a: "ABBA", t: "ATLA / LOK", c: "Crazy Ex-Girlfriend", k: "Classical", f: "Famous songs", j: "Jazz", s: "Succession", e: "Techno / electric", d: "Детство" },
       genres: { pop: "Pop", rock: "Rock", musical: "Musical (TV)", film: "Film score", tv: "TV score", game: "Game music", classical: "Classical", folk: "Folk song", sov: "Soviet song", jazz: "Jazz", latin: "Latin", dance: "Dance / electronic", rnb: "R&B / hip-hop", soul: "Soul / funk / disco", xmas: "Christmas", march: "Anthem / march", ex: "Exercise", swing: "Electro swing", chanson: "Chanson", estrada: "Estrada", country: "Country", triphop: "Trip hop", afro: "Afrobeats" },
       open: "▶ Open", hookTip: "Search on Hooktheory (web search in a new tab)", infoTip: "Song info, church modes, paste Hooktheory stats", impTip: "Import sheet music (MusicXML / MIDI) for this song",
@@ -2677,7 +2677,7 @@
       cm: { quality: "Вид", diat: "диатон.", maj: "мажор", min: "минор", dim: "ум.", aug: "ув.", sev: "Добавка", inv: "Обращение", inv0: "основной", root: "Основной тон", sec: "Побочная доминанта", len: "Длина", beat1: "1 доля", beat2: "2 доли", half: "½ такта", bar1: "1 такт", bar2: "2 такта", del: "Удалить аккорд" },
       libTitle: "Мои песни",
       libSub: (n, x) => `${n} песен из твоих наборов MuseScore, повторы объединены. Ключевые знаки показывают тональность твоих нот. ✦ = предложение Claude (лад, темп, размер, цикл аккордов) – не проверено, потому что Hooktheory отсюда недоступен. С транскрипцией: ${x}.`,
-      search: "Искать название или исполнителя …", fAll: "Все", fTrans: "с транскрипцией", fNoKs: "без набора знаков",
+      search: "Искать название или исполнителя …", fAll: "Все", fTrans: "с транскрипцией", fNoTrans: n => `ещё без транскрипции (${n})`, fNoKs: "без набора знаков",
       themes: { a: "ABBA", t: "ATLA / LOK", c: "Crazy Ex-Girlfriend", k: "Классика", f: "Известные песни", j: "Джаз", s: "Succession", e: "Техно / электро", d: "Детство" },
       genres: { pop: "Поп", rock: "Рок", musical: "Мюзикл (ТВ)", film: "Музыка к фильму", tv: "Музыка к сериалу", game: "Музыка из игр", classical: "Классика", folk: "Народная песня", sov: "Советская песня", jazz: "Джаз", latin: "Латино", dance: "Танцевальная / электроника", rnb: "R&B / хип-хоп", soul: "Соул / фанк / диско", xmas: "Рождество", march: "Гимн / марш", ex: "Упражнение", swing: "Электросвинг", chanson: "Шансон", estrada: "Эстрада", country: "Кантри", triphop: "Трип-хоп", afro: "Афробит" },
       open: "▶ Открыть", hookTip: "Найти на Hooktheory (поиск в новой вкладке)", infoTip: "О песне, церковные лады, вставить статистику Hooktheory", impTip: "Импорт нот (MusicXML / MIDI) для этой песни",
@@ -5186,7 +5186,7 @@
      Song library (her MuseScore sets): search, filters, per-song stats, church-mode candidates,
      Hooktheory SONG STATS, sheet-music import and "Save for everyone".
      ========================================================= */
-  const LF = { q: "", tr: false, th: "", ks: null, md: "", hid: false };
+  const LF = { q: "", tr: false, ntr: false, th: "", ks: null, md: "", hid: false };
   function sugKeyF(f, md) {                                             // key signature f (fifths) + mode guess → key
     const P = mod12(f * 7), sc = MD_SC[md] || "ionian";
     return { r: sc === "ionian" || sc === "mixolydian" ? P : mod12(P + 9), sc, sp: f < 0 ? -1 : f > 0 ? 1 : 0 };
@@ -5280,6 +5280,7 @@
   function libMatch(id) {
     const e = LIBMAP[id], s = SONGS[id];
     if (LF.tr && !(s && hasData(s))) return false;
+    if (LF.ntr && s && hasData(s)) return false;
     if (LF.th && !(e && e.th.includes(LF.th))) return false;
     const nk = LF.ks != null ? noteKey(s) : null, ks = nk ? [nk.f] : e ? e.ks : [];
     if (LF.ks === "none" ? !(e && !ks.length) : LF.ks != null && !ks.includes(LF.ks)) return false;
@@ -5302,11 +5303,12 @@
     const t = LS();
     AB_TOP.clear();
     const nHid = LIB.filter(e => HIDE[e.id]).length; if (!nHid) LF.hid = false;
+    const nNtr = Object.values(SONGS).filter(s => s.id !== "sketch" && !LIBMAP[s.id] && !hasData(s)).length + LIB.filter(e => !HIDE[e.id] && !(SONGS[e.id] && hasData(SONGS[e.id]))).length;
     const kss = [...new Set(LIB.flatMap(e => e.ks))].sort((a, b) => a - b), ths = "atckfjsed".split("").filter(c => LIB.some(e => e.th.includes(c)));
     const chip = (attr, label, on, tip) => `<button class="fch${on ? " on" : ""}" ${attr}${tip ? ` title="${esc(tip)}"` : ""}>${label}</button>`;
     libEl.innerHTML = `<header><h3>${esc(t.libTitle)}</h3><button class="icon" data-lib="close" aria-label="${esc(t.close)}">×</button></header>
       <div class="lsearch"><input id="libQ" type="search" placeholder="${esc(t.search)}" value="${esc(LF.q)}" autocomplete="off" spellcheck="false"><button class="newb" data-lib="new">${esc(t.newSong)}</button></div>
-      <div class="fl">${chip('data-f="all"', esc(t.fAll), !LF.tr && !LF.th && LF.ks == null && !LF.md && !LF.hid)}${chip('data-f="tr"', "✎ " + esc(t.fTrans), LF.tr)}${chip('data-lib="keycheck"', esc(NKT().chk), false, NKT().chkTip)}${ths.map(c => chip(`data-th="${c}"`, esc(t.themes[c]), LF.th === c)).join("")}${nHid ? chip('data-f="hid"', esc(t.fHid(nHid)), LF.hid) : ""}</div>
+      <div class="fl">${chip('data-f="all"', esc(t.fAll), !LF.tr && !LF.ntr && !LF.th && LF.ks == null && !LF.md && !LF.hid)}${chip('data-f="tr"', "✎ " + esc(t.fTrans), LF.tr)}${chip('data-f="ntr"', "○ " + esc(t.fNoTrans(nNtr)), LF.ntr)}${chip('data-lib="keycheck"', esc(NKT().chk), false, NKT().chkTip)}${ths.map(c => chip(`data-th="${c}"`, esc(t.themes[c]), LF.th === c)).join("")}${nHid ? chip('data-f="hid"', esc(t.fHid(nHid)), LF.hid) : ""}</div>
       <div class="fl">${kss.map(f => chip(`data-ks="${f}"`, ksLabel(f), LF.ks === f, t.ksName(f))).join("")}${chip('data-ks="none"', esc(t.fNoKs), LF.ks === "none")}</div>
       <div class="fl">${["M", "m", "h", "D"].map(m => chip(`data-md="${m}"`, esc(L().sc[MD_SC[m]] || L().md[MD_SC[m]]) + " ✦", LF.md === m, t.src.claude)).join("")}</div>
       <div id="libList" class="llist"></div>
@@ -5328,9 +5330,10 @@
     else if (ds.lib === "import") pickFile("");
     else if (ds.lib === "new") songAction("new");
     else if (ds.lib === "keycheck") openKeyCheck();
-    else if (ds.f === "all") { LF.tr = false; LF.th = ""; LF.ks = null; LF.md = ""; LF.hid = false; renderLib(); }
+    else if (ds.f === "all") { LF.tr = false; LF.ntr = false; LF.th = ""; LF.ks = null; LF.md = ""; LF.hid = false; renderLib(); }
     else if (ds.f === "hid") { LF.hid = !LF.hid; renderLib(); }
-    else if (ds.f === "tr") { LF.tr = !LF.tr; renderLib(); }
+    else if (ds.f === "tr") { LF.tr = !LF.tr; if (LF.tr) LF.ntr = false; renderLib(); }
+    else if (ds.f === "ntr") { LF.ntr = !LF.ntr; if (LF.ntr) LF.tr = false; renderLib(); }
     else if (ds.th) { LF.th = LF.th === ds.th ? "" : ds.th; renderLib(); }
     else if (ds.ks != null) { const v = ds.ks === "none" ? "none" : +ds.ks; LF.ks = LF.ks === v ? null : v; renderLib(); }
     else if (ds.md) { LF.md = LF.md === ds.md ? "" : ds.md; renderLib(); }
