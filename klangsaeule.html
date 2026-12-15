@@ -416,8 +416,8 @@
   #dock .kbbar .lbl { font-size: 10.5px; letter-spacing: .06em; opacity: .7; margin-right: 2px; }
   #dock .kbbar .kbleg { opacity: .85; font-size: 12px; }
   #dock .kbbar .kbleg i { display: none; }
-  #dock .kbwrap { display: block; overflow-x: auto; overflow-y: hidden; text-align: center; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-  #dock .kbwrap svg { display: inline-block; vertical-align: top; }
+  #dock .kbwrap { display: block; overflow: hidden; padding: 6px 0 2px; }
+  #dock .kbwrap canvas { display: block; margin: 0 auto; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
   /* ---- Üben ---- */
   #btnPlay.on { background: #ece6f3; color: #15131b; }
   #play { position: fixed; top: var(--bar-h); left: 0; right: 0; bottom: 0; z-index: 42; background: #121018; color: #ece6f3; display: flex; flex-direction: column; }
@@ -2634,7 +2634,7 @@
       fit: "⤢ Einpassen", fitTip: "Ganzen Song bzw. Abschnitt in die Breite einpassen (an/aus) – oder mit zwei Fingern zusammendrücken", zoomIn: "Breiter (Strg + Mausrad)", zoomOut: "Schmaler (Strg + Mausrad)",
       colKsTip: "Farbe nach Tonhöhe, wie auf der Klangsäule: jeder Ton behält seine Säulenfarbe, in jeder Tonart", guides: "Guides", guidesTip: "Guides: Unter jedem Akkord leuchten die Zeilen seiner Akkordtöne auf – so siehst du sofort, welche Melodietöne zum Akkord passen (Grundton am hellsten).", colDegTip: "Farbe nach Stufe 1–7 der Abschnitt-Tonart, wie bei Hooktheory: die 1 ist immer lila",
       zoom: "BREITE", statsBtn: "Stats", undo: "Rückgängig (Strg+Z)", loop: "Akkord-Loop",
-      layers: "SPUREN", lMel: "♪ Melodie", lAcc: "♬ Begleitung", kbShows: "KLAVIATUR", kbBoth: "🤲 Beide Hände", kbBothTip: "Rechte Hand = Melodie, linke Hand = Begleitung (oder die Akkorde eine Oktave tiefer) – beide gleichzeitig auf der Klaviatur", kbColors: "🎨 Farben", kbColTip: "Aus: rechte Hand blau, linke Hand orange statt der Tonfarben", kbLabL: "BESCHRIFTUNG", kbLabs: { name: "Namen", deg: "Stufen", off: "aus" }, kbRH: "● rechte Hand: Melodie", kbLHacc: "■ linke Hand: Begleitung", kbLHch: "■ linke Hand: Akkorde", accShort: "Begleitung", clearAcc: "Begleitung entfernen",
+      layers: "SPUREN", lMel: "♪ Melodie", lAcc: "♬ Begleitung", kbShows: "KLAVIATUR", kbBoth: "🤲 Beide Hände", kbBothTip: "Rechte Hand = Melodie, linke Hand = Begleitung (oder die Akkorde eine Oktave tiefer) – beide gleichzeitig auf der Klaviatur", kbColors: "🎨 Farben", kbColTip: "An: gespielte Tasten leuchten in ihren Tonfarben; aus: gelb", kbLabL: "BESCHRIFTUNG", kbLabs: { name: "Namen", deg: "Stufen", off: "aus" }, kbRH: "✋ rechte Hand: Melodie", kbLHacc: "🤚 linke Hand: Begleitung", kbLHch: "🤚 linke Hand: Akkorde", accShort: "Begleitung", clearAcc: "Begleitung entfernen",
       lMelTip: "Melodie ein- oder ausblenden – auf dem Bildschirm und beim Abspielen",
       lAccTip: "Begleitung aus der importierten Datei ein- oder ausblenden – auf dem Bildschirm und beim Abspielen. Solange sie spielt, schweigen die Akkordblöcke.",
       melHidden: "Die Melodie ist ausgeblendet – unter „Spuren“ einblenden, um sie zu bearbeiten.",
@@ -2709,7 +2709,7 @@
       fit: "⤢ Fit", fitTip: "Fit the whole song or section into the width (on/off) – or pinch with two fingers", zoomIn: "Wider (Ctrl + wheel)", zoomOut: "Narrower (Ctrl + wheel)",
       colKsTip: "Colour by pitch, as on the Klangsäule: every note keeps its column colour in every key", guides: "Guides", guidesTip: "Guides: under every chord the rows of its chord tones light up – so you see at once which melody notes fit the chord (root brightest).", colDegTip: "Colour by scale degree 1–7 of the section's key, as on Hooktheory: 1 is always purple",
       zoom: "WIDTH", statsBtn: "Stats", undo: "Undo (Ctrl+Z)", loop: "Chord loop",
-      layers: "TRACKS", lMel: "♪ Melody", lAcc: "♬ Accompaniment", kbShows: "KEYBOARD", kbBoth: "🤲 Both hands", kbBothTip: "Right hand = melody, left hand = accompaniment (or the chords an octave lower) – both at once on the keyboard", kbColors: "🎨 Colours", kbColTip: "Off: right hand blue, left hand orange instead of the note colours", kbLabL: "LABELS", kbLabs: { name: "Names", deg: "Degrees", off: "off" }, kbRH: "● right hand: melody", kbLHacc: "■ left hand: accompaniment", kbLHch: "■ left hand: chords", accShort: "Accomp.", clearAcc: "Remove accompaniment",
+      layers: "TRACKS", lMel: "♪ Melody", lAcc: "♬ Accompaniment", kbShows: "KEYBOARD", kbBoth: "🤲 Both hands", kbBothTip: "Right hand = melody, left hand = accompaniment (or the chords an octave lower) – both at once on the keyboard", kbColors: "🎨 Colours", kbColTip: "On: sounding keys light up in their note colours; off: yellow", kbLabL: "LABELS", kbLabs: { name: "Names", deg: "Degrees", off: "off" }, kbRH: "✋ right hand: melody", kbLHacc: "🤚 left hand: accompaniment", kbLHch: "🤚 left hand: chords", accShort: "Accomp.", clearAcc: "Remove accompaniment",
       lMelTip: "Show or hide the melody – on screen and in playback",
       lAccTip: "Show or hide the accompaniment from the imported file – on screen and in playback. While it plays, the chord blocks stay silent.",
       melHidden: "The melody is hidden – show it under “Tracks” to edit it.",
@@ -2784,7 +2784,7 @@
       fit: "⤢ Вместить", fitTip: "Вместить всю песню или часть по ширине (вкл/выкл) – или свести двумя пальцами", zoomIn: "Шире (Ctrl + колесо)", zoomOut: "Уже (Ctrl + колесо)",
       colKsTip: "Цвет по высоте звука, как на Klangsäule: у каждой ноты свой цвет колонны в любой тональности", guides: "Подсказки", guidesTip: "Подсказки: под каждым аккордом подсвечиваются строки его звуков – сразу видно, какие ноты мелодии подходят к аккорду (основной тон ярче всего).", colDegTip: "Цвет по ступени 1–7 тональности части, как в Hooktheory: 1 всегда фиолетовая",
       zoom: "ШИРИНА", statsBtn: "Stats", undo: "Отменить (Ctrl+Z)", loop: "Цикл аккордов",
-      layers: "ДОРОЖКИ", lMel: "♪ Мелодия", lAcc: "♬ Аккомпанемент", kbShows: "КЛАВИАТУРА", kbBoth: "🤲 Обе руки", kbBothTip: "Правая рука = мелодия, левая = аккомпанемент (или аккорды октавой ниже) – обе сразу на клавиатуре", kbColors: "🎨 Цвета", kbColTip: "Выкл.: правая рука синяя, левая оранжевая вместо цветов нот", kbLabL: "ПОДПИСИ", kbLabs: { name: "Названия", deg: "Ступени", off: "выкл." }, kbRH: "● правая рука: мелодия", kbLHacc: "■ левая рука: аккомпанемент", kbLHch: "■ левая рука: аккорды", accShort: "Аккомп.", clearAcc: "Удалить аккомпанемент",
+      layers: "ДОРОЖКИ", lMel: "♪ Мелодия", lAcc: "♬ Аккомпанемент", kbShows: "КЛАВИАТУРА", kbBoth: "🤲 Обе руки", kbBothTip: "Правая рука = мелодия, левая = аккомпанемент (или аккорды октавой ниже) – обе сразу на клавиатуре", kbColors: "🎨 Цвета", kbColTip: "Вкл.: звучащие клавиши светятся цветами нот; выкл.: жёлтым", kbLabL: "ПОДПИСИ", kbLabs: { name: "Названия", deg: "Ступени", off: "выкл." }, kbRH: "✋ правая рука: мелодия", kbLHacc: "🤚 левая рука: аккомпанемент", kbLHch: "🤚 левая рука: аккорды", accShort: "Аккомп.", clearAcc: "Удалить аккомпанемент",
       lMelTip: "Показать или скрыть мелодию – на экране и при воспроизведении",
       lAccTip: "Показать или скрыть аккомпанемент из импортированного файла – на экране и при воспроизведении. Пока он звучит, блоки аккордов молчат.",
       melHidden: "Мелодия скрыта – включи её в «Дорожках», чтобы редактировать.",
@@ -4110,13 +4110,14 @@
   window.addEventListener("focus", () => cloudRefresh());
   window.addEventListener("pageshow", e => { if (e.persisted) cloudRefresh(); });
 
-  const R_DEF = { colors: "ks", show: "melody", kbCol: true, kbLab: "name", lmel: true, lacc: true, loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0, tap: "note", guides: false };
+  const R_DEF = { colors: "ks", show: "melody", kbCol: false, kbV: 0, kbLab: "name", lmel: true, lacc: true, loop: true, kb: true, open: false, cw: 22, fit: false, stats: true, song: "sketch", view: 0, tap: "note", guides: false };
   let R0 = {};
   try { R0 = JSON.parse(localStorage.getItem(R_KEY) || "{}") || {}; } catch (e) { R0 = {}; }
   const R = Object.assign({}, R_DEF);
   Object.keys(R_DEF).forEach(k => { if (R0[k] != null && typeof R0[k] === typeof R_DEF[k]) R[k] = R0[k]; });
   const CW_MIN = 0.5, CW_MAX = 44;                                     // width of a 16th in px: 0.5 squeezes a long song onto a phone
   R.cw = clamp(+R.cw || R_DEF.cw, CW_MIN, CW_MAX);
+  if (R.kbV < 2) { R.kbV = 2; R.kbCol = false; }                    // the keyboard now lights keys yellow; the colours are a choice
   function saveR() { try { localStorage.setItem(R_KEY, JSON.stringify(R)); } catch (e) {} }
 
   const SONGS = loadSongs();
@@ -4444,20 +4445,107 @@
     const strip = (cls, h, bg, body, st) => `<div class="rollin ${cls}" style="${st}"><svg class="rcorner" width="${LBL}" height="${h}" viewBox="0 0 ${LBL} ${h}" style="margin-right:-${LBL}px"><rect width="${LBL}" height="${h}" fill="${bg}"/>${cls === "rbot" ? `<line x1="0" y1=".5" x2="${LBL}" y2=".5" stroke="#3a3446"/><line x1="${LBL - .5}" y1="0" x2="${LBL - .5}" y2="${LY + LANE - 4}" stroke="#3a3446"/>` : ""}</svg><svg width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" font-family="inherit">${body}</svg></div>`;
     return strip("rtop", RUL, "#1d1a24", rt, `margin-bottom:-${RUL}px`) + `<div class="rollin">${lab}${g}</div>` + strip("rbot", HB, "#15131b", lb, `margin-top:-${HB}px`);
   }
-  const KB_LO = -36, KB_HI = 36, WK = 30, WH = 92, BK = 19, BH = 56;
-  function kbSvg() {
-    const whites = []; for (let s = KB_LO; s <= KB_HI; s++) if (!IS_ACC[mod12(s)]) whites.push(s);
-    const W = whites.length * WK + 2;
-    let w = "", b = "";
-    whites.forEach((s, i) => {
-      w += `<g class="key" data-s="${s}"><rect id="kk${s}" x="${i * WK + 1}" y="1" width="${WK - 2}" height="${WH}" rx="4" fill="#f4f1ea" stroke="#1b1822"/>
-        ${mod12(s) === 0 ? `<text x="${i * WK + 5}" y="${WH - 5}" font-size="9" fill="#9a93a6">C${4 + Math.floor(s / 12)}</text>` : ""}<g id="kd${s}"></g></g>`;
-      const nb = s + 1;
-      if (nb <= KB_HI && IS_ACC[mod12(nb)]) b += `<g class="key" data-s="${nb}"><rect id="kk${nb}" x="${(i + 1) * WK + 1 - BK / 2}" y="1" width="${BK}" height="${BH}" rx="3" fill="#1b1822" stroke="#000"/><g id="kd${nb}"></g></g>`;
-    });
-    return `<svg id="kbSvg" width="${W}" height="${WH + 4}" viewBox="0 0 ${W} ${WH + 4}">${w}${b}</svg>`;
+  /* ---------- the keyboard (dock and Üben): every key from C1 to C7 at once; sounding keys light up with their name,
+     a finger number above them, and two drawn hands that follow the music ---------- */
+  const KB_LO = -36, KB_HI = 36;
+  const FING_COL = ["", "#3fb35b", "#f5b921", "#6b5cf2", "#3f9de8", "#f0506e"];   // thumb, index, middle, ring, little finger
+  const KB_YEL = "#ffc928", KB_YELB = "#e3a700";
+  const WN = [0, .5, 1, 1.5, 2, 3, 3.5, 4, 4.5, 5, 5.5, 6];
+  const wn = p => 7 * Math.floor(p / 12) + WN[mod12(p)];                          // white-key number; a black key sits half-way
+  function pianoGeom(lo, hi, W, kh, y0) {
+    const whites = []; for (let p = lo; p <= hi; p++) if (!IS_ACC[mod12(p)]) whites.push(p);
+    const wx = W / whites.length, bw = wx * .6, w0 = wn(whites[0]);
+    const xOf = p => IS_ACC[mod12(p)] ? { x: (whites.indexOf(p - 1) + 1) * wx - bw / 2, w: bw, black: true } : { x: whites.indexOf(p) * wx, w: wx, black: false };
+    return { lo, hi, whites, wx, kh, y0: y0 || 0, W, xOf, xw: v => (v - w0 + .5) * wx };
   }
-  function keyGeom(s) { const r = $("#kk" + s); return r ? { x: +r.getAttribute("x"), w: +r.getAttribute("width"), h: +r.getAttribute("height"), black: IS_ACC[mod12(s)] } : null; }
+  function pianoKeyAt(G, px, py) {
+    if (py < G.y0 + G.kh * .62) for (let p = G.lo; p <= G.hi; p++) if (IS_ACC[mod12(p)]) { const k = G.xOf(p); if (px >= k.x && px < k.x + k.w) return p; }
+    return G.whites[clamp(Math.floor(px / G.wx), 0, G.whites.length - 1)];
+  }
+  /* fingers for one hand: groups [{t, ps}] in time order → [{t, b, f: Map(pitch → finger)}];
+     the hand rests over five white keys (b = the lowest) and moves as little as it can to reach the next notes */
+  function fingerPlan(groups, h) {
+    const out = []; let b = null;
+    groups.forEach(g => {
+      const ps = [...new Set(g.ps)].sort((a, c) => a - c); if (!ps.length) return;
+      const ws = ps.map(wn), lo = ws[0], hi = ws[ws.length - 1], f = new Map();
+      if (b == null) b = h === "R" ? Math.floor(lo) : Math.ceil(hi) - 4;
+      if (hi - lo <= 4) { if (lo < b) b = Math.floor(lo); else if (hi > b + 4) b = Math.ceil(hi) - 4; }
+      else b = h === "R" ? Math.floor(lo) : Math.ceil(hi) - 4;
+      let ok = hi - lo <= 4; const used = new Set();
+      if (ok) ps.forEach((p, i) => { const o = clamp(Math.round(ws[i] - b), 0, 4), fi = h === "R" ? o + 1 : 5 - o; if (used.has(fi)) ok = false; used.add(fi); f.set(p, fi); });
+      if (!ok) { f.clear(); const n = Math.min(ps.length, 5); ps.slice(0, 5).forEach((p, i) => { const o = n === 1 ? 0 : Math.round(i * 4 / (n - 1)); f.set(p, h === "R" ? o + 1 : 5 - o); }); }
+      out.push({ t: g.t, b, f });
+    });
+    return out;
+  }
+  function planIdx(pl, t) { let lo = 0, hi = pl.length - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (pl[m].t <= t + 1e-6) { r = m; lo = m + 1; } else hi = m - 1; } return r; }
+  function planFinger(pl, i, p) { for (let j = i; j >= Math.max(0, i - 12); j--) if (pl[j].f.has(p)) return pl[j].f.get(p); return 0; }
+  function pianoRR(x, a, b, w, h, r, top) {        // a key: square at the top, round at the bottom
+    r = Math.min(r, w / 2, h / 2); x.beginPath(); x.moveTo(a, b); x.lineTo(a + w, b); x.lineTo(a + w, b + h - r); x.arcTo(a + w, b + h, a + w - r, b + h, r); x.lineTo(a + r, b + h); x.arcTo(a, b + h, a, b + h - r, r); x.closePath();
+  }
+  /* st: { lit: Map(p → {c, f}), soft: Map(p → colour), marks: Map(p → {lbl, c}) | null, hands: [{h, b, down: Map(finger → p)}], badges } */
+  function pianoDraw(x, G, st) {
+    const { whites, wx, kh, y0, W } = G, bh = kh * .62, F = "system-ui, -apple-system, sans-serif";
+    const lit = st.lit || new Map(), soft = st.soft || new Map(), marks = st.marks;
+    const fill = (p, black) => { const l = lit.get(p); if (l) return l.c || (black ? KB_YELB : KB_YEL); const s = soft.get(p); return s || (black ? "#1f1c25" : "#f7f3e8"); };
+    x.save();
+    x.fillStyle = "#d3c9b5"; x.fillRect(0, y0 - 3, W, kh + 5);
+    x.textAlign = "center"; x.textBaseline = "alphabetic";
+    const lf = clamp(wx * .4, 6.5, 15), cf = clamp(wx * .3, 6, 11);
+    whites.forEach((p, i) => {
+      const kx = i * wx;
+      pianoRR(x, kx + .6, y0, wx - 1.2, kh, Math.min(4, wx * .15)); x.fillStyle = fill(p, false); x.fill();
+      const m = marks && marks.get(p);
+      if (m) {
+        const bw = Math.max(3, wx * .62), bhh = Math.max(2.5, kh * .045);
+        x.fillStyle = m.c; x.fillRect(kx + wx / 2 - bw / 2, y0 + bh + kh * .04, bw, bhh);
+        if (m.lbl && wx >= 7) { x.fillStyle = "#2a2533"; x.font = `700 ${lf}px ${F}`; x.fillText(m.lbl, kx + wx / 2, y0 + kh * .9); }
+      } else if (mod12(p) === 0) { x.fillStyle = "#a39a8a"; x.font = `600 ${cf}px ${F}`; x.fillText("C" + (4 + Math.floor(p / 12)), kx + wx / 2, y0 + kh * .9); }
+    });
+    for (let p = G.lo; p <= G.hi; p++) if (IS_ACC[mod12(p)]) {
+      const k = G.xOf(p), c = fill(p, true);
+      pianoRR(x, k.x, y0, k.w, bh, Math.min(3, k.w * .2)); x.fillStyle = c; x.fill();
+      if (!lit.has(p) && !soft.has(p)) { x.fillStyle = "rgba(255,255,255,.09)"; x.fillRect(k.x + k.w * .18, y0, k.w * .64, bh * .9); }
+      const m = marks && marks.get(p);
+      if (m) {
+        const sq = Math.max(3, k.w * .45);
+        if (m.lbl && (k.w >= 12 || (wx >= 9 && lit.has(p)))) { x.fillStyle = lit.has(p) || soft.has(p) ? "#2a2533" : "#fff"; x.font = `700 ${clamp(wx * .3, 6, 12)}px ${F}`; x.fillText(m.lbl, k.x + k.w / 2, y0 + bh * .64); }
+        x.fillStyle = m.c; x.fillRect(k.x + k.w / 2 - sq / 2, y0 + bh * .76, sq, sq * .7);
+      }
+    }
+    x.fillStyle = "rgba(0,0,0,.16)"; x.fillRect(0, y0, W, Math.max(1.5, kh * .02));
+    // the hands, cut off at the bottom edge of the keys
+    x.save(); x.beginPath(); x.rect(0, y0 - 2, W, kh + 2); x.clip();
+    (st.hands || []).forEach(hd => pianoHand(x, G, hd));
+    x.restore();
+    // finger numbers over the sounding keys
+    if (st.badges !== false) lit.forEach((l, p) => {
+      if (!l.f) return; const k = G.xOf(p), r = clamp(wx * .42, 6.5, 15), cx = k.x + k.w / 2, cy = y0 + r + 3;
+      x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fillStyle = FING_COL[l.f]; x.fill(); x.lineWidth = Math.max(1.5, r * .18); x.strokeStyle = "#fff"; x.stroke();
+      x.fillStyle = "#fff"; x.font = `800 ${Math.round(r * 1.2)}px ${F}`; x.textBaseline = "middle"; x.fillText(String(l.f), cx, cy + .5); x.textBaseline = "alphabetic";
+    });
+    x.restore();
+  }
+  function pianoHand(x, G, hd) {
+    const { kh, y0, wx } = G, R_ = hd.h === "R", fw = clamp(wx * .6, 3.5, 24), ol = Math.max(1, fw * .12);
+    const rest = f => G.xw(R_ ? hd.b + f - 1 : hd.b + 5 - f);
+    const xc = (rest(1) + rest(5)) / 2, LEN = [0, .6, .42, .34, .4, .52];
+    const seg = (x1, y1, x2, y2, w, c) => { x.strokeStyle = c; x.lineWidth = w; x.lineCap = "round"; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); };
+    for (let f = 5; f >= 1; f--) {
+      const p = hd.down.get(f), dn = p != null, k = dn ? G.xOf(p) : null;
+      const tx = dn ? k.x + k.w / 2 : rest(f);
+      const ty = y0 + kh * (LEN[f] - (dn ? .07 : 0));
+      const bx = f === 1 ? xc + (rest(1) - xc) * .55 : xc + (rest(f) - xc) * .78, by = y0 + kh * (f === 1 ? 1.1 : 1.02);
+      const c = FING_COL[f], mx = (bx + tx) / 2, my = (by + ty) / 2;
+      seg(bx, by, tx, ty, fw + 2 * ol, "#1b1822");
+      seg(bx, by, tx, ty, fw, mix(c, "#ffffff", .5));
+      seg(mx, my, tx, ty, fw, dn ? c : mix(c, "#ffffff", .12));
+    }
+    const rx = Math.abs(rest(5) - rest(1)) / 2 + fw * 1.25, ry = kh * .2;
+    x.beginPath(); x.ellipse(xc, y0 + kh * 1.04, rx, ry, 0, 0, 7); x.fillStyle = "#fff"; x.fill(); x.lineWidth = ol * 1.3; x.strokeStyle = "#1b1822"; x.stroke();
+  }
+
   function activeAt(step) {
     const out = new Map(); if (!rp.sg || step < 0) return out;
     const g = segAt(rp.sg, step); if (!g) return out;
@@ -4470,59 +4558,73 @@
   function kbNotes(sec, a, b, sounding) {
     const show = kbShow(), out = [], key = sec.key, both = show === "both";
     const hit = (s, len) => sounding ? a >= s && a < s + len : s >= a && s < b;
-    const put = (p, k, ac, h) => {
-      const c = !R.kbCol ? HAND_COL[h] : R.colors === "deg" ? DEG_COL[mod7(k)] : col(p);
+    const put = (p, k, ac, h, s) => {
+      const c = R.colors === "deg" ? DEG_COL[mod7(k)] : col(p);
       const lbl = R.kbLab === "off" ? "" : R.kbLab === "deg" ? (ac < 0 ? "♭" : ac > 0 ? "♯" : "") + (mod7(k) + 1) : letterName(key, k, p);
-      out.push({ p, c, lbl, h: both ? h : "R" });
+      out.push({ p, c, lbl, s, h: both ? h : show === "melody" ? "R" : "L" });
     };
-    const mel = () => sec.notes.forEach(n => { if (hit(n.s, n.len)) put(kSemi(key, n.k, n.a), n.k, n.a, "R"); });
-    const acc = () => (sec.acc || []).forEach(z => { if (hit(z.s, z.len)) { const d = degOf(key, z.p); put(z.p, d.k, d.a, "L"); } });
+    const mel = () => sec.notes.forEach(n => { if (hit(n.s, n.len)) put(kSemi(key, n.k, n.a), n.k, n.a, "R", n.s); });
+    const acc = () => (sec.acc || []).forEach(z => { if (hit(z.s, z.len)) { const d = degOf(key, z.p); put(z.p, d.k, d.a, "L", z.s); } });
     const chd = oct => sec.chords.forEach(c => {
       if (!hit(c.s, c.len)) return;
       const ci = chordInfo(key, c), r0 = mod12(ci.root) - ci.root + oct;
-      chordTones(key, c).forEach(t => { const p = t.p + r0, d = degOf(key, p); put(p, t.ld, d.a, "L"); });
+      chordTones(key, c).forEach(t => { const p = t.p + r0, d = degOf(key, p); put(p, t.ld, d.a, "L", c.s); });
     });
     if (show === "melody") mel(); else if (show === "acc") acc(); else if (show === "chords") chd(0);
     else { mel(); if (sec.acc && sec.acc.length) acc(); else chd(-12); }
     return out;
   }
-  /* what starts within the next two beats: small marks under the keys */
+  /* what starts within the next two beats: those keys are tinted */
   function nextAt(step) {
     const out = new Map(); if (!rp.sg || step < 0) return out;
     const g = segAt(rp.sg, step), ls = step - g.x0;
     kbNotes(g.sec, ls + 1, ls + 1 + 2 * beatLen(g.sec), false).forEach(v => { if (!out.has(v.p)) out.set(v.p, v); });
     return out;
   }
-  function kbFollow(keys, force) {
-    const wrap = dock.querySelector(".kbwrap"), svg = $("#kbSvg"); if (!wrap || !svg || wrap.scrollWidth <= wrap.clientWidth + 4) return;
-    const off = svg.getBoundingClientRect().left - wrap.getBoundingClientRect().left + wrap.scrollLeft;
-    const sc = svg.getBoundingClientRect().width / (svg.viewBox.baseVal.width || 1);
-    const xs = keys.map(keyGeom).filter(Boolean).map(gk => off + (gk.x + gk.w / 2) * sc); if (!xs.length) return;
-    const lo = Math.min(...xs), hi = Math.max(...xs), sl = wrap.scrollLeft, cw = wrap.clientWidth;
-    if (force || lo < sl + 16 || hi > sl + cw - 16) wrap.scrollLeft = Math.max(0, (lo + hi) / 2 - cw / 2);
+  /* the song's notes (labels and colour bars on their keys) and a fingering for each hand; kept until the song or the view changes */
+  let kbPC = null, kbG = null, kbRaf = 0, kbTap = null;
+  const kbEase = { R: null, L: null };
+  function kbPlan() {
+    const sig = [kbShow(), R.kbLab, R.colors].join("|");
+    if (kbPC && kbPC.sg === rp.sg && kbPC.sig === sig) return kbPC;
+    const marks = new Map(), gr = { R: new Map(), L: new Map() };
+    (rp.sg || []).forEach(g => kbNotes(g.sec, 0, g.n, false).forEach(v => {
+      if (!marks.has(v.p)) marks.set(v.p, v);
+      const t = g.x0 + v.s, m = gr[v.h]; if (!m.has(t)) m.set(t, []); m.get(t).push(v.p);
+    }));
+    const plan = {}; ["R", "L"].forEach(h => { plan[h] = fingerPlan([...gr[h].entries()].sort((a, b) => a[0] - b[0]).map(([t, ps]) => ({ t, ps })), h); });
+    kbEase.R = kbEase.L = null;
+    return (kbPC = { sg: rp.sg, sig, marks, plan });
   }
-  let lit = [], kbLast = "";
+  function kbDraw(step) {
+    cancelAnimationFrame(kbRaf);
+    const cv = $("#kbCv"); if (!cv || dock.hidden) return;
+    const W = cv.parentNode.clientWidth; if (W < 50) return;
+    const G = pianoGeom(KB_LO, KB_HI, W, 0, 4); G.kh = Math.round(clamp(G.wx * 4, 84, 160));
+    const H = G.kh + 7, dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+    kbG = G;
+    const P = kbPlan(), on = activeAt(step), nx = nextAt(step), lit = new Map(), soft = new Map(), hands = [];
+    let more = false;
+    ["R", "L"].forEach(h => {
+      const pl = P.plan[h]; if (!pl.length) return;
+      const i = planIdx(pl, step), down = new Map();
+      on.forEach((v, p) => { if (v.h !== h) return; const f = planFinger(pl, i, p); lit.set(p, { c: R.kbCol ? v.c : null, f }); if (f) down.set(f, p); });
+      let b = kbEase[h]; const tb = pl[planIdx(pl, step + 1)].b;      // the hand moves a moment before the next notes
+      if (b == null || !rp.playing) b = tb; else { b += (tb - b) * .45; if (Math.abs(tb - b) < .03) b = tb; else more = true; }
+      kbEase[h] = b; hands.push({ h, b, down });
+    });
+    nx.forEach((v, p) => { if (!lit.has(p)) soft.set(p, R.kbCol ? mix(v.c, "#ffffff", .6) : IS_ACC[mod12(p)] ? "#7d6a35" : "#fbe9b4"); });
+    if (kbTap && performance.now() - kbTap.at < 260) lit.set(kbTap.p, lit.get(kbTap.p) || { c: null, f: 0 });
+    pianoDraw(x, G, { lit, soft, marks: R.kbLab === "off" ? null : P.marks, hands });
+    if (more) kbRaf = requestAnimationFrame(() => kbDraw(step));
+  }
+  let kbLast = "";
   function markNow() {
     const step = Math.max(0, rp.playing ? rp.cur : rp.pos);
-    lit.forEach(s => { const r = $("#kk" + s), d = $("#kd" + s); if (r) r.setAttribute("fill", IS_ACC[mod12(s)] ? "#1b1822" : "#f4f1ea"); if (d) d.innerHTML = ""; });
-    lit = [];
-    const on = activeAt(step), was = kbLast; kbLast = [...on.keys()].join();
-    on.forEach((v, s) => {
-      const gk = keyGeom(s); if (!gk) return;
-      $("#kk" + s).setAttribute("fill", gk.black ? mix(v.c, "#000000", .15) : mix(v.c, "#ffffff", .25));
-      const cy = gk.h - 12, cx = gk.x + gk.w / 2, r = gk.black ? 8 : 10, lh = v.h === "L";
-      $("#kd" + s).innerHTML = (lh ? `<rect x="${cx - r}" y="${cy - r}" width="${2 * r}" height="${2 * r}" rx="3" fill="${v.c}" stroke="#fff" stroke-width="1.5"/>` : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${v.c}" stroke="#fff" stroke-width="1.5"/>`)
-        + (v.lbl ? `<text x="${cx}" y="${cy + 3.5}" font-size="${gk.black ? 7.5 : 9.5}" font-weight="700" text-anchor="middle" fill="${textOn(v.c)}">${esc(v.lbl)}</text>` : "");
-      lit.push(s);
-    });
-    nextAt(step).forEach((v, s) => {
-      if (on.has(s)) return; const gk = keyGeom(s), d = $("#kd" + s); if (!gk || !d) return;
-      const w = Math.min(gk.w - 4, 16), y = gk.black ? gk.h - 9 : gk.h - 30;
-      d.innerHTML = `<rect x="${gk.x + gk.w / 2 - w / 2}" y="${y}" width="${w}" height="5" rx="2" fill="${v.c}" opacity=".9"/>`
-        + (v.lbl && !gk.black ? `<text x="${gk.x + gk.w / 2}" y="${y + 15}" font-size="8.5" font-weight="700" text-anchor="middle" fill="#3a3346">${esc(v.lbl)}</text>` : "");
-      lit.push(s);
-    });
-    if (kbLast && kbLast !== was) kbFollow([...on.keys()]);
+    if (R.kb) kbDraw(step);
     const lc = $("#laneCur");
     if (lc && rp.sg && geo) {
       const g = segAt(rp.sg, step), ls = step - g.x0, c = g.sec.chords.find(c => ls >= c.s && ls < c.s + c.len);
@@ -4616,22 +4718,7 @@
     const b = (attr, on, l, tip) => `<button ${attr} class="${on ? "on" : ""}" aria-pressed="${on}"${tip ? ` title="${esc(tip)}"` : ""}>${l}</button>`;
     return `${b('data-act="kbboth"', sh === "both", esc(ts.kbBoth), ts.kbBothTip)}${b('data-act="kbcol"', R.kbCol, esc(ts.kbColors), ts.kbColTip)}
       <span class="kbl"><span class="lbl">${esc(ts.kbLabL)}</span>${["name", "deg", "off"].map(v => b(`data-set="kbLab" data-val="${v}"`, R.kbLab === v, esc(ts.kbLabs[v]))).join("")}</span>
-      ${sh === "both" ? `<span class="kbleg"><i class="r" style="background:${R.kbCol ? "#888" : HAND_COL.R}"></i>${esc(ts.kbRH)} · <i class="l" style="background:${R.kbCol ? "#888" : HAND_COL.L}"></i>${esc(acc ? ts.kbLHacc : ts.kbLHch)}</span>` : ""}`;
-  }
-  /* where the keyboard starts: around the song's notes, else middle C */
-  function kbHome() {
-    let lo = Infinity, hi = -Infinity;
-    (rp.sg || []).forEach(g => kbNotes(g.sec, 0, g.n, false).forEach(v => { lo = Math.min(lo, v.p); hi = Math.max(hi, v.p); }));
-    if (lo > hi) return [-5, 7];
-    return [clamp(lo, KB_LO, KB_HI), clamp(hi, KB_LO, KB_HI)].map(p => IS_ACC[mod12(p)] ? p - 1 : p);
-  }
-  /* key width: the song's range (a few keys either side, at least two octaves) fills the width, 11–30 px a white key */
-  function kbFit() {
-    const wrap = dock.querySelector(".kbwrap"), svg = $("#kbSvg"); if (!wrap || !svg) return;
-    const [lo, hi] = kbHome(); let n = 0; for (let p = lo - 4; p <= hi + 4; p++) if (!IS_ACC[mod12(p)]) n++;
-    let all = 0; for (let p = KB_LO; p <= KB_HI; p++) if (!IS_ACC[mod12(p)]) all++;
-    const px = clamp(wrap.clientWidth / Math.max(n, 15), 11, WK);
-    svg.style.width = Math.round(all * px + 2) + "px"; svg.style.height = "auto"; svg.style.maxWidth = "none";
+      ${sh === "both" ? `<span class="kbleg">${esc(ts.kbRH)} · ${esc(acc ? ts.kbLHacc : ts.kbLHch)}</span>` : ""}`;
   }
   function updateDockHead() { const h = dock.querySelector(".dhead"); if (h) h.innerHTML = headHTML(); }
   function renderDock() {
@@ -4642,13 +4729,13 @@
     dock.innerHTML = `<div class="dsong">${songBarHTML()}</div><div class="dhead">${headHTML()}</div>
       ${R.stats ? `<div class="dstats">${statsHTML()}</div>` : ""}
       <div class="rollwrap">${rollSvg()}</div>
-      ${R.kb ? `<div class="kbbar">${kbBarHTML()}</div><div class="kbwrap">${kbSvg()}</div>` : ""}
+      ${R.kb ? `<div class="kbbar">${kbBarHTML()}</div><div class="kbwrap"><canvas id="kbCv"></canvas></div>` : ""}
       <p class="dhint">${R.tap === "play" ? LS().hintPlay : coarse() ? LS().hintTouch : LS().hint}</p>`;
     const w = dock.querySelector(".rollwrap");
     if (R.fit) w.innerHTML = rollSvg();
     w.scrollLeft = sl; w.scrollTop = st;
     if (wantCenter) { wantCenter = false; centerRows(w); }
-    kbLast = ""; moveHead(rp.pos); markNow(); kbFit(); kbFollow(kbLast ? [...activeAt(Math.max(0, rp.pos)).keys()] : kbHome(), true); dockSize();
+    moveHead(rp.pos); markNow(); dockSize();
     if (!bpmPop.hidden) renderBpm();
   }
   let dockT = 0;
@@ -5028,6 +5115,11 @@
     afterEdit(d.sec);
   }
   dock.addEventListener("pointerdown", e => {
+    if (e.target.id === "kbCv") {
+      if (!kbG) return; const r = e.target.getBoundingClientRect(), p = pianoKeyAt(kbG, e.clientX - r.left, e.clientY - r.top);
+      if (p != null) { voice(p, ctxNow(), 0.8, 0.2); kbTap = { p, at: performance.now() }; markNow(); setTimeout(markNow, 280); }
+      return;
+    }
     const key = e.target.closest(".key");
     if (key) { if (e.pointerType === "mouse") voice(+key.dataset.s, ctxNow(), 0.8, 0.2); else ktap = { id: e.pointerId, s: +key.dataset.s, x: e.clientX }; return; }
     if (!geo || !e.target.closest(".rollwrap") || e.button > 0) return;
@@ -5144,6 +5236,7 @@
   });
   let fitT = 0;
   window.addEventListener("resize", () => {
+    if (!dock.hidden && R.kb) markNow();
     dockSize(); if (!bpmPop.hidden) placeBpm(); if (!dmenu.hidden) closeMenu();
     if (R.fit && !dock.hidden) { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(() => { renderRollOnly(); dockSize(); }); }
   });
@@ -6820,6 +6913,18 @@
     E.notes = pc.notes.map(n => Object.assign({}, n, { ts: n.t * E.spb, te: (n.t + n.d) * E.spb, hit: 0, g: null })).sort((a, b) => a.ts - b.ts || a.p - b.p);
     const gs = []; E.notes.forEach(n => { const g = gs.find(x => x.h === n.h && Math.abs(x.ts - n.ts) < .012); if (g) { g.notes.push(n); n.g = g; } else { const ng = { h: n.h, ts: n.ts, t: n.t, notes: [n], st: 0 }; n.g = ng; gs.push(ng); } });
     E.groups = gs.sort((a, b) => a.ts - b.ts);
+    E.plan = {}; E.ease = { R: null, L: null }; E.marks = new Map();
+    ["R", "L"].forEach(h => {                                   // fingers for notes that have none: the hand moves as little as it can
+      const hg = E.groups.filter(g => g.h === h), pl = fingerPlan(hg.map(g => ({ t: g.ts, ps: g.notes.map(n => n.p) })), h);
+      hg.forEach((g, i) => {
+        const e = pl[i]; if (!e) return;
+        const fx = g.notes.find(n => n.f);                       // a written finger decides where the hand is
+        if (fx) { e.b = Math.round(wn(fx.p) - (h === "R" ? fx.f - 1 : 5 - fx.f)); g.notes.forEach(n => { if (n.f) e.f.set(n.p, n.f); }); }
+        g.notes.forEach(n => { if (!n.f) n.f = e.f.get(n.p) || 0; });
+      });
+      E.plan[h] = pl;
+    });
+    E.notes.forEach(n => { if (!E.marks.has(n.p)) E.marks.set(n.p, { lbl: n.lab || "", c: col(n.p) }); });
     E.end = E.notes.length ? Math.max(...E.notes.map(n => n.te)) : 0;
     const ps = E.notes.map(n => n.p); let lo = Math.min(...ps, 0), hi = Math.max(...ps, 12);
     if (PL.full) { lo = -36; hi = 36; } else { lo -= 2; hi += 2; while (hi - lo < 24) { lo--; hi++; } lo = Math.max(lo, -39); hi = Math.min(hi, 48); }
@@ -6941,10 +7046,9 @@
   /* ---------- drawing: falling blocks over the keyboard ---------- */
   const PL_HC = { R: "#3d7be0", L: "#e0782e" }, PL_FX = { perfect: "#6ee7a0", good: "#9fd0ff", late: "#ffb35c", early: "#ffb35c", miss: "#ff6b7a", stray: "#8d8798", tap: "#ece6f3" };
   function plGeom(W, H) {
-    const whites = []; for (let p = E.lo; p <= E.hi; p++) if (!IS_ACC[mod12(p)]) whites.push(p);
-    const wx = W / whites.length, kh = Math.round(clamp(wx * 4.6, 54, Math.min(150, H * .3))), y0 = H - kh, bw = wx * .62;
-    const xOf = p => { if (!IS_ACC[mod12(p)]) return { x: whites.indexOf(p) * wx, w: wx, black: false }; return { x: (whites.indexOf(p - 1) + 1) * wx - bw / 2, w: bw, black: true }; };
-    return { whites, wx, kh, y0, xOf, W, H };
+    const G = pianoGeom(E.lo, E.hi, W, 0, 0);
+    G.kh = Math.round(clamp(G.wx * 4.6, 84, Math.min(170, H * .36))); G.y0 = H - G.kh; G.H = H;
+    return G;
   }
   function plRR(x, a, b, w, h, r) { r = Math.min(r, w / 2, h / 2); x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
   function plDraw() {
@@ -6982,12 +7086,21 @@
     // the line, and which side is which hand
     x.fillStyle = E.waiting ? "#f2a024" : "rgba(255,255,255,.9)"; x.fillRect(0, G.y0 - 2, W, 2);
     if (sideSplit) { x.font = "600 12px system-ui, sans-serif"; x.fillStyle = PL_HC.L; x.fillText("◀ " + PLT().L, W * .25, G.y0 - 10); x.fillStyle = PL_HC.R; x.fillText(PLT().R + " ▶", W * .75, G.y0 - 10); }
-    // the keyboard: keys that sound now light up in their colour
-    const lit = new Map(); E.notes.forEach(n => { if (n.ts <= E.t && n.te > E.t && plOn(n.h) && (E.listen || n.hit === 1 || !E.playing)) lit.set(n.p, PL.col ? col(n.p) : PL_HC[n.h]); });
-    E.press.forEach((at, p) => { if (now - at < 180) lit.set(p, lit.get(p) || "#bdb6c8"); else E.press.delete(p); });
-    if (E.waiting) E.waiting.notes.forEach(n => { if (!n.hit) lit.set(n.p, lit.get(n.p) || "rgba(242,160,36,.55)"); });
-    G.whites.forEach((p, i) => { x.fillStyle = lit.has(p) ? mix(lit.get(p).startsWith("rgba") ? "#f2a024" : lit.get(p), "#ffffff", .2) : "#f4f1ea"; x.fillRect(i * G.wx + .5, G.y0, G.wx - 1, G.kh); if (mod12(p) === 0 && G.wx >= 9) { x.fillStyle = "#9a93a6"; x.font = `${Math.min(10, G.wx * .5)}px system-ui, sans-serif`; x.fillText("C" + (4 + Math.floor(p / 12)), i * G.wx + G.wx / 2, G.y0 + G.kh - 5); } });
-    for (let p = E.lo; p <= E.hi; p++) if (IS_ACC[mod12(p)]) { const k = G.xOf(p); x.fillStyle = lit.has(p) ? mix(lit.get(p).startsWith("rgba") ? "#f2a024" : lit.get(p), "#000000", .15) : "#1b1822"; plRR(x, k.x, G.y0, k.w, G.kh * .62, 3); x.fill(); }
+    // the keyboard: sounding keys light up with the finger to use; the hands follow the music
+    const lit = new Map(), soft = new Map(), hands = [];
+    E.notes.forEach(n => { if (n.ts <= E.t && n.te > E.t && plOn(n.h) && (E.listen || n.hit === 1 || !E.playing)) lit.set(n.p, { c: PL.col ? col(n.p) : null, f: PL.fing ? n.f : 0, h: n.h }); });
+    E.press.forEach((at, p) => { if (now - at < 180) { if (!lit.has(p)) soft.set(p, IS_ACC[mod12(p)] ? "#6d6578" : "#d9d2e3"); } else E.press.delete(p); });
+    if (E.waiting) E.waiting.notes.forEach(n => { if (!n.hit && !lit.has(n.p)) soft.set(n.p, IS_ACC[mod12(n.p)] ? "#a8741c" : "#ffd98a"); });
+    let more = false;
+    if (PL.fing) ["R", "L"].forEach(h => {
+      const pl = E.plan && E.plan[h]; if (!pl || !pl.length || !plOn(h)) return;
+      const i = planIdx(pl, E.t + .12), down = new Map(), tb = pl[i].b;      // the hand moves a moment before the next notes
+      lit.forEach((l, p) => { if (l.h === h && l.f) down.set(l.f, p); });
+      let b = E.ease[h]; if (b == null || !E.playing) b = tb; else { b += (tb - b) * .4; if (Math.abs(tb - b) < .03) b = tb; else more = true; }
+      E.ease[h] = b; hands.push({ h, b, down });
+    });
+    pianoDraw(x, G, { lit, soft, marks: PL.lab ? E.marks : null, hands, badges: PL.fing });
+    x.textAlign = "center";
     // grades
     E.fx = E.fx.filter(f => now - f.at < 750);
     E.fx.forEach(f => {
@@ -7002,8 +7115,7 @@
   }
   function plKeyAt(px, py) {
     const G = E.gm; if (!G) return null;
-    if (py < G.y0 + G.kh * .62) for (let p = E.lo; p <= E.hi; p++) if (IS_ACC[mod12(p)]) { const k = G.xOf(p); if (px >= k.x && px < k.x + k.w) return p; }
-    const i = Math.floor(px / G.wx); return G.whites[clamp(i, 0, G.whites.length - 1)];
+    return pianoKeyAt(G, px, py);
   }
 
   /* ---------- the view ---------- */
