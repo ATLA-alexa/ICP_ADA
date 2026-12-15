@@ -493,21 +493,21 @@
   #play .plcin { background: #1d1a25; border: 1px solid #3a3446; border-radius: 16px; padding: 18px; max-width: 420px; text-align: center; }
   #play .plctap { width: 180px; height: 180px; border-radius: 50%; font-size: 18px; font-weight: 700; margin: 10px auto; display: block; touch-action: none; }
   #play .plctap.hit { background: #f2a024; color: #1b1822; }
-  #play .plsheet { display: flex; flex-direction: column; min-width: 0; min-height: 0; flex: 1; background: #1a1720; }
-  #play .shbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 10px; border-bottom: 1px solid #2c2836; }
-  #play .shbar .grp { display: inline-flex; gap: 3px; }
-  #play .shbar button { padding: 4px 10px; font-size: 13px; }
-  #play .shbar select { font: inherit; font-size: 13px; background: #262230; color: #ece6f3; border: 1px solid #3a3446; border-radius: 8px; padding: 4px 6px; max-width: 200px; }
-  #play .shname { font-size: 13px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #play .shup { display: inline-block; background: #f2a024; color: #1b1822; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
-  #play .shcol button { width: 24px; height: 24px; min-width: 0; flex: none; border-radius: 50%; padding: 0; background: var(--c); border: 2px solid #3a3446; }
-  #play .shcol button.on { border-color: #ece6f3; box-shadow: 0 0 0 2px #121018 inset; }
-  #play .shview { flex: 1; min-height: 0; overflow: auto; padding: 8px; -webkit-overflow-scrolling: touch; }
-  #play .shview.drawing .shp { touch-action: none; cursor: crosshair; }
-  #play .shp { position: relative; margin: 0 auto 10px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
-  #play .shp canvas { position: absolute; left: 0; top: 0; display: block; }
-  #play .shno { position: absolute; right: 6px; bottom: 4px; font-size: 11px; color: #6a6474; }
-  #play .shwhere { padding: 0 10px 6px; margin: 0; font-size: 12px; }
+  :is(#play, #shside) .plsheet { display: flex; flex-direction: column; min-width: 0; min-height: 0; flex: 1; background: #1a1720; }
+  :is(#play, #shside) .shbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 6px 10px; border-bottom: 1px solid #2c2836; }
+  :is(#play, #shside) .shbar .grp { display: inline-flex; gap: 3px; }
+  :is(#play, #shside) .shbar button { padding: 4px 10px; font-size: 13px; }
+  :is(#play, #shside) .shbar select { font: inherit; font-size: 13px; background: #262230; color: #ece6f3; border: 1px solid #3a3446; border-radius: 8px; padding: 4px 6px; max-width: 200px; }
+  :is(#play, #shside) .shname { font-size: 13px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  :is(#play, #shside) .shup { display: inline-block; background: #f2a024; color: #1b1822; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  :is(#play, #shside) .shcol button { width: 24px; height: 24px; min-width: 0; flex: none; border-radius: 50%; padding: 0; background: var(--c); border: 2px solid #3a3446; }
+  :is(#play, #shside) .shcol button.on { border-color: #ece6f3; box-shadow: 0 0 0 2px #121018 inset; }
+  :is(#play, #shside) .shview { flex: 1; min-height: 0; overflow: auto; padding: 8px; -webkit-overflow-scrolling: touch; }
+  :is(#play, #shside) .shview.drawing .shp { touch-action: none; cursor: crosshair; }
+  :is(#play, #shside) .shp { position: relative; margin: 0 auto 10px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+  :is(#play, #shside) .shp canvas { position: absolute; left: 0; top: 0; display: block; }
+  :is(#play, #shside) .shno { position: absolute; right: 6px; bottom: 4px; font-size: 11px; color: #6a6474; }
+  :is(#play, #shside) .shwhere { padding: 0 10px 6px; margin: 0; font-size: 12px; }
   #theory .thwarm { background: #3a2a14; border-color: #f2a024; }
   @media (max-width: 640px) {
     #play .plbody { padding: 8px 10px 60px; }
@@ -520,8 +520,44 @@
     #play .pltools .grp.opt { display: none; }
     #play .pltools.more .grp.opt { display: inline-flex; }
     #play .pltitle small { display: none; }
-    #play .shbar button { padding: 4px 8px; font-size: 12px; }
+    :is(#play, #shside) .shbar button { padding: 4px 8px; font-size: 12px; }
     #play .plstage { min-height: 260px; }
+  }
+
+  /* sheet panel on the right: column, instrument and practice view move into the left half */
+  #shside { position: fixed; top: var(--bar-h); right: 0; bottom: 0; width: 50vw; z-index: 45; background: #121018; color: #ece6f3; display: flex; flex-direction: column; border-left: 2px solid #2c2836; box-shadow: -6px 0 18px rgba(0, 0, 0, .35); }
+  #shside[hidden] { display: none; }
+  #shside button { font: inherit; color: #ece6f3; background: #262230; border: 1px solid #3a3446; border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor: pointer; }
+  #shside button:hover { background: #312b3e; }
+  #shside button.on { background: #ece6f3; color: #15131b; border-color: #ece6f3; }
+  #shside button[disabled] { opacity: .6; cursor: default; }
+  #shside .hint { color: #b5abc4; font-size: 14px; line-height: 1.45; margin: 6px 0; }
+  #shside .shhead { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid #2c2836; }
+  #shside .shhead b { font-size: 16px; white-space: nowrap; }
+  #shside .shhead small { flex: 1; min-width: 0; color: #b5abc4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #shside .plx { font-size: 22px; line-height: 1; padding: 4px 12px; }
+  :is(#play, #shside) .shbar .shsave { background: #3fb35b; border-color: #3fb35b; color: #0f1a12; font-weight: 700; }
+  :is(#play, #shside) .shbar .shsave:hover { background: #52c56c; }
+  :is(#play, #shside) .shwhere .shat { color: #8fd6a0; }
+  @media (min-width: 900px) {
+    body.shsplit #viewport, body.shsplit #dock, body.shsplit #play, body.shsplit #theory, body.shsplit #editor { right: 50vw; }
+    body.shsplit #lib { width: min(620px, 50vw); }
+    body.shsplit #info { max-width: calc(50vw - 32px); }
+    body.shsplit #toast { left: 25vw; max-width: calc(50vw - 32px); }
+  }
+  @media (max-width: 899px) {
+    #shside { width: 100%; border-left: 0; }
+    #shside .shbar button { padding: 4px 8px; font-size: 12px; }
+  }
+  @media (min-width: 900px) and (max-width: 1599px) {   /* practice view in the left half: compact like on a phone */
+    body.shsplit #play .plhead { padding: 6px 8px; flex-direction: column; align-items: stretch; gap: 4px; }
+    body.shsplit #play .pltools { gap: 4px 6px; }
+    body.shsplit #play .pltools button { padding: 4px 8px; font-size: 12px; }
+    body.shsplit #play .pltools .lbl { display: none; }
+    body.shsplit #play .plmore { display: inline-block; }
+    body.shsplit #play .pltools .grp.opt { display: none; }
+    body.shsplit #play .pltools.more .grp.opt { display: inline-flex; }
+    body.shsplit #play .pltitle small { display: none; }
   }
   /* ---------- Toolbar ---------- */
   #toolbar {
@@ -6527,7 +6563,9 @@
       sheet: "Noten", upload: "📄 PDF oder Foto hochladen", sNone: "Noch keine Noten für dieses Stück. Lade ein PDF oder ein Foto hoch – dann kannst du hineinschreiben.",
       pen: "✏️ Stift", hl: "🖍 Marker", erase: "⌫ Radierer", text: "T Text", move: "✋ Blättern", undo: "↶", clearPg: "🗑 Seite leeren", del: "Noten entfernen", textQ: "Notiz:",
       sCloud: "☁︎ in deinem Claude-Konto gespeichert", sLocal: "nur in diesem Browser gespeichert", sLoad: "Noten werden geladen …", sErr: "Die Datei konnte nicht geöffnet werden.", sBig: "Die Datei ist zu groß (höchstens 20 MB).",
-      split: "📄 daneben", page: (i, n) => `Seite ${i} / ${n}`, delQ: n => `„${n}“ von diesem Stück entfernen? Deine Notizen darauf gehen auch.` },
+      split: "📄 daneben", save: "💾 Speichern", saved: "✓ Gespeichert", sSavedC: "Gespeichert – in deinem Claude-Konto und in diesem Browser.", sSavedL: "Gespeichert – in diesem Browser.", sAt: tm => `zuletzt gespeichert um ${tm}`,
+      sAuto: "Alles speichert sich auch von selbst: die Datei beim Hochladen, deine Notizen beim Schreiben. 💾 speichert sofort.", panel: "📄 Noten rechts", panelTip: "Noten rechts – Säule, Instrument und Üben links daneben", sideFor: n => `zu: ${n}`, toSide: "◧ Neben Säule & Instrument", sideNo: "Wähle zuerst ein Lied oder ein Stück.",
+      page: (i, n) => `Seite ${i} / ${n}`, delQ: n => `„${n}“ von diesem Stück entfernen? Deine Notizen darauf gehen auch.` },
     en: { btn: "🎹 Practice", tip: "Practice: falling notes with both hands, patterns, technique and your sheet music", more: "More settings", close: "Close",
       tLib: "Choose", tPlay: "Play", tSheet: "Sheet",
       gTut: "Getting started", gTech: "Technique", gLh: "Left hand: grooves", gWalk: "Walking bass", gChd: "Chord rhythms", gRh: "Right hand: figures", gSongs: "Your songs", gLadder: "Pieces – easy to hard",
@@ -6563,7 +6601,9 @@
       sheet: "Sheet", upload: "📄 Upload a PDF or photo", sNone: "No sheet music for this piece yet. Upload a PDF or a photo – then you can write on it.",
       pen: "✏️ Pen", hl: "🖍 Marker", erase: "⌫ Eraser", text: "T Text", move: "✋ Scroll", undo: "↶", clearPg: "🗑 Clear page", del: "Remove sheet", textQ: "Note:",
       sCloud: "☁︎ saved in your Claude account", sLocal: "saved in this browser only", sLoad: "Loading the sheet …", sErr: "The file couldn't be opened.", sBig: "The file is too large (20 MB at most).",
-      split: "📄 beside", page: (i, n) => `Page ${i} / ${n}`, delQ: n => `Remove “${n}” from this piece? Your notes on it go too.` },
+      split: "📄 beside", save: "💾 Save", saved: "✓ Saved", sSavedC: "Saved – in your Claude account and in this browser.", sSavedL: "Saved – in this browser.", sAt: tm => `last saved at ${tm}`,
+      sAuto: "Everything also saves by itself: the file when you upload it, your notes as you write. 💾 saves right now.", panel: "📄 Sheet on the right", panelTip: "Sheet on the right – column, instrument and practice on the left", sideFor: n => `for: ${n}`, toSide: "◧ Beside column & instrument", sideNo: "Pick a song or a piece first.",
+      page: (i, n) => `Page ${i} / ${n}`, delQ: n => `Remove “${n}” from this piece? Your notes on it go too.` },
     ru: { btn: "🎹 Практика", tip: "Практика: падающие ноты двумя руками, паттерны, техника и твои ноты", more: "Ещё настройки", close: "Закрыть",
       tLib: "Выбор", tPlay: "Играть", tSheet: "Ноты",
       gTut: "Начало", gTech: "Техника", gLh: "Левая рука: грувы", gWalk: "Walking bass", gChd: "Ритмы аккордов", gRh: "Правая рука: фигуры", gSongs: "Твои песни", gLadder: "Пьесы – от лёгких к трудным",
@@ -6599,7 +6639,9 @@
       sheet: "Ноты", upload: "📄 Загрузить PDF или фото", sNone: "Для этой пьесы пока нет нот. Загрузи PDF или фото – и пиши в них.",
       pen: "✏️ Ручка", hl: "🖍 Маркер", erase: "⌫ Ластик", text: "T Текст", move: "✋ Листать", undo: "↶", clearPg: "🗑 Очистить", del: "Убрать ноты", textQ: "Заметка:",
       sCloud: "☁︎ сохранено в твоём аккаунте Claude", sLocal: "сохранено только в этом браузере", sLoad: "Ноты загружаются …", sErr: "Файл не удалось открыть.", sBig: "Файл слишком большой (не больше 20 МБ).",
-      split: "📄 рядом", page: (i, n) => `Стр. ${i} / ${n}`, delQ: n => `Убрать «${n}» из этой пьесы? Заметки на нём тоже пропадут.` }
+      split: "📄 рядом", save: "💾 Сохранить", saved: "✓ Сохранено", sSavedC: "Сохранено – в твоём аккаунте Claude и в этом браузере.", sSavedL: "Сохранено – в этом браузере.", sAt: tm => `сохранено в ${tm}`,
+      sAuto: "Всё сохраняется и само: файл – при загрузке, заметки – пока пишешь. 💾 сохраняет сразу.", panel: "📄 Ноты справа", panelTip: "Ноты справа – колонна, инструмент и упражнения слева", sideFor: n => `к: ${n}`, toSide: "◧ Рядом с колонной и инструментом", sideNo: "Сначала выбери песню или пьесу.",
+      page: (i, n) => `Стр. ${i} / ${n}`, delQ: n => `Убрать «${n}» из этой пьесы? Заметки на нём тоже пропадут.` }
   };
   const PLT = () => PL_T[state.lang] || PL_T.de;
   const PLI = () => ({ de: 0, en: 1, ru: 2 }[state.lang] || 0);
@@ -6848,7 +6890,7 @@
   ];
 
   /* ---------- settings, scores (this browser) ---------- */
-  const PL_DEF = { R: true, L: true, wait: false, tempo: 100, col: true, lab: true, fing: true, full: false, input: "side", lat: 0, key: 0, mi: false, prog: "pop", grp: "lh", lh: "acc", split: true, tab: "lib", best: {}, done: {} };
+  const PL_DEF = { R: true, L: true, wait: false, tempo: 100, col: true, lab: true, fing: true, full: false, input: "side", lat: 0, key: 0, mi: false, prog: "pop", grp: "lh", lh: "acc", split: true, side: false, tab: "lib", best: {}, done: {} };
   let PL;
   try { PL = Object.assign({}, PL_DEF, JSON.parse(localStorage.getItem("klangsaeule-play") || "{}")); } catch (e) { PL = Object.assign({}, PL_DEF); }
   if (!PL.best || typeof PL.best !== "object") PL.best = {}; if (!PL.done || typeof PL.done !== "object") PL.done = {};
@@ -7127,7 +7169,7 @@
   function plPlayHTML() {
     const t = PLT(), pc = plPiece;
     const b = (attr, on, l, tip, dis) => `<button ${attr} class="${on ? "on" : ""}" aria-pressed="${!!on}"${tip ? ` title="${esc(tip)}"` : ""}${dis ? " disabled" : ""}>${l}</button>`;
-    const hasSheet = plHasSheet(pc.sheetId), split = PL.split && hasSheet && window.innerWidth >= 900;
+    const split = false;   // the sheet beside the practice view is now the panel on the right (shSideOpen)
     return `<div class="plhead"><div class="pltitle"><b>${esc(pc.title)}</b><small>${esc(pc.sub || "")}</small></div>
       <div class="pltools">
         <span class="grp">${b('data-pl="hand" data-h="R"', plOn("R"), "✋ " + esc(t.R), t.handOff, !pc.hands.includes("R"))}${b('data-pl="hand" data-h="L"', plOn("L"), "🤚 " + esc(t.L), t.handOff, !pc.hands.includes("L"))}</span>
@@ -7137,15 +7179,16 @@
         <button class="plmore" data-pl="more" aria-expanded="false" title="${esc(t.more)}">⚙</button>
         <span class="grp opt">${b('data-pl="col"', PL.col, "🎨 " + esc(t.colors))}${b('data-pl="lab"', PL.lab, "Aa " + esc(t.labels))}${b('data-pl="fing"', PL.fing, "① " + esc(t.fingers))}${b('data-pl="full"', PL.full, "🎹 " + esc(t.full))}</span>
         ${pc.song ? `<span class="grp"><span class="lbl">${esc(t.lhSrc)}</span>${[["acc", t.lhAcc], ["root", t.lhRoot], ["chd", t.lhChd], ["none", t.lhNone]].map(([v, l]) => b(`data-pl="lh" data-v="${v}"`, plPiece.lh === v, esc(l))).join("")}</span>` : ""}
-        <span class="grp opt">${b('data-pl="calib"', false, esc(t.calib), t.calibTip)}${b('data-pl="midi"', !!plMidi, "MIDI", t.midi)}${hasSheet ? b('data-pl="split"', PL.split, esc(t.split)) : ""}</span>
+        <span class="grp opt">${b('data-pl="calib"', false, esc(t.calib), t.calibTip)}${b('data-pl="midi"', !!plMidi, "MIDI", t.midi)}</span>
+        <span class="grp opt">${b('data-pl="side"', shSideOn(), esc(t.panel), t.panelTip)}</span>
       </div></div>
       <div class="plmain${split ? " split" : ""}"><div class="plstage"><canvas id="plCv"></canvas><div class="plres" hidden></div></div>${split ? `<div class="plsheet">${plSheetHTML()}</div>` : ""}</div>
       <div class="plfoot"><button data-pl="listen">${esc(t.listen)}</button><button data-pl="play" class="plgo">${esc(t.go)}</button><button data-pl="again">${esc(t.again)}</button><span class="plcount"></span><span class="pllat">${PL.lat ? esc(t.lat(PL.lat)) : ""}</span></div>`;
   }
   function plRender() {
     if (!plEl) return;
-    const t = PLT(), tab = plPiece ? PL.tab : "lib", y = plEl.querySelector(".plbody") ? plEl.querySelector(".plbody").scrollTop : 0;
-    plEl.innerHTML = `<div class="plbar"><h3>${esc(t.btn)}</h3><nav class="pltabs">${[["lib", t.tLib], ["play", t.tPlay], ["sheet", t.tSheet]].map(([k, l]) => `<button data-pl="tab" data-tab="${k}" class="${tab === k ? "on" : ""}"${k !== "lib" && !plPiece ? " disabled" : ""}>${esc(l)}</button>`).join("")}</nav>
+    const t = PLT(), tab0 = plPiece ? PL.tab : "lib", tab = tab0 === "sheet" && shSideOn() ? "play" : tab0, y = plEl.querySelector(".plbody") ? plEl.querySelector(".plbody").scrollTop : 0;
+    plEl.innerHTML = `<div class="plbar"><h3>${esc(t.btn)}</h3><nav class="pltabs">${[["lib", t.tLib], ["play", t.tPlay]].concat(shSideOn() ? [] : [["sheet", t.tSheet]]).map(([k, l]) => `<button data-pl="tab" data-tab="${k}" class="${tab === k ? "on" : ""}"${k !== "lib" && !plPiece ? " disabled" : ""}>${esc(l)}</button>`).join("")}</nav>
       <button class="plx" data-pl="close" aria-label="${esc(t.close)}">×</button></div>
       <div class="plbody t-${tab}">${tab === "play" ? plPlayHTML() : tab === "sheet" ? `<div class="plsheet full">${plSheetHTML()}</div>` : plLibHTML()}</div>`;
     const bd = plEl.querySelector(".plbody"); if (tab === "lib" && bd) bd.scrollTop = y;
@@ -7162,7 +7205,7 @@
   function plRebuild() { if (!plSel) return; const was = E.playing; plStop(); plPiece = plBuild(plSel); plPrepare(); plRender(); if (was) plStart(E.listen); }
   function openPlay() { if (!plEl) return; plEl.hidden = false; $("#btnPlay").classList.add("on"); if (typeof closeTheory === "function" && thEl && !thEl.hidden) closeTheory(); plRender(); }
   function closePlay() { plStop(); plCalEnd(); if (plEl) plEl.hidden = true; const b = $("#btnPlay"); if (b) b.classList.remove("on"); }
-  function plOnLang() { const b = $("#btnPlay"); if (b) { b.textContent = PLT().btn; b.title = PLT().tip; } if (plEl && !plEl.hidden) { if (plSel) plPiece = plBuild(plSel); plRender(); } }
+  function plOnLang() { const b = $("#btnPlay"), sb = $("#btnSheet"); if (b) { b.textContent = PLT().btn; b.title = PLT().tip; } if (sb) { sb.textContent = "📄 " + PLT().sheet; sb.title = PLT().panelTip; } if (shSideOn()) shSideRender(); if (plEl && !plEl.hidden) { if (plSel) plPiece = plBuild(plSel); plRender(); } }
   function plWarm(key) { plOpenSel({ k: "warm", r: mod12(key.r), sc: okSc(key.sc) }); }
 
   /* ---------- latency: tap along with 8 clicks ---------- */
@@ -7227,22 +7270,44 @@
     if (SHX.assets === undefined) SHX.assets = null;
     return SHX.col;
   }
+  /* the sheet shows in the practice view, or in its own panel on the right next to the column, the instrument and the practice view */
+  let shSide = null;
+  const shSideOn = () => !!(shSide && !shSide.hidden);
+  const shSideId = () => plEl && !plEl.hidden && plPiece ? plPiece.sheetId : SONGS[R.song] ? "song:" + R.song : null;
+  const shId = () => shSideOn() ? shSide.dataset.id || null : plPiece && plPiece.sheetId;
+  const shRoot = () => shSideOn() ? shSide : plEl;
+  function shRerender() { if (shSideOn()) shSideRender(); else plRender(); }
   async function shPull(id) {
     if (SHX.read[id]) return; SHX.read[id] = 1;
     const col = await shCloud(); if (!col) return;
     try {
       const d = await col.doc(cloudKey(id)).get(), b = d && d.exists !== false && typeof d.data === "function" ? d.data() : null;
-      if (b && typeof b.j === "string" && num(b.u, 0) > num(SH[id] && SH[id].u, 0)) { const v = JSON.parse(b.j); if (v && Array.isArray(v.list)) { SH[id] = v; shSaveLocal(); if (plEl && !plEl.hidden && plPiece && plPiece.sheetId === id) plRender(); } }
+      if (b && typeof b.j === "string" && num(b.u, 0) > num(SH[id] && SH[id].u, 0)) { const v = JSON.parse(b.j); if (v && Array.isArray(v.list)) { SH[id] = v; shSaveLocal(); if (shId() === id && (shSideOn() || (plEl && !plEl.hidden))) shRerender(); } }
     } catch (e) {}
   }
   let shPushT = 0;
+  async function shPush(id) {
+    const col = await shCloud(); if (!col || !SH[id]) return false;
+    const j = JSON.stringify(SH[id]); if (j.length > 240000) return false;
+    try { await col.doc(cloudKey(id)).set({ j, u: SH[id].u }); return true; } catch (e) { return false; }
+  }
   function shTouch(id) {
-    SH[id].u = Date.now(); shSaveLocal();
-    clearTimeout(shPushT); shPushT = setTimeout(async () => {
-      const col = await shCloud(); if (!col || !SH[id]) return;
-      const j = JSON.stringify(SH[id]); if (j.length > 240000) return;
-      try { await col.doc(cloudKey(id)).set({ j, u: SH[id].u }); } catch (e) {}
-    }, 1200);
+    if (!id || !SH[id]) return;
+    SH[id].u = Date.now(); shSaveLocal(); SHX.at = Date.now(); shStat();
+    clearTimeout(shPushT); shPushT = setTimeout(() => shPush(id), 1200);
+  }
+  const shTime = ms => new Date(ms).toLocaleTimeString(state.lang === "en" ? "en-GB" : state.lang || "de", { hour: "2-digit", minute: "2-digit" });
+  function shStat() {
+    const el = shRoot() && shRoot().querySelector(".shat"); if (el) el.textContent = SHX.at ? PLT().sAt(shTime(SHX.at)) : "";
+  }
+  /* the 💾 button: this browser at once, the account right after, and a word that it worked */
+  async function shSaveNow(b) {
+    const id = shId(), t = PLT(); if (!id || !SH[id]) return;
+    clearTimeout(shPushT); SH[id].u = Date.now(); shSaveLocal(); SHX.at = Date.now();
+    if (b) { b.disabled = true; b.textContent = t.saved; }
+    const ok = await shPush(id);
+    toastMsg(ok ? t.sSavedC : t.sSavedL, 3000); shStat();
+    if (b) setTimeout(() => { b.disabled = false; b.textContent = t.save; }, 1600);
   }
   /* files in this browser when the account's file store is not there */
   function shIdb(mode, key, blob) {
@@ -7256,7 +7321,7 @@
     });
   }
   async function shAdd(file) {
-    const t = PLT(), id = plPiece && plPiece.sheetId; if (!id || !file) return;
+    const t = PLT(), id = shId(); if (!id || !file) return;
     if (file.size > 20 * 1024 * 1024) { toastMsg(t.sBig, 4000); return; }
     const ty = /pdf/i.test(file.type) || /\.pdf$/i.test(file.name) ? "pdf" : "img";
     const ent = { id: "s" + Date.now().toString(36), name: String(file.name || ty).slice(0, 80), ty, ann: {} };
@@ -7267,7 +7332,7 @@
     if (!ok) { toastMsg(t.sErr, 4000); return; }
     SHX.cache.set(ent.id, file);
     SH[id] = SH[id] || { list: [] }; SH[id].list.push(ent); SH[id].cur = SH[id].list.length - 1; shTouch(id);
-    plRender();
+    shRerender();
   }
   async function shBlob(ent) {
     if (SHX.cache.has(ent.id)) return SHX.cache.get(ent.id);
@@ -7289,22 +7354,24 @@
     return shPdfLib;
   }
   function plSheetHTML() {
-    const t = PLT(), id = plPiece && plPiece.sheetId, sh = id && SH[id], list = sh ? sh.list : [], cur = sh ? clamp(sh.cur || 0, 0, Math.max(0, list.length - 1)) : 0;
+    const t = PLT(), id = shId(), sh = id && SH[id], list = sh ? sh.list : [], side = shSideOn(), cur = sh ? clamp(sh.cur || 0, 0, Math.max(0, list.length - 1)) : 0;
     const tb = (tool, l) => `<button data-sh="tool" data-v="${tool}" class="${SHX.tool === tool ? "on" : ""}">${esc(l)}</button>`;
     return `<div class="shbar">
         ${list.length > 1 ? `<select data-sh="pick">${list.map((e, i) => `<option value="${i}"${i === cur ? " selected" : ""}>${esc(e.name)}</option>`).join("")}</select>` : list.length ? `<b class="shname">${esc(list[cur].name)}</b>` : ""}
         <label class="shup">${esc(t.upload)}<input type="file" accept="application/pdf,image/*" data-sh="file" hidden></label>
         ${list.length ? `<span class="grp">${tb("move", t.move)}${tb("pen", t.pen)}${tb("hl", t.hl)}${tb("erase", t.erase)}${tb("text", t.text)}</span>
           <span class="grp shcol">${["#e0533f", "#3d7be0", "#2e9b58", "#1b1822"].map(c => `<button data-sh="color" data-v="${c}" class="${SHX.color === c ? "on" : ""}" style="--c:${c}" aria-label="${c}"></button>`).join("")}</span>
-          <button data-sh="undo" title="${esc(t.undo)}">${esc(t.undo)}</button><button data-sh="clear">${esc(t.clearPg)}</button><button data-sh="del">${esc(t.del)}</button>` : ""}
+          <button data-sh="undo" title="${esc(t.undo)}">${esc(t.undo)}</button><button data-sh="clear">${esc(t.clearPg)}</button><button data-sh="del">${esc(t.del)}</button>
+          <button data-sh="save" class="shsave">${esc(t.save)}</button>` : ""}
+        ${side ? "" : `<button data-sh="side" title="${esc(t.panelTip)}">${esc(t.toSide)}</button>`}
       </div>
       <div class="shview${SHX.tool !== "move" ? " drawing" : ""}">${list.length ? `<p class="hint shst">${esc(t.sLoad)}</p>` : `<p class="hint">${esc(t.sNone)}</p>`}</div>
-      ${list.length ? `<p class="hint shwhere">${esc(list[cur].src === "asset" ? t.sCloud : t.sLocal)}</p>` : ""}`;
+      <p class="hint shwhere">${list.length ? esc(list[cur].src === "asset" ? t.sCloud : t.sLocal) + " · " : ""}<span class="shat">${SHX.at ? esc(t.sAt(shTime(SHX.at))) : ""}</span> ${esc(t.sAuto)}</p>`;
   }
   async function plSheetMount() {
-    const id = plPiece && plPiece.sheetId; if (!id) return;
+    const id = shId(), root = shRoot(); if (!id || !root) return;
     shPull(id);
-    const view = plEl.querySelector(".shview"), sh = SH[id]; if (!view || !sh || !sh.list.length) return;
+    const view = root.querySelector(".shview"), sh = SH[id]; if (!view || !sh || !sh.list.length) return;
     const ent = sh.list[clamp(sh.cur || 0, 0, sh.list.length - 1)], t = PLT(), my = Symbol();
     SHX.mount = my;
     try {
@@ -7338,7 +7405,7 @@
     const an = box.querySelector(".shan"), dpr = Math.min(2, window.devicePixelRatio || 1); an.width = w * dpr; an.height = Math.round(h) * dpr;
     view.appendChild(box); return box;
   }
-  const shEnt = () => { const id = plPiece && plPiece.sheetId, sh = id && SH[id]; return sh && sh.list.length ? sh.list[clamp(sh.cur || 0, 0, sh.list.length - 1)] : null; };
+  const shEnt = () => { const id = shId(), sh = id && SH[id]; return sh && sh.list.length ? sh.list[clamp(sh.cur || 0, 0, sh.list.length - 1)] : null; };
   function shAnnDraw(box) {
     const ent = shEnt(); if (!ent || !box) return;
     const an = box.querySelector(".shan"), x = an.getContext("2d"), W = an.width, k = W;   // points are stored as fractions of the page width
@@ -7356,7 +7423,7 @@
     const ent = shEnt(); if (!ent) return;
     e.preventDefault();
     const pg = box.dataset.pg, pt = shPt(e, box), arr = ent.ann[pg] = ent.ann[pg] || [];
-    if (SHX.tool === "text") { askText(PLT().textQ, "", v => { if (!v) return; const s = { t: "text", c: SHX.color, p: pt.map(v => +v.toFixed(4)), s: String(v).slice(0, 300) }; arr.push(s); SHX.undo.push([ent, pg, s]); shTouch(plPiece.sheetId); shAnnDraw(box); }); return; }
+    if (SHX.tool === "text") { askText(PLT().textQ, "", v => { if (!v) return; const s = { t: "text", c: SHX.color, p: pt.map(v => +v.toFixed(4)), s: String(v).slice(0, 300) }; arr.push(s); SHX.undo.push([ent, pg, s]); shTouch(shId()); shAnnDraw(box); }); return; }
     if (SHX.tool === "erase") { shErase(ent, pg, pt, box); shDraw = { box, ent, pg, erase: true, id: e.pointerId }; return; }
     const s = { t: SHX.tool, c: SHX.tool === "hl" ? "#f2d024" : SHX.color, w: SHX.tool === "hl" ? .022 : .0035, p: pt.map(v => +v.toFixed(4)) };
     arr.push(s); shDraw = { box, ent, pg, s, id: e.pointerId };
@@ -7368,19 +7435,46 @@
     if (shDraw.erase) { shErase(shDraw.ent, shDraw.pg, pt, shDraw.box); return; }
     shDraw.s.p.push(+pt[0].toFixed(4), +pt[1].toFixed(4)); shAnnDraw(shDraw.box);
   }
-  function shUp(e) { if (!shDraw || e.pointerId !== shDraw.id) return; const d = shDraw; shDraw = null; if (!d.erase) SHX.undo.push([d.ent, d.pg, d.s]); shTouch(plPiece.sheetId); }
+  function shUp(e) { if (!shDraw || e.pointerId !== shDraw.id) return; const d = shDraw; shDraw = null; if (!d.erase) SHX.undo.push([d.ent, d.pg, d.s]); shTouch(shId()); }
   function shErase(ent, pg, pt, box) {
     const arr = ent.ann[pg] || [], r = .02, before = arr.length;
     ent.ann[pg] = arr.filter(s => { for (let i = 0; i + 1 < s.p.length; i += 2) if (Math.hypot(s.p[i] - pt[0], s.p[i + 1] - pt[1]) < r) return false; return true; });
     if (ent.ann[pg].length !== before) shAnnDraw(box);
   }
   function shAct(b) {
-    const ds = b.dataset, id = plPiece && plPiece.sheetId, sh = id && SH[id], t = PLT();
+    const ds = b.dataset, id = shId(), sh = id && SH[id], t = PLT(), plEl = shRoot();   // plEl here: whichever view shows the sheet
     if (ds.sh === "tool") { SHX.tool = ds.v; plEl.querySelectorAll('[data-sh="tool"]').forEach(x => x.classList.toggle("on", x.dataset.v === SHX.tool)); const v = plEl.querySelector(".shview"); if (v) v.classList.toggle("drawing", SHX.tool !== "move"); }
     else if (ds.sh === "color") { SHX.color = ds.v; plEl.querySelectorAll('[data-sh="color"]').forEach(x => x.classList.toggle("on", x.dataset.v === SHX.color)); if (SHX.tool === "move" || SHX.tool === "erase") { SHX.tool = "pen"; plEl.querySelectorAll('[data-sh="tool"]').forEach(x => x.classList.toggle("on", x.dataset.v === "pen")); const v = plEl.querySelector(".shview"); if (v) v.classList.add("drawing"); } }
     else if (ds.sh === "undo") { const u = SHX.undo.pop(); if (!u) return; const [ent, pg, s] = u, arr = ent.ann[pg] || [], i = arr.indexOf(s); if (i >= 0) arr.splice(i, 1); shTouch(id); const box = plEl.querySelector(`.shp[data-pg="${pg}"]`); if (box) shAnnDraw(box); }
     else if (ds.sh === "clear") { const ent = shEnt(); if (!ent) return; const v = plEl.querySelector(".shview"), boxes = [...v.querySelectorAll(".shp")], vr = v.getBoundingClientRect(); const box = boxes.find(x => x.getBoundingClientRect().bottom > vr.top + 40) || boxes[0]; if (!box) return; ent.ann[box.dataset.pg] = []; shTouch(id); shAnnDraw(box); }
-    else if (ds.sh === "del") { const ent = shEnt(); if (!ent) return; askConfirm(t.delQ(ent.name), () => { sh.list.splice(sh.list.indexOf(ent), 1); sh.cur = 0; shTouch(id); if (ent.src === "idb") shIdb("del", ent.id).catch(() => {}); else if (ent.src === "asset" && SHX.assets) SHX.assets.delete(ent.aid).catch(() => {}); plRender(); }); }
+    else if (ds.sh === "del") { const ent = shEnt(); if (!ent) return; askConfirm(t.delQ(ent.name), () => { sh.list.splice(sh.list.indexOf(ent), 1); sh.cur = 0; shTouch(id); if (ent.src === "idb") shIdb("del", ent.id).catch(() => {}); else if (ent.src === "asset" && SHX.assets) SHX.assets.delete(ent.aid).catch(() => {}); shRerender(); }); }
+    else if (ds.sh === "save") shSaveNow(b);
+    else if (ds.sh === "side") shSideOpen(true);
+    else if (ds.sh === "sideX") shSideOpen(false);
+  }
+  function shChange(e) {
+    const ds = e.target.dataset;
+    if (ds.sh === "file" && e.target.files && e.target.files[0]) shAdd(e.target.files[0]);
+    else if (ds.sh === "pick") { const id = shId(); if (!id || !SH[id]) return; SH[id].cur = +e.target.value; shSaveLocal(); shRerender(); }
+  }
+  /* ---------- sheet panel on the right ---------- */
+  function shSideRender() {
+    if (!shSideOn()) return;
+    const t = PLT(), id = shSideId(); shSide.dataset.id = id || "";
+    const sg = id && id.startsWith("song:") ? SONGS[id.slice(5)] : null, name = sg ? songTitle(sg) : plPiece && id === plPiece.sheetId ? plPiece.title : "";
+    shSide.innerHTML = `<div class="shhead"><b>📄 ${esc(t.sheet)}</b><small>${esc(name ? t.sideFor(name) : "")}</small><button class="plx" data-sh="sideX" aria-label="${esc(t.close)}" title="${esc(t.close)}">×</button></div>
+      <div class="plsheet side">${id ? plSheetHTML() : `<p class="hint" style="padding:12px">${esc(t.sideNo)}</p>`}</div>`;
+    if (id) plSheetMount();
+  }
+  function shSideOpen(on) {
+    if (!shSide) return;
+    on = !!on; if (on === shSideOn() && !on) return;
+    shSide.hidden = !on; document.body.classList.toggle("shsplit", on);
+    PL.side = on; if (on && PL.tab === "sheet") PL.tab = "play"; plSave();
+    const tb = $("#btnSheet"); if (tb) tb.classList.toggle("on", on);
+    if (on) shSideRender(); else SHX.mount = null;
+    if (plEl && !plEl.hidden) plRender();
+    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
   }
 
   /* ---------- wiring ---------- */
@@ -7408,6 +7502,7 @@
     else if (a === "midi") plMidiOn();
     else if (a === "more") { const tl = b.closest(".pltools"), on = !tl.classList.contains("more"); tl.classList.toggle("more", on); b.setAttribute("aria-expanded", on); requestAnimationFrame(() => plDraw()); }
     else if (a === "split") { PL.split = !PL.split; plSave(); plRender(); }
+    else if (a === "side") shSideOpen(!shSideOn());
   }
   (() => {
     plEl = document.createElement("aside"); plEl.id = "play"; plEl.hidden = true; document.body.appendChild(plEl);
@@ -7419,11 +7514,19 @@
       if (s && s.tagName === "BUTTON") { shAct(s); return; }
       const c = e.target.closest(".plcard"); if (c && c.dataset.sel && !e.target.closest("button")) plOpenSel(JSON.parse(c.dataset.sel));
     });
-    plEl.addEventListener("change", e => {
-      const ds = e.target.dataset;
-      if (ds.sh === "file" && e.target.files && e.target.files[0]) shAdd(e.target.files[0]);
-      else if (ds.sh === "pick") { const id = plPiece.sheetId; SH[id].cur = +e.target.value; shSaveLocal(); plRender(); }
-    });
+    plEl.addEventListener("change", e => { if (!shSideOn()) shChange(e); });
+    /* the sheet panel on the right, opened from the toolbar, the practice view or the sheet bar */
+    shSide = document.createElement("aside"); shSide.id = "shside"; shSide.hidden = true; document.body.appendChild(shSide);
+    const sb = document.createElement("button"); sb.id = "btnSheet"; tb.after(sb);
+    plOnLang();
+    sb.onclick = e => { e.stopPropagation(); shSideOpen(!shSideOn()); };
+    shSide.addEventListener("click", e => { const s = e.target.closest("[data-sh]"); if (s && s.tagName === "BUTTON") shAct(s); });
+    shSide.addEventListener("change", shChange);
+    shSide.addEventListener("pointerdown", shDown);
+    shSide.addEventListener("pointermove", shMove);
+    /* it follows what is open: the piece in the practice view, otherwise the song in the column */
+    setInterval(() => { if (shSideOn() && !shDraw && (shSide.dataset.id || null) !== shSideId()) shSideRender(); }, 700);
+    if (PL.side && window.innerWidth >= 900) shSideOpen(true);
     plEl.addEventListener("pointerdown", e => {
       if (e.target.id === "plCv") {
         e.preventDefault();
@@ -7455,7 +7558,7 @@
       } else if (k in PL_KM) { e.preventDefault(); const p = PL_KM[k] + plKOff(); E.press.set(p, performance.now()); plInput(null, p); if (!E.playing) plDraw(); }
     }, true);
     /* another view from the toolbar (songs, theory, instrument) closes this one */
-    document.addEventListener("click", e => { if (!plEl.hidden && e.target.closest && e.target.closest("#toolbar button") && !e.target.closest("#btnPlay")) closePlay(); }, true);
+    document.addEventListener("click", e => { if (!plEl.hidden && e.target.closest && e.target.closest("#toolbar button") && !e.target.closest("#btnPlay, #btnSheet")) closePlay(); }, true);
     document.addEventListener("visibilitychange", () => { if (document.hidden && E.playing) plStop(); });
   })();
 
