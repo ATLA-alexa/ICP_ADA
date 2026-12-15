@@ -786,14 +786,26 @@ button.iv-tag.on { font-weight: 600; }
 .chef-in { font: inherit; font-size: 16px; width: 9em; padding: 2px 6px; border: 1.5px solid var(--gold); border-radius: 8px; }
 .chef-ok { font: inherit; font-size: 13px; margin-inline-start: 6px; padding: 3px 10px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; }
 .dry-edit { margin-top: 8px; }
-/* Move mode: one box a row. Name and the two arrows on top, the shelf picker under it, full width. */
-.dry-moving .dry-i.dry-mv { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px 6px;
-  width: 100%; box-sizing: border-box; margin: 0 0 6px; padding: 7px 8px 8px 10px; border-radius: 12px; border: 1.5px dashed var(--gold); }
+/* Move boxes (15.12.26): every box can be dragged; a tapped box shows its arrows and the shelf list. */
+.dry-hint { margin: 6px 0 8px; padding: 8px 12px; border-radius: 10px; background: #FFF8EA; border-inline-start: 4px solid var(--gold); font-size: 13.5px; line-height: 1.45; }
+.dry-moving .dry-zone { min-height: 46px; padding: 6px; gap: 6px; border: 1.5px dashed var(--gold-pale); border-radius: 10px; background: rgba(255,255,255,.55); transition: background .12s, border-color .12s; }
+.dry-moving .dry-zone.dry-over { border-color: var(--gold); background: #FFF6E0; }
+.dry-moving .dry-i.dry-mv { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; box-sizing: border-box; padding: 6px 12px 6px 8px; border-radius: 10px;
+  border: 1.5px solid var(--gold); background: #fff; font-size: 14px; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.dry-g { color: var(--gold); font-size: 15px; line-height: 1; }
+.dry-moving .dry-i.dry-mv.dry-pk { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; width: 100%; gap: 6px; border-style: dashed; cursor: default; }
 .dry-nm { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
 .dry-mb { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--gold-pale); background: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
 .dry-mb:disabled { opacity: .3; }
 /* 16px, or iPhone zooms in on tap */
 .dry-to { grid-column: 1 / -1; width: 100%; font: inherit; font-size: 16px; padding: 5px 6px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; }
+.dry-empty { font-size: 12.5px; font-style: italic; color: var(--ink-soft); padding: 0 4px; }
+.dry-ph { display: inline-block; box-sizing: border-box; border: 2px dashed var(--gold); border-radius: 10px; background: #FFF1D2; }
+.dry-ghost { position: fixed; left: 0; top: 0; z-index: 1000; margin: 0; pointer-events: none; box-shadow: 0 10px 24px rgba(26,22,16,.28); transform-origin: 0 0; opacity: .96; cursor: grabbing;
+  display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: 40px; padding: 6px 12px 6px 8px; border-radius: 10px; border: 1.5px solid var(--gold);
+  background: #fff; color: var(--ink); font-size: 14px; line-height: 1.3; white-space: nowrap; }
+.dry-ghost .dry-mb, .dry-ghost .dry-to { display: none; }
+body.dry-dragging, body.dry-dragging * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
 .iv-ndate { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--gold); margin-bottom: 2px; }
 .bb-sl { margin: 6px 0 10px; padding: 8px 12px; border-radius: 10px; background: #FFF6E3; border: 2px solid #C2831C; font-weight: 600; font-size: 14.5px; }
 button.bb-ph { font: inherit; font-size: 12.5px; font-weight: 600; border: 1px solid var(--gold); background: #fff; color: var(--ink); border-radius: 999px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
@@ -8652,7 +8664,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   /* 11.12.26: the boxes in the dry compartments move, as the bar moves
      them. The owner taps Move boxes, then sends a box to another shelf or
      one place left or right. The layout is kept online for every phone. */
-  var LS_DRYLAY = "quatro-dry-layout-v1", DRYLAY = load(LS_DRYLAY, null), DRYMV = false;
+  var LS_DRYLAY = "quatro-dry-layout-v1", DRYLAY = load(LS_DRYLAY, null), DRYMV = false, DRYPICK = null, DRGLAST = 0;
   function dryKey(x) { return x.en; }
   function dryShelfIds() { var o = []; DRY.forEach(function (c, ci) { c.shelves.forEach(function (sh, si) { o.push(ci + "-" + si); }); }); return o; }
   function dryLayout() {
@@ -8676,16 +8688,24 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   function dryChip(k, x, id, i, n) {
     if (!DRYMV) return '<span class="dry-i">' + et(x) + "</span>";
-    return '<span class="dry-i dry-mv"><span class="dry-nm">' + et(x) + "</span>" +
+    /* 15.12.26: in Move boxes every box can be dragged; a tap shows the arrows and the shelf list */
+    var pk = DRYPICK === k;
+    return '<span class="dry-i dry-mv' + (pk ? " dry-pk" : "") + '" data-drykey="' + esc(k) + '" data-dryfrom="' + esc(id + "|" + i) + '">' +
+      '<span class="dry-g" aria-hidden="true">&#10303;</span><span class="dry-nm">' + et(x) + "</span>" + (pk ?
       '<button type="button" class="dry-mb" data-drymv="' + esc(id + "|" + i + "|-1") + '"' + (i ? "" : " disabled") + ' aria-label="' + et({ en: "One place left", nl: "Een plek naar links" }) + '">&lsaquo;</button>' +
       '<button type="button" class="dry-mb" data-drymv="' + esc(id + "|" + i + "|1") + '"' + (i < n - 1 ? "" : " disabled") + ' aria-label="' + et({ en: "One place right", nl: "Een plek naar rechts" }) + '">&rsaquo;</button>' +
       '<select class="dry-to" data-dryto="' + esc(id + "|" + i) + '" aria-label="' + et({ en: "Move to", nl: "Verplaatsen naar" }) + '">' +
         dryShelfIds().map(function (sid) { return '<option value="' + sid + '"' + (sid === id ? " selected" : "") + ">" + esc(dryShelfName(sid)) + "</option>"; }).join("") +
-      "</select></span>";
+      "</select>" : "") + "</span>";
   }
   document.addEventListener("click", function (e) {
     var t = e.target; if (!t || !t.closest || CMTMODE) return;
-    if (t.closest("[data-dryedit]")) { DRYMV = !DRYMV; render(); return; }
+    if (t.closest("[data-dryedit]")) { DRYMV = !DRYMV; DRYPICK = null; render(); return; }
+    var bx = t.closest(".dry-mv[data-drykey]");
+    if (bx && DRYMV && !t.closest("button, select")) {
+      if (Date.now() - DRGLAST < 250) return;
+      var bk = bx.getAttribute("data-drykey"); DRYPICK = DRYPICK === bk ? null : bk; render(); return;
+    }
     var b = t.closest("[data-drymv]"); if (!b || b.disabled) return;
     var q = b.getAttribute("data-drymv").split("|"), lay = dryLayout().shelves, arr = lay[q[0]], i = +q[1], j = i + +q[2];
     if (!arr || j < 0 || j >= arr.length) return;
@@ -8698,6 +8718,114 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!from || !lay[to] || to === q[0]) return;
     var k = from.splice(i, 1)[0]; lay[to].push(k); drySave(lay);
   });
+  /* ---- drag a box (15.12.26) ----
+     In Move boxes a box goes where it is dropped: another place on its shelf
+     or another shelf, the way a reservation is dragged to another table. A
+     mouse drags at once; a finger holds the box still for a moment first,
+     so a swipe still scrolls the page. A gap opens where it will land, and
+     near the top or bottom of the screen the page scrolls along. */
+  var DRG = null;
+  function drgZoneAt(x, y) {
+    var hit = document.elementFromPoint(x, y), z = hit && hit.closest && hit.closest("[data-dryshelf]");
+    if (z) return z;
+    /* between shelves: the nearest one under the finger's height */
+    var best = null, bd = 1e9;
+    Array.prototype.forEach.call(document.querySelectorAll("#root .dry-moving [data-dryshelf]"), function (zz) {
+      var r = zz.getBoundingClientRect(); if (x < r.left - 40 || x > r.right + 40) return;
+      var dd = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0;
+      if (dd < bd) { bd = dd; best = zz; }
+    });
+    return bd < 60 ? best : null;
+  }
+  function drgStart() {
+    var d = DRG; if (!d || d.on) return;
+    d.on = true; clearTimeout(d.tm);
+    var r = d.el.getBoundingClientRect();
+    d.dx = d.x0 - r.left; d.dy = d.y0 - r.top;
+    var g = d.el.cloneNode(true); g.classList.add("dry-ghost"); g.removeAttribute("data-drykey"); g.style.width = r.width + "px";
+    document.body.appendChild(g); d.g = g;
+    d.ph = document.createElement("span"); d.ph.className = "dry-ph"; d.ph.style.width = Math.round(r.width) + "px"; d.ph.style.height = Math.round(r.height) + "px";
+    d.el.parentNode.insertBefore(d.ph, d.el);
+    d.el.style.display = "none";
+    document.body.classList.add("dry-dragging");
+    try { if (navigator.vibrate) navigator.vibrate(12); } catch (_) {}
+    drgMove(d.x, d.y);
+    drgScroll();
+  }
+  function drgMove(x, y) {
+    var d = DRG; if (!d || !d.on) return;
+    d.x = x; d.y = y;
+    d.g.style.transform = "translate(" + Math.round(x - d.dx) + "px," + Math.round(y - d.dy) + "px)";
+    var z = drgZoneAt(x, y);
+    Array.prototype.forEach.call(document.querySelectorAll("#root .dry-over"), function (o) { if (o !== z) o.classList.remove("dry-over"); });
+    if (!z) return;
+    z.classList.add("dry-over");
+    var chips = Array.prototype.filter.call(z.querySelectorAll(".dry-mv[data-drykey]"), function (c) { return c !== d.el; });
+    var rtl = document.documentElement.dir === "rtl", before = null;
+    for (var i = 0; i < chips.length; i++) {
+      var r = chips[i].getBoundingClientRect(), cx = r.left + r.width / 2;
+      if (y < r.top || (y <= r.bottom && (rtl ? x > cx : x < cx))) { before = chips[i]; break; }
+    }
+    if (before) { if (d.ph.nextSibling !== before) z.insertBefore(d.ph, before); }
+    else if (chips.length) { var last = chips[chips.length - 1]; if (last.nextSibling !== d.ph) z.insertBefore(d.ph, last.nextSibling); }
+    else if (d.ph.parentNode !== z) z.insertBefore(d.ph, z.firstChild);
+    Array.prototype.forEach.call(document.querySelectorAll("#root .dry-zone"), function (zz) {
+      var e = zz.querySelector(".dry-empty"); if (e) e.hidden = !!zz.querySelector(".dry-mv[data-drykey]:not([style*='none']), .dry-ph");
+    });
+  }
+  function drgScroll() {
+    var d = DRG; if (!d || !d.on) return;
+    var bar = document.querySelector(".topbar"), top = (bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0) + 50, v = 0;
+    if (d.y < top) v = -Math.min(18, (top - d.y) / 3 + 4); else if (d.y > innerHeight - 60) v = Math.min(18, (d.y - innerHeight + 60) / 3 + 4);
+    if (v) { window.scrollBy(0, v); drgMove(d.x, d.y); }
+    d.raf = requestAnimationFrame(drgScroll);
+  }
+  function drgEnd(commit) {
+    var d = DRG; DRG = null; if (!d) return;
+    clearTimeout(d.tm); cancelAnimationFrame(d.raf);
+    if (!d.on) return;
+    DRGLAST = Date.now();
+    document.body.classList.remove("dry-dragging");
+    if (d.g && d.g.parentNode) d.g.parentNode.removeChild(d.g);
+    Array.prototype.forEach.call(document.querySelectorAll("#root .dry-over"), function (o) { o.classList.remove("dry-over"); });
+    var z = commit && d.ph.parentNode && d.ph.parentNode.closest ? d.ph.parentNode.closest("[data-dryshelf]") : null;
+    if (z) {
+      var idx = 0, all = z.querySelectorAll(".dry-mv[data-drykey], .dry-ph");
+      for (var i = 0; i < all.length; i++) { if (all[i] === d.ph) break; if (all[i] !== d.el) idx++; }
+      var lay = dryLayout().shelves, to = z.getAttribute("data-dryshelf"), from = d.from.split("|")[0], arr = lay[from] || [], at = arr.indexOf(d.k);
+      if (lay[to]) {
+        if (at !== -1) arr.splice(at, 1);
+        lay[to].splice(Math.min(idx, lay[to].length), 0, d.k);
+        DRYPICK = null; drySave(lay); return;
+      }
+    }
+    if (d.ph.parentNode) d.ph.parentNode.removeChild(d.ph);
+    d.el.style.display = "";
+  }
+  document.addEventListener("pointerdown", function (e) {
+    if (!DRYMV || CMTMODE || DRG) return;
+    var c = e.target && e.target.closest && e.target.closest(".dry-mv[data-drykey]");
+    if (!c || e.target.closest("button, select") || (e.pointerType === "mouse" && e.button !== 0)) return;
+    DRG = { el: c, k: c.getAttribute("data-drykey"), from: c.getAttribute("data-dryfrom"), x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY,
+            on: false, touch: e.pointerType !== "mouse", pid: e.pointerId };
+    if (DRG.touch) DRG.tm = setTimeout(drgStart, 220);
+  });
+  document.addEventListener("pointermove", function (e) {
+    var d = DRG; if (!d || e.pointerId !== d.pid) return;
+    if (!d.on) {
+      var m = Math.abs(e.clientX - d.x0) + Math.abs(e.clientY - d.y0);
+      if (d.touch) { if (m > 10) { clearTimeout(d.tm); DRG = null; } return; }
+      if (m > 5) { d.x = e.clientX; d.y = e.clientY; drgStart(); }
+      return;
+    }
+    e.preventDefault(); drgMove(e.clientX, e.clientY);
+  });
+  /* once a finger has picked a box up, the page must not scroll under it */
+  document.addEventListener("touchmove", function (e) { if (DRG && DRG.on && e.cancelable) e.preventDefault(); }, { passive: false });
+  document.addEventListener("pointerup", function (e) { if (DRG && e.pointerId === DRG.pid) drgEnd(true); });
+  document.addEventListener("pointercancel", function (e) { if (DRG && e.pointerId === DRG.pid) drgEnd(false); });
+  document.addEventListener("contextmenu", function (e) { if (DRG || (DRYMV && e.target && e.target.closest && e.target.closest(".dry-mv"))) e.preventDefault(); });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape" && DRG) drgEnd(false); });
   var DRY = [
     { name: { en: "Left dry compartment", nl: "Linker droogvak" },
       shelves: [
@@ -8743,11 +8871,17 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   function dryHTML() {
     var Ly = dryLayout();
-    return '<div class="dry-top">' + et({ en: "Glassware, above both compartments", nl: "Glaswerk, boven beide vakken" }) + "</div>" +
+    return (DRYMV ? '<p class="dry-hint">' + et({ en: "Hold a box and drag it to its new place, on its shelf or onto another. Or tap a box for arrows and a shelf list.",
+                                                     nl: "Houd een doos vast en sleep hem naar zijn nieuwe plek, op dezelfde plank of naar een andere. Of tik op een doos voor pijlen en een lijst met planken." }) + "</p>" : "") +
+      '<div class="dry-top">' + et({ en: "Glassware, above both compartments", nl: "Glaswerk, boven beide vakken" }) + "</div>" +
       '<div class="dry' + (DRYMV ? " dry-moving" : "") + '">' + DRY.map(function (c, ci) {
       return '<div class="dry-c"><div class="dry-n">' + et(c.name) +
         (c.note ? ' <span class="dry-note">' + et(c.note) + "</span>" : "") + "</div>" + c.shelves.map(function (sh, si) {
         var id = ci + "-" + si, ks = Ly.shelves[id] || [];
+        if (DRYMV) return '<div class="dry-s"><span class="dry-l">' + et(sh[0]) + "</span>" +
+          '<span class="dry-r dry-zone" data-dryshelf="' + id + '">' + ks.map(function (k, i) { return dryChip(k, Ly.item[k], id, i, ks.length); }).join("") +
+          '<span class="dry-empty"' + (ks.length ? " hidden" : "") + ">" + et({ en: "Drop a box here", nl: "Zet hier een doos neer" }) + "</span></span>" +
+          (sh[2] ? '<span class="dry-m">' + et(sh[2]) + "</span>" : "") + "</div>";
         return '<div class="dry-s"><span class="dry-l">' + et(sh[0]) + "</span>" +
           '<span class="dry-r">' + (ks.length ? ks.map(function (k, i) { return dryChip(k, Ly.item[k], id, i, ks.length); })
             .join(!DRYMV && /left to right|links naar rechts|^Bottom shelf$|^Onderste plank$/.test(tt(sh[0])) ? '<span class="dry-a" aria-hidden="true">&rsaquo;</span>' : " ")
