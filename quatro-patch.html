@@ -1695,6 +1695,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
 #cmt-panel .cp-m { display: flex; align-items: center; font-size: 10.5px; color: var(--ink-soft); }
 #cmt-panel .cp-f { display: flex; gap: 7px; padding: 11px 14px; border-top: 1px solid var(--gold-pale); }
 #cmt-panel .cp-f button { flex: 1; padding: 8px 6px; font-size: 12px; }
+#cmt-panel .cp-f { flex-wrap: wrap; }
+#cmt-panel .cp-f #cmt-claude { flex: 1 1 100%; padding: 10px 8px; font-size: 14px; font-weight: 600; background: var(--ink); color: #fff; border-color: var(--ink); }
+#cmt-panel .cp-cs { flex: 1 1 100%; margin: -2px 0 4px; font-size: 12px; line-height: 1.4; color: var(--ink-soft); }
 @media (max-width: 720px) {
   #cmt-panel { width: 100vw; border-left: 0; }
   #cmt-fab.cf-float { right: 10px; bottom: 10px; }
@@ -9807,6 +9810,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (n) { n.textContent = CMT.length; n.style.display = CMT.length ? "" : "none"; }
     var lb = document.getElementById("cmt-list");
     if (lb) lb.textContent = tt({ en: "Notes", nl: "Notities" }) + " (" + CMT.length + ")";
+    cmtClaudeLabels();
     var bk = document.getElementById("cmt-back");
     if (bk) { bk.style.display = CMTX.length ? "" : "none";
               bk.textContent = tln("Bring back {n} cleared", "{n} gewiste terugzetten").replace("{n}", CMTX.length); }
@@ -9855,6 +9859,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     Object.keys(m).forEach(function (k) {
       var b = document.getElementById(k); if (b) b.textContent = tt(m[k]);
     });
+    cmtClaudeLabels();
     var fab = document.getElementById("cmt-fab");
     if (fab) fab.title = tt({ en: "Click anything on the page to leave a note on it.",
                               nl: "Klik ergens op de pagina om er een opmerking bij te zetten." });
@@ -9899,7 +9904,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         '<button type="button" id="cmt-mode" aria-pressed="false"></button>' +
         '<button type="button" id="cmt-close" aria-label="Close">&times;</button></div>' +
         '<div class="cp-body"></div>' +
-        '<div class="cp-f"><button type="button" id="cmt-copy"></button>' +
+        '<div class="cp-f"><button type="button" id="cmt-claude"></button><p id="cmt-cl-s" class="cp-cs"></p>' +
+        '<button type="button" id="cmt-copy"></button>' +
         '<button type="button" id="cmt-dl"></button>' +
         '<button type="button" id="cmt-clear"></button>' +
         '<button type="button" id="cmt-back"></button></div>';
@@ -9916,6 +9922,90 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }
   }
 
+  /* ---- one Claude comment (15.12.26) ----
+     A comment on the artifact takes 4096 bytes (Cyrillic and Arabic letters
+     count double), so 4000 here, with room to spare. Copy for Claude copies
+     exactly what Copy all copies when it fits. When it does not, it shortens
+     the quoted place of each note, then leaves it out: the notes themselves
+     stay word for word. Only when even that is too long does it split into
+     parts, copied one after the other with the same button. */
+  var CMT_MAX = 4000, CMTCL = { sig: "", next: 0 };
+  function cmtBytes(s) { try { return new TextEncoder().encode(s).length; } catch (e) { return unescape(encodeURIComponent(s)).length; } }
+  function cmtShort(s, n) { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "\u2026" : s; }
+  function cmtNote(c, q) { return "- " + (q ? "[" + cmtShort(c.label, q) + "] " : "") + String(c.text || "").replace(/[ \t]+\n/g, "\n").trim() + "\n"; }
+  function cmtCompact(q) {
+    var g = cmtGroup(), out = "QUATRO " + cmtStamp() + " (" + CMT.length + ")\n";
+    g.order.forEach(function (w) { out += "\n## " + w + "\n"; g.by[w].forEach(function (c) { out += cmtNote(c, q); }); });
+    return out;
+  }
+  function cmtForClaude() {
+    var full = cmtAsText();
+    if (cmtBytes(full) <= CMT_MAX) return { parts: [full], how: "full", size: cmtBytes(full) };
+    var t60 = cmtCompact(60); if (cmtBytes(t60) <= CMT_MAX) return { parts: [t60], how: "short", size: cmtBytes(t60) };
+    var t30 = cmtCompact(30); if (cmtBytes(t30) <= CMT_MAX) return { parts: [t30], how: "short", size: cmtBytes(t30) };
+    var t0 = cmtCompact(0); if (cmtBytes(t0) <= CMT_MAX) return { parts: [t0], how: "bare", size: cmtBytes(t0) };
+    /* parts: whole notes, each part with its own heading, the place shortened */
+    var g = cmtGroup(), room = CMT_MAX - 80, parts = [], cur = "", head = "";
+    var push = function () { if (cur) parts.push(cur); cur = ""; head = ""; };
+    g.order.forEach(function (w) {
+      g.by[w].forEach(function (c) {
+        var n = cmtNote(c, 30), h = head === w ? "" : "\n## " + w + "\n";
+        if (cur && cmtBytes(cur + h + n) > room) { push(); h = "\n## " + w + "\n"; }
+        /* a single note longer than a comment goes in pieces */
+        while (cmtBytes(h + n) > room) {
+          var cut = n.length; while (cut > 1 && cmtBytes(h + n.slice(0, cut)) > room) cut = Math.floor(cut * 0.9);
+          cur += h + n.slice(0, cut) + "\n"; push(); h = "\n## " + w + "\n"; n = "- \u2026" + n.slice(cut);
+        }
+        cur += h + n; head = w;
+      });
+    });
+    push();
+    var N = parts.length;
+    parts = parts.map(function (x, i) { return "QUATRO " + cmtStamp() + " (" + CMT.length + "), " + tt({ en: "part {k} of {n}", nl: "deel {k} van {n}" }).replace("{k}", i + 1).replace("{n}", N) + "\n" + x; });
+    return { parts: parts, how: "split", size: 0 };
+  }
+  function cmtClaudeLabels() {
+    var b = document.getElementById("cmt-claude"), st = document.getElementById("cmt-cl-s");
+    if (!b || !st) return;
+    if (!CMT.length) { b.style.display = "none"; st.style.display = "none"; return; }
+    b.style.display = ""; st.style.display = "";
+    var r = cmtForClaude(), sig = r.parts.join("\u0000");
+    if (sig !== CMTCL.sig) { CMTCL.sig = sig; CMTCL.next = 0; }
+    var pct = Math.min(100, Math.round(r.size * 100 / CMT_MAX));
+    if (r.how === "split") {
+      b.textContent = tt({ en: "Copy part {k} of {n} for Claude", nl: "Deel {k} van {n} kopiëren voor Claude" }).replace("{k}", CMTCL.next + 1).replace("{n}", r.parts.length);
+      st.textContent = tt({ en: "Too long for one comment, even without the quoted places. It copies in {n} parts: paste part 1 as a comment, then tap again for the next.",
+                           nl: "Te lang voor één opmerking, zelfs zonder de geciteerde plekken. Het kopieert in {n} delen: plak deel 1 als opmerking en tik dan nog eens voor het volgende." }).replace("{n}", r.parts.length);
+    } else {
+      b.textContent = tt({ en: "Copy for Claude, one comment", nl: "Kopiëren voor Claude, één opmerking" });
+      st.textContent = (r.how === "full"
+        ? tt({ en: "Fits in one comment as it is, the same as Copy all ({p}% full).", nl: "Past zoals het is in één opmerking, hetzelfde als Alles kopieren ({p}% vol)." })
+        : r.how === "short"
+        ? tt({ en: "Too long as it is, so the quoted places are shortened. Every note stays word for word ({p}% full).", nl: "Zoals het is te lang, dus de geciteerde plekken zijn ingekort. Elke opmerking blijft woord voor woord ({p}% vol)." })
+        : tt({ en: "Too long as it is, so the quoted places are left out. Every note stays word for word ({p}% full).", nl: "Zoals het is te lang, dus de geciteerde plekken zijn weggelaten. Elke opmerking blijft woord voor woord ({p}% vol)." })).replace("{p}", pct);
+    }
+  }
+  function cmtClipboard(txt, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { cmtClipOld(txt); done(); });
+    } else { cmtClipOld(txt); done(); }
+  }
+  function cmtClipOld(txt) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+  function cmtCopyClaude(btn) {
+    var r = cmtForClaude(), k = r.how === "split" ? Math.min(CMTCL.next, r.parts.length - 1) : 0;
+    window.__cmtLast = r.parts[k];
+    cmtClipboard(r.parts[k], function () {
+      btn.textContent = r.how === "split" ? tt({ en: "Part {k} copied", nl: "Deel {k} gekopieerd" }).replace("{k}", k + 1) : tt({ en: "Copied", nl: "Gekopieerd" });
+      if (r.how === "split") CMTCL.next = (k + 1) % r.parts.length;
+      setTimeout(cmtClaudeLabels, 1500);
+    });
+  }
   function cmtCopy(btn) {
     var txt = cmtAsText();
     var done = function () {
@@ -9990,6 +10080,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       cmtCloseCompose(); cmtRenderPanel();
       e.preventDefault(); e.stopPropagation();
       return;
+    }
+    if (t.closest("#cmt-claude")) {
+      cmtCopyClaude(t.closest("#cmt-claude")); e.preventDefault(); e.stopPropagation(); return;
     }
     if (t.closest("#cmt-copy")) {
       cmtCopy(t.closest("#cmt-copy")); e.preventDefault(); e.stopPropagation(); return;
