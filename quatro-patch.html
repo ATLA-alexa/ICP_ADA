@@ -805,6 +805,56 @@ button.iv-tag.on { font-weight: 600; }
   display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: 40px; padding: 6px 12px 6px 8px; border-radius: 10px; border: 1.5px solid var(--gold);
   background: #fff; color: var(--ink); font-size: 14px; line-height: 1.3; white-space: nowrap; }
 .dry-ghost .dry-mb, .dry-ghost .dry-to { display: none; }
+/* 16.12.26: FRA as a picture, three doors by three shelves */
+[dir="rtl"] .fra { direction: ltr; }
+.fra { display: grid; gap: 8px; margin: 6px 0 4px; }
+.fra-door { background: #2B2722; border-radius: 12px; padding: 5px 6px 6px; display: grid; gap: 4px; }
+.fra-hd { font-family: 'Marcellus', Georgia, serif; font-size: 13px; letter-spacing: .1em; color: #F3E7CC; padding: 1px 4px; border-radius: 6px; }
+.fra-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px; }
+.fra-sl { display: flex; align-items: center; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #CDBF9F; overflow-wrap: anywhere; }
+.fra-cell { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; min-height: 38px; padding: 4px; border-radius: 8px; background: #F4F7F8;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.08); min-width: 0; }
+/* wide screens: the three doors side by side, shelves level with each other */
+@media (min-width: 720px) {
+  .fra { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto repeat(3, auto); gap: 0 6px; background: #2B2722; border-radius: 12px; padding: 6px; }
+  .fra-door { grid-row: 1 / span 4; grid-template-rows: subgrid; padding: 0; background: none; }
+  .fra-hd { text-align: center; }
+  .fra-row { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: stretch; }
+  .fra-sl { font-size: 9px; margin-top: 2px; }
+  .fra-cell { flex-direction: column; flex-wrap: nowrap; }
+}
+.fra-i { display: flex; align-items: flex-start; gap: 5px; padding: 4px 7px 4px 5px; border-radius: 7px; border: 1px solid var(--fc); border-inline-start: 4px solid var(--fc);
+  background: var(--fb); font-size: 12.5px; line-height: 1.3; color: var(--ink); min-width: 0; max-width: 100%; box-sizing: border-box; }
+.fra-s { flex: none; font-size: 15px; line-height: 1; width: 18px; text-align: center; }
+.fra-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--fc, #9A9389); margin-top: 1px; }
+.fra-tx { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.fra-nm { font-weight: 600; overflow-wrap: anywhere; hyphens: auto; }
+.fra-nt { font-size: 11px; color: var(--ink-soft); overflow-wrap: anywhere; hyphens: auto; }
+.fra .fra-cell.iv-flash, .fra .fra-hd.iv-flash { outline: 3px solid #E9C46A; outline-offset: 1px; }
+.fra.dry-moving .fra-cell.dry-zone { min-height: 48px; padding: 4px; gap: 4px; border: 1.5px dashed var(--gold-pale); background: #FBFAF6; }
+.fra.dry-moving .fra-cell.dry-zone.dry-over { border-color: var(--gold); background: #FFF6E0; }
+.fra.dry-moving .fra-i.dry-i.dry-mv { display: flex; align-items: flex-start; min-height: 40px; padding: 6px 8px 6px 5px; gap: 5px; border-radius: 7px; font-size: 12.5px;
+  border: 1px solid var(--fc); border-inline-start: 4px solid var(--fc); background: var(--fb); }
+.fra.dry-moving .fra-i.fra-on { outline: 2.5px solid var(--ink); outline-offset: 1px; }
+.fra .dry-empty { font-size: 11px; padding: 2px; }
+.dry-ghost.fra-i { white-space: normal; align-items: flex-start; font-size: 12.5px; border: 1px solid var(--fc); border-inline-start: 4px solid var(--fc); }
+.fra-ob { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.fra-form { margin: 8px 0 4px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--gold); background: #fff; display: grid; gap: 8px; }
+.fra-fh { font-weight: 700; font-size: 14px; }
+.fra-form label { display: grid; gap: 3px; font-size: 12px; color: var(--ink-soft); }
+.fra-form input, .fra-form select { font: inherit; font-size: 16px; padding: 6px 8px; border: 1px solid var(--gold-pale); border-radius: 8px; background: #fff; color: var(--ink); min-width: 0; }
+.fra-form input.fra-bad { border-color: #a33; }
+.fra-fl { font-size: 12px; color: var(--ink-soft); margin-bottom: -4px; }
+.fra-pk { display: flex; flex-wrap: wrap; gap: 5px; }
+.fra-sy { width: 38px; height: 38px; font-size: 19px; line-height: 1; border-radius: 9px; border: 1px solid var(--gold-pale); background: #fff; cursor: pointer; padding: 0; }
+.fra-sy .fra-dot { width: 14px; height: 14px; background: #9A9389; }
+.fra-co { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); cursor: pointer; padding: 0; }
+.fra-sy[aria-pressed="true"], .fra-co[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+.fra-fb { display: flex; flex-wrap: wrap; gap: 8px; }
+.fra-fb button { font: inherit; font-size: 14px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--gold); background: #fff; color: var(--ink); cursor: pointer; }
+.fra-fb .fra-ok { background: var(--ink); color: #fff; border-color: var(--ink); }
+.fra-fb .fra-del { margin-inline-start: auto; color: #a33; border-color: #a33; }
+.fra-fb .fra-del.is-armed { background: #a33; color: #fff; }
 body.dry-dragging, body.dry-dragging * { cursor: grabbing !important; -webkit-user-select: none; user-select: none; }
 .iv-ndate { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--gold); margin-bottom: 2px; }
 .bb-sl { margin: 6px 0 10px; padding: 8px 12px; border-radius: 10px; background: #FFF6E3; border: 2px solid #C2831C; font-weight: 600; font-size: 14.5px; }
@@ -1155,6 +1205,22 @@ table.wide.ol-t { min-width: 0; }
 .qn:focus { background: rgba(168,134,60,.14); border-color: var(--gold); border-style: solid; }
 .qn.empty::before { content: attr(data-ph); color: rgba(107,100,89,.55); font-style: italic; }
 .qn:focus.empty::before { content: ""; }
+/* 16.12.26: dated notes, newest on top */
+.nl-add { display: flex; gap: 6px; align-items: flex-start; }
+.nl-in { flex: 1; min-width: 0; font: inherit; font-size: 16px; line-height: 1.4; resize: vertical; min-height: 40px; }
+.nl-in::placeholder { color: rgba(107,100,89,.6); font-style: italic; }
+.nl-save { flex: none; font: inherit; font-size: 13px; font-weight: 600; padding: 9px 12px; min-height: 40px; border-radius: 8px;
+  border: 1px solid var(--gold); background: var(--gold); color: #fff; cursor: pointer; }
+.nl-l { list-style: none; margin: 6px 0 0; padding: 0; }
+.nl-e { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding: 6px 0; border-top: 1px solid rgba(168,134,60,.18); }
+.nl-d { grid-column: 1; font-size: 11px; color: var(--ink-soft); letter-spacing: .02em; }
+.nl-t { grid-column: 1; font-size: 13.5px; line-height: 1.45; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.nl-x { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: inherit; font-size: 16px; line-height: 1; min-width: 36px; min-height: 36px;
+  border: 1px solid rgba(168,134,60,.35); border-radius: 8px; background: transparent; color: var(--ink-soft); cursor: pointer; }
+.nl-x.is-armed { font-size: 12px; color: #fff; background: #a33; border-color: #a33; }
+.nl-exp { display: inline-block; margin-top: 6px; font: inherit; font-size: 12px; padding: 6px 10px; min-height: 32px; border-radius: 8px;
+  border: 1px solid rgba(168,134,60,.42); background: transparent; color: var(--gold); cursor: pointer; }
+@media print { .nl-add, .nl-x, .nl-exp { display: none; } }
 /* station walkthrough */
 .qsteps { margin: 6px 0 0 18px; font-size: 14px; line-height: 1.65; }
 .qsteps li { margin-bottom: 5px; }
@@ -1782,7 +1848,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }, { capture: true, passive: true });
   });
   function kfKey(el) {
-    var q = el.tagName.toLowerCase(), A = ["data-f", "data-x", "data-note", "data-sup", "data-cat", "data-unit", "data-ren", "data-id"];
+    var q = el.tagName.toLowerCase(), A = ["data-f", "data-x", "data-nlin", "data-note", "data-sup", "data-cat", "data-unit", "data-ren", "data-id"];
     if (el.id) return "#" + CSS.escape(el.id);
     for (var i = 0; i < A.length; i++) if (el.hasAttribute(A[i])) { q += "[" + A[i] + '="' + CSS.escape(el.getAttribute(A[i])) + '"]'; break; }
     if (el.classList.length) q += "." + CSS.escape(el.classList[0]);
@@ -5797,20 +5863,114 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   function et(v) { return esc(tt(v)); }
 
-  function noteBox(id, ph) {
-    var v = NOTES[id] || "";
-    return '<div class="qn-wrap"><span class="qn-lbl">' +
-      et({ en: "Notes", nl: "Notities" }) + "</span>" +
-      '<div class="qn' + (v ? "" : " empty") + '" contenteditable="true" data-note="' + esc(id) +
-      '" data-ph="' + et(ph || { en: "Type here. It saves in this browser.",
-                                nl: "Typ hier. Het wordt in deze browser bewaard." }) + '">' + esc(v) + "</div></div>";
+  /* ---- Notes, dated and exportable (16.12.26) ----
+     Every note box is a list of notes with their day and time, newest on
+     top: type, tap Save. × takes one away (tap twice). What was typed in a
+     box before this day stays, as one note "from before 16.12.26". Export
+     all notes saves every note in the app as one text file, by place, with
+     the dates. Kept online with the rest: quatro-notelog-v1, one entry per
+     note, and a removed one keeps a {gone} mark so it does not come back
+     from another phone. */
+  var LS_NLOG = "quatro-notelog-v1";
+  var NLOG = load(LS_NLOG, {}), NLDRAFT = {};
+  function nlOf(k) {
+    var L = [];
+    Object.keys(NLOG).forEach(function (id) { var x = NLOG[id]; if (x && !x.gone && x.k === k && x.t) L.push({ id: id, t: x.t, at: x.at || "" }); });
+    L.sort(function (a, b) { return a.at < b.at ? 1 : a.at > b.at ? -1 : 0; });
+    var old = NOTES[k], oid = "old-" + k;
+    if (typeof old === "string" && old.trim() && !(NLOG[oid] && NLOG[oid].gone)) L.push({ id: oid, t: old.trim(), at: "" });
+    return L;
   }
-  document.addEventListener("blur", function (e) {
-    var el = e.target;
-    if (!el.dataset || !el.dataset.note) return;
-    NOTES[el.dataset.note] = el.textContent.trim();
-    save(LS_NOTES, NOTES);
-    el.classList.toggle("empty", !el.textContent.trim());
+  function nlKeys() {
+    var k = {};
+    Object.keys(NLOG).forEach(function (id) { var x = NLOG[id]; if (x && !x.gone && x.k && x.t) k[x.k] = 1; });
+    Object.keys(NOTES).forEach(function (n) { if (typeof NOTES[n] === "string" && NOTES[n].trim() && !(NLOG["old-" + n] && NLOG["old-" + n].gone)) k[n] = 1; });
+    return Object.keys(k);
+  }
+  function nlWhen(at) {
+    if (!at) return tt({ en: "From before 16.12.26", nl: "Van voor 16.12.26" });
+    var d = new Date(at); if (isNaN(d)) return "";
+    return dotOf(d) + " · " + ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+  function nlListHTML(k) {
+    var L = nlOf(k);
+    return (L.length ? '<ul class="nl-l">' + L.map(function (x) {
+      return '<li class="nl-e"><span class="nl-d">' + esc(nlWhen(x.at)) + '</span><span class="nl-t">' + esc(x.t) + "</span>" +
+        '<button type="button" class="nl-x" data-nldel="' + esc(x.id) + '" data-nlk="' + esc(k) + '" aria-label="' +
+          et({ en: "Remove this note", nl: "Deze notitie verwijderen" }) + '">×</button></li>';
+    }).join("") + "</ul>" : "") +
+      (nlKeys().length ? '<button type="button" class="nl-exp" data-nlexp="1">⇩ ' + et({ en: "Export all notes", nl: "Alle notities exporteren" }) + "</button>" : "");
+  }
+  function noteBox(id, ph) {
+    return '<div class="qn-wrap" data-nlbox="' + esc(id) + '"><span class="qn-lbl">' + et({ en: "Notes", nl: "Notities" }) + "</span>" +
+      '<div class="nl-add"><textarea class="qn nl-in" rows="2" data-nlin="' + esc(id) + '" placeholder="' +
+        et(ph || { en: "Type here, then tap Save.", nl: "Typ hier en tik dan op Bewaren." }) + '">' + esc(NLDRAFT[id] || "") + "</textarea>" +
+      '<button type="button" class="nl-save" data-nlsave="' + esc(id) + '">' + et({ en: "Save", nl: "Bewaren" }) + "</button></div>" +
+      '<div class="nl-lw">' + nlListHTML(id) + "</div></div>";
+  }
+  /* only the lists change: what is being typed in any box stays */
+  function nlRefresh() {
+    Array.prototype.slice.call(document.querySelectorAll("[data-nlbox]")).forEach(function (w) {
+      var lw = w.querySelector(".nl-lw"); if (lw) lw.innerHTML = nlListHTML(w.getAttribute("data-nlbox"));
+    });
+  }
+  function nlSave(k) {
+    var ta = document.querySelector('[data-nlin="' + CSS.escape(k) + '"]'), v = ta ? ta.value.trim() : "";
+    if (!v) { if (ta) ta.focus(); return; }
+    var id = "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    NLOG[id] = { k: k, t: v, at: new Date().toISOString() };
+    delete NLDRAFT[k]; if (ta) { ta.value = ""; ta.blur(); }
+    save(LS_NLOG, NLOG); nlRefresh();
+  }
+  function nlPlace(k) {
+    var m, o;
+    if ((m = /^ops-(.+)$/.exec(k)) && (o = OPS.filter(function (x) { return x.key === m[1]; })[0]))
+      return tt({ en: "Order of operations", nl: "Volgorde van werken" }) + ": " + tt(o.label);
+    if (k === "rail-1") return ui("rail") + ": " + tt({ en: "rail notes", nl: "notities over de speedrail" });
+    if (k === "rail-2") return ui("rail") + ": " + tt({ en: "syrup and Monin notes", nl: "notities over siroop en Monin" });
+    if ((m = /^rail-why-(\d+)$/.exec(k)) && RAIL2[+m[1]]) return ui("rail") + ": " + tt(RAIL2[+m[1]][3]);
+    if (k === "prep-general") return ui("prep") + ": " + tt({ en: "general notes", nl: "algemene notities" });
+    if (/^prep-/.test(k) && (o = PREP2.filter(function (r) { return prepId(r) === k; })[0])) return ui("prep") + ": " + tt(o[0]);
+    if (k === "prices-1") return tt({ en: "Prices", nl: "Prijzen" });
+    if (k === "storage-1") return ui("storage");
+    return k;
+  }
+  function nlExportText() {
+    var ORD = ["ops-", "rail-", "prep-", "prices-", "storage-"], rank = function (k) { for (var i = 0; i < ORD.length; i++) if (k.indexOf(ORD[i]) === 0) return i; return ORD.length; };
+    var keys = nlKeys().sort(function (a, b) { return rank(a) - rank(b) || nlPlace(a).localeCompare(nlPlace(b)); });
+    var out = ["QUATRO, " + tt({ en: "all notes", nl: "alle notities" }), tt({ en: "Exported", nl: "Geëxporteerd" }) + " " + nlWhen(new Date().toISOString()), ""];
+    keys.forEach(function (k) {
+      out.push(nlPlace(k));
+      nlOf(k).forEach(function (x) { out.push("  " + nlWhen(x.at) + "\n    " + x.t.replace(/\n/g, "\n    ")); });
+      out.push("");
+    });
+    if (!keys.length) out.push(tt({ en: "No notes yet.", nl: "Nog geen notities." }));
+    return out.join("\n");
+  }
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (t && t.getAttribute && t.getAttribute("data-nlin") != null) NLDRAFT[t.getAttribute("data-nlin")] = t.value;
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    var t = e.target; if (!t || !t.getAttribute || t.getAttribute("data-nlin") == null) return;
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); nlSave(t.getAttribute("data-nlin")); }
+  }, true);
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest || CMTMODE) return;
+    var b = t.closest("[data-nlsave]");
+    if (b) { e.stopPropagation(); nlSave(b.getAttribute("data-nlsave")); return; }
+    if ((b = t.closest("[data-nldel]"))) {
+      e.stopPropagation();
+      if (!armed(b, tt({ en: "Remove?", nl: "Weg?" }))) return;
+      var id = b.getAttribute("data-nldel"), k = b.getAttribute("data-nlk");
+      NLOG[id] = { k: k, gone: 1, at: new Date().toISOString() };
+      save(LS_NLOG, NLOG); nlRefresh(); return;
+    }
+    if ((b = t.closest("[data-nlexp]"))) {
+      e.stopPropagation();
+      var d = new Date(), p2 = function (n) { return ("0" + n).slice(-2); };
+      qSave("quatro-notes-" + d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + ".txt", nlExportText(), "text/plain;charset=utf-8");
+      return;
+    }
   }, true);
 
   /* Left to right as the rail actually stands, split across the two stations
@@ -5847,16 +6007,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                    nl:"Dan de Monin-siropen, met schenktuit en rechtop: de twee vanilles, dan de rietsuiker" };
 
   /* The garnish tray, left to right, as photographed on 16.12.26: one long
-     holder between the two stations, and the loose mint in a tub of its own
-     beside it. */
+     holder between the two stations, and the mint sprigs in a tub of their
+     own beside it (corrected by the bar the same day). */
   var TRAY = [
     {en:"Pineapple chunks on bamboo sticks, for the Pina Colada garnish",nl:"Ananasstukjes aan bamboeprikkers, voor de garnering van de Pina Colada"},
     {en:"Orange zests",nl:"Sinaasappelzestes"},
     {en:"Strawberries, cut",nl:"Aardbeien, gesneden"},
     {en:"Jalapenos: thick slices, 4 to 5 mm, seeds out",nl:"Jalapenos: dikke schijfjes, 4 tot 5 mm, zonder zaadjes"},
     {en:"Lime wedges, cut fresh",nl:"Limoenpartjes, vers gesneden"},
-    {en:"Mint sprigs, for the garnish",nl:"Munttakjes, voor de garnering"},
-    {en:"Beside the tray, in a tub of its own: loose mint leaves, for inside the Ocean Mojito",nl:"Naast de bak, in een eigen bakje: losse muntblaadjes, voor in de Ocean Mojito"}
+    {en:"Loose mint leaves, for inside the Ocean Mojito",nl:"Losse muntblaadjes, voor in de Ocean Mojito"},
+    {en:"Beside the tray, in a tub of its own: mint sprigs, for the garnish",nl:"Naast de bak, in een eigen bakje: munttakjes, voor de garnering"}
   ];
 
   /* The day dot standard is quoted on both the Rail tab and the Prep tab, so it
@@ -6133,7 +6293,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       esc(ui("runsheet")) + "</div><h2>" + esc(ui("rail")) + "</h2></div>" +
       '<div class="src-warn" style="margin:0 0 16px"><b>' + et(DAYDOT.lead) + "</b> " + et(DAYDOT.body) +
       " <b>" + et(DAYDOT.days) + "</b>. " + et(DAYDOT.fifo) + "</div>" +
-      '<p class="legend" style="margin:0 0 8px">' +
+      /* 16.12.26: Opening card 2 sends you here, and this sends you back */
+      '<div id="q-rail"><p class="legend" style="margin:0 0 8px">' +
       et({ en: "Left to right, as it stands. Tap any slot to see why it sits there.",
            nl: "Van links naar rechts, zoals hij staat. Tik op een slot om te zien waarom hij daar staat." }) + "</p>" +
       '<div class="tablewrap"><table class="wide"><thead><tr>' +
@@ -6176,6 +6337,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         }
         return h;
       }).join("") + "</tbody></table></div>" +
+      '<button type="button" class="ops-back" data-opsret="0|1">&larr; ' +
+        et({ en: "Rail checked? Back to Opening, card 2: Refill the rail", nl: "Speedrail nagekeken? Terug naar Opening, kaart 2: De speedrail bijvullen" }) + "</button></div>" +
       '<div class="qflag" style="margin-top:10px">' +
       et({ en: "Passionfruit and pineapple both read yellow in the photo. They are written here as yellow and gold so they can be told apart on this page. The bottles themselves will be labelled, so two distinct cap colours are not needed.",
            nl: "Passievrucht en ananas lezen allebei als geel op de foto. Ze staan hier als geel en goud zodat ze op deze pagina uit elkaar te houden zijn. De flessen worden zelf gelabeld, dus twee verschillende dopkleuren zijn niet nodig." }) + "</div>" +
@@ -7086,7 +7249,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   document.addEventListener("click", function (e) {
     var w = e.target.closest && e.target.closest("[data-why]");
     /* Not while typing in the note box inside an open slot. */
-    if (w && !(e.target.closest && e.target.closest(".qn"))) {
+    if (w && !(e.target.closest && e.target.closest(".qn-wrap"))) {
       var n = Number(w.dataset.why);
       RAILWHY = (RAILWHY === n) ? -1 : n;
       var y = window.scrollY || 0;
@@ -8590,33 +8753,190 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   /* ==================================================================
      6. STORAGE and the SALES COUNTER
      ================================================================== */
-  var F1 = [
-    ["A",{en:"Top",nl:"Boven"},
-         {en:"Boiron lemon, Boiron lime",
-          nl:"Boiron citroen, Boiron limoen"}],
-    ["A",{en:"Middle",nl:"Midden"},
-         {en:"Rail refills",nl:"Bijvulling voor de speedrail"}],
-    ["A",{en:"Bottom",nl:"Onder"},
-         /* 05.12.26: the coconut cream is kept cold through the shift, here. 11.12.26: no more Coco Lopez */
-         {en:"The 3 L pitcher of hibiscus tea and the 1 L of butterfly pea tea. During the shift, the coconut cream too: it is kept refrigerated",
-          nl:"De kan van 3 L hibiscusthee en de 1 L vlindererwtthee. Tijdens de dienst ook de kokosroom: die blijft gekoeld"}],
-    ["B",{en:"Middle",nl:"Midden"},
-         {en:"The two condiment boxes",nl:"De twee condimentenbakken"}],
-    ["B/C",{en:"Top and middle",nl:"Boven en midden"},
-         {en:"The strawberry box",nl:"De aardbeienbak"}],
-    ["B",{en:"Bottom",nl:"Onder"},
-         {en:"All open cartons, bottles and boxes, used first when the rail is refilled",nl:"Alle aangebroken pakken, flessen en dozen, die als eerste gebruikt worden bij het bijvullen van de speedrail"}],
-    /* FRA3 is a hybrid, as the bar described it on 27.11.26 */
-    ["C",{en:"Top",nl:"Boven"},
-         {en:"Experimental squeeze bottles for new drinks, plus Jade's mint syrup (4 x 700 ml). A backup when the bottom shelf runs out; otherwise leave it alone",
-          nl:"Experimentele knijpflessen voor nieuwe drankjes, plus de muntsiroop van Jade (4 x 700 ml). Reserve als de onderste plank op is; laat het verder met rust"}],
-    ["C",{en:"Middle",nl:"Midden"},
-         {en:"The Boiron passion fruit and strawberry purees, thawed from the kitchen freezer at the baking station",
-          nl:"De Boiron passievruchten- en aardbeienpuree, ontdooid uit de vriezer bij het bakstation in de keuken"}],
-    ["C",{en:"Bottom",nl:"Onder"},
-         {en:"The squeeze bottles used in production. The covered ones go here at close. The open Fee Foam bottle stands here too",
-          nl:"De knijpflessen die in de productie gebruikt worden. De afgedekte gaan hier bij sluiting in. De aangebroken fles Fee Foam staat hier ook"}]
+  /* FRA, the mocktail liquids (27.11.26 onward). FRA3 is a hybrid, as the
+     bar described it on 27.11.26. 05.12.26: the coconut cream is kept cold
+     through the shift, FRA1 bottom. 11.12.26: no more Coco Lopez.
+     16.12.26: a picture of the three doors instead of a table: every item
+     a coloured chip with its symbol, which the owner can drag to another
+     shelf or door, change, remove, or add to.
+     [id, door-shelf, symbol, colour, name, note] */
+  var FRA_THAW = { en: "thawed, from the kitchen freezer at the baking station", nl: "ontdooid, uit de vriezer bij het bakstation in de keuken" };
+  var FRA_SEED = [
+    ["lemon",  "1-top", "🍋", "yellow", { en: "Boiron lemon", nl: "Boiron citroen" }],
+    ["lime",   "1-top", "",   "lime",   { en: "Boiron lime", nl: "Boiron limoen" }],
+    ["refill", "1-mid", "🧃", "gold",   { en: "Rail refills", nl: "Bijvulling voor de speedrail" }],
+    ["hib",    "1-bot", "🌺", "red",    { en: "Hibiscus tea, the 3 L pitcher", nl: "Hibiscusthee, de kan van 3 L" }],
+    ["bpt",    "1-bot", "🦋", "blue",   { en: "Butterfly pea tea, 1 L", nl: "Vlindererwtthee, 1 L" }],
+    ["coco",   "1-bot", "🥥", "white",  { en: "Coconut cream", nl: "Kokosroom" }, { en: "during the shift: it is kept refrigerated", nl: "tijdens de dienst: die blijft gekoeld" }],
+    ["straw",  "2-top", "🍓", "pink",   { en: "The strawberry box", nl: "De aardbeienbak" }, { en: "across FRA2 and FRA3, top and middle", nl: "over FRA2 en FRA3, boven en midden" }],
+    ["cond",   "2-mid", "📦", "grey",   { en: "The two condiment boxes", nl: "De twee condimentenbakken" }],
+    ["open",   "2-bot", "🔓", "orange", { en: "All open cartons, bottles and boxes", nl: "Alle aangebroken pakken, flessen en dozen" },
+                                         { en: "used first when the rail is refilled", nl: "die als eerste gebruikt worden bij het bijvullen van de speedrail" }],
+    ["exp",    "3-top", "🧪", "purple", { en: "Experimental squeeze bottles for new drinks", nl: "Experimentele knijpflessen voor nieuwe drankjes" }],
+    ["mint",   "3-top", "🌿", "lime",   { en: "Jade's mint syrup, 4 x 700 ml", nl: "Muntsiroop van Jade, 4 x 700 ml" }],
+    ["top3",   "3-top", "ℹ️", "grey",   { en: "This shelf is a backup when the bottom shelf runs out; otherwise leave it alone", nl: "Deze plank is reserve als de onderste plank op is; laat het verder met rust" }],
+    ["pfp",    "3-mid", "🫙", "orange", { en: "Boiron passion fruit puree", nl: "Boiron passievruchtenpuree" }, FRA_THAW],
+    ["sbp",    "3-mid", "🍓", "red",    { en: "Boiron strawberry puree", nl: "Boiron aardbeienpuree" }, FRA_THAW],
+    ["sq",     "3-bot", "🧴", "teal",   { en: "The squeeze bottles used in production", nl: "De knijpflessen die in de productie gebruikt worden" },
+                                         { en: "the covered ones go here at close", nl: "de afgedekte gaan hier bij sluiting in" }],
+    ["fee",    "3-bot", "🫧", "white",  { en: "The open Fee Foam bottle", nl: "De aangebroken fles Fee Foam" }]
   ];
+  var FRA_SH = [["top", { en: "Top", nl: "Boven" }], ["mid", { en: "Middle", nl: "Midden" }], ["bot", { en: "Bottom", nl: "Onder" }]];
+  var FRA_COL = { yellow: "#F2D43D", lime: "#7CB342", gold: "#C9973B", orange: "#E8791D", red: "#B5283B", pink: "#E86A86",
+                  purple: "#8A5CC2", blue: "#3D6FD1", teal: "#2E9C93", brown: "#8B5E3C", grey: "#9A9389", white: "#FFFFFF" };
+  var FRA_SYM = ["", "🍋", "🍓", "🍍", "🍊", "🥥", "🌺", "🦋", "🌿", "🧃", "🧴", "🫙", "🧪", "🫧", "🥛", "📦", "🔓", "ℹ️"];
+  var LS_FRALAY = "quatro-fra-layout-v1", FRALAY = load(LS_FRALAY, null), FRAMV = false, FRAED = null;
+  function fraCells() { var o = []; [1, 2, 3].forEach(function (d) { FRA_SH.forEach(function (sh) { o.push(d + "-" + sh[0]); }); }); return o; }
+  function fraCellName(id) {
+    var p = id.split("-"), sh = FRA_SH.filter(function (x) { return x[0] === p[1]; })[0];
+    return "FRA" + p[0] + ", " + (sh ? tt(sh[1]).toLowerCase() : p[1]);
+  }
+  /* the seed, with the owner's changes, moves, additions and removals */
+  function fraLayout() {
+    var L = FRALAY || {}, ov = L.items || {}, gone = L.gone || {}, item = {}, def = {}, out = {}, seen = {};
+    fraCells().forEach(function (c) { def[c] = []; });
+    FRA_SEED.forEach(function (r) {
+      if (gone[r[0]]) return;
+      var o = ov[r[0]] || {};
+      item[r[0]] = { id: r[0], name: o.t != null ? o.t : r[4], note: o.n != null ? o.n : (r[5] || ""), s: o.s != null ? o.s : r[2], c: o.c || r[3], cell: r[1] };
+      def[r[1]].push(r[0]);
+    });
+    Object.keys(ov).forEach(function (id) {
+      var o = ov[id]; if (!o || !o.u || gone[id] || !def[o.cell]) return;
+      item[id] = { id: id, name: o.t || "", note: o.n || "", s: o.s || "", c: o.c || "grey", cell: o.cell, u: 1 };
+      def[o.cell].push(id);
+    });
+    fraCells().forEach(function (c) {
+      out[c] = ((L.cells && L.cells[c]) || def[c]).filter(function (k) { if (!item[k] || seen[k]) return false; seen[k] = 1; return true; });
+    });
+    Object.keys(def).forEach(function (c) { def[c].forEach(function (k) { if (!seen[k]) { out[c].push(k); seen[k] = 1; } }); });
+    return { cells: out, item: item };
+  }
+  function fraSave(cells, items, gone) {
+    var L = FRALAY || {};
+    FRALAY = { cells: cells, items: items || L.items || {}, gone: gone || L.gone || {}, at: new Date().toISOString() };
+    save(LS_FRALAY, FRALAY); render();
+  }
+  function fraHex2(h, a) {
+    var n = parseInt(String(h).slice(1), 16); if (isNaN(n)) return "rgba(154,147,137," + a + ")";
+    return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
+  }
+  function fraChip(x, cell, i) {
+    var col = FRA_COL[x.c] || FRA_COL.grey, white = col === "#FFFFFF";
+    var st = ' style="--fc:' + (white ? "#CFC6B8" : col) + ";--fb:" + (white ? "#FFFFFF" : fraHex2(col, .16)) + '"';
+    var name = typeof x.name === "string" ? esc(x.name) : et(x.name), note = typeof x.note === "string" ? esc(x.note) : et(x.note);
+    var inner = '<span class="fra-s" aria-hidden="true">' + (x.s ? esc(x.s) : '<span class="fra-dot"></span>') + "</span>" +
+      '<span class="fra-tx"><span class="fra-nm">' + name + "</span>" + (note ? '<span class="fra-nt">' + note + "</span>" : "") + "</span>";
+    if (!FRAMV) return '<span class="fra-i"' + st + ">" + inner + "</span>";
+    return '<span class="fra-i dry-i dry-mv' + (FRAED === x.id ? " fra-on" : "") + '"' + st + ' data-drykey="' + esc(x.id) + '" data-dryfrom="' + esc(cell + "|" + i) + '">' + inner + "</span>";
+  }
+  function fraFormHTML(L) {
+    var x = FRAED === "new" ? { id: "", name: "", note: "", s: "", c: "grey", cell: FRALAY && FRALAY.lastCell || "1-top" } : L.item[FRAED];
+    if (!x) return "";
+    var cur = Object.keys(L.cells).filter(function (c) { return L.cells[c].indexOf(x.id) !== -1; })[0] || x.cell;
+    var v = function (o) { return typeof o === "string" ? o : tt(o); };
+    return '<div class="fra-form" id="fra-form"><div class="fra-fh">' + (FRAED === "new" ? et({ en: "A new item in FRA", nl: "Iets nieuws in FRA" }) : et({ en: "Change this item", nl: "Dit item aanpassen" })) + "</div>" +
+      '<label>' + et({ en: "Name", nl: "Naam" }) + '<input type="text" id="fra-t" autocomplete="off" value="' + esc(v(x.name)) + '"></label>' +
+      '<label>' + et({ en: "Note, if any", nl: "Notitie, als die er is" }) + '<input type="text" id="fra-n" autocomplete="off" value="' + esc(v(x.note)) + '"></label>' +
+      '<div class="fra-fl">' + et({ en: "Symbol", nl: "Symbool" }) + '</div><div class="fra-pk" role="group">' + FRA_SYM.map(function (sy) {
+        return '<button type="button" class="fra-sy" data-frasym="' + esc(sy) + '" aria-pressed="' + (sy === (x.s || "")) + '" aria-label="' + (sy ? esc(sy) : et({ en: "No symbol, only the colour", nl: "Geen symbool, alleen de kleur" })) + '">' +
+          (sy ? esc(sy) : '<span class="fra-dot"></span>') + "</button>";
+      }).join("") + "</div>" +
+      '<div class="fra-fl">' + et({ en: "Colour", nl: "Kleur" }) + '</div><div class="fra-pk" role="group">' + Object.keys(FRA_COL).map(function (c) {
+        return '<button type="button" class="fra-co" data-fracol="' + c + '" aria-pressed="' + (c === x.c) + '" aria-label="' + c + '" style="background:' + FRA_COL[c] + '"></button>';
+      }).join("") + "</div>" +
+      '<label>' + et({ en: "Where", nl: "Waar" }) + '<select id="fra-cell">' + fraCells().map(function (c) {
+        return '<option value="' + c + '"' + (c === cur ? " selected" : "") + ">" + esc(fraCellName(c)) + "</option>";
+      }).join("") + "</select></label>" +
+      '<div class="fra-fb"><button type="button" class="fra-ok" data-fraok="1">' + et({ en: "Save", nl: "Bewaren" }) + "</button>" +
+      '<button type="button" class="fra-no" data-frano="1">' + et({ en: "Cancel", nl: "Annuleren" }) + "</button>" +
+      (FRAED !== "new" ? '<button type="button" class="fra-del" data-fradel="1">' + et({ en: "Remove", nl: "Verwijderen" }) + "</button>" : "") + "</div></div>";
+  }
+  function fraHTML() {
+    var L = fraLayout(), own = isOwnerNow();
+    if (!own) { FRAMV = false; FRAED = null; }
+    var h = FRAMV ? '<p class="dry-hint">' + et({ en: "Hold an item and drag it to another shelf or door. Tap an item to change it or remove it.",
+                                                  nl: "Houd een item vast en sleep het naar een andere plank of deur. Tik op een item om het aan te passen of te verwijderen." }) + "</p>" : "";
+    /* door by door: on a phone the doors stack, on a wide screen they stand side by side */
+    h += '<div class="fra' + (FRAMV ? " dry-moving" : "") + '" data-fra="1">' + [1, 2, 3].map(function (d) {
+      return '<div class="fra-door"><div class="fra-hd" data-frdoor="' + d + '">FRA' + d + "</div>" + FRA_SH.map(function (sh) {
+        var c = d + "-" + sh[0], ks = L.cells[c] || [];
+        return '<div class="fra-row"><span class="fra-sl">' + et(sh[1]) + "</span>" +
+          '<div class="fra-cell' + (FRAMV ? " dry-zone" : "") + '" data-frdoor="' + d + '"' + (FRAMV ? ' data-dryshelf="' + c + '"' : "") + ' aria-label="' + esc(fraCellName(c)) + '">' +
+          ks.map(function (k, i) { return fraChip(L.item[k], c, i); }).join("") +
+          (FRAMV ? '<span class="dry-empty"' + (ks.length ? " hidden" : "") + ">" + et({ en: "Drop here", nl: "Hier neerzetten" }) + "</span>" : "") + "</div></div>";
+      }).join("") + "</div>";
+    }).join("") + "</div>";
+    if (FRAMV && FRAED) h += fraFormHTML(L);
+    if (own) h += '<div class="fra-ob"><button type="button" class="ops-go dry-edit" data-fraedit="1" aria-pressed="' + FRAMV + '">' +
+      (FRAMV ? "✓ " + et({ en: "Done", nl: "Klaar" }) : "✎ " + et({ en: "Move and edit", nl: "Verplaatsen en aanpassen" })) + "</button>" +
+      (FRAMV && FRAED !== "new" ? '<button type="button" class="ops-go dry-edit" data-franew="1">+ ' + et({ en: "Add an item", nl: "Iets toevoegen" }) + "</button>" : "") + "</div>";
+    return h;
+  }
+  /* the form's top just under the bar, if it is not already in view */
+  function fraShowForm() {
+    var ff = document.getElementById("fra-form"); if (!ff) return;
+    var bar = document.querySelector(".topbar"), bh = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0, r = ff.getBoundingClientRect();
+    if (r.top < bh + 6 || r.top > innerHeight - 160) window.scrollTo(0, r.top + window.scrollY - bh - 10);
+  }
+  function fraFormSave() {
+    var L = fraLayout(), F = FRALAY || {}, items = JSON.parse(JSON.stringify(F.items || {})), gone = JSON.parse(JSON.stringify(F.gone || {}));
+    var g = function (id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; };
+    var pk = function (a) { var b = document.querySelector("#fra-form [" + a + '][aria-pressed="true"]'); return b ? b.getAttribute(a) : null; };
+    var t = g("fra-t"), n = g("fra-n"), sy = pk("data-frasym"), co = pk("data-fracol"), cell = g("fra-cell") || "1-top";
+    if (!t) { var ti = document.getElementById("fra-t"); if (ti) { ti.focus(); ti.classList.add("fra-bad"); } return; }
+    var cells = L.cells;
+    if (FRAED === "new") {
+      var id = "u" + Date.now().toString(36);
+      items[id] = { u: 1, t: t, n: n, s: sy || "", c: co || "grey", cell: cell };
+      cells[cell].push(id);
+    } else {
+      var id2 = FRAED, x = L.item[id2]; if (!x) return;
+      var seed = FRA_SEED.filter(function (r) { return r[0] === id2; })[0];
+      var o = items[id2] = items[id2] || {};
+      if (seed) {
+        if (t !== tt(seed[4])) o.t = t; else delete o.t;
+        if (n !== tt(seed[5] || "")) o.n = n; else delete o.n;
+        if (sy != null && sy !== seed[2]) o.s = sy; else delete o.s;
+        if (co && co !== seed[3]) o.c = co; else delete o.c;
+        if (!Object.keys(o).length) delete items[id2];
+      } else { o.t = t; o.n = n; if (sy != null) o.s = sy; if (co) o.c = co; }
+      var from = Object.keys(cells).filter(function (c) { return cells[c].indexOf(id2) !== -1; })[0];
+      if (from && from !== cell) { cells[from].splice(cells[from].indexOf(id2), 1); cells[cell].push(id2); if (items[id2] && items[id2].u) items[id2].cell = cell; }
+    }
+    FRAED = null; fraSave(cells, items, gone);
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest || CMTMODE) return;
+    var b;
+    if (t.closest("[data-fraedit]")) { FRAMV = !FRAMV; FRAED = null; render(); return; }
+    if (!FRAMV) return;
+    if (t.closest("[data-franew]")) { FRAED = "new"; render(); fraShowForm(); var f = document.getElementById("fra-t"); if (f) f.focus({ preventScroll: true }); return; }
+    if (t.closest("[data-frano]")) { FRAED = null; render(); return; }
+    if (t.closest("[data-fraok]")) { fraFormSave(); return; }
+    if ((b = t.closest("[data-fradel]"))) {
+      if (!armed(b, tt({ en: "Tap again to remove", nl: "Tik nog eens om te verwijderen" }))) return;
+      var F = FRALAY || {}, gone = JSON.parse(JSON.stringify(F.gone || {})), items = JSON.parse(JSON.stringify(F.items || {}));
+      var gid = FRAED, gc = fraLayout().cells;
+      Object.keys(gc).forEach(function (c) { gc[c] = gc[c].filter(function (k) { return k !== gid; }); });
+      gone[gid] = 1; delete items[gid]; FRAED = null; fraSave(gc, items, gone); return;
+    }
+    if ((b = t.closest("[data-frasym], [data-fracol]"))) {
+      var a = b.hasAttribute("data-frasym") ? "data-frasym" : "data-fracol";
+      Array.prototype.forEach.call(b.parentNode.querySelectorAll("[" + a + "]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      return;
+    }
+    var c = t.closest(".fra-i[data-drykey]");
+    if (c) {
+      if (Date.now() - DRGLAST < 250) return;
+      var k = c.getAttribute("data-drykey"); FRAED = FRAED === k ? null : k; render(); fraShowForm();
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target; if (!t || (t.id !== "fra-t" && t.id !== "fra-n")) return;
+    if (e.key === "Enter") { e.preventDefault(); fraFormSave(); }
+    if (e.key === "Escape") { FRAED = null; render(); }
+  });
   /* The fridge underneath the coffee machine (01.12.26): a normal fridge,
      right after FRC. The mint and ginger boxes were filed under FRA as an
      unnamed door until the bar put it right. Behind the bar, left to right:
@@ -8733,12 +9053,15 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      so a swipe still scrolls the page. A gap opens where it will land, and
      near the top or bottom of the screen the page scrolls along. */
   var DRG = null;
+  /* 16.12.26: the FRA picture drags the same way; a chip stays in its own picture */
+  function drgSame(z) { return !!z && !!(DRG && DRG.fra) === !!z.closest("[data-fra]"); }
   function drgZoneAt(x, y) {
     var hit = document.elementFromPoint(x, y), z = hit && hit.closest && hit.closest("[data-dryshelf]");
-    if (z) return z;
+    if (z && drgSame(z)) return z;
     /* between shelves: the nearest one under the finger's height */
     var best = null, bd = 1e9;
     Array.prototype.forEach.call(document.querySelectorAll("#root .dry-moving [data-dryshelf]"), function (zz) {
+      if (!drgSame(zz)) return;
       var r = zz.getBoundingClientRect(); if (x < r.left - 40 || x > r.right + 40) return;
       var dd = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0;
       if (dd < bd) { bd = dd; best = zz; }
@@ -8772,7 +9095,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var rtl = document.documentElement.dir === "rtl", before = null;
     for (var i = 0; i < chips.length; i++) {
       var r = chips[i].getBoundingClientRect(), cx = r.left + r.width / 2;
-      if (y < r.top || (y <= r.bottom && (rtl ? x > cx : x < cx))) { before = chips[i]; break; }
+      /* a chip as wide as its shelf (stacked items) goes by height alone */
+      var full = r.width > z.getBoundingClientRect().width * .8;
+      if (full ? y < r.top + r.height / 2 : (y < r.top || (y <= r.bottom && (rtl ? x > cx : x < cx)))) { before = chips[i]; break; }
     }
     if (before) { if (d.ph.nextSibling !== before) z.insertBefore(d.ph, before); }
     else if (chips.length) { var last = chips[chips.length - 1]; if (last.nextSibling !== d.ph) z.insertBefore(d.ph, last.nextSibling); }
@@ -8800,10 +9125,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (z) {
       var idx = 0, all = z.querySelectorAll(".dry-mv[data-drykey], .dry-ph");
       for (var i = 0; i < all.length; i++) { if (all[i] === d.ph) break; if (all[i] !== d.el) idx++; }
-      var lay = dryLayout().shelves, to = z.getAttribute("data-dryshelf"), from = d.from.split("|")[0], arr = lay[from] || [], at = arr.indexOf(d.k);
+      var lay = d.fra ? fraLayout().cells : dryLayout().shelves, to = z.getAttribute("data-dryshelf"), from = d.from.split("|")[0], arr = lay[from] || [], at = arr.indexOf(d.k);
       if (lay[to]) {
         if (at !== -1) arr.splice(at, 1);
         lay[to].splice(Math.min(idx, lay[to].length), 0, d.k);
+        if (d.fra) { var F = FRALAY || {}, its = JSON.parse(JSON.stringify(F.items || {})); if (its[d.k] && its[d.k].u) its[d.k].cell = to; FRAED = null; fraSave(lay, its); return; }
         DRYPICK = null; drySave(lay); return;
       }
     }
@@ -8811,11 +9137,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     d.el.style.display = "";
   }
   document.addEventListener("pointerdown", function (e) {
-    if (!DRYMV || CMTMODE || DRG) return;
-    var c = e.target && e.target.closest && e.target.closest(".dry-mv[data-drykey]");
+    if (!(DRYMV || FRAMV) || CMTMODE || DRG) return;
+    var c = e.target && e.target.closest && e.target.closest(".dry-moving .dry-mv[data-drykey]");
     if (!c || e.target.closest("button, select") || (e.pointerType === "mouse" && e.button !== 0)) return;
     DRG = { el: c, k: c.getAttribute("data-drykey"), from: c.getAttribute("data-dryfrom"), x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY,
-            on: false, touch: e.pointerType !== "mouse", pid: e.pointerId };
+            on: false, touch: e.pointerType !== "mouse", pid: e.pointerId, fra: !!c.closest("[data-fra]") };
     if (DRG.touch) DRG.tm = setTimeout(drgStart, 220);
   });
   document.addEventListener("pointermove", function (e) {
@@ -8832,7 +9158,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   document.addEventListener("touchmove", function (e) { if (DRG && DRG.on && e.cancelable) e.preventDefault(); }, { passive: false });
   document.addEventListener("pointerup", function (e) { if (DRG && e.pointerId === DRG.pid) drgEnd(true); });
   document.addEventListener("pointercancel", function (e) { if (DRG && e.pointerId === DRG.pid) drgEnd(false); });
-  document.addEventListener("contextmenu", function (e) { if (DRG || (DRYMV && e.target && e.target.closest && e.target.closest(".dry-mv"))) e.preventDefault(); });
+  document.addEventListener("contextmenu", function (e) { if (DRG || ((DRYMV || FRAMV) && e.target && e.target.closest && e.target.closest(".dry-mv"))) e.preventDefault(); });
   window.addEventListener("keydown", function (e) { if (e.key === "Escape" && DRG) drgEnd(false); });
   var DRY = [
     { name: { en: "Left dry compartment", nl: "Linker droogvak" },
@@ -8921,9 +9247,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!b) return;
     var g = b.getAttribute("data-lrgo"), hit = [], el;
     if (g === "milk") { el = document.getElementById("q-milkfr"); if (el) hit = [el]; }
-    else if (g.charAt(2) === "A") hit = Array.prototype.filter.call(document.querySelectorAll("tr[data-frdoor]"), function (tr) {
-      return tr.getAttribute("data-frdoor").split("/").indexOf(g.charAt(3)) >= 0;
-    });
+    else if (g.charAt(2) === "A") hit = Array.prototype.slice.call(document.querySelectorAll('#q-fr1 [data-frdoor="' + g.charAt(3) + '"]'));
     else { el = document.querySelector('.sf-c[data-sfdoor="' + g + '"]'); if (el) hit = [el]; }
     if (!hit.length) return;
     hit[0].scrollIntoView({ behavior: "smooth", block: "center" });
@@ -8933,8 +9257,6 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     });
   });
   function storageHTML() {
-    var byDoor = {};
-    F1.forEach(function (r) { (byDoor[r[0]] = byDoor[r[0]] || []).push(r); });
     var h = '<section class="section"><div class="section-head"><div class="smallcaps">' +
       esc(ui("runsheet")) + "</div><h2>" + esc(ui("storage")) + "</h2></div>" +
       lrHTML() +
@@ -8944,16 +9266,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       et({ en: "Polar back bar chiller, doors FRA1, FRA2 and FRA3 from left to right, 320 L. FRB and FRC next to it are Polar too. Manual GL001 to GL017, GE997 to GE999.",
            nl: "Polar back bar chiller, deuren FRA1, FRA2 en FRA3 van links naar rechts, 320 L. FRB en FRC ernaast zijn ook Polar. Handleiding GL001 t/m GL017, GE997 t/m GE999." }) +
       ' <a href="http://www.polar-refrigerator.com/" target="_blank" rel="noopener">polar-refrigerator.com</a></p>' +
-      '<div class="tablewrap"><table class="wide"><thead><tr>' +
-      "<th>" + et({ en: "Door", nl: "Deur" }) + "</th>" +
-      "<th>" + et({ en: "Shelf", nl: "Plank" }) + "</th>" +
-      "<th>" + et({ en: "What lives there", nl: "Wat daar staat" }) + "</th></tr></thead><tbody>" +
-      F1.map(function (r) {
-        /* FR, the fridge letter, the door number (01.12.26): left to right
-           FRA, FRB, FRC, doors 1 to 3 each. This is FRA */
-        var door = String(r[0]).replace(/[ABC]/g, function (x) { return { A: "1", B: "2", C: "3" }[x]; });
-        return '<tr data-frdoor="' + esc(door) + '"><td><b>FRA' + door + "</b></td><td>" + et(r[1]) + "</td><td>" + et(r[2]) + "</td></tr>";
-      }).join("") + "</tbody></table></div></div>" +
+      fraHTML() + "</div>" +
       '<div class="panel" id="q-sf"><h3>' +
       et({ en: "Soft drinks fridges, FRB and FRC", nl: "Frisdrankkoelingen, FRB en FRC" }) + "</h3><p>" +
       et({ en: "Polar back bar chillers like FRA, right after it. The bottled drinks and the waters live here, each door top to bottom. FRA is mocktail liquids only.",
@@ -9111,11 +9424,11 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         { title: { en: "Open and check", nl: "Openen en controleren" },
           items: {
             en: ["First, turn the dishwasher on: push all three buttons, from left to right. On its blue control panel: the power button, the knobs that choose the washing program, and the START button with the red ring, far right.",
-                 "Turn on the espresso machine and the espresso grinders, and turn the light on: it shines blue. Don't forget the tamper, the tool that presses the coffee flat (that is called tamping).",
+                 "Turn on the espresso machine, the espresso grinders and the tamper, the tool that presses the coffee flat (that is called tamping). When the tamper is on, its light shines blue.",
                  "Every container carries a day dot. NAME and USE BY go on in permanent marker, straight on the speedrail bottle or squeeze bottle, or on a label sticker, written as the weekday then the date: MO / TU / WED / THU / FR / SAT / SUN DD.MM.YY. New stock goes in front, the old one gets an X.",
                  "Anything past its date is binned at open, not later."],
             nl: ["Eerst de vaatwasser aanzetten: druk alle drie de knoppen in, van links naar rechts. Op het blauwe bedieningspaneel: de aan-uitknop, de knoppen om het wasprogramma te kiezen, en de STARTknop met de rode ring, helemaal rechts.",
-                 "Zet de espressomachine en de espressomolens aan, en doe het licht aan: dat schijnt blauw. Vergeet de tamper niet, het gereedschap dat de koffie platdrukt (dat heet tampen).",
+                 "Zet de espressomachine, de espressomolens en de tamper aan, het gereedschap dat de koffie platdrukt (dat heet tampen). Staat de tamper aan, dan schijnt zijn licht blauw.",
                  "Elke bak draagt een dagsticker. NAAM en THT komen erop in permanente marker, direct op de speedrailfles of knijpfles, of op een labelsticker, geschreven als de weekdag en dan de datum: MA / DI / WO / DO / VR / ZA / ZO DD.MM.JJ. Nieuwe voorraad gaat vooraan, de oude krijgt een X.",
                  "Alles over datum gaat bij opening weg, niet later."] },
           go: [null, null, { id: "prep-labels", label: { en: "Labels and day dots", nl: "Labels en dagstickers" } }, null] },
@@ -9136,18 +9449,20 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "Controleer de kratrek van de vaatwasser.",
                  "Dan het linker droogvak, zoals hieronder.",
                  "Haal daarna de knijpflessen eruit en vul ze bij."] },
+          /* 16.12.26: a full circle, to the rail and back to this card */
+          go: [{ tab: "rail", at: "q-rail", label: { en: "The rail, slot by slot", nl: "De speedrail, slot voor slot" } }],
           extra: function () { return dryHTML(); } },
         { title: { en: "Fruit for today", nl: "Fruit voor vandaag" },
           items: {
             en: ["Cut lime wedges, lemon half wheels, orange zests.",
                  "Slice the jalapenos thick, 4 to 5 mm. Put the slices in a bowl of water to get the seeds out.",
-                 "Fill the garnish tubs. The mint always in two tubs: one with sprigs, for the garnish, and one with loose leaves, which go inside the Ocean Mojito. And the strawberries.",
+                 "Fill the garnish tubs, from left to right: pineapple garnish, orange zests, strawberries, jalapenos, lime wedges, loose mint leaves (they go inside the Ocean Mojito), and last the mint sprigs, for the garnish, in a tub of their own beside the tray.",
                  "Halve the passion fruit, open the pineapple chunks.",
                  "Whole fruit, ginger and jalapenos come from the bar box in the big kitchen fridge. The strawberry box is in FRA2 and FRA3, top and middle shelves; the mint and ginger boxes lie flat at the bottom of the fridge under the coffee machine, above the 2 L orange juices. What each must always hold is below.",
                  "Only once the liquids and the fruit are done: turn around to the black tray, take the cobbler tins off and put them on the station."],
             nl: ["Snijd limoenpartjes, halve citroenschijven, sinaasappelzestes.",
                  "Snijd de jalapenos in dikke schijfjes, 4 tot 5 mm. Leg de schijfjes in een kom water om de zaadjes eruit te halen.",
-                 "Vul de garneringsbakjes. De munt altijd in twee bakjes: een met takjes, voor de garnering, en een met losse blaadjes, die in de Ocean Mojito gaan. En de aardbeien.",
+                 "Vul de garneringsbakjes, van links naar rechts: ananasgarnering, sinaasappelzestes, aardbeien, jalapenos, limoenpartjes, losse muntblaadjes (die gaan in de Ocean Mojito), en als laatste de munttakjes, voor de garnering, in een eigen bakje naast de bak.",
                  "Halveer de passievruchten, open de ananasstukjes.",
                  "Heel fruit, gember en jalapenos komen uit de barbak in de grote koeling in de keuken. De aardbeienbak staat in FRA2 en FRA3, bovenste en middelste plank; de munt- en gemberbak liggen plat onderin de koeling onder de koffiemachine, boven de sinaasappelsap van 2 L. Wat er altijd minstens in moet, staat hieronder.",
                  "Pas als de vloeistoffen en het fruit klaar zijn: draai je om naar het zwarte dienblad, haal de cobbler-tins eraf en zet ze op het station."] },
@@ -9171,10 +9486,10 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
             en: ["Fill the insulated bins: one cubed from the machine, one crushed. Spare bags are in the kitchen freezer at the baking station: ask {chef}, the chef at the back.",
                  "Glassware is already set up at station 2.",
                  /* 09.12.26 */
-                 "Before the dinner shift, make sure every glass is polished: the mocktail glasses, the soft drink glasses, and the latte macchiato glasses, which are also the tea glasses. Fill a container with hot water and use the vinegar-lemon spray, the Glanz- und Fettreiniger in the blue boxes, under the sink on the left."],
+                 "Before the dinner shift, make sure every glass is polished: the mocktail glasses, the soft drink glasses, and the latte macchiato glasses, which are also the tea glasses. Fill a container with hot water and use the vinegar-lemon spray. It stands under the sink on the left, next to the blue boxes of Glanz- und Fettreiniger (shine and grease cleaner)."],
             nl: ["Vul de geisoleerde bakken: een met blokjes uit de machine, een met crushed. Reservezakken liggen in de vriezer bij het bakstation in de keuken: vraag het {chef}, de chef achterin.",
                  "Glaswerk staat al klaar op station 2.",
-                 "Zorg dat voor de dinerdienst elk glas gepoleerd is: de mocktailglazen, de frisdrankglazen, en de latte-macchiatoglazen, die ook de theeglazen zijn. Vul een bak met heet water en gebruik de azijn-citroenspray, de Glanz- und Fettreiniger in de blauwe dozen, onder de spoelbak links."] },
+                 "Zorg dat voor de dinerdienst elk glas gepoleerd is: de mocktailglazen, de frisdrankglazen, en de latte-macchiatoglazen, die ook de theeglazen zijn. Vul een bak met heet water en gebruik de azijn-citroenspray. Die staat onder de spoelbak links, naast de blauwe dozen Glanz- und Fettreiniger (glans- en vetreiniger)."] },
           go: [null, { tab: "rail", at: "q-islands", label: { en: "How the station is set up", nl: "Zo staat het station" } }, null] }
       ] },
 
@@ -9191,6 +9506,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "This is around when the floor runs the cutlery through the glass washer for polishing: make space in one compartment and put the lids in there. If there is no compartment, check the bottom of the dishwasher for squeeze bottle lids after the cycle.",
                  "Put the speedrail bottles on the tray. Take the necks off and run them with the squeeze bottle lids.",
                  "Cover the juices that are left with the lid of their own colour. If only a little is left, wash the whole bottle, body and neck.",
+                 /* 16.12.26 */
+                 "On Sundays: every juice bottle and every speedrail bottle is washed, the body too, not only the neck.",
                  "Cover the open squeeze bottles with plastic foil, then the washed lid on top, so they stay fresh and do not spill if one falls over in the fridge.",
                  "Once no more mocktails are going out, the covered squeeze bottles go into FRA3, bottom shelf.",
                  "The washed speedrail necks dry overnight in the dishwasher crate holder. If they are already dry, they go into the left dry compartment."],
@@ -9198,6 +9515,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  "Dat is rond de tijd dat de bediening het bestek door de glazenwasser haalt om te poleren: maak ruimte in een vak en leg de doppen daarin. Is er geen vak, kijk dan na de cyclus op de bodem van de vaatwasser of er nog knijpflesdoppen liggen.",
                  "Zet de speedrailflessen op het dienblad. Haal de halzen eraf en laat ze meedraaien met de knijpflesdoppen.",
                  "Dek de sappen die over zijn af met de dop in hun eigen kleur. Is er nog maar een beetje over, was dan de hele fles, fles en hals.",
+                 "Op zondag: elke sapfles en elke speedrailfles wordt gewassen, ook de fles zelf, niet alleen de hals.",
                  "Dek de aangebroken knijpflessen af met plasticfolie en daarop de gewassen dop, zodat ze vers blijven en niet lekken als er een omvalt in de koeling.",
                  "Zodra er geen mocktails meer de deur uit gaan, gaan de afgedekte knijpflessen in FRA3, onderste plank.",
                  "De gewassen speedrailhalzen drogen een nacht in het kratrek van de vaatwasser. Zijn ze al droog, dan gaan ze in het linker droogvak."] } },
@@ -9585,7 +9903,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
               gs.map(function (x, j) {
                 /* 09.12.26: to another card of the same step */
                 if (x.card != null) return '<button type="button" class="ops-go" data-opscard="' + x.card + '">' + et(x.label) + " &darr;</button>";
-                /* 10.12.26: to another tab */
+                /* 10.12.26: to another tab. 16.12.26: not in the crew app when that tab is not in it */
+                if (x.tab && typeof CREW !== "undefined" && CREW && CREW_TABS.indexOf(x.tab) === -1) return "";
                 if (x.tab) return '<button type="button" class="ops-go" data-opstab="' + esc(x.tab) + '" data-opsat="' + esc(x.at || "") + '" data-opssel="' + esc(x.sel || "") + '">' + et(x.label) +
                   '<span class="ops-go-t"> &middot; ' + esc(ui(x.tab)) + "</span> &rarr;</button>";
                 return '<button type="button" class="ops-go" data-goprep="' + esc(ids[j]) + '">' +
@@ -9673,6 +9992,21 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     }
     var k = t.closest("[data-backops]");
     if (k) { backToOps(k.getAttribute("data-backops")); return; }
+    /* 16.12.26: from another tab back to a card of Order of operations */
+    var rt = t.closest("[data-opsret]");
+    if (rt) {
+      var pc = rt.getAttribute("data-opsret").split("|");
+      OPSTEP = +pc[0] || 0;
+      if (!openTab("ops")) return;
+      if (typeof render === "function") render();
+      setTimeout(function () {
+        var cd3 = document.querySelectorAll("#root .ops-grid > .ops-c")[+pc[1] || 0]; if (!cd3) return;
+        var bar3 = document.querySelector(".topbar"), bh3 = bar3 ? bar3.getBoundingClientRect().bottom : 0;
+        window.scrollTo(0, cd3.getBoundingClientRect().top + window.scrollY - Math.max(0, bh3) - 10);
+        cd3.classList.add("iv-flash"); setTimeout(function () { cd3.classList.remove("iv-flash"); }, 2600);
+      }, 80);
+      return;
+    }
     /* leaving Prep and FIFO any other way puts the light out */
     var tab = t.closest("#subtabs [data-tab]");
     if (tab && tab.getAttribute("data-tab") !== "prep") PREPHI = null;
@@ -10329,6 +10663,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     /* 11.12.26: Closing, from the three closing cards */
     ["lids", "day",    { en: "Pre-closing: the squeeze bottle lids and the speedrail necks through the dishwasher. The necks dry overnight in the dishwasher crate holder.",
                          nl: "Voorsluiting: de knijpflesdoppen en de speedrailhalzen door de vaatwasser. De halzen drogen een nacht in het kratrek van de vaatwasser." }, "station", "close", [1, 0]],
+    /* 16.12.26: on Sundays the whole bottles, not only the necks */
+    ["sunwash", "sun", { en: "On Sundays: wash every juice bottle and every speedrail bottle, the body too, not only the neck.",
+                         nl: "Op zondag: was elke sapfles en elke speedrailfles, ook de fles zelf, niet alleen de hals." }, "station", "close", [1, 0]],
     ["tools", "day",   { en: "Bar mats, white mats and jiggers through the dishwasher once, with the pour sets, bar spoons, muddlers and the cutting board. Dried properly, then laid on a clean black tray.",
                          nl: "Barmats, witte matten en jiggers een keer door de vaatwasser, met de pour sets, barlepels, muddlers en de snijplank. Goed gedroogd, dan op een schoon zwart dienblad." }, "station", "close", [1, 1]],
     ["buckets", "day", { en: "Wash the two white ice buckets and leave them to dry overnight.",
@@ -10378,7 +10715,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                  dw: { en: "The dishwasher racks", nl: "De vaatwasrekken" }, grinders: { en: "Coffee station, the two grinders", nl: "Koffiestation, de twee molens" },
                  blender: { en: "The blender", nl: "De blender" }, dishwasher: { en: "The dishwasher", nl: "De vaatwasser" },
                  station: { en: "The station", nl: "Het station" }, dwst: { en: "Dishwasher station and sink", nl: "Afwasstation en spoelbak" } };
-  var CLFR = [["day", { en: "Daily", nl: "Dagelijks" }, 1], ["twice", { en: "Twice a week", nl: "Twee keer per week" }, 3], ["week", { en: "Weekly", nl: "Wekelijks" }, 7], ["month", { en: "Monthly", nl: "Maandelijks" }, 30]];
+  var CLFR = [["day", { en: "Daily", nl: "Dagelijks" }, 1], ["twice", { en: "Twice a week", nl: "Twee keer per week" }, 3], ["week", { en: "Weekly", nl: "Wekelijks" }, 7], ["sun", { en: "Every Sunday", nl: "Elke zondag" }, 7], ["month", { en: "Monthly", nl: "Maandelijks" }, 30]];
   var LS_CLF = "quatro-clean-freq-v1", LS_CLT = "quatro-clean-tasks-v1", LS_STAFF = "quatro-staff-v1", LS_CLWHO = "quatro-clean-who";
   /* 11.12.26: who works which day; the owner sets it, kept online */
   var LS_CREW = "quatro-crew-day-v1", LS_CLGRP = "quatro-clean-grp";
@@ -10431,6 +10768,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   function clState(t, day) {
     var last = clLast(t.id, day), ev = clEvery(t.f);
+    /* 16.12.26: a Sunday job is due on Sundays only */
+    if (t.f === "sun") { var td = !!last && last.day === day; return { due: lgDate(day).getDay() === 0 && !td, today: td, last: last }; }
     if (!last) return { due: true, today: false, last: null };
     var ago = phDays(lgDate(last.day), lgDate(day));
     return { due: ago >= ev[2], today: last.day === day, last: last };
@@ -10480,7 +10819,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var s = st.today ? "✓ " + tt({ en: "Done", nl: "Gedaan" }) + who + (st.last.at ? " · " + clHM(st.last.at) : "")
       : st.due ? (st.last ? tt({ en: "Not done yet. Last done ", nl: "Nog niet gedaan. Laatst gedaan " }) + dotOf(lgDate(st.last.day)) + who
                           : tt({ en: "Not done yet", nl: "Nog niet gedaan" }))
-      : tt({ en: "Last done ", nl: "Laatst gedaan " }) + dotOf(lgDate(st.last.day)) + who;
+      : st.last ? tt({ en: "Last done ", nl: "Laatst gedaan " }) + dotOf(lgDate(st.last.day)) + who
+      : tt({ en: "Due on Sunday", nl: "Op zondag" });
     return '<li class="cl-t ' + (st.today ? "ok" : st.due ? "due" : "wait") + '"><span class="cl-tx">' + esc(t.t) + "</span>" +
       '<span class="cl-tags">' + (t.loc ? '<span class="cl-wh">📍 ' + esc(t.loc) + "</span>" : "") + '<span class="cl-f">' + et(ev[1]) + "</span>" +
         (t.go ? '<button type="button" class="cl-gocard" data-clgo="' + t.go[0] + "|" + t.go[1] + '">' + esc(clGoLabel(t.go)) + " →</button>" : "") + "</span>" +
@@ -12096,6 +12436,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-prep-made-v1":     ["map", function (v) { MADE = v || {}; }, 1],
     "quatro-prep-edits-v1":    ["map", function (v) { PREPED = v || {}; }, 1],
     "quatro-notes-v1":         ["map", function (v) { NOTES = v || {}; }, 1],
+    "quatro-notelog-v1":       ["map", function (v) { NLOG = v || {}; }, 1],
     "quatro-src-v1":           ["map", function (v) { SRCEDIT = v || {}; }, 1],
     "quatro-inv-ack-v1":       ["map", function (v) { ACK = v || {}; }, 1],
     "quatro-offers-off-v1":    ["map", function (v) { OFFOFF = v || {}; }, 1],
@@ -12123,7 +12464,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     "quatro-feat-parked-v1":   ["map", function (v) { FPARK = v || {}; }, 1],
     "quatro-house-v1":         ["map", function (v) { HOUSE = v || {}; }, 1],
     "quatro-crew-day-v1":      ["map", function (v) { CREWD = v || {}; }, 1],
-    "quatro-dry-layout-v1":    ["val", function (v) { DRYLAY = v || null; }, 0]
+    "quatro-dry-layout-v1":    ["val", function (v) { DRYLAY = v || null; }, 0],
+    "quatro-fra-layout-v1":    ["val", function (v) { FRALAY = v || null; }, 0]
   };
   var SYDB = null, SYSNAP = false, SYR = {}, SYQ = {}, SYFLY = {}, SYT = {}, SYWAIT = {}, SYWT = null, SYBADK = {}, SYCHG = false;
   var SYM = load("quatro-sync-v1", {}), SYB = load("quatro-sync-base-v1", {});
@@ -12136,7 +12478,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     return !!(a && a !== document.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable));
   }
   function syIsMap(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
-  var SY_WORK = ["quatro-inv-have-v1", "quatro-prep-made-v1", "quatro-prep-edits-v1", "quatro-notes-v1", "quatro-src-v1",
+  var SY_WORK = ["quatro-inv-have-v1", "quatro-prep-made-v1", "quatro-prep-edits-v1", "quatro-notes-v1", "quatro-notelog-v1", "quatro-src-v1",
                  "quatro-comments-v1", "quatro-inv-ack-v1", "quatro-sales-v1"];
   function syWork() {
     var n = 0;
