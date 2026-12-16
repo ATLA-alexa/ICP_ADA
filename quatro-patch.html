@@ -13093,7 +13093,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
                                           nl: "Nog niet op het huisblad, dus nog volgens de verhoudingen van 24 november, zonder kop of stappen:" }) + " " +
       COFFEE_OLD.map(function (o) {
         return "<b>" + esc(o[0]) + "</b> " + o[1].slice().reverse().map(function (b) { return b[1] + "% " + esc(tt({ en: CBITS[b[0]].en, nl: CBITS[b[0]].nl })).toLowerCase(); }).join(", ");
-      }).join(" · ") + "</p>" + stationHTML() + "</div>";
+      }).join(" · ") + "</p>" + stationHTML() + "</div>" +
+      '<div class="panel cof-milk" id="cof-milk"><h3>' + et({ en: "How to steam the milk", nl: "Zo stoom je de melk" }) + "</h3>" + milkSteamHTML() + "</div>";
   }
 
   /* The station half of the cheat sheet, folded away under the cups. */
@@ -13129,6 +13130,61 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
            nl: "Twee cappuccino's of latte macchiato's: twee uitlopen, twee koppen, als twee enkele." }) + "</li></ul></div></details>";
   }
 
+  /* ---- How to steam the milk (16.12.26) ----
+     As the bar does it: the tip high at the surface for a little air, then
+     lower and off-centre with the pitcher tilted so the milk spins in a
+     whirlpool, which is what keeps it free of bubbles; off the moment the
+     pitcher is almost too hot to hold. Drawn side on for steps 1 and 2, and
+     from above for where the tip goes. */
+  function milkPitcherSVG(step) {
+    var tilt = step === 2 ? -15 : 0, tip = step === 2 ? [82, 86] : [64, 71], id = "mk" + step + (++CUID);
+    var body = "M42,40 L98,40 L106,112 Q106,120 98,120 L42,120 Q34,120 34,112 Z";
+    var rot = tilt ? ' transform="rotate(' + tilt + ' 70 120)"' : "";
+    var bubbles = step === 1 ? '<g fill="#fff" stroke="rgba(35,32,28,.45)" stroke-width="1"><circle cx="58" cy="67" r="2.2"/><circle cx="71" cy="66" r="1.8"/><circle cx="76" cy="69" r="1.4"/><circle cx="52" cy="69" r="1.5"/></g>' +
+      '<path d="M76,61 q4,-4 8,0 M79,53 q5,-5 10,0" fill="none" stroke="#A8863C" stroke-width="1.6" stroke-linecap="round"/>' : "";
+    /* step 2: the whirlpool around the tip, and the tilt against straight up (rotate(-15) leans the top to the left) */
+    var r15 = 15 * Math.PI / 180;
+    var spin = step === 2 ? '<path d="M58,101 A15,5 0 1,0 88,99" fill="none" stroke="#A8863C" stroke-width="2.2" marker-end="url(#' + id + 'a)"/>' +
+      '<path d="M64,108 A9,3 0 1,0 82,107" fill="none" stroke="#A8863C" stroke-width="1.6" marker-end="url(#' + id + 'a)"/>' +
+      '<path d="M70,128 L70,62" stroke="rgba(35,32,28,.4)" stroke-width="1" stroke-dasharray="3 3"/>' +
+      '<path d="M70,128 L' + (70 - 66 * Math.sin(r15)).toFixed(1) + "," + (128 - 66 * Math.cos(r15)).toFixed(1) + '" stroke="#A8863C" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+      '<path d="M70,98 A30,30 0 0,0 ' + (70 - 30 * Math.sin(r15)).toFixed(1) + "," + (128 - 30 * Math.cos(r15)).toFixed(1) + '" fill="none" stroke="#A8863C" stroke-width="1.4"/>' +
+      '<text x="' + (70 - 34 * Math.sin(r15) - 15).toFixed(1) + '" y="96" font-size="9" font-weight="700" fill="#8A6B24" font-family="inherit">15°</text>' : "";
+    return '<svg class="mk-svg" viewBox="0 0 140 132" width="140" height="132" aria-hidden="true" focusable="false">' +
+      '<defs><clipPath id="' + id + '"><path d="' + body + '"' + rot + '/></clipPath>' +
+      '<marker id="' + id + 'a" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A8863C"/></marker></defs>' +
+      '<g' + rot + '><path d="' + body + '" fill="#fff"/><path d="M38,56 Q16,60 21,85 Q24,98 37,95" fill="none" stroke="rgba(35,32,28,.55)" stroke-width="3" stroke-linecap="round"/>' +
+        '<path d="M98,40 L112,33 L104,48" fill="#fff" stroke="rgba(35,32,28,.55)" stroke-width="1.6" stroke-linejoin="round"/></g>' +
+      '<g clip-path="url(#' + id + ')"><rect x="0" y="' + (step === 2 ? 74 : 70) + '" width="140" height="70" fill="#F3ECDF"/><rect x="0" y="' + (step === 2 ? 74 : 70) + '" width="140" height="4" fill="#FBF8F2"/></g>' +
+      '<path d="' + body + '"' + rot + ' fill="none" stroke="rgba(35,32,28,.55)" stroke-width="1.8" stroke-linejoin="round"/>' +
+      spin + bubbles +
+      '<path d="M8,2 L' + tip[0] + "," + tip[1] + '" stroke="#8E8E8E" stroke-width="5" stroke-linecap="round"/><circle cx="' + tip[0] + '" cy="' + tip[1] + '" r="3.2" fill="#6E6E6E"/></svg>';
+  }
+  function milkTopSVG() {
+    var id = "mt" + (++CUID);
+    return '<svg class="mk-svg mk-top" viewBox="0 0 90 90" width="90" height="90" aria-hidden="true" focusable="false">' +
+      '<defs><marker id="' + id + '" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#A8863C"/></marker></defs>' +
+      '<circle cx="45" cy="45" r="34" fill="#F3ECDF" stroke="rgba(35,32,28,.55)" stroke-width="1.8"/>' +
+      '<path d="M78,40 L88,45 L78,50" fill="#fff" stroke="rgba(35,32,28,.55)" stroke-width="1.4" stroke-linejoin="round"/>' +
+      '<path d="M45,23 A22,22 0 1,1 23.5,49.5" fill="none" stroke="#A8863C" stroke-width="2.4" marker-end="url(#' + id + ')"/>' +
+      '<circle cx="45" cy="45" r="1.6" fill="rgba(35,32,28,.4)"/><circle cx="62" cy="45" r="4.5" fill="#6E6E6E"/></svg>';
+  }
+  function milkSteamHTML(cls) {
+    return '<div class="mk ' + (cls || "") + '">' +
+      '<figure class="mk-fig" role="img" aria-label="' + et({ en: "How to hold the pitcher and the steam wand", nl: "Zo houd je de kan en de stoompijp" }) + '">' +
+        '<div class="mk-p">' + milkPitcherSVG(1) + '<figcaption>' + et({ en: "1. Tip high, at the surface: a little air.", nl: "1. Puntje hoog, aan het oppervlak: een beetje lucht." }) + "</figcaption></div>" +
+        '<div class="mk-p">' + milkPitcherSVG(2) + '<figcaption>' + et({ en: "2. Tip lower and off-centre, the pitcher tilted about 15°: the milk spins.", nl: "2. Puntje lager en uit het midden, de kan ongeveer 15° schuin: de melk draait." }) + "</figcaption></div>" +
+        '<div class="mk-p">' + milkTopSVG() + '<figcaption>' + et({ en: "Seen from above: the tip between the middle and the side.", nl: "Van bovenaf: het puntje tussen het midden en de zijkant." }) + "</figcaption></div>" +
+      "</figure>" +
+      '<ol class="cof-steps mk-steps">' +
+        "<li>" + et({ en: "Start with the tip of the steam wand high, just at the surface of the milk, and let a little air in: a soft hiss, only for a moment.",
+                     nl: "Begin met het puntje van de stoompijp hoog, net aan het oppervlak van de melk, en laat een beetje lucht erin: een zacht gesis, maar heel even." }) + "</li>" +
+        "<li>" + et({ en: "Then lower the tip and make a whirlpool in the pitcher: hold it tilted a little, about 15°, with the tip off-centre, between the middle and the side. The milk spins, and that is what makes it come out without bubbles.",
+                     nl: "Laat het puntje dan zakken en maak een draaikolk in de kan: houd hem een beetje schuin, ongeveer 15°, met het puntje uit het midden, tussen het midden en de zijkant. De melk draait rond, en daardoor komt hij zonder bubbels." }) + "</li>" +
+        "<li>" + et({ en: "Keep a hand flat on the side of the pitcher and keep steaming until it gets really hot under your hand. The moment it is almost too hot to bear, nearly like boiling water, turn the steam off straight away. That is around 60 °C. Never let the milk boil.",
+                     nl: "Houd een hand plat tegen de zijkant van de kan en blijf stomen tot het onder je hand echt heet wordt. Zodra het bijna niet meer uit te houden is, bijna als kokend water, zet je de stoom meteen uit. Dat is rond de 60 °C. Laat de melk nooit koken." }) + "</li>" +
+      "</ol></div>";
+  }
   /* The card, like the mocktails': cup, shot, pitcher, the layers, the steps. */
   function coffeeCardHTML(c) {
     var h = '<div class="ag cof-card">' +
@@ -13142,6 +13198,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '<p class="ag-tot">' + et({ en: "Drawn to scale against the other cups, bottom of the cup first.", nl: "Op schaal tegenover de andere koppen getekend, onderkant van de kop eerst." }) + "</p>" +
       '<div class="ag-sec">' + et({ en: "How to make it", nl: "Zo maak je hem" }) + '</div><ol class="cof-steps">' +
       c.steps.map(function (s) { return "<li>" + et(s) + "</li>"; }).join("") + "</ol>" +
+      (/pitcher/.test(c.milk.en) ? '<div class="ag-sec">' + et({ en: "How to steam the milk", nl: "Zo stoom je de melk" }) + "</div>" + milkSteamHTML("mk-card") : "") +
       (c.two ? '<div class="ag-sec">' + et({ en: "Two at once", nl: "Twee tegelijk" }) + '</div><p class="cof-two">' + et(c.two) + "</p>" : "") +
       '<div class="ag-sec">' + et({ en: "What you need", nl: "Wat je nodig hebt" }) + '</div><div class="ag-kit">' +
       [et(CUPS[c.cup]), /double/.test(c.shot.en) ? et({ en: "Double-spout portafilter", nl: "Portafilter met twee uitlopen" }) : et({ en: "Single-spout portafilter", nl: "Portafilter met een uitloop" }),
@@ -13605,6 +13662,14 @@ button.cof-one:hover { border-color: var(--gold-pale); }
 .cof-sh td, .cof-sh th { font-size: 13px; }
 .cof-steps { margin: 6px 0 0; padding-left: 20px; font-size: 14px; line-height: 1.55; }
 .cof-steps li + li { margin-top: 4px; }
+/* 16.12.26: how to steam the milk */
+.mk-fig { margin: 4px 0 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 10px 14px; }
+.mk-p { display: flex; flex-direction: column; align-items: center; width: 150px; max-width: calc(50% - 8px); }
+.mk-p:last-child { width: 120px; }
+.mk-svg { display: block; width: 100%; height: auto; max-width: 140px; }
+.mk-top { max-width: 90px; }
+.mk-p figcaption { margin-top: 4px; font-size: 12.5px; line-height: 1.4; text-align: center; color: var(--ink-soft); }
+.mk-steps { font-size: 14.5px; }
 .cof-two { margin: 6px 0 0; font-size: 14px; }
 .cof-card .cof-cup { flex: 0 0 96px; }
 #sec-coffee .row-tap { cursor: pointer; }
