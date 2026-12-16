@@ -1343,6 +1343,8 @@ details.ph summary .ph-s { color: var(--ink-soft); font-weight: 400; }
 .isl-route { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; margin: 4px 0 4px;
   font-size: 12px; color: var(--ink-soft); }
 .isl-route .isl-stop { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--gold-pale); white-space: nowrap; }
+/* a long stop wraps inside its chip rather than run off a phone */
+.isl-route .isl-stop { max-width: 100%; box-sizing: border-box; white-space: normal; overflow-wrap: anywhere; }
 .isl-route .isl-stop.on { border-color: var(--gold); color: var(--gold); font-weight: 600; }
 .isl { margin-top: var(--s3); padding-top: 10px; border-top: 1px solid rgba(168,134,60,.22); }
 .isl-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 4px; }
@@ -6045,7 +6047,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       stop(et({ en: "Station 2", nl: "Station 2" }), "R"),
       stop("3", "3"),
       stop(et({ en: "Glassware, the dry compartments below", nl: "Glaswerk, de droogvakken eronder" })),
-      stop(et({ en: "The computer and the black tray of instruments", nl: "De computer en het zwarte dienblad met gereedschap" })),
+      stop(et({ en: "Computer and black tray", nl: "Computer en zwart dienblad" })),
       stop(et({ en: "Blender, FRB and FRC below", nl: "Blender, FRB en FRC eronder" })),
       stop(et({ en: "Teas and matcha glasses", nl: "Thee en matchaglazen" })),
       stop("4", "4"),
