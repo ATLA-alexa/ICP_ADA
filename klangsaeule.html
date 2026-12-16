@@ -4552,7 +4552,7 @@
     }
     x.fillStyle = "rgba(0,0,0,.16)"; x.fillRect(0, y0, W, Math.max(1.5, kh * .02));
     // the hands, cut off at the bottom edge of the keys
-    x.save(); x.beginPath(); x.rect(0, y0 - 2, W, kh + 2); x.clip();
+    x.save(); x.beginPath(); x.rect(0, y0 - 2, W, kh + 2 + (G.hr || 0)); x.clip();
     (st.hands || []).forEach(hd => pianoHand(x, G, hd));
     x.restore();
     // finger numbers over the sounding keys
@@ -4563,23 +4563,68 @@
     });
     x.restore();
   }
+  /* a drawn hand seen from above: wrist and palm under the keys, four fingers and the thumb reaching up into them.
+     Fingertips carry the finger colours (1 green … 5 pink); a pressed finger goes all the way into its key. */
+  const SKIN = "#f3cba8", SKIN_D = "#d8a07a", SKIN_O = "#4b3129";
   function pianoHand(x, G, hd) {
-    const { kh, y0, wx } = G, R_ = hd.h === "R", fw = clamp(wx * .6, 3.5, 24), ol = Math.max(1, fw * .12);
-    const rest = f => G.xw(R_ ? hd.b + f - 1 : hd.b + 5 - f);
-    const xc = (rest(1) + rest(5)) / 2, LEN = [0, .6, .42, .34, .4, .52];
-    const seg = (x1, y1, x2, y2, w, c) => { x.strokeStyle = c; x.lineWidth = w; x.lineCap = "round"; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); };
-    for (let f = 5; f >= 1; f--) {
+    const { kh, y0, wx } = G, s = hd.h === "R" ? 1 : -1, fw = clamp(wx * .7, 4, 34), ol = Math.max(1.1, fw * .12);
+    const rest = f => G.xw(hd.h === "R" ? hd.b + f - 1 : hd.b + 5 - f);
+    const xc = (rest(2) + rest(5)) / 2, U = f => (rest(f) - xc) * s, X = u => xc + u * s;   // u: towards the little finger
+    const LEN = [0, .66, .45, .37, .43, .55], KY = [0, 0, .98, .955, .965, 1.0];
+    const bot = y0 + kh + Math.max(G.hr || 0, kh * .3) + 6, kY = y0 + kh * .955, u2 = U(2), u5 = U(5);
+    const fing = [];
+    for (let f = 1; f <= 5; f++) {
       const p = hd.down.get(f), dn = p != null, k = dn ? G.xOf(p) : null;
-      const tx = dn ? k.x + k.w / 2 : rest(f);
-      const ty = y0 + kh * (LEN[f] - (dn ? .07 : 0));
-      const bx = f === 1 ? xc + (rest(1) - xc) * .55 : xc + (rest(f) - xc) * .78, by = y0 + kh * (f === 1 ? 1.1 : 1.02);
-      const c = FING_COL[f], mx = (bx + tx) / 2, my = (by + ty) / 2;
-      seg(bx, by, tx, ty, fw + 2 * ol, "#1b1822");
-      seg(bx, by, tx, ty, fw, mix(c, "#ffffff", .5));
-      seg(mx, my, tx, ty, fw, dn ? c : mix(c, "#ffffff", .12));
+      const tx = dn ? k.x + k.w / 2 : rest(f), ty = y0 + kh * (LEN[f] - (dn ? .09 : 0));
+      let bx, by, w;
+      if (f === 1) { bx = X(u2 - fw * .55); by = kY + (bot - kY) * .52; w = fw * 1.14; }
+      else { bx = X(U(f) * .86); by = y0 + kh * KY[f]; w = f === 5 ? fw * .86 : f === 3 ? fw * 1.04 : fw; }
+      const a = f === 1 ? .52 : .5, jx = bx + (tx - bx) * a, jy = by + (ty - by) * a;
+      fing.push({ f, dn, bx, by, jx, jy, tx, ty, w });
     }
-    const rx = Math.abs(rest(5) - rest(1)) / 2 + fw * 1.25, ry = kh * .2;
-    x.beginPath(); x.ellipse(xc, y0 + kh * 1.04, rx, ry, 0, 0, 7); x.fillStyle = "#fff"; x.fill(); x.lineWidth = ol * 1.3; x.strokeStyle = "#1b1822"; x.stroke();
+    const palm = () => {
+      const mid = kY + (bot - kY) * .5;
+      x.beginPath();
+      x.moveTo(X(u2 - fw * .62), kY + fw * .15);
+      x.quadraticCurveTo(X((u2 + u5) / 2), kY - fw * .4, X(u5 + fw * .52), kY + kh * .05);
+      x.quadraticCurveTo(X(u5 + fw * .78), mid, X(u5 - fw * .05), bot);
+      x.lineTo(X(u2 - fw * .2), bot);
+      x.quadraticCurveTo(X(u2 - fw * 1.55), mid + (bot - mid) * .2, X(u2 - fw * .62), kY + fw * .15);
+      x.closePath();
+    };
+    const seg = (x1, y1, x2, y2, w) => { x.lineWidth = w; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); };
+    const all = (grow, c) => {   // the whole silhouette in one colour: drawn thick and dark first, then the skin on top = one outline around everything
+      x.strokeStyle = c; x.fillStyle = c; x.lineCap = "round"; x.lineJoin = "round";
+      fing.forEach(g => { seg(g.bx, g.by, g.jx, g.jy, g.w + grow); seg(g.jx, g.jy, g.tx, g.ty, g.w * .9 + grow); });
+      palm(); x.fill(); if (grow) { x.lineWidth = grow; x.stroke(); }
+    };
+    x.save();
+    all(ol * 2, SKIN_O); all(0, SKIN);
+    // palm shading and the line where the thumb meets the palm
+    x.strokeStyle = SKIN_D; x.lineCap = "round"; x.lineWidth = ol * .9;
+    x.beginPath(); x.moveTo(X(u2 - fw * .1), kY + (bot - kY) * .18); x.quadraticCurveTo(X(u2 + fw * .25), kY + (bot - kY) * .55, X(u2 + fw * .1), bot); x.stroke();
+    x.beginPath(); x.moveTo(X(u2 + fw * .2), kY + fw * .25); x.quadraticCurveTo(X((u2 + u5) / 2), kY + fw * .05, X(u5 - fw * .1), kY + fw * .45); x.globalAlpha = .55; x.stroke(); x.globalAlpha = 1;
+    // the thumb lies over the edge of the palm: its own outline from the joint up
+    const t = fing[0];
+    x.lineCap = "butt"; x.strokeStyle = SKIN_O; seg(t.jx, t.jy, t.tx, t.ty, t.w * .9 + ol * 2);
+    x.strokeStyle = SKIN; seg(t.jx, t.jy, t.tx, t.ty, t.w * .9);
+    x.lineCap = "round"; x.fillStyle = SKIN_O; x.beginPath(); x.arc(t.tx, t.ty, t.w * .45 + ol, 0, 7); x.fill();
+    x.fillStyle = SKIN; x.beginPath(); x.arc(t.tx, t.ty, t.w * .45, 0, 7); x.fill();
+    x.strokeStyle = SKIN; x.lineCap = "round"; seg(t.jx, t.jy, (t.jx + t.tx) / 2, (t.jy + t.ty) / 2, t.w * .9 - ol * .2);
+    // fingertips in the finger colour, a nail, the joint crease and the finger number
+    fing.forEach(g => {
+      const c = FING_COL[g.f], dx = g.tx - g.jx, dy = g.ty - g.jy, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+      const cw = g.w * .9 - ol * .3, a = .38, sx = g.tx - ux * L * a, sy = g.ty - uy * L * a;
+      x.strokeStyle = g.dn ? c : mix(c, "#ffffff", .38); x.lineCap = "round"; seg(sx, sy, g.tx, g.ty, cw);
+      x.fillStyle = "rgba(255,255,255,.55)"; x.beginPath(); x.ellipse(g.tx - ux * cw * .1, g.ty - uy * cw * .1 + cw * .02, cw * .26, cw * .2, Math.atan2(uy, ux), 0, 7); x.fill();
+      x.strokeStyle = SKIN_D; x.lineWidth = Math.max(.8, ol * .75);
+      const px = -uy, py = ux, hw = g.w * .3; x.beginPath(); x.moveTo(g.jx + px * hw, g.jy + py * hw); x.lineTo(g.jx - px * hw, g.jy - py * hw); x.stroke();
+      if (g.w >= 10) {
+        const nx = g.tx - ux * L * .62, ny = g.ty - uy * L * .62;
+        x.fillStyle = mix(c, "#000000", .25); x.font = `800 ${Math.round(clamp(g.w * .62, 7, 13))}px system-ui, sans-serif`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(String(g.f), nx, ny);
+      }
+    });
+    x.restore();
   }
 
   function activeAt(step) {
@@ -4636,8 +4681,8 @@
     cancelAnimationFrame(kbRaf);
     const cv = $("#kbCv"); if (!cv || dock.hidden) return;
     const W = cv.parentNode.clientWidth; if (W < 50) return;
-    const G = pianoGeom(KB_LO, KB_HI, W, 0, 4); G.kh = Math.round(clamp(G.wx * 4, 84, 160));
-    const H = G.kh + 7, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const G = pianoGeom(KB_LO, KB_HI, W, 0, 4); G.kh = Math.round(clamp(G.wx * 4, 84, 160)); G.hr = Math.round(G.kh * .4);   // hr: room under the keys for the palms
+    const H = G.kh + 7 + G.hr, dpr = Math.min(2, window.devicePixelRatio || 1);
     if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     cv.style.width = W + "px"; cv.style.height = H + "px";
     const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
@@ -7089,7 +7134,7 @@
   const PL_HC = { R: "#3d7be0", L: "#e0782e" }, PL_FX = { perfect: "#6ee7a0", good: "#9fd0ff", late: "#ffb35c", early: "#ffb35c", miss: "#ff6b7a", stray: "#8d8798", tap: "#ece6f3" };
   function plGeom(W, H) {
     const G = pianoGeom(E.lo, E.hi, W, 0, 0);
-    G.kh = Math.round(clamp(G.wx * 4.6, 84, Math.min(170, H * .36))); G.y0 = H - G.kh; G.H = H;
+    G.kh = Math.round(clamp(G.wx * 4.6, 84, Math.min(170, H * .36))); G.hr = PL.fing ? Math.round(G.kh * .4) : 0; G.y0 = H - G.kh - G.hr; G.H = H;
     return G;
   }
   function plRR(x, a, b, w, h, r) { r = Math.min(r, w / 2, h / 2); x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
