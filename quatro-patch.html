@@ -1434,6 +1434,16 @@ button.isl-stop:hover, button.isl-stop:focus { background: rgba(168,134,60,.14);
   border: 1px solid var(--gold-pale); background: rgba(168,134,60,.06); }
 .isl-ph .qdash { font-size: 12.5px; }
 @media print { .isl-ph { display: none; } }
+/* 16.12.26: tap a photo to see it full screen */
+.isl-ph img[src], .st-ph img[src] { cursor: zoom-in; }
+.ph-zh { display: block; margin-top: 3px; font-size: 11.5px; color: var(--ink-soft); font-style: italic; }
+html.phz-on, html.phz-on body { overflow: hidden; }
+#phz { position: fixed; inset: 0; z-index: 3000; background: rgba(12,10,8,.95); overflow: auto; display: flex; align-items: center; justify-content: center; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+#phz img { display: block; max-width: 100vw; max-height: 100vh; max-height: 100dvh; object-fit: contain; cursor: zoom-in; }
+#phz.zoom { display: block; }
+#phz.zoom img { max-width: none; max-height: none; width: 230vw; cursor: zoom-out; }
+#phz-x { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 46px; height: 46px; border-radius: 50%; border: 0;
+  background: #fff; color: #1d1a16; font-size: 28px; line-height: 1; cursor: pointer; box-shadow: 0 2px 10px rgba(0,0,0,.4); z-index: 3001; }
 .qflag { margin-top: 6px; padding: 5px 8px; border-left: 3px solid #9E2B3B;
   background: rgba(158,43,59,.06); font-size: 12px; line-height: 1.5; }
 .qlink { border: none; background: none; color: var(--gold); font: inherit; text-decoration: underline;
@@ -6220,7 +6230,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       var open = !!ISLPH[key], src = open ? islPhoto(key) : "";
       return '<details class="isl-ph" data-isl-ph="' + key + '"' + (open ? " open" : "") + "><summary>" + et(label) + "</summary>" +
         (open && !src ? '<p class="qdash">' + et({ en: "The photo is not in this copy of the file.", nl: "De foto zit niet in deze versie van het bestand." }) + "</p>"
-                      : '<img alt="' + et(label) + '"' + (src ? ' src="' + src + '"' : "") + ">") + "</details>";
+                      : '<img alt="' + et(label) + '"' + (src ? ' src="' + src + '"' : "") + '><span class="ph-zh">' + et({ en: "Tap the photo to see it bigger.", nl: "Tik op de foto om hem groter te zien." }) + "</span>") + "</details>";
     }
     function island(isl) {
       var n = isl.n;
@@ -9674,7 +9684,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
               { en: "Right stack: the Sprite, Fanta Orange and Fanta Cassis from photo 2", nl: "Rechter stapel: de Sprite, Fanta Orange en Fanta Cassis van foto 2" }] },
     { n: 4, where: { en: "Storage at the back of the bar", nl: "Berging achter de bar" },
       /* 11.12.26: at least 2 boxes, at most 4 */
-      items: [{ en: "Left: San Pellegrino sparkling, 75 cl. Always at least 2 boxes, at most 4", nl: "Links: San Pellegrino bruisend, 75 cl. Altijd minstens 2 dozen, hooguit 4" },
+      /* 16.12.26: 75 cl only, at most 4 boxes; the photo's old "min 8" and "min 10" are corrected */
+      items: [{ en: "Left: San Pellegrino sparkling, 75 cl only. Always at least 2 boxes, at most 4", nl: "Links: San Pellegrino bruisend, alleen 75 cl. Altijd minstens 2 dozen, hooguit 4" },
               { en: "Right: Acqua Panna still, 75 cl. Always at least 2 boxes, at most 4", nl: "Rechts: Acqua Panna plat, 75 cl. Altijd minstens 2 dozen, hooguit 4" }] }
   ];
   /* Where each fridge shelf is refilled from: the photo, and the place on it */
@@ -9708,8 +9719,34 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     var open = !!STOPEN[n], src = open ? stPhoto(n) : "";
     return '<details class="isl-ph st-ph" data-stph="' + n + '"' + (open ? " open" : "") + "><summary>" + esc(label) + "</summary>" +
       (open && !src ? '<p class="qdash">' + et({ en: "The photo is not in this copy of the file.", nl: "De foto zit niet in deze versie van het bestand." }) + "</p>"
-                    : '<img alt="' + esc(label) + '"' + (src ? ' src="' + src + '"' : "") + ">") + "</details>";
+                    : '<img alt="' + esc(label) + '"' + (src ? ' src="' + src + '"' : "") + '><span class="ph-zh">' + et({ en: "Tap the photo to see it bigger.", nl: "Tik op de foto om hem groter te zien." }) + "</span>") + "</details>";
   }
+  /* 16.12.26: a photo opens full screen, so its labels can be read on a
+     phone. A tap on the picture zooms in further; × or Escape closes it. */
+  function phzClose() {
+    var z = document.getElementById("phz"); if (!z) return;
+    z.parentNode.removeChild(z); document.documentElement.classList.remove("phz-on");
+    if (phzClose.back && phzClose.back.focus) try { phzClose.back.focus({ preventScroll: true }); } catch (_) {}
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var z = document.getElementById("phz");
+    if (z && z.contains(t)) {
+      if (t.closest("#phz-x") || !t.closest("img")) { phzClose(); return; }
+      var im = z.querySelector("img"), r = im.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      z.classList.toggle("zoom");
+      if (z.classList.contains("zoom")) { var r2 = im.getBoundingClientRect(); z.scrollLeft = fx * r2.width - innerWidth / 2; z.scrollTop = fy * r2.height - innerHeight / 2; }
+      return;
+    }
+    var pi = t.closest(".isl-ph img[src], .st-ph img[src]");
+    if (!pi || CMTMODE) return;
+    phzClose.back = pi;
+    var d = document.createElement("div"); d.id = "phz"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", pi.alt || "");
+    d.innerHTML = '<img alt="' + esc(pi.alt || "") + '" src="' + pi.getAttribute("src") + '"><button type="button" id="phz-x" aria-label="' + et({ en: "Close", nl: "Sluiten" }) + '">×</button>';
+    document.body.appendChild(d); document.documentElement.classList.add("phz-on");
+    var x = document.getElementById("phz-x"); if (x) x.focus({ preventScroll: true });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.getElementById("phz")) phzClose(); });
   document.addEventListener("toggle", function (e) {
     var d = e.target; if (!d || !d.getAttribute || d.getAttribute("data-stph") == null) return;
     var n = d.getAttribute("data-stph"); STOPEN[n] = d.open;
