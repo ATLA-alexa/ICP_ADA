@@ -662,7 +662,7 @@ button.iv-tag.on { font-weight: 600; }
 .ops-h { font-family: 'Marcellus', Georgia, serif; font-size: 24px; margin: 0 0 4px; }
 /* Tables 1 to 4 bar-back, from 1 December: above the three parts of the
    shift, because it runs through all of them. */
-.bb { margin: 0 0 18px; padding: 16px 18px; background: #fff; border: 1px solid var(--gold);
+.bb { margin: 24px 0 18px; padding: 16px 18px; background: #fff; border: 1px solid var(--gold);
   border-radius: var(--arch); box-shadow: inset 4px 0 0 var(--gold); }
 .bb-k { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
 .bb-h { font-family: 'Marcellus', Georgia, serif; font-size: 21px; margin: 2px 0 6px; }
@@ -10000,15 +10000,20 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     goInvCat(b.getAttribute("data-bbgo") === "water" ? "Dranken / Bron- en mineraalwater" : "Dranken / Frisdranken");
   });
 
+  /* 17.12.26: the steps as the day runs, Opening, Production, Closing, on
+     top; the hybrid bar-back at the bottom of the page. The steps keep
+     their own numbers inside (0 Opening, 1 Closing, 2 Production), so every
+     link to a card still lands; only the order they are shown in changes. */
+  var OPS_SHOW = [0, 2, 1];
   function opsHTML() {
     var s = OPS[OPSTEP] || OPS[0];
     return '<section class="section"><div class="section-head"><div class="smallcaps">' +
       esc(ui("runsheet")) + "</div><h2>" +
       et({ en: "Order of operations", nl: "Volgorde van werken" }) + "</h2></div>" +
-      bbHTML() +
-      '<div class="ops-tabs">' + OPS.map(function (o, i) {
+      '<div class="ops-tabs">' + OPS_SHOW.filter(function (i) { return OPS[i]; }).map(function (i, pos) {
+        var o = OPS[i];
         return '<button type="button" data-ops="' + i + '" aria-pressed="' + (i === OPSTEP) + '">' +
-          '<span class="ops-n">' + (i + 1) + "</span>" + et(o.label) + "</button>";
+          '<span class="ops-n">' + (pos + 1) + "</span>" + et(o.label) + "</button>";
       }).join("") + "</div>" +
       '<h3 class="ops-h">' + et(s.label) + "</h3>" +
       '<p class="ops-d">' + et(s.desc) + "</p>" +
@@ -10036,6 +10041,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       }).join("") + "</div>" +
       noteBox("ops-" + s.key, { en: "Notes for this part of the shift.",
                                 nl: "Notities voor dit deel van de dienst." }) +
+      bbHTML() +
       "</section>";
   }
   document.addEventListener("click", function (e) {
