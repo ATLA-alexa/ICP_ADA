@@ -1051,6 +1051,10 @@ body.so-open #so-sheet { display: block; position: fixed; inset: 0; z-index: 90;
 .iv-qn { margin: 6px 0 0; font-size: 14px; min-height: 0; }
 .iv-qn:empty { display: none; }
 tr.iv-qhide { display: none !important; }
+tr.iv-shut { display: none !important; }
+/* 17.12.26: the × shows only when there is something to clear */
+.iv-q input:placeholder-shown ~ .iv-qx { visibility: hidden; }
+.qf-hide { display: none !important; }
 body.iv-qon .iv-state { display: none; }
 /* Inventory reads like Prep and FIFO (01.12.26): one sort, one row of
    chips; everything else folds into More tools. */
@@ -4425,20 +4429,24 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (e && full) Object.keys(e).forEach(function (k) { if (typeof e[k] === "string") parts.push(e[k]); });
     return ivNorm(parts.filter(function (x) { return x != null && x !== ""; }).join(" \u00b7 ")).replace(/\s+/g, " ");
   }
+  /* 17.12.26: the search bar is always there, no button to open it first.
+     Folded groups keep their lines on the page, hidden, so typing finds them
+     without a redraw (a redraw would take the keyboard away on a phone). */
   function ivSearchHTML() {
-    if (!IVS.on) return '<button type="button" class="iv-qb" data-ivqopen="1">🔍 ' + et({ en: "Search ingredients", nl: "Ingrediënten zoeken" }) + "</button>";
     return '<div class="iv-q" role="search"><span class="iv-qi" aria-hidden="true">🔍</span>' +
       '<input type="search" id="iv-q" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + esc(IVS.q) +
       '" placeholder="' + et({ en: "Search ingredients", nl: "Ingrediënten zoeken" }) + '" aria-label="' + et({ en: "Search ingredients", nl: "Ingrediënten zoeken" }) + '">' +
-      '<button type="button" class="iv-qx" data-ivqclose="1" aria-label="' + et({ en: "Close the search", nl: "Zoeken sluiten" }) + '">&times;</button></div>' +
+      '<button type="button" class="iv-qx" data-ivqclose="1" aria-label="' + et({ en: "Clear the search", nl: "Zoeken wissen" }) + '">&times;</button></div>' +
       '<p class="iv-qn" aria-live="polite"></p>';
   }
   /* hide what does not match; a heading goes too when nothing under it is left */
   function ivQApply() {
     var box = document.querySelector("#root .inv-t tbody");
-    var q = IVS.on ? ivNorm(IVS.q).trim() : "", toks = q ? q.split(/\s+/) : [], n = 0, cur = null, bands = [];
+    var q = ivNorm(IVS.q).trim(), toks = q ? q.split(/\s+/) : [], n = 0, cur = null, bands = [];
     document.body.classList.toggle("iv-qon", toks.length > 0);
     if (!box) return;
+    /* a folded group opens while there is something to find */
+    [].forEach.call(box.querySelectorAll("tr[data-shut]"), function (tr) { tr.classList.toggle("iv-shut", !toks.length); });
     /* the closest match wins: the words together in a name, then every word
        in a name, then the same in the notes too. So "ginger beer" finds the
        ginger beers, not the Ginger ale whose note mentions ginger beer. */
@@ -4485,7 +4493,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   });
   document.addEventListener("keydown", function (e) {
     if (!e.target || e.target.id !== "iv-q") return;
-    if (e.key === "Escape") { e.preventDefault(); IVS.on = false; IVS.q = ""; invRender(); return; }
+    if (e.key === "Escape") { e.preventDefault(); IVS.q = ""; e.target.value = ""; ivQApply(); return; }
     if (e.key === "Enter") { e.preventDefault(); e.target.blur(); ivQGo(); }
   });
   /* to the first line found, clear of the bar on top */
@@ -4503,7 +4511,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       var i = document.getElementById("iv-q"); if (i) i.focus();
       return;
     }
-    if (t.closest("[data-ivqclose]")) { IVS.on = false; IVS.q = ""; invRender(); return; }
+    if (t.closest("[data-ivqclose]")) { IVS.q = ""; var ci = document.getElementById("iv-q"); if (ci) { ci.value = ""; ci.focus(); } ivQApply(); return; }
     if (t.closest("[data-ivqgo]")) { var a = document.activeElement; if (a && a.id === "iv-q") a.blur(); ivQGo(); return; }
     if (t.closest("[data-ivqall]")) {
       FILTER = "all"; IVVIEW.d = "all"; invRender();
@@ -5004,7 +5012,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
        of the band does; renaming a group is for the wide screen. */
     var narrow = !!(window.matchMedia && window.matchMedia("(max-width: 719px)").matches);
     var tbody = groups.map(function (g) {
-      var n = g.rows.length, shut = !!IVFOLD[g.key] && !IVS.on;
+      var n = g.rows.length, shut = !!IVFOLD[g.key];
       var cut = g.key.indexOf(" / "), sub = cut < 0 ? g.key : g.key.slice(cut + 3);
       var pa = cut < 0 ? "" : '<span class="cat-pa">' + esc(g.key.slice(0, cut + 3)) + "</span>";
       var nameCell = GROUPBY === "cat" && !narrow
@@ -5018,7 +5026,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         tt(n === 1 ? { en: "line", nl: "regel" } : { en: "lines", nl: "regels" }) +
         (g.buy > 0 ? "  ·  " + n2(g.buy) + tt({ en: " to buy", nl: " te kopen" }) : "") +
         "</span>" + cntBandHTML(g.done, n) + "</span></td></tr>" +
-        (shut ? "" : g.rows.join("") +
+        /* folded: the lines are there, hidden, for the search to find */
+        (shut ? g.rows.map(function (h) { return h.replace(/^<tr class="/, '<tr data-shut="1" class="iv-shut '); }).join("") : g.rows.join("") +
           (canNew ? '<tr class="inv-new" data-gval="' + esc(g.val) + '"><td colspan="' + span + '">' +
             '<button type="button" class="iv-new" data-new-g="' + esc(g.val) + '">' +
             et({ en: "+ New line", nl: "+ Nieuwe regel" }) + "</button></td></tr>" : ""));
@@ -6928,19 +6937,86 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
 
   /* Once open, every bought-in line: the windows behind the Inventory day
      dots, and where each comes from. */
+  /* ---- Search bars (17.12.26) ----
+     The Once-open list and Prices get the same search as Inventory: type and
+     the lines that do not match hide, in place, with or without accents and
+     in any language the line is named in. Nothing is redrawn while you type,
+     so a phone keeps its keyboard. */
+  var QF = { ol: "", pb: "" };
+  function qfHTML(k, ph) {
+    return '<div class="iv-q qf" role="search"><span class="iv-qi" aria-hidden="true">🔍</span>' +
+      '<input type="search" data-qf="' + k + '" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" value="' + esc(QF[k]) +
+      '" placeholder="' + et(ph) + '" aria-label="' + et(ph) + '">' +
+      '<button type="button" class="iv-qx" data-qfx="' + k + '" aria-label="' + et({ en: "Clear the search", nl: "Zoeken wissen" }) + '">&times;</button></div>' +
+      '<p class="iv-qn" data-qfn="' + k + '" aria-live="polite"></p>';
+  }
+  function qfApply(k) {
+    var inp = document.querySelector('#root [data-qf="' + k + '"]'); if (!inp) return;
+    var q = ivNorm(QF[k]).trim(), toks = q ? q.split(/\s+/) : [], n = 0;
+    var items = document.querySelectorAll('#root [data-qfi="' + k + '"]');
+    var hays = [].map.call(items, function (el) { return el.getAttribute("data-qh") || ""; }), phrase = toks.join(" ");
+    var test = function (h) { return toks.every(function (t) { return h.indexOf(t) > -1; }); };
+    if (toks.length > 1 && hays.some(function (h) { return h.indexOf(phrase) > -1; })) test = function (h) { return h.indexOf(phrase) > -1; };
+    [].forEach.call(items, function (el, i) { var hit = !toks.length || test(hays[i]); el.classList.toggle("qf-hide", !hit); if (hit) n++; });
+    /* a heading inside a table goes when nothing under it is left */
+    [].forEach.call(document.querySelectorAll('#root tr[data-qfh="' + k + '"]'), function (h) {
+      var any = false, x = h.nextElementSibling;
+      while (x && !x.hasAttribute("data-qfh")) { if (x.getAttribute("data-qfi") === k && !x.classList.contains("qf-hide")) { any = true; break; } x = x.nextElementSibling; }
+      h.classList.toggle("qf-hide", toks.length > 0 && !any);
+    });
+    [].forEach.call(document.querySelectorAll('#root [data-qfg="' + k + '"]'), function (g) {
+      g.classList.toggle("qf-hide", toks.length > 0 && !g.querySelector('[data-qfi="' + k + '"]:not(.qf-hide)'));
+    });
+    var out = document.querySelector('#root [data-qfn="' + k + '"]'); if (!out) return;
+    out.innerHTML = !toks.length ? "" :
+      "<b>" + esc(n ? (n === 1 ? tt({ en: "1 found", nl: "1 gevonden" }) : tln("{n} found", "{n} gevonden").replace("{n}", n))
+        : tln("Nothing found for \u201c{q}\u201d", "Niets gevonden voor \u201c{q}\u201d").replace("{q}", QF[k].trim())) + "</b>" +
+      (k === "pb" && PBSHOP ? " " + esc(tt({ en: "Only in {shop}.", nl: "Alleen bij {shop}." }).replace("{shop}", STORES[PBSHOP] ? STORES[PBSHOP].name : PBSHOP)) +
+        ' <button type="button" class="iv-clear" data-qfall="pb">' + et({ en: "Search every shop", nl: "Zoek bij alle winkels" }) + "</button>" : "");
+  }
+  function qfGo(k) {
+    var f = [].filter.call(document.querySelectorAll('#root [data-qfi="' + k + '"]'), function (el) { return !el.classList.contains("qf-hide"); })[0];
+    if (!f) return;
+    var bar = document.querySelector(".topbar"), off = bar ? bar.getBoundingClientRect().bottom : 0;
+    window.scrollTo(0, Math.max(0, f.getBoundingClientRect().top + (window.scrollY || 0) - Math.max(0, off) - 12));
+  }
+  document.addEventListener("input", function (e) {
+    var t = e.target, k = t && t.getAttribute && t.getAttribute("data-qf"); if (!k) return;
+    QF[k] = t.value; qfApply(k);
+  });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target, k = t && t.getAttribute && t.getAttribute("data-qf"); if (!k) return;
+    if (e.key === "Escape") { e.preventDefault(); QF[k] = ""; t.value = ""; qfApply(k); }
+    if (e.key === "Enter") { e.preventDefault(); t.blur(); qfGo(k); }
+  });
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var b = t.closest("[data-qfx]");
+    if (b) { var k = b.getAttribute("data-qfx"), i = document.querySelector('#root [data-qf="' + k + '"]'); QF[k] = ""; if (i) { i.value = ""; i.focus(); } qfApply(k); return; }
+    if (t.closest('[data-qfall="pb"]')) {
+      PBSHOP = ""; render();
+      var j = document.querySelector('#root [data-qf="pb"]'); if (j) { j.focus(); try { j.setSelectionRange(j.value.length, j.value.length); } catch (_) {} }
+    }
+  });
+
+  /* 17.12.26: the panel stays open across a redraw, so a search stays in view */
+  var OLP = false;
+  document.addEventListener("toggle", function (e) { var d = e.target; if (d && d.classList && d.classList.contains("ol-p")) OLP = d.open; }, true);
   function olPanelHTML() {
     if (!OL) OL = olBuild();
     var rows = Object.keys(OL).filter(function (id) { return OL[id] && rowById(id); }).map(function (id) {
       var w = OL[id];
       /* The same day dot as the Inventory line: Today here shows there too */
-      return "<tr><td><b>" + esc(rowName(rowById(id))) + "</b></td><td>" +
+      var hay = ""; try { hay = ivNorm([ivHay(rowById(id), false), w[0] ? keepsLabel(w[0]) : "", tt(w[1]), w[1] && w[1].en].join(" ")); } catch (_) {}
+      return '<tr data-qfi="ol" data-qh="' + esc(hay) + '"><td><b>' + esc(rowName(rowById(id))) + "</b></td><td>" +
         (w[0] ? esc(keepsLabel(w[0])) : '<span class="qdash">?</span>') + '</td><td class="ol-dot">' + dateCell("inv-" + id, w[0] || "", null) +
         "</td><td>" + et(w[1]) + "</td></tr>";
     }).join("");
-    return '<details class="panel ol-p"><summary><b>' +
+    return '<details class="panel ol-p"' + (OLP ? " open" : "") + '><summary><b>' +
       et({ en: "Once open: how long each bought-in line keeps", nl: "Na openen: hoe lang elke ingekochte regel goed blijft" }) + "</b>" +
       /* 11.12.26: say up front that Today is the log, before the panel is opened */
       '<span class="ol-sub">' + et({ en: "Tap Today when you open one: that logs it.", nl: "Tik op Vandaag als je er een opent: zo wordt het vastgelegd." }) + "</span></summary>" +
+      qfHTML("ol", { en: "Search a line", nl: "Zoek een regel" }) +
       '<p class="ol-log">' + et({
         en: "Tap Today on a line's day dot the moment you open a carton or bottle. That logs the opening: the use-by date shows here and on its Inventory line, and the carton or bottle is counted on Lists, Opened, and in Reports, so there is a record to check. A typed date counts too.",
         nl: "Tik op Vandaag bij de dagsticker van een regel zodra je een pak of fles opent. Zo wordt het openen vastgelegd: de houdbaarheidsdatum staat dan hier en op de Voorraad-regel, en het pak of de fles telt mee op Lijsten, Geopend, en in Rapporten, zodat er iets na te kijken is. Een getypte datum telt ook." }) + "</p>" +
@@ -8708,6 +8784,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       (PBSHOP ? ' aria-pressed="false"' : ' aria-pressed="true"') + '>' +
       et({ en: "All shops", nl: "Alle winkels" }) + "<span>" + all + " " +
       tt({ en: "lines", nl: "regels" }) + "</span></button></div>";
+    h += qfHTML("pb", { en: "Search a product or article number", nl: "Zoek een product of artikelnummer" });
 
     var head = '<div class="tablewrap"><table class="pb-t"><thead><tr>' +
       "<th>" + esc(L.prod) + "</th><th>" + esc(L.art) + "</th><th>" + esc(L.pack) + "</th>" +
@@ -8715,7 +8792,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       "<th>" + esc(L.look) + "</th></tr></thead><tbody>";
     var line = function (e) {
       var sl = e.sl, brand = sl && sl.b && sl.b !== "Unbranded" ? sl.b : "";
-      return '<tr data-pb="' + esc(e.id) + '"' + (sl && sl.na ? ' class="pb-na"' : "") + ">" +
+      /* what the search looks in: the shop's name for it, brand, article
+         number, pack, shop, heading, note, and the Inventory line's own
+         names in every language */
+      var hp = [brand, sl && sl.t, e.name, e.art, e.pack, e.sup, sl && sl.g, e.note && tt(e.note), e.note && e.note.en];
+      try { if (sl && sl.g && SL_EN[sl.g]) hp.push(trx(SL_EN[sl.g])); } catch (_) {}
+      ROWS.forEach(function (r) { if (e.m && ROW_PRICE[r.key] === e.m) try { hp.push(ivHay(r, false)); } catch (_) {} });
+      var hay = ivNorm(hp.filter(function (x) { return x != null && x !== ""; }).join(" "));
+      return '<tr data-pb="' + esc(e.id) + '" data-qfi="pb" data-qh="' + esc(hay) + '"' + (sl && sl.na ? ' class="pb-na"' : "") + ">" +
         '<td data-l="' + esc(L.prod) + '" class="pb-prod">' + (brand ? '<span class="pb-brand">' + esc(brand) + "</span>" : "") +
           "<b>" + esc(sl ? sl.t : e.name) + "</b>" +
           (e.kit ? ' <span class="pb-tag kit">' + et({ en: "One-off", nl: "Eenmalig" }) + "</span>" : "") + offerHTML(e) +
@@ -8728,7 +8812,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     };
     order.filter(function (s) { return !PBSHOP || s === PBSHOP; }).forEach(function (s) {
       var list = PRICEBOOK.filter(function (e) { return e.sup === s && listed(e); });
-      h += '<h3 class="owner-h pb-shop">' + esc(STORES[s] ? STORES[s].name : s) +
+      h += '<div class="pb-sec" data-qfg="pb"><h3 class="owner-h pb-shop">' + esc(STORES[s] ? STORES[s].name : s) +
         '<span class="cat-r">' + list.length + " " + tt(list.length === 1 ? { en: "line", nl: "regel" } : { en: "lines", nl: "regels" }) +
         "  ·  " + n2(shops[s].sum) + "</span></h3>" + head;
       if (s === "Sligro") {
@@ -8737,7 +8821,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         list.forEach(function (e) {
           if (e.sl.g !== g) {
             g = e.sl.g;
-            h += '<tr class="pb-g"><td colspan="6"><span class="pb-gn">' + esc(g) + "</span>" +
+            h += '<tr class="pb-g" data-qfh="pb"><td colspan="6"><span class="pb-gn">' + esc(g) + "</span>" +
               (!isNl() && SL_EN[g] ? '<span class="cat-gl">' + esc(trx(SL_EN[g])) + "</span>" : "") + "</td></tr>";
           }
           h += line(e);
@@ -8745,7 +8829,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       } else {
         h += list.map(line).join("");
       }
-      h += "</tbody></table></div>";
+      h += "</tbody></table></div></div>";
     });
 
     /* The receipt and the parked drinks' price lines wait on the Future tab
@@ -9684,14 +9768,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
               { en: "Right stack: the Sprite, Fanta Orange and Fanta Cassis from photo 2", nl: "Rechter stapel: de Sprite, Fanta Orange en Fanta Cassis van foto 2" }] },
     { n: 4, where: { en: "Storage at the back of the bar", nl: "Berging achter de bar" },
       /* 11.12.26: at least 2 boxes, at most 4 */
-      /* 16.12.26: 75 cl only, at most 4 boxes; the photo's old "min 8" and "min 10" are corrected */
+      /* 16.12.26: San Pellegrino 75 cl only, 2 to 4 boxes. 17.12.26: Acqua Panna stays 8 to 10 boxes */
       items: [{ en: "Left: San Pellegrino sparkling, 75 cl only. Always at least 2 boxes, at most 4", nl: "Links: San Pellegrino bruisend, alleen 75 cl. Altijd minstens 2 dozen, hooguit 4" },
-              { en: "Right: Acqua Panna still, 75 cl. Always at least 2 boxes, at most 4", nl: "Rechts: Acqua Panna plat, 75 cl. Altijd minstens 2 dozen, hooguit 4" }] }
+              { en: "Right: Acqua Panna still, 75 cl. Always at least 8 boxes, at most 10", nl: "Rechts: Acqua Panna plat, 75 cl. Altijd minstens 8 dozen, hooguit 10" }] }
   ];
   /* Where each fridge shelf is refilled from: the photo, and the place on it */
   var REFILL = {
     "San Pellegrino 75 cl": [4, { en: "Back of the bar, left. At least 2 boxes, at most 4", nl: "Achter de bar, links. Minstens 2 dozen, hooguit 4" }],
-    "Acqua Panna":          [4, { en: "Back of the bar, right. At least 2 boxes, at most 4", nl: "Achter de bar, rechts. Minstens 2 dozen, hooguit 4" }],
+    "Acqua Panna":          [4, { en: "Back of the bar, right. At least 8 boxes, at most 10", nl: "Achter de bar, rechts. Minstens 8 dozen, hooguit 10" }],
     "Sprite":               [2, { en: "Stack of red crates, top", nl: "Stapel rode kratten, boven" }],
     "Appelaere":            [3, { en: "With the bitter lemon crates", nl: "Bij de kratten bitter lemon" }],
     "Spa Blauw":            [2, { en: "Blue crate in front of the stack", nl: "Blauw krat voor de stapel" }],
@@ -9890,8 +9974,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           "</ol>" + softFridgeHTML() + refill + photos) +
         step(4, { en: "Check the stock", nl: "De voorraad controleren" },
           '<ol class="bb-sub">' +
-            "<li>" + et({ en: "Look at what is left in the dry bar storage. San Pellegrino 75 cl and Acqua Panna 75 cl: always at least 2 boxes each, at most 4.",
-                          nl: "Kijk wat er nog in de droge barvoorraad staat. San Pellegrino 75 cl en Acqua Panna 75 cl: altijd minstens 2 dozen van elk, hooguit 4." }) + "</li>" +
+            "<li>" + et({ en: "Look at what is left in the dry bar storage. San Pellegrino 75 cl: always at least 2 boxes, at most 4. Acqua Panna 75 cl: always at least 8 boxes, at most 10.",
+                          nl: "Kijk wat er nog in de droge barvoorraad staat. San Pellegrino 75 cl: altijd minstens 2 dozen, hooguit 4. Acqua Panna 75 cl: altijd minstens 8 dozen, hooguit 10." }) + "</li>" +
             "<li>" + et({ en: "Count the soft drinks and the water in Inventory, with the buttons below.",
                           nl: "Tel de frisdranken en het water in Voorraad, met de knoppen hieronder." }) + "</li>" +
             "<li>" + et({ en: "Anything below its minimum, or a crate that is nearly empty: tell the bar before you go back to the floor.",
@@ -13286,7 +13370,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         var cpo = document.getElementById("cmt-panel");
         document.body.classList.toggle("cmt-list", !!(cpo && cpo.classList.contains("open")));
         labelWide();
-        ivLay(); ivPinLayout(); ivQApply();
+        ivLay(); ivPinLayout(); ivQApply(); qfApply("ol"); qfApply("pb");
         coffeeMount();
         cmtUI(); cmtLabels(); cmtRenderPanel(); cmtFit();
         logUI(); jUI(); cmUI();
