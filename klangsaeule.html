@@ -1471,6 +1471,10 @@
   /* Correct letter spelling of any 7-note scale: one letter per degree, the root spelled
      with sharps or flats, whichever needs fewer accidentals (ties follow the direction). */
   function scaleSpelling(root, steps, up, force) {
+    if (!force && IS_ACC[root] && steps && steps.length >= 7) {        // dis-Moll harmonisch (with cisis) like dis-Moll, not es-Moll; gis-Moll harmonisch, not as-Moll
+      const s7 = steps.slice(0, 7), nat = [["harmonic", "aeolian"], ["melodic", "aeolian"], ["phrygdom", "phrygian"]].find(([a]) => STEPS[a].slice(0, 7).every((v, i) => v === s7[i]));
+      if (nat) force = scaleSpelling(root, STEPS[nat[1]], up, 0).a0 || 0;
+    }
     let opts = IS_ACC[root] ? [[LETTER_PC.indexOf(root - 1), 1], [LETTER_PC.indexOf((root + 1) % 12), -1]] : [[LETTER_PC.indexOf(root), 0]];
     if (force && IS_ACC[root]) opts = opts.filter(o => o[1] === force);
     let best = null;
@@ -4085,7 +4089,7 @@
       let s = null;
       if (j != null) { try { s = cleanSong(Object.assign(unpackSong(j), { id })); } catch (e) { s = null; } }
       if (!s) return;   // newer but not readable (yet): keep ours here, and never write the older copy over it
-      s.u = u; SONGS[id] = s; delete TOMB[id]; delete HIDE[id]; got++; cur = cur || R.song === id;
+      s.u = u; SONGS[id] = s; try { sheetSpell(s); } catch (err) {} delete TOMB[id]; delete HIDE[id]; got++; cur = cur || R.song === id;
     });
     pk.forEach(([k, id, u]) => { if (main[id] && u < num(main[id].u, 0)) CLOUD.junk.add(k); });   // parts of a version that has since been replaced
     if (got) {
@@ -4843,6 +4847,7 @@
       if (LIBMAP[id]) SONGS[id] = songFromLib(LIBMAP[id]);
       else id = "sketch";
     }
+    sheetSpell(SONGS[id]);
     rollStop(); closeMenu();
     R.song = id; R.view = SONGS[id].sections.length > 1 ? -1 : 0; saveR();
     rp.pos = 0; wantCenter = true;
@@ -5567,6 +5572,18 @@
     if (f === 6 && key.sp < 0) f = -6; else if (f === 7 && key.sp > 0) f = 7; else if (f > 6) f -= 12;
     return f;
   }
+  /* her sheet's key signature decides sharps or flats when both are possible: Vegas has 6♯ in her notes, so dis-Moll, not es-Moll
+     (same keys, same sound – only the names change; the notes are stored as scale steps, so nothing else moves) */
+  function sheetSpell(s) {
+    const e = s && LIBMAP[s.id]; if (!e || !e.ks || !e.ks.length || !s.sections) return false;
+    let ch = false;
+    s.sections.forEach(sec => {
+      const k = sec.key, f0 = fifthsOf(k); if (e.ks.includes(f0)) return;
+      for (const sp of [1, -1]) { const f2 = fifthsOf(Object.assign({}, k, { sp })); if (f2 !== f0 && e.ks.includes(f2)) { k.sp = sp; ch = true; break; } }
+    });
+    if (ch) { try { nkCache.delete(s.id); AB_TOP.delete(s.id); } catch (err) {} }
+    return ch;
+  }
   function candKeys(f) {                                                // the seven church modes of one key signature + its harmonic minor / Phrygian dominant
     const P = mod12(f * 7), sp = f < 0 ? -1 : f > 0 ? 1 : 0;
     return MODES.map(sc => ({ r: mod12(P + MODE_OFF[sc]), sc, sp })).concat([{ r: mod12(P + 9), sc: "harmonic", sp }, { r: mod12(P + 4), sc: "phrygdom", sp }]);
@@ -6200,6 +6217,7 @@
       <div class="acts"><button data-dlg="close">${esc(lt.close)}</button></div></div>`;
     showDlg(h, { on: { nkinfo: b => openInfo(b.dataset.id), nkfix: b => { nkAdopt(b.dataset.id); openKeyCheck(); } } });
   }
+  Object.values(SONGS).forEach(s => { try { sheetSpell(s); } catch (err) {} });   // songs already here: names as in her sheets
 
   /* =========================================================
      Theorie: the basic chords of any key on a grid of scale degrees (rows 1–7, one column per chord),
