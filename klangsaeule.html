@@ -501,7 +501,7 @@
   :is(#play, #shside) .shname { font-size: 13px; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   :is(#play, #shside) .shup { display: inline-block; background: #f2a024; color: #1b1822; border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
   :is(#play, #shside) .shcol button { width: 24px; height: 24px; min-width: 0; flex: none; border-radius: 50%; padding: 0; background: var(--c); border: 2px solid #3a3446; }
-  :is(#play, #shside) .shcol button.on { border-color: #ece6f3; box-shadow: 0 0 0 2px #121018 inset; }
+  :is(#play, #shside) .shcol button.on { background: var(--c); border-color: #ece6f3; box-shadow: 0 0 0 2px #121018 inset; }
   :is(#play, #shside) .shview { flex: 1; min-height: 0; overflow: auto; padding: 8px; -webkit-overflow-scrolling: touch; }
   :is(#play, #shside) .shview.drawing .shp { touch-action: none; cursor: crosshair; }
   :is(#play, #shside) .shp { position: relative; margin: 0 auto 10px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
@@ -559,6 +559,10 @@
     body.shsplit #play .pltools.more .grp.opt { display: inline-flex; }
     body.shsplit #play .pltitle small { display: none; }
   }
+  :is(#play, #shside) .shpal { display: inline-flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+  :is(#play, #shside) .shpal .lbl { color: #b5abc4; font-size: 12px; margin: 0 2px 0 4px; }
+  :is(#play, #shside) .shbar .shpal button { min-width: 26px; height: 24px; padding: 0 4px; border-radius: 7px; background: var(--c); color: var(--t); border: 2px solid transparent; font-size: 11px; font-weight: 800; line-height: 1; }
+  :is(#play, #shside) .shbar .shpal button.on { border-color: #fff; box-shadow: 0 0 0 2px #121018 inset; }
   /* ---------- Toolbar ---------- */
   #toolbar {
     position: fixed; inset: 0 0 auto 0; height: var(--bar-h); z-index: 20;
@@ -6608,7 +6612,7 @@
       sheet: "Noten", upload: "📄 PDF oder Foto hochladen", sNone: "Noch keine Noten für dieses Stück. Lade ein PDF oder ein Foto hoch – dann kannst du hineinschreiben.",
       pen: "✏️ Stift", hl: "🖍 Marker", erase: "⌫ Radierer", text: "T Text", move: "✋ Blättern", undo: "↶", clearPg: "🗑 Seite leeren", del: "Noten entfernen", textQ: "Notiz:",
       sCloud: "☁︎ in deinem Claude-Konto gespeichert", sLocal: "nur in diesem Browser gespeichert", sLoad: "Noten werden geladen …", sErr: "Die Datei konnte nicht geöffnet werden.", sBig: "Die Datei ist zu groß (höchstens 20 MB).",
-      split: "📄 daneben", save: "💾 Speichern", saved: "✓ Gespeichert", sSavedC: "Gespeichert – in deinem Claude-Konto und in diesem Browser.", sSavedL: "Gespeichert – in diesem Browser.", sAt: tm => `zuletzt gespeichert um ${tm}`,
+      split: "📄 daneben", palT: "Töne", palD: "Stufen", palTip: "Stift in der Farbe eines Tons oder einer Stufe – wie in der Säule und der Rolle", save: "💾 Speichern", saved: "✓ Gespeichert", sSavedC: "Gespeichert – in deinem Claude-Konto und in diesem Browser.", sSavedL: "Gespeichert – in diesem Browser.", sAt: tm => `zuletzt gespeichert um ${tm}`,
       sAuto: "Alles speichert sich auch von selbst: die Datei beim Hochladen, deine Notizen beim Schreiben. 💾 speichert sofort.", panel: "📄 Noten rechts", panelTip: "Noten rechts – Säule, Instrument und Üben links daneben", sideFor: n => `zu: ${n}`, toSide: "◧ Neben Säule & Instrument", sideNo: "Wähle zuerst ein Lied oder ein Stück.",
       page: (i, n) => `Seite ${i} / ${n}`, delQ: n => `„${n}“ von diesem Stück entfernen? Deine Notizen darauf gehen auch.` },
     en: { btn: "🎹 Practice", tip: "Practice: falling notes with both hands, patterns, technique and your sheet music", more: "More settings", close: "Close",
@@ -6646,7 +6650,7 @@
       sheet: "Sheet", upload: "📄 Upload a PDF or photo", sNone: "No sheet music for this piece yet. Upload a PDF or a photo – then you can write on it.",
       pen: "✏️ Pen", hl: "🖍 Marker", erase: "⌫ Eraser", text: "T Text", move: "✋ Scroll", undo: "↶", clearPg: "🗑 Clear page", del: "Remove sheet", textQ: "Note:",
       sCloud: "☁︎ saved in your Claude account", sLocal: "saved in this browser only", sLoad: "Loading the sheet …", sErr: "The file couldn't be opened.", sBig: "The file is too large (20 MB at most).",
-      split: "📄 beside", save: "💾 Save", saved: "✓ Saved", sSavedC: "Saved – in your Claude account and in this browser.", sSavedL: "Saved – in this browser.", sAt: tm => `last saved at ${tm}`,
+      split: "📄 beside", palT: "Notes", palD: "Degrees", palTip: "Pen in the colour of a note or a scale degree – as in the column and the roll", save: "💾 Save", saved: "✓ Saved", sSavedC: "Saved – in your Claude account and in this browser.", sSavedL: "Saved – in this browser.", sAt: tm => `last saved at ${tm}`,
       sAuto: "Everything also saves by itself: the file when you upload it, your notes as you write. 💾 saves right now.", panel: "📄 Sheet on the right", panelTip: "Sheet on the right – column, instrument and practice on the left", sideFor: n => `for: ${n}`, toSide: "◧ Beside column & instrument", sideNo: "Pick a song or a piece first.",
       page: (i, n) => `Page ${i} / ${n}`, delQ: n => `Remove “${n}” from this piece? Your notes on it go too.` },
     ru: { btn: "🎹 Практика", tip: "Практика: падающие ноты двумя руками, паттерны, техника и твои ноты", more: "Ещё настройки", close: "Закрыть",
@@ -6684,7 +6688,7 @@
       sheet: "Ноты", upload: "📄 Загрузить PDF или фото", sNone: "Для этой пьесы пока нет нот. Загрузи PDF или фото – и пиши в них.",
       pen: "✏️ Ручка", hl: "🖍 Маркер", erase: "⌫ Ластик", text: "T Текст", move: "✋ Листать", undo: "↶", clearPg: "🗑 Очистить", del: "Убрать ноты", textQ: "Заметка:",
       sCloud: "☁︎ сохранено в твоём аккаунте Claude", sLocal: "сохранено только в этом браузере", sLoad: "Ноты загружаются …", sErr: "Файл не удалось открыть.", sBig: "Файл слишком большой (не больше 20 МБ).",
-      split: "📄 рядом", save: "💾 Сохранить", saved: "✓ Сохранено", sSavedC: "Сохранено – в твоём аккаунте Claude и в этом браузере.", sSavedL: "Сохранено – в этом браузере.", sAt: tm => `сохранено в ${tm}`,
+      split: "📄 рядом", palT: "Ноты", palD: "Ступени", palTip: "Ручка цветом ноты или ступени – как в колонне и в ролле", save: "💾 Сохранить", saved: "✓ Сохранено", sSavedC: "Сохранено – в твоём аккаунте Claude и в этом браузере.", sSavedL: "Сохранено – в этом браузере.", sAt: tm => `сохранено в ${tm}`,
       sAuto: "Всё сохраняется и само: файл – при загрузке, заметки – пока пишешь. 💾 сохраняет сразу.", panel: "📄 Ноты справа", panelTip: "Ноты справа – колонна, инструмент и упражнения слева", sideFor: n => `к: ${n}`, toSide: "◧ Рядом с колонной и инструментом", sideNo: "Сначала выбери песню или пьесу.",
       page: (i, n) => `Стр. ${i} / ${n}`, delQ: n => `Убрать «${n}» из этой пьесы? Заметки на нём тоже пропадут.` }
   };
@@ -7398,6 +7402,15 @@
     shPdfLib = window.pdfjsLib; shPdfLib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.min.js";
     return shPdfLib;
   }
+  /* pen colours: the 12 note colours (as in the column, your own if you changed them) and the 7 degree colours (as in the roll) */
+  const shInk = c => { const h = String(c).replace("#", ""), v = parseInt(h.length === 3 ? h.replace(/./g, "$&$&") : h, 16); return ((v >> 16 & 255) * .299 + (v >> 8 & 255) * .587 + (v & 255) * .114) > 150 ? "#1b1822" : "#fff"; };
+  function shPalHTML(t) {
+    const sw = (c, l, tip) => `<button data-sh="color" data-v="${esc(c)}" class="${SHX.color === c ? "on" : ""}" style="--c:${esc(c)};--t:${shInk(c)}" title="${esc(tip)}">${esc(l)}</button>`;
+    const nm = NAMES[state.lang] || NAMES.de, cap1 = v => v.charAt(0).toUpperCase() + v.slice(1);
+    const tones = Array.from({ length: 12 }, (_, i) => sw(col(i), cap1(nm.sharp[i]), IS_ACC[i] ? cap1(nm.sharp[i]) + " / " + cap1(nm.flat[i]) : cap1(nm.sharp[i])));
+    const degs = DEG_COL.map((c, i) => sw(c, String(i + 1), t.palD + " " + (i + 1)));
+    return `<span class="shpal" title="${esc(t.palTip)}"><span class="lbl">${esc(t.palT)}</span>${tones.join("")}</span><span class="shpal"><span class="lbl">${esc(t.palD)}</span>${degs.join("")}</span>`;
+  }
   function plSheetHTML() {
     const t = PLT(), id = shId(), sh = id && SH[id], list = sh ? sh.list : [], side = shSideOn(), cur = sh ? clamp(sh.cur || 0, 0, Math.max(0, list.length - 1)) : 0;
     const tb = (tool, l) => `<button data-sh="tool" data-v="${tool}" class="${SHX.tool === tool ? "on" : ""}">${esc(l)}</button>`;
@@ -7406,6 +7419,7 @@
         <label class="shup">${esc(t.upload)}<input type="file" accept="application/pdf,image/*" data-sh="file" hidden></label>
         ${list.length ? `<span class="grp">${tb("move", t.move)}${tb("pen", t.pen)}${tb("hl", t.hl)}${tb("erase", t.erase)}${tb("text", t.text)}</span>
           <span class="grp shcol">${["#e0533f", "#3d7be0", "#2e9b58", "#1b1822"].map(c => `<button data-sh="color" data-v="${c}" class="${SHX.color === c ? "on" : ""}" style="--c:${c}" aria-label="${c}"></button>`).join("")}</span>
+          ${shPalHTML(t)}
           <button data-sh="undo" title="${esc(t.undo)}">${esc(t.undo)}</button><button data-sh="clear">${esc(t.clearPg)}</button><button data-sh="del">${esc(t.del)}</button>
           <button data-sh="save" class="shsave">${esc(t.save)}</button>` : ""}
         ${side ? "" : `<button data-sh="side" title="${esc(t.panelTip)}">${esc(t.toSide)}</button>`}
