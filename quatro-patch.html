@@ -1052,6 +1052,10 @@ body.so-open #so-sheet { display: block; position: fixed; inset: 0; z-index: 90;
 .iv-qn:empty { display: none; }
 tr.iv-qhide { display: none !important; }
 tr.iv-shut { display: none !important; }
+/* 18.12.26: batches made on Prep and FIFO, on the Opened list */
+.md-mt { margin-top: 14px; }
+.md-e.md-made { opacity: .95; }
+.md-q { font-size: 12px; color: var(--ink-soft); margin-inline-start: 6px; }
 /* 17.12.26: the × shows only when there is something to clear */
 .iv-q input:placeholder-shown ~ .iv-qx { visibility: hidden; }
 .qf-hide { display: none !important; }
@@ -1269,7 +1273,7 @@ details.ph summary .ph-s { color: var(--ink-soft); font-weight: 400; }
 .md-n { min-width: 26px; text-align: center; font-weight: 700; font-size: 16px; }
 .md-b { min-width: 36px; min-height: 34px; border-radius: 10px; border: 1px solid var(--gold); background: #fff; color: var(--ink); font: inherit; font-size: 16px; cursor: pointer; }
 .md-add { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
-.md-add select { flex: 1; min-width: 0; min-height: 36px; font: inherit; font-size: 13px; border: 1px solid var(--gold-pale); border-radius: 10px; background: #fff; padding: 0 8px; }
+.md-add select { flex: 1; min-width: 0; min-height: 44px; font: inherit; font-size: 16px; border: 1px solid var(--gold-pale); border-radius: 10px; background: #fff; padding: 0 8px; }
 .md-go { font-size: 13px; padding: 0 12px; background: var(--ink); color: #fff; border-color: var(--ink); }
 /* ---- Reports (05.12.26) ---- */
 .rp .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -11656,8 +11660,12 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (!OL) OL = olBuild();
     var pick = Object.keys(OL).filter(function (id) { return OL[id] && rowById(id); })
       .map(function (id) { return ["inv-" + id, rowName(rowById(id))]; }).sort(function (a, b) { return a[1] < b[1] ? -1 : 1; });
+    /* 18.12.26: what was started on Prep and FIFO that day (a hibiscus tea,
+       a mint syrup) shows here too. The Boiron purees count as opened above. */
+    var B = mdBatches().filter(function (x) { return !MD_OPENS[x.id]; });
+    var made = B.filter(function (x) { return x.day === day; });
     var others = {};
-    O.forEach(function (e) { if (e.day !== day) others[e.day] = (others[e.day] || 0) + 1; });
+    O.concat(B).forEach(function (e) { if (e.day !== day) others[e.day] = (others[e.day] || 0) + 1; });
     var od = Object.keys(others).sort().reverse().slice(0, 21);
     return '<div class="lg-box" role="dialog" aria-modal="true" aria-label="' + et(LG_LIST.made) + '">' +
       '<div class="lg-head"><b>' + et(LG_LIST.made) + "</b>" +
@@ -11671,14 +11679,17 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '<div class="lg-list md-l"><div class="lg-lt">' + et({ en: "Cartons and bottles opened", nl: "Pakken en flessen geopend" }) + " · " +
         ids.reduce(function (n, id) { return n + cnt[id]; }, 0) + "</div>" +
       (ids.length ? ids.map(function (id) {
-        return '<div class="md-e"><b>' + esc(mdOpenName(id)) + '</b><span class="md-n">' + cnt[id] + "</span>" +
+        return '<div class="md-e' + (LOGV.mdFlash === id ? " iv-flash" : "") + '"><b>' + esc(mdOpenName(id)) + '</b><span class="md-n">' + cnt[id] + "</span>" +
           '<button type="button" class="md-b" data-opm="' + esc(id) + '" aria-label="' + et({ en: "One less", nl: "Eén minder" }) + '">&minus;</button>' +
           '<button type="button" class="md-b" data-opp="' + esc(id) + '" aria-label="' + et({ en: "One more", nl: "Eén meer" }) + '">+</button></div>'; }).join("")
         : '<p class="lg-none">' + et({ en: "Nothing opened this day.", nl: "Deze dag niets geopend." }) + "</p>") +
-      '<div class="md-add"><select id="md-pick" aria-label="' + et({ en: "Which line", nl: "Welke regel" }) + '"><option value="">' +
+      /* 18.12.26: picking a line adds it at once; there is no second button to find */
+      '<div class="md-add"><select id="md-pick" aria-label="' + et({ en: "Opened another…", nl: "Nog een geopend…" }) + '"><option value="">' +
         et({ en: "Opened another…", nl: "Nog een geopend…" }) + "</option>" +
-        pick.map(function (x) { return '<option value="' + esc(x[0]) + '">' + esc(x[1]) + "</option>"; }).join("") + "</select>" +
-        '<button type="button" class="md-b md-go" id="md-addone">' + et({ en: "Add one", nl: "Eén toevoegen" }) + "</button></div>" +
+        pick.map(function (x) { return '<option value="' + esc(x[0]) + '">' + esc(x[1]) + "</option>"; }).join("") + "</select></div>" +
+      (made.length ? '<div class="lg-lt md-mt">' + et({ en: "Made on Prep and FIFO", nl: "Gemaakt op Prep en FIFO" }) + " · " + made.length + "</div>" +
+        made.map(function (x) { return '<div class="md-e md-made"><b>' + esc(mdPrepName(x.id)) + "</b>" + (x.q ? '<span class="md-q">' + esc(x.q) + "</span>" : "") + "</div>"; }).join("") +
+        '<p class="lg-hint">' + et({ en: "From Today on Prep and FIFO. To take one off, use History on its line there.", nl: "Van Vandaag op Prep en FIFO. Haal er een af via Geschiedenis bij die regel." }) + "</p>" : "") +
       '<p class="lg-hint">' + et({ en: "Every Today tapped on a bought-in line's day dot counts as one carton or bottle opened: the once-open list on Prep and FIFO, the Boiron puree lines on Prep and FIFO, or the Inventory. Put a count right here with − and +.",
                                   nl: "Elke keer Vandaag op de dagsticker van een ingekochte regel telt als één geopend pak of fles: de lijst Na openen op Prep en FIFO, de Boiron-pureeregels op Prep en FIFO, of de Voorraad. Zet een telling hier recht met − en +." }) + "</p></div>" +
       (od.length ? '<div class="lg-oth"><span class="lg-lb">' + et({ en: "Other days", nl: "Andere dagen" }) + "</span><div class=\"lg-wk\">" + od.map(function (d) {
@@ -11736,7 +11747,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
           Object.keys(oday[d]).sort(function (a, b) { return mdOpenName(a) < mdOpenName(b) ? -1 : 1; }).map(function (id) { return esc(mdOpenName(id)) + " " + oday[d][id]; }).join(" · ") +
           "</td></tr>"; }).join("") + "</tbody></table>" +
         '<p class="lgp-sub">' + et({ en: "A day: opened, divided by the days in the period up to today.", nl: "Per dag: geopend, gedeeld door de dagen in de periode tot vandaag." }) + "</p>"
-        : '<p class="lg-none">' + et({ en: "Nothing opened on these days.", nl: "Op deze dagen niets geopend." }) + "</p>") + "</div>";
+        : '<p class="lg-none">' + et({ en: "Nothing opened on these days.", nl: "Op deze dagen niets geopend." }) + "</p>") +
+      /* 18.12.26: what was made on Prep and FIFO, day by day */
+      (function () {
+        var M = mdBatches().filter(function (x) { return !MD_OPENS[x.id] && inR(x.day); }), by = {};
+        M.forEach(function (x) { (by[x.day] = by[x.day] || []).push(mdPrepName(x.id) + (x.q ? " (" + x.q + ")" : "")); });
+        return "<h2>" + et({ en: "Made on Prep and FIFO", nl: "Gemaakt op Prep en FIFO" }) + "</h2>" +
+          (M.length ? "<table><thead><tr><th>" + et({ en: "Date", nl: "Datum" }) + "</th><th>" + et({ en: "Made", nl: "Gemaakt" }) + "</th></tr></thead><tbody>" +
+            Object.keys(by).sort().map(function (d) { return "<tr><td>" + esc(dotOf(lgDate(d))) + "</td><td>" + by[d].map(esc).join(" · ") + "</td></tr>"; }).join("") + "</tbody></table>"
+            : '<p class="lg-none">' + et({ en: "Nothing made on these days.", nl: "Op deze dagen niets gemaakt." }) + "</p>");
+      })() + "</div>";
   }
   function lgHTML() {
     if (window.QUATRO_CREW) return lgCrewHTML();
@@ -11873,6 +11893,14 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     lgRender();
     if (!lgConnect.done) { lgConnect.done = 1; lgConnect(); }
   }
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || t.id !== "md-pick" || !t.value) return;
+    var id = t.value, h = OPENED[id] = OPENED[id] || [];
+    h.push({ d: mdDdmmyy(lgDay()), at: new Date().toISOString(), h: 1 });
+    save(LS_OPENED, OPENED);
+    LOGV.mdFlash = id; lgRender();
+    setTimeout(function () { if (LOGV.mdFlash === id) LOGV.mdFlash = null; }, 2600);
+  });
   document.addEventListener("click", function (e) {
     var t = e.target, b = t && t.closest && t.closest("#log-sheet [data-opp], #log-sheet [data-opm], #log-sheet #md-addone");
     if (!b) return;
