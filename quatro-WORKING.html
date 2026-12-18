@@ -8601,11 +8601,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     });
     if (add) save(LS_PHIST, PHIST);
   })();
+  /* a whole date: 6 or 8 digits once the dots and slashes are out */
+  function mdWhole(v) { var g = String(v || "").replace(/\D/g, ""); return (g.length === 6 || g.length === 8) && !!phDate(g); }
+  /* the one form the history keeps: DDMMYY */
+  function mdSix(v) { var g = String(v || "").replace(/\D/g, ""); return g.length === 8 ? g.slice(0, 4) + g.slice(6, 8) : g; }
+  function mdSameDay(a, b) { var x = phDate(a), y = phDate(b); return !!x && !!y && phDays(x, y) === 0; }
   function phRecord(id, d) {
     if (String(id).indexOf("prep-") !== 0 || !phDate(d)) return;
-    d = String(d).replace(/\D/g, "");
+    d = mdSix(d);
     var h = PHIST[id] = PHIST[id] || [], top = h[0], now = new Date();
-    if (h.some(function (x) { return x.d === d; })) return;
+    if (h.some(function (x) { return mdSameDay(x.d, d); })) return;
     /* the same batch, its date corrected a moment after it was set */
     if (top && !top.s && !top.a && top.at && now - new Date(top.at) < 15 * 60000) { top.d = d; top.at = now.toISOString(); }
     else h.push({ d: d, at: now.toISOString() });
@@ -8685,6 +8690,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     f.h.splice(f.i, 1);
     if (!f.h.length) delete PHIST[f.id];
     save(LS_PHIST, PHIST);
+    mdRollBack(f.id, PHIST[f.id]);
     var y = window.scrollY || 0; render(); window.scrollTo(0, y);
   });
   function phAdd(id, raw, box) {
@@ -8746,8 +8752,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     save(LS_MADE, MADE);
     /* Repaint only this cell's readout, so the caret stays put. */
     paintMk(i);
-    if (String(i.dataset.made).indexOf("prep-") === 0 && /^\d{6}$/.test(i.value) && phDate(i.value)) phLater(i.dataset.made);
-    if (String(i.dataset.made).indexOf("inv-") === 0 && /^\d{6}$/.test(i.value) && phDate(i.value)) opLater(i.dataset.made);
+    /* 18.12.26: any whole date counts, 181226 as well as 18.12.26 or 18122026 */
+    if (String(i.dataset.made).indexOf("prep-") === 0 && mdWhole(i.value)) phLater(i.dataset.made);
+    if (String(i.dataset.made).indexOf("inv-") === 0 && mdWhole(i.value)) opLater(i.dataset.made);
   });
 
   /* One tap for the common case: the container is being opened right now. */
@@ -8775,7 +8782,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var OPENED = load(LS_OPENED, {});
   function opRecord(id, d, typed) {
     if (String(id).indexOf("inv-") !== 0 || !phDate(d)) return;
-    d = String(d).replace(/\D/g, "");
+    d = mdSix(d);
     var h = OPENED[id] = OPENED[id] || [], last = h[h.length - 1], now = new Date(), ago = last && last.at ? now - new Date(last.at) : 1e12;
     /* a double tap is one carton; a typed date put right a moment later is the same carton */
     if (!typed && ago < 3000 && last.d === d) return;
@@ -8785,6 +8792,39 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   }
   var OPT = {};
   function opLater(id) { clearTimeout(OPT[id]); OPT[id] = setTimeout(function () { delete OPT[id]; opRecord(id, MADE[id], true); }, 1500); }
+  /* ---- Day dot and history agree (18.12.26) ----
+     The date on a line's day dot is the batch or carton in use, so it must
+     be in that line's history too, or Reports and Lists miss it. It could go
+     missing two ways: a date typed with dots (18.12.26) was not recorded, and
+     two phones changing the same line at once could keep the date but drop
+     the history entry. Before Reports or Lists are shown, a date that is on
+     a day dot and not in its history is added. Openings count from 05.12.26,
+     when the opening log began. Removing the batch or opening in use moves
+     the day dot back to the one before, so a removed one does not return. */
+  function mdHeal() {
+    var ch1 = false, ch2 = false, now = new Date(), from = new Date(2026, 11, 5);
+    Object.keys(MADE).forEach(function (k) {
+      var v = MADE[k], dd = mdWhole(v) ? phDate(v) : null;
+      if (!dd || phDays(dd, now) < 0) return;
+      var has = function (h) { return (h || []).some(function (x) { return mdSameDay(x.d, v); }); };
+      if (k.indexOf("prep-") === 0 && !has(PHIST[k])) {
+        (PHIST[k] = PHIST[k] || []).push({ d: mdSix(v), at: now.toISOString(), s: 1 }); phSort(PHIST[k]); ch1 = true;
+      } else if (k.indexOf("inv-") === 0 && dd >= from && !has(OPENED[k])) {
+        (OPENED[k] = OPENED[k] || []).push({ d: mdSix(v), at: now.toISOString(), t: 1 }); ch2 = true;
+      }
+    });
+    if (ch1) save(LS_PHIST, PHIST);
+    if (ch2) save(LS_OPENED, OPENED);
+  }
+  /* after a removal: if the day dot's date has left the history, the day dot
+     goes back to the newest one still there, or is cleared */
+  function mdRollBack(id, list) {
+    var v = MADE[id]; if (!v || !phDate(v)) return;
+    if ((list || []).some(function (x) { return mdSameDay(x.d, v); })) return;
+    var best = null; (list || []).forEach(function (x) { var y = phDate(x.d); if (y && (!best || y > phDate(best))) best = x.d; });
+    if (best) MADE[id] = best; else delete MADE[id];
+    save(LS_MADE, MADE);
+  }
   function phPaint(id) {
     var cells = document.querySelectorAll('#root [data-made="' + CSS.escape(id) + '"]');
     for (var i = 0; i < cells.length; i++) {
@@ -13667,6 +13707,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       : '<p class="lg-none">' + et({ en: "Nothing written down for these days.", nl: "Voor deze dagen is niets opgeschreven." }) + "</p>") + "</div>";
   }
   function lgRender() {
+    try { mdHeal(); } catch (_) {}
     var sh = document.getElementById("log-sheet"), pr = document.getElementById("log-print");
     document.body.classList.toggle("log-open", LOGV.open);
     document.body.classList.toggle("logprint", LOGV.print);
@@ -13698,6 +13739,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     if (b.getAttribute("data-opm")) {
       for (var i = h.length - 1; i >= 0; i--) if (mdIso(h[i].d) === lgDay()) { h.splice(i, 1); break; }
       if (!h.length) delete OPENED[id];
+      mdRollBack(id, OPENED[id]);
     } else h.push({ d: d, at: new Date().toISOString(), h: 1 });
     save(LS_OPENED, OPENED);
     lgRender();
@@ -13748,6 +13790,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   /* the lines of each report, before the period and the filters */
   function rpRowsOf(T) {
     var out = [];
+    if (T === "made" || T === "opened") mdHeal();
     if (T === "made") {
       var pm = {}; PREP2.concat(PREP_OFF).forEach(function (r) { pm[prepId(r)] = r; });
       Object.keys(PHIST).forEach(function (id) {
@@ -14198,14 +14241,16 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       if (T === "made") {
         keys.forEach(function (k) { var p = k.slice(5).split("|"), h = PHIST[p[0]] || [];
           for (var i = h.length - 1; i >= 0; i--) if (h[i].d === p[1]) h.splice(i, 1);
-          if (!h.length) delete PHIST[p[0]]; });
+          if (!h.length) delete PHIST[p[0]];
+          mdRollBack(p[0], PHIST[p[0]]); });
         save(LS_PHIST, PHIST);
       } else if (T === "opened") {
         var by = {};
         keys.forEach(function (k) { var p = k.slice(7).split("|"); (by[p[0]] = by[p[0]] || []).push(+p[1]); });
         Object.keys(by).forEach(function (id) { var h = OPENED[id] || [];
           by[id].sort(function (a, b) { return b - a; }).forEach(function (i) { h.splice(i, 1); });
-          if (!h.length) delete OPENED[id]; });
+          if (!h.length) delete OPENED[id];
+          mdRollBack(id, OPENED[id]); });
         save(LS_OPENED, OPENED);
       } else {
         var L = LOG[T];
