@@ -6730,14 +6730,32 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   /* the one form the history keeps: DDMMYY */
   function mdSix(v) { var g = String(v || "").replace(/\D/g, ""); return g.length === 8 ? g.slice(0, 4) + g.slice(6, 8) : g; }
   function mdSameDay(a, b) { var x = phDate(a), y = phDate(b); return !!x && !!y && phDays(x, y) === 0; }
+  /* 18.12.26: a Boiron puree on Prep and FIFO is a carton opened, the same
+     carton as its Inventory line. Today (or a typed date) on the Prep line
+     also counts it opened there, so it shows on Lists, Made and opened, and
+     in Reports, Opened, without adding it again by hand. Once per line per
+     day, and the Inventory line's day dot moves to the same date. */
+  var MD_OPENS = { "prep-boiron-lemon-puree": "boiron-lemon-puree-pasteurised", "prep-boiron-lime-puree": "boiron-lime-puree-pasteurised",
+                   "prep-boiron-strawberry-puree": "strawberry-puree", "prep-boiron-passionfruit-puree": "passion-fruit-puree",
+                   "prep-boiron-cassis-puree-coulis": "cassis-puree" };
+  function mdLinkOpen(id, d, was) {
+    var row = MD_OPENS[id]; if (!row || !phDate(d) || (typeof rowById === "function" && !rowById(row))) return;
+    var k = "inv-" + row, d6 = mdSix(d), h = OPENED[k] = OPENED[k] || [], ch = false;
+    /* a date put right a moment later moves the opening it made with it */
+    if (was) h.forEach(function (x) { if (x.p && mdSameDay(x.d, was) && !h.some(function (y) { return mdSameDay(y.d, d6); })) { x.d = d6; ch = true; } });
+    if (!h.some(function (x) { return mdSameDay(x.d, d6); })) { h.push({ d: d6, at: new Date().toISOString(), p: 1 }); ch = true; }
+    if (ch) save(LS_OPENED, OPENED);
+    var cur = phDate(MADE[k]);
+    if ((!cur || phDays(cur, phDate(d6)) >= 0 || (was && mdSameDay(MADE[k], was))) && MADE[k] !== d6) { MADE[k] = d6; save(LS_MADE, MADE); }
+  }
   function phRecord(id, d) {
     if (String(id).indexOf("prep-") !== 0 || !phDate(d)) return;
     d = mdSix(d);
     var h = PHIST[id] = PHIST[id] || [], top = h[0], now = new Date();
-    if (h.some(function (x) { return mdSameDay(x.d, d); })) return;
+    if (h.some(function (x) { return mdSameDay(x.d, d); })) { mdLinkOpen(id, d); return; }
     /* the same batch, its date corrected a moment after it was set */
-    if (top && !top.s && !top.a && top.at && now - new Date(top.at) < 15 * 60000) { top.d = d; top.at = now.toISOString(); }
-    else h.push({ d: d, at: now.toISOString() });
+    if (top && !top.s && !top.a && top.at && now - new Date(top.at) < 15 * 60000) { var was = top.d; top.d = d; top.at = now.toISOString(); mdLinkOpen(id, d, was); }
+    else { h.push({ d: d, at: now.toISOString() }); mdLinkOpen(id, d); }
     phSort(h);
     save(LS_PHIST, PHIST);
   }
@@ -6828,6 +6846,7 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
     h.push({ d: d, at: new Date().toISOString(), a: 1 });
     phSort(h);
     save(LS_PHIST, PHIST);
+    mdLinkOpen(id, d);
     /* the newest batch is the one in use, so its date goes on the day dot */
     var cur = phDate(MADE[id]);
     if (!cur || phDays(cur, dd) > 0) { MADE[id] = d; save(LS_MADE, MADE); }
@@ -11660,8 +11679,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
         et({ en: "Opened another…", nl: "Nog een geopend…" }) + "</option>" +
         pick.map(function (x) { return '<option value="' + esc(x[0]) + '">' + esc(x[1]) + "</option>"; }).join("") + "</select>" +
         '<button type="button" class="md-b md-go" id="md-addone">' + et({ en: "Add one", nl: "Eén toevoegen" }) + "</button></div>" +
-      '<p class="lg-hint">' + et({ en: "Every Today tapped on a bought-in line's day dot counts as one carton or bottle opened: the once-open list on Prep and FIFO, or the Inventory. Put a count right here with − and +.",
-                                  nl: "Elke keer Vandaag op de dagsticker van een ingekochte regel telt als één geopend pak of fles: de lijst Na openen op Prep en FIFO, of de Voorraad. Zet een telling hier recht met − en +." }) + "</p></div>" +
+      '<p class="lg-hint">' + et({ en: "Every Today tapped on a bought-in line's day dot counts as one carton or bottle opened: the once-open list on Prep and FIFO, the Boiron puree lines on Prep and FIFO, or the Inventory. Put a count right here with − and +.",
+                                  nl: "Elke keer Vandaag op de dagsticker van een ingekochte regel telt als één geopend pak of fles: de lijst Na openen op Prep en FIFO, de Boiron-pureeregels op Prep en FIFO, of de Voorraad. Zet een telling hier recht met − en +." }) + "</p></div>" +
       (od.length ? '<div class="lg-oth"><span class="lg-lb">' + et({ en: "Other days", nl: "Andere dagen" }) + "</span><div class=\"lg-wk\">" + od.map(function (d) {
         return '<button type="button" data-lgjump="' + d + '">' + esc(dotOf(lgDate(d)).replace(/\.\d\d$/, "")) + " <b>" + others[d] + "</b></button>"; }).join("") + "</div></div>" : "") +
       '<div class="lg-ex"><span class="lg-lb">' + et({ en: "Report: print or save as PDF", nl: "Rapport: afdrukken of als pdf bewaren" }) + "</span>" +
