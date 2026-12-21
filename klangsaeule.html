@@ -4581,23 +4581,36 @@
   function pianoHand(x, G, hd) {
     const { kh, y0, wx } = G, s = hd.h === "R" ? 1 : -1, fw = clamp(wx * .62, 4, 40), ol = Math.max(1.2, fw * .075);
     const rest = f => G.xw(hd.h === "R" ? hd.b + f - 1 : hd.b + 5 - f);
-    const xc = (rest(2) + rest(5)) / 2, X = u => xc + u * s, U = f => (rest(f) - xc) * s;   // u: towards the little finger
-    const TIPY = [0, .64, .3, .25, .32, .48], bot = y0 + kh + fw, pY = y0 + kh * .87;
+    const TIPY = [0, .66, .3, .25, .32, .48], bot = y0 + kh + fw, pY = y0 + kh * .87, sp = wx * .92;
+    /* where each fingertip is: a pressed finger on its key; the others evenly between the pressed ones
+       (or one key apart next to them), so the hand opens and closes around what it plays */
+    const TX = [], dn = f => hd.down.get(f) != null;
+    for (let f = 1; f <= 5; f++) if (dn(f)) { const k = G.xOf(hd.down.get(f)); TX[f] = k.x + k.w / 2; }
+    if (!hd.down.size) for (let f = 1; f <= 5; f++) TX[f] = rest(f) - (f === 1 ? s * wx * .15 : 0);
+    else for (let f = 1; f <= 5; f++) {
+      if (dn(f)) continue;
+      let fa = 0, fb = 0; for (let j = f - 1; j >= 1; j--) if (dn(j)) { fa = j; break; } for (let j = f + 1; j <= 5; j++) if (dn(j)) { fb = j; break; }
+      TX[f] = fa && fb ? TX[fa] + (TX[fb] - TX[fa]) * (f - fa) / (fb - fa) : fa ? TX[fa] + s * sp * (f - fa) : TX[fb] - s * sp * (fb - f);
+    }
+    // the palm stays compact: a wide reach fans the fingers out instead of stretching the palm
+    const xc = (TX[2] + TX[5]) / 2, half = Math.abs(TX[5] - TX[2]) / 2, kq = Math.min(.8, wx * 2.2 / Math.max(1, half));
+    const BX = f => xc + (TX[f] - xc) * kq;
     const fing = [];
     for (let f = 1; f <= 5; f++) {
-      const p = hd.down.get(f), dn = p != null, k = dn ? G.xOf(p) : null;
-      let tx = dn ? k.x + k.w / 2 : X(U(f) * .92), ty = y0 + kh * (TIPY[f] - (dn ? .1 : 0)), bx, by, w = fw;
-      if (f === 1) { if (!dn) tx = X(U(2) - fw * 1.05); bx = X(U(2) + fw * .35); by = y0 + kh * 1.02; w = fw * 1.04; }
-      else { bx = X(U(f) * .78); by = y0 + kh * .95; if (f === 5) w = fw * .9; }
-      if (dn) bx += (tx - (f === 1 ? X(U(2) - fw * 1.05) : X(U(f) * .92))) * .75;   // a far key: the finger moves over rather than lying down
-      fing.push({ f, dn, bx, by, tx, ty, w });
+      const d = dn(f), tx = TX[f], ty = y0 + kh * (TIPY[f] - (d ? .1 : 0));
+      let bx, by, w = fw;
+      if (f === 1) {                                      // the thumb comes out of the side of the palm, short and a little outwards
+        const nat = TX[2] - s * sp * .95; bx = BX(2) - s * fw * .25 + (d ? (tx - nat) * .4 : 0); by = y0 + kh * 1.02; w = fw * 1.04;
+      }
+      else { bx = BX(f); by = y0 + kh * .95; if (f === 5) w = fw * .9; }
+      fing.push({ f, dn: d, bx, by, tx, ty, w });
     }
     const cap = (x1, y1, x2, y2, w, c) => { x.strokeStyle = c; x.lineWidth = w; x.lineCap = "round"; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); };
-    const bumps = [[U(2) * .8 + fw * .05, fw * .6], [(U(2) + U(4)) * .4, fw * .66], [U(4) * .8, fw * .62], [U(5) * .78 - fw * .1, fw * .45]];
+    const bumps = [[BX(2) + s * fw * .05, fw * .6], [(BX(2) + BX(4)) / 2, fw * .66], [BX(4), fw * .62], [BX(5) - s * fw * .1, fw * .45]];
     const palm = grow => {
       x.beginPath();
-      bumps.forEach(([u, r]) => { x.moveTo(X(u) + r + grow, pY); x.arc(X(u), pY, r + grow, 0, 7); });
-      const l = Math.min(X(U(2) * .8 - fw * .5), X(U(5) * .78 + fw * .3)), r = Math.max(X(U(2) * .8 - fw * .5), X(U(5) * .78 + fw * .3));
+      bumps.forEach(([u, r]) => { x.moveTo(u + r + grow, pY); x.arc(u, pY, r + grow, 0, 7); });
+      const e1 = BX(2) - s * fw * .5, e2 = BX(5) + s * fw * .3, l = Math.min(e1, e2), r = Math.max(e1, e2);
       x.rect(l - grow, pY, r - l + 2 * grow, bot - pY);
       x.fill();
     };
@@ -4673,7 +4686,6 @@
     const mw = KB_MINW[R.kbZ], A0 = wn(KB_LO), A1 = wn(KB_HI);
     if (!mw) return [KB_LO, KB_HI];
     const n = clamp(Math.floor(W / mw), 8, A1 - A0 + 1);
-    if (n >= A1 - A0 + 1) return [KB_LO, KB_HI];
     let s0 = Infinity, s1 = -Infinity; P.marks.forEach((v, p) => { s0 = Math.min(s0, Math.floor(wn(p))); s1 = Math.max(s1, Math.ceil(wn(p))); });
     let a;
     if (s0 > s1) a = Math.round(-n / 2);                                          // no notes: around middle C
