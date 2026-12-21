@@ -4578,51 +4578,31 @@
   /* a cartoon hand: slim fingers in the finger colours (light at the base, strong at the tip; 1 green … 5 red),
      a dark outline, and a white palm that stays inside the keys. A pressed finger reaches up into its key. */
   const HAND_TIP = ["", "#1f8f4e", "#efb400", "#5b3ef2", "#2f7cf0", "#ef3d57"], HAND_BASE = ["", "#1f8f4e", "#f6d870", "#a99bf6", "#7fc8f6", "#f699ab"], HAND_OL = "#26222b";
+  /* the hand is one fixed drawing (traced from a reference frame) that glides along with the music: the fingers
+     do not jump to the keys – the numbered circles on the keys say which finger plays.
+     Measured in white-key widths (x, from the index fingertip, + = towards the thumb) and key heights (y). */
+  const HT = { tx: [0, .9, 0, -.8, -1.66, -2.41], ty: [0, .68, .22, .22, .3, .54], bx: [0, .62, 0, -.82, -1.4, -1.95], by: [0, 1.0, .88, .88, .88, .92], w: [0, .62, .6, .6, .58, .54] };
   function pianoHand(x, G, hd) {
-    const { kh, y0, wx } = G, s = hd.h === "R" ? 1 : -1, fw = clamp(wx * .62, 4, 40), ol = Math.max(1.2, fw * .075);
-    const rest = f => G.xw(hd.h === "R" ? hd.b + f - 1 : hd.b + 5 - f);
-    const TIPY = [0, .66, .3, .25, .32, .48], bot = y0 + kh + fw, pY = y0 + kh * .87, sp = wx * .92;
-    /* where each fingertip is: a pressed finger on its key; the others evenly between the pressed ones
-       (or one key apart next to them), so the hand opens and closes around what it plays */
-    const TX = [], dn = f => hd.down.get(f) != null;
-    for (let f = 1; f <= 5; f++) if (dn(f)) { const k = G.xOf(hd.down.get(f)); TX[f] = k.x + k.w / 2; }
-    if (!hd.down.size) for (let f = 1; f <= 5; f++) TX[f] = rest(f) - (f === 1 ? s * wx * .15 : 0);
-    else for (let f = 1; f <= 5; f++) {
-      if (dn(f)) continue;
-      let fa = 0, fb = 0; for (let j = f - 1; j >= 1; j--) if (dn(j)) { fa = j; break; } for (let j = f + 1; j <= 5; j++) if (dn(j)) { fb = j; break; }
-      TX[f] = fa && fb ? TX[fa] + (TX[fb] - TX[fa]) * (f - fa) / (fb - fa) : fa ? TX[fa] + s * sp * (f - fa) : TX[fb] - s * sp * (fb - f);
-    }
-    // the palm stays compact: a wide reach fans the fingers out instead of stretching the palm
-    const xc = (TX[2] + TX[5]) / 2, half = Math.abs(TX[5] - TX[2]) / 2, kq = Math.min(.8, wx * 2.2 / Math.max(1, half));
-    const BX = f => xc + (TX[f] - xc) * kq;
+    const { kh, y0, wx } = G, s = hd.h === "R" ? -1 : 1, ol = Math.max(1.3, wx * .055), bot = y0 + kh + wx;
+    const x0 = G.xw(hd.h === "R" ? hd.b + 1 : hd.b + 3), X = u => x0 + u * wx * s, pY = y0 + kh * .78;
     const fing = [];
-    for (let f = 1; f <= 5; f++) {
-      const d = dn(f), tx = TX[f], ty = y0 + kh * (TIPY[f] - (d ? .1 : 0));
-      let bx, by, w = fw;
-      if (f === 1) {                                      // the thumb comes out of the side of the palm, short and a little outwards
-        const nat = TX[2] - s * sp * .95; bx = BX(2) - s * fw * .25 + (d ? (tx - nat) * .4 : 0); by = y0 + kh * 1.02; w = fw * 1.04;
-      }
-      else { bx = BX(f); by = y0 + kh * .95; if (f === 5) w = fw * .9; }
-      fing.push({ f, dn: d, bx, by, tx, ty, w });
-    }
+    for (let f = 1; f <= 5; f++) fing.push({ f, dn: hd.down.has && [...hd.down.keys()].includes(f), tx: X(HT.tx[f]), ty: y0 + kh * HT.ty[f], bx: X(HT.bx[f]), by: y0 + kh * HT.by[f], w: wx * HT.w[f] });
     const cap = (x1, y1, x2, y2, w, c) => { x.strokeStyle = c; x.lineWidth = w; x.lineCap = "round"; x.beginPath(); x.moveTo(x1, y1); x.lineTo(x2, y2); x.stroke(); };
-    const bumps = [[BX(2) + s * fw * .05, fw * .6], [(BX(2) + BX(4)) / 2, fw * .66], [BX(4), fw * .62], [BX(5) - s * fw * .1, fw * .45]];
+    const bumps = [[-1.9, .4], [-1.25, .5], [-.55, .52], [.15, .46]];
     const palm = grow => {
       x.beginPath();
-      bumps.forEach(([u, r]) => { x.moveTo(u + r + grow, pY); x.arc(u, pY, r + grow, 0, 7); });
-      const e1 = BX(2) - s * fw * .5, e2 = BX(5) + s * fw * .3, l = Math.min(e1, e2), r = Math.max(e1, e2);
+      bumps.forEach(([u, r]) => { const c = X(u), rr = r * wx + grow; x.moveTo(c + rr, pY); x.arc(c, pY, rr, 0, 7); });
+      const e1 = X(-2.3), e2 = X(.6), l = Math.min(e1, e2), r = Math.max(e1, e2);
       x.rect(l - grow, pY, r - l + 2 * grow, bot - pY);
       x.fill();
     };
     x.save();
-    // the fingers: outline, then the light base, then the strong tip half
     fing.forEach(g => cap(g.bx, g.by, g.tx, g.ty, g.w + ol * 2, HAND_OL));
     fing.forEach(g => {
       cap(g.bx, g.by, g.tx, g.ty, g.w, HAND_BASE[g.f]);
-      const q = clamp((pY - g.ty) / Math.max(1, g.by - g.ty), .2, 1) * .5, mx = g.tx + (g.bx - g.tx) * q, my = g.ty + (g.by - g.ty) * q;   // the strong colour: the upper half of what shows above the palm
-      cap(mx, my, g.tx, g.ty, g.w, g.dn ? mix(HAND_TIP[g.f], "#000000", .08) : HAND_TIP[g.f]);
+      const q = clamp((pY - g.ty) / Math.max(1, g.by - g.ty), .2, 1) * .52, mx = g.tx + (g.bx - g.tx) * q, my = g.ty + (g.by - g.ty) * q;   // strong colour: the upper half of what shows
+      cap(mx, my, g.tx, g.ty, g.w, HAND_TIP[g.f]);
     });
-    // the palm over the finger bases: one dark outline around the cloud, then white
     x.fillStyle = HAND_OL; palm(ol); x.fillStyle = "#ffffff"; palm(0);
     x.restore();
   }
@@ -4730,7 +4710,7 @@
     const rows = split ? ["R", "L"] : ["A"], head = split ? 16 : 0, gap = split ? 8 : 0;
     const Gs = rows.map(k => {
       const [lo, hi] = kbFit(W, ext[k][0], ext[k][1], now[k], k, P.sg);
-      const G = pianoGeom(lo, hi, W, 0, 4); G.kh = Math.round(clamp(G.wx * (split ? 2.9 : 3.3), split ? 70 : 84, split ? 110 : 128)); G.hr = 0; G.row = k; return G;
+      const G = pianoGeom(lo, hi, W, 0, 4); G.kh = Math.round(R.kbHands ? clamp(G.wx * 3.6, 90, split ? 140 : 170) : clamp(G.wx * (split ? 2.9 : 3.3), split ? 70 : 84, split ? 110 : 128)); G.hr = 0; G.row = k; return G;   // with hands: the keys get the height the hand was drawn for
     });
     let y = 0; Gs.forEach(G => { y += head; G.y0 = y + 4; y = G.y0 + G.kh + 3 + gap; });
     const H = y - gap, dpr = Math.min(2, window.devicePixelRatio || 1);
