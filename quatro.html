@@ -821,59 +821,59 @@ var SECTIONS = [
       price: null,
       tool: "barspoon",
       swatch: "#5A5AA0",
-      glass: { en: "Hurricane", nl: "Hurricane" },
+      /* 30.12.26: no cassis any more, a new glass, 50 mint syrup and 10 lime
+         in the shaker, 130 soda, 50 butterfly pea, and the ice after the shaker */
+      glass: { en: "Wide highball", nl: "Brede highball" },
       ice: { en: "Crushed", nl: "Crushed" },
-      method: { en: "Muddle in glass, shake and fine strain over, layer, top", nl: "Kneuzen in glas, shaken en fijn zeven erover, laag, afmaken" },
+      method: { en: "Muddle in glass, shake and fine strain in, crushed ice, top, float", nl: "Kneuzen in glas, shaken en fijn zeven erin, crushed ice, aanvullen, laten drijven" },
       desc: {
-        en: "Mint and lime muddled through crushed ice, blackcurrant shaken over the top, and butterfly pea flower layered above it. Purple below, blue above.",
-        nl: "Munt en limoen gekneusd door crushed ice, cassis eroverheen geschud, en vlindererwtbloem als laag daarboven. Paars onder, blauw erboven."
+        en: "Lime and mint muddled in the glass with sugar, Jade's mint syrup and lime shaken over, crushed ice and soda, and butterfly pea flower floated on top. Clear below, blue-violet above.",
+        nl: "Limoen en munt gekneusd in het glas met suiker, muntsiroop van Jade en limoen eroverheen geschud, crushed ice en bruiswater, en vlindererwtbloem erop laten drijven. Helder onder, blauwpaars erboven."
       },
-      flavour: { en: "Berry-deep and herb-fresh, long and cooling",
-                 nl: "Diep van bessen en fris van kruiden, lang en verkoelend" },
+      flavour: { en: "Herb-fresh and lime-bright, long and cooling",
+                 nl: "Fris van kruiden en limoen, lang en verkoelend" },
       story: {
-        en: "Blackberries were too sour for this glass, so we traded them for cassis, a deep, dark berry syrup that brings richness without the acid bite. Fresh mint syrup (made in-house by Jade) adds a clean sweetness that doesn't compete with the lime. The drink is built in two parts: the base is muddled mint and lime, crushed ice holds it together; the top is shaken cassis and lime, fine-strained for a silky texture. The soda goes in before the butterfly pea, so the flower sits on top as its own layer. One stir, and the layers collapse into a single, balanced sip.",
-        nl: "Bramen waren te zuur voor dit glas, dus hebben we ze ingeruild voor cassis, een diepe, donkere bessensiroop die rijkdom brengt zonder de zure beet. Verse muntsiroop (zelfgemaakt door Jade) geeft een schone zoetheid die niet concurreert met de limoen. De drank wordt in twee delen gebouwd: de basis is gekneusde munt en limoen, crushed ice houdt het bij elkaar; de top is geschudde cassis en limoen, fijn gezeefd voor een zijdezachte textuur. Het bruiswater gaat erin voor de vlindererwt, zodat de bloem er als eigen laag bovenop ligt. Een keer roeren en de lagen vallen samen in één evenwichtige slok."
+        en: "Fresh mint syrup (made in-house by Jade) adds a clean sweetness that doesn't compete with the lime. The drink is built in two parts: the base is muddled mint and lime, crushed ice holds it together; the top is shaken mint syrup and lime, fine-strained for a silky texture. The soda goes in before the butterfly pea, so the flower sits on top as its own layer. One stir, and the layers collapse into a single, balanced sip.",
+        nl: "Verse muntsiroop (zelfgemaakt door Jade) geeft een schone zoetheid die niet concurreert met de limoen. De drank wordt in twee delen gebouwd: de basis is gekneusde munt en limoen, crushed ice houdt het bij elkaar; de top is geschudde muntsiroop en limoen, fijn gezeefd voor een zijdezachte textuur. Het bruiswater gaat erin voor de vlindererwt, zodat de bloem er als eigen laag bovenop ligt. Een keer roeren en de lagen vallen samen in één evenwichtige slok."
       },
       build: [
         /* In the order it reaches the glass: the muddle at the bottom, the
-           shaker mixture over it, then soda, then the flower on top. */
+           shaker mixture over it, the crushed ice, then soda, then the
+           flower on top. */
         { ref: "lime", ml: 0, in: true, note: { en: "2 wedges, muddled in the glass", nl: "2 partjes, gekneusd in het glas" } },
         { ref: "simple", ml: 20, note: { en: "Sugar, into the glass with the lime wedges", nl: "Suiker, in het glas bij de limoenpartjes" } },
         { ref: "mint", ml: 0, in: true, note: { en: "8-10 leaves, bashed in the glass on top of the sugar", nl: "8-10 blaadjes, gekneusd in het glas op de suiker" } },
-        /* The shaker is mostly mint syrup by volume but it comes out the
-           colour of the cassis, so the band is told to be purple. */
-        { ref: "cassis", ml: 20, col: "#6E4A86", pre: { en: "Shaker, fine strained over", nl: "Shaker, er fijn overheen gezeefd" } },
-        { ref: "mintsyrup", ml: 40, pre: { en: "Shaker, fine strained over", nl: "Shaker, er fijn overheen gezeefd" }, note: { en: "Jade's, homemade", nl: "Van Jade, zelfgemaakt" } },
-        { ref: "lime", ml: 15, pre: { en: "Shaker, fine strained over", nl: "Shaker, er fijn overheen gezeefd" } },
-        { ref: "ice", ml: 0, in: true, note: { en: "Crushed. Churned in first, then more up to the bottom of the neck", nl: "Crushed. Eerst ingechurnd, dan meer tot onder aan de hals" } },
-        { ref: "soda", ml: 100, note: { en: "Spa Rood, around 100 ml, in BEFORE the butterfly pea", nl: "Spa Rood, ongeveer 100 ml, erin VOOR de vlindererwt" } },
-        { ref: "peatea", ml: 35, note: { en: "30 to 40 ml, floated last, after the soda", nl: "30 tot 40 ml, als laatste erop, na het bruiswater" } }
+        { ref: "mintsyrup", ml: 50, pre: { en: "Shaker, fine strained in", nl: "Shaker, er fijn in gezeefd" }, note: { en: "Jade's, homemade", nl: "Van Jade, zelfgemaakt" } },
+        { ref: "lime", ml: 10, pre: { en: "Shaker, fine strained in", nl: "Shaker, er fijn in gezeefd" } },
+        { ref: "ice", ml: 0, in: true, note: { en: "Crushed, after the shaker: a little first and churned, then more", nl: "Crushed, na de shaker: eerst een beetje en churnen, dan meer" } },
+        { ref: "soda", ml: 130, note: { en: "Spa Rood, 130 ml (150 is fine too), in BEFORE the butterfly pea", nl: "Spa Rood, 130 ml (150 mag ook), erin VOOR de vlindererwt" } },
+        { ref: "peatea", ml: 50, note: { en: "50 ml, floated last, after the soda", nl: "50 ml, als laatste erop, na het bruiswater" } }
       ],
       bar: { en: [
-        "In the hurricane glass: muddle 2 lime wedges, add 20 ml sugar, then bash 8 to 10 mint leaves on top.",
-        "In a shaker: 20 ml cassis syrup, 40 ml fresh mint syrup, 15 ml fresh lime juice. Add ice and shake hard.",
-        "Before you open the shaker, fill the glass with crushed ice to just below the belly, and churn 8 to 10 times with the bar spoon until it takes the mojito look.",
-        "Fine strain the purple mixture into the hurricane glass over the crushed ice.",
-        "Add more crushed ice, up to the bottom of the neck.",
-        "Top up with soda water, around 100 ml.",
-        "Gently float 30 to 40 ml butterfly pea on top, for the layer.",
+        "In the wide highball: muddle 2 lime wedges, add 20 ml sugar, then bash 8 to 10 mint leaves on top.",
+        "In a shaker: 50 ml fresh mint syrup and 10 ml fresh lime juice. Add ice and shake hard.",
+        "Fine strain it into the wide highball, over the lime and mint.",
+        "Add a little crushed ice and churn 8 to 10 times with the bar spoon until it takes the mojito look. Then add more crushed ice.",
+        "Top up with soda water, 130 ml (150 ml is fine too).",
+        "Top with a little more crushed ice if needed.",
+        "Gently float 50 ml butterfly pea on top, for the layer.",
         "Garnish with a mint sprig and a lime wedge."
       ], nl: [
-        "In het hurricaneglas: kneus 2 limoenpartjes, voeg 20 ml suiker toe en kneus daarop 8 tot 10 muntblaadjes.",
-        "In een shaker: 20 ml cassissiroop, 40 ml verse muntsiroop en 15 ml vers limoensap. Ijs toevoegen en hard shaken.",
-        "Vul het glas, voordat je de shaker opent, met crushed ice tot net onder de buik, en churn 8 tot 10 keer met de barlepel tot het de mojito-look krijgt.",
-        "Fijn zeven over het crushed ice in het hurricaneglas.",
-        "Meer crushed ice toevoegen tot onderaan de hals.",
-        "Aanvullen met bruiswater, ongeveer 100 ml.",
-        "30 tot 40 ml vlindererwt voorzichtig erop laten drijven, voor de laag.",
+        "In de brede highball: kneus 2 limoenpartjes, voeg 20 ml suiker toe en kneus daarop 8 tot 10 muntblaadjes.",
+        "In een shaker: 50 ml verse muntsiroop en 10 ml vers limoensap. IJs toevoegen en hard shaken.",
+        "Fijn zeven in de brede highball, over de limoen en munt.",
+        "Voeg een beetje crushed ice toe en churn 8 tot 10 keer met de barlepel tot het de mojito-look krijgt. Voeg dan meer crushed ice toe.",
+        "Aanvullen met bruiswater, 130 ml (150 ml mag ook).",
+        "Dek af met nog wat crushed ice als het nodig is.",
+        "50 ml vlindererwt voorzichtig erop laten drijven, voor de laag.",
         "Garneer met een munttakje en een limoenpartje."
       ]},
       table: null,
       sayLabel: { en: "Nice to know", nl: "Handig om te weten" },
       say: { en: [
-        "The layers are built on purpose. Stir it once and the whole glass turns a single shade of violet-blue."
+        "The layers are built on purpose. Stir it once and they are gone: the whole glass turns one colour."
       ], nl: [
-        "De lagen zijn met opzet gebouwd. Roer een keer en het hele glas wordt één enkele violetblauwe tint."
+        "De lagen zijn met opzet gebouwd. Roer een keer en ze zijn weg: het hele glas wordt één kleur."
       ]}
     },
     {

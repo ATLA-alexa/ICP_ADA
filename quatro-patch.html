@@ -3016,7 +3016,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      01.12.26: it only went into the Lychee Siren's blue rail mix. */
   var PARK_KEYS = { "Lychee juice": 1, "Lychees in syrup, cordial": 1, "Cranberry juice": 1, "Coconut water": 1,
     "Maple syrup, Maple Gold": 1, "Monin grenadine": 1, "Green grapes": 1, "Basil": 1,
-    "Rosemary": 1, "Thyme": 1, "Fine sea salt": 1, "Blowtorch": 1 };
+    "Rosemary": 1, "Thyme": 1, "Fine sea salt": 1, "Blowtorch": 1,
+    /* 30.12.26: the Ocean Mojito no longer takes cassis */
+    "Cassis puree": 1 };
   var LS_PARKROWS = "quatro-inv-parked-v1";
   var PARKROWS = load(LS_PARKROWS, []);
 
@@ -6202,8 +6204,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       items: [
         [{ en: "On the rail, left to right: apple-pear juice, passion fruit juice", nl: "In de speedrail, van links naar rechts: appel-perensap, passievruchtensap" },
          { en: "Green and yellow caps.", nl: "Groene en gele doppen." }],
-        [{ en: "All the Ocean Mojito bottles, together: cassis, mint syrup, the sparkling water, and the butterfly pea in the blue squeeze bottle",
-           nl: "Alle flessen voor de Ocean Mojito bij elkaar: cassis, muntsiroop, het bruiswater, en de vlindererwt in de blauwe knijpfles" },
+        /* 30.12.26: no cassis in the Ocean Mojito any more */
+        [{ en: "All the Ocean Mojito bottles, together: mint syrup, the sparkling water, and the butterfly pea in the blue squeeze bottle",
+           nl: "Alle flessen voor de Ocean Mojito bij elkaar: muntsiroop, het bruiswater, en de vlindererwt in de blauwe knijpfles" },
          { en: "Station 2 makes the Ocean Mojito, so all its bottles stand on this side.", nl: "Station 2 maakt de Ocean Mojito, dus al zijn flessen staan aan deze kant." }],
         [{ en: "In front of the rail, the squeeze bottles: passion fruit puree, Boiron lime", nl: "Voor de speedrail de knijpflessen: passievruchtenpuree, Boiron limoen" }],
         [{ en: "The tool tin: the big cobbler tin, holding a Hawthorne strainer, a fine strainer, a bar spoon and a muddler. The jigger stands beside it",
@@ -6457,8 +6460,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
      {en:"Frozen in the kitchen freezer at the baking station, thawed in FRA3, middle shelf. Squeeze bottle in FRA3, bottom shelf.",
       nl:"Bevroren in de vriezer bij het bakstation in de keuken, ontdooid in FRA3, middelste plank. Knijpfles in FRA3, onderste plank."},
      "",
-     {en:"It stains: its own squeeze bottle, never used for anything else. 20 ml in each Ocean Mojito.",
-      nl:"Geeft vlekken: een eigen knijpfles, nooit voor iets anders gebruikt. 20 ml in elke Ocean Mojito."}],
+     {en:"It stains: its own squeeze bottle, never used for anything else. Off the Ocean Mojito since 30.12.26.",
+      nl:"Geeft vlekken: een eigen knijpfles, nooit voor iets anders gebruikt. Sinds 30.12.26 niet meer in de Ocean Mojito."}],
     [{en:"Jade's homemade mint syrup",nl:"Zelfgemaakte muntsiroop van Jade"},
      {en:"Being measured: write each batch in the history. Always 4 x 700 ml squeeze bottles in the fridge.",
       nl:"Wordt gemeten: schrijf elke batch in de geschiedenis. Altijd 4 knijpflessen van 700 ml in de koeling."},
@@ -6509,7 +6512,9 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
   var PREP_OFF_IDS = { "prep-rosemary-thyme-maple-cordial": 1, "prep-lychee-cordial": 1,
                        "prep-lychee-lime-cordial": 1, "prep-rosemary-lemon-sea-salt-rim-mix": 1,
                        /* 01.12.26: not in use for now */
-                       "prep-condensed-milk-decanted": 1 };
+                       "prep-condensed-milk-decanted": 1,
+                       /* 30.12.26: the Ocean Mojito no longer takes cassis */
+                       "prep-boiron-cassis-puree-coulis": 1 };
   var PREP_OFF = PREP2.filter(function (r) { return PREP_OFF_IDS[prepId(r)]; });
   PREP2 = PREP2.filter(function (r) { return !PREP_OFF_IDS[prepId(r)]; });
 
@@ -7472,16 +7477,18 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
          [{en:"Garnish",nl:"Garnering"},{en:"Mint sprig, slapped once · jalapeno wheel, seeds out",nl:"Munttakje, een keer aangetikt · jalapenowiel, zonder zaadjes"}]],
       say:{en:"SEEDS OUT. The heat is in the seeds and pith, not the flesh: out they go and you keep the pepper without the burn, the same every time. Ask before leaving them in.",nl:"ZAADJES ERUIT. De hitte zit in de zaadjes en het zaadlijstje, niet in het vruchtvlees: eruit en je houdt de peper zonder de brand, elke keer hetzelfde. Vraag het voor je ze laat zitten."} },
 
+    /* 30.12.26: no cassis, the wide highball, the ice after the shaker */
     { id:"ocean-mojito", name:"Ocean Mojito", sw:"#5A5AA0",
-      spec:{en:"Hurricane  ·  Crushed  ·  Muddle, shake, layer, top", nl:"Hurricane  ·  Crushed  ·  Kneuzen, shaken, laag, aanvullen"},
+      spec:{en:"Wide highball  ·  Crushed  ·  Muddle, shake, ice, top, float", nl:"Brede highball  ·  Crushed  ·  Kneuzen, shaken, ijs, aanvullen, laten drijven"},
       b:[[{en:"Glass",nl:"Glas"},{en:"Muddle 2 lime wedges · 20 sugar · bash 8 to 10 mint leaves on top",nl:"Kneus 2 limoenpartjes · 20 suiker · tik er 8 tot 10 muntblaadjes op aan"}],
-         [{en:"Tin",nl:"Tin"},{en:"20 cassis · 40 Jade's mint syrup · 15 lime · ice · shake hard",nl:"20 cassis · 40 muntsiroop van Jade · 15 limoen · ijs · hard shaken"}],
-         [{en:"Churn",nl:"Churnen"},{en:"Shake first. Before opening the tin, fill with crushed to just below the belly · churn 8 to 10 with the bar spoon until it takes the mojito look",nl:"Eerst shaken. Vul, voordat je de tin opent, met crushed tot net onder de buik · churn 8 tot 10 keer met de barlepel tot het de mojito-look krijgt"}],
-         [{en:"Build",nl:"Opbouwen"},{en:"Fine strain the purple over · more crushed until it is covered",nl:"Fijn zeef het paars eroverheen · meer crushed tot het bedekt is"}],
-         [{en:"Soda FIRST",nl:"EERST spa rood"},{en:"Around 100 soda, before the butterfly pea",nl:"Ongeveer 100 spa rood, voor de vlindererwt"}],
-         [{en:"Float LAST",nl:"ALS LAATSTE drijven"},{en:"30 to 40 concentrated butterfly pea, for the layer",nl:"30 tot 40 geconcentreerde vlindererwt, voor de laag"}],
+         [{en:"Tin",nl:"Tin"},{en:"50 Jade's mint syrup · 10 lime · ice · shake hard",nl:"50 muntsiroop van Jade · 10 limoen · ijs · hard shaken"}],
+         [{en:"Strain",nl:"Zeven"},{en:"Fine strain into the wide highball, over the lime and mint",nl:"Fijn zeven in de brede highball, over de limoen en munt"}],
+         [{en:"Churn",nl:"Churnen"},{en:"A little crushed · churn 8 to 10 with the bar spoon until it takes the mojito look · then more crushed",nl:"Een beetje crushed · churn 8 tot 10 keer met de barlepel tot het de mojito-look krijgt · dan meer crushed"}],
+         [{en:"Soda FIRST",nl:"EERST spa rood"},{en:"130 soda (150 is fine too), before the butterfly pea",nl:"130 spa rood (150 mag ook), voor de vlindererwt"}],
+         [{en:"Top",nl:"Afdekken"},{en:"A little more crushed on top, if needed",nl:"Nog wat crushed erop, als het nodig is"}],
+         [{en:"Float LAST",nl:"ALS LAATSTE drijven"},{en:"50 concentrated butterfly pea, for the layer",nl:"50 geconcentreerde vlindererwt, voor de laag"}],
          [{en:"Garnish",nl:"Garnering"},{en:"Mint sprig, slapped once · lime wedge on the ice",nl:"Munttakje, een keer aangetikt · limoenpartje op het ijs"}]],
-      say:{en:"The layers are on purpose. One stir and the whole glass turns violet-blue.",nl:"De lagen zijn met opzet. Een keer roeren en het hele glas wordt violetblauw."} },
+      say:{en:"The layers are on purpose. One stir and they are gone.",nl:"De lagen zijn met opzet. Een keer roeren en ze zijn weg."} },
 
     { id:"cosmopolitan", name:"Cosmopolitan", sw:"#C24D66",
       spec:{en:"Chilled coupe  ·  No ice in the glass  ·  Shake and fine strain", nl:"Gekoelde coupe  ·  Geen ijs in het glas  ·  Shaken en fijn zeven"},
@@ -9442,8 +9449,8 @@ body.cmt-on #cmt-panel #cmt-mode { background: #fff; color: var(--gold); }
       '<div class="panel"><h3>' + et({ en: "Dry compartments under the bar", nl: "Droogvakken onder de bar" }) + "</h3>" +
       dryHTML() + "</div>" +
       '<div class="panel"><h3>' + et({ en: "Kitchen freezer, at the baking station", nl: "Vriezer in de keuken, bij het bakstation" }) + "</h3><p>" +
-      chefIn(et({ en: "Underneath where {chef} stands: the crushed ice, the cubed ice, and all the Boiron purees, the cassis one included. The passion fruit and strawberry purees are thawed from here into FRA3, middle shelf.",
-           nl: "Onder de plek waar {chef} staat: het crushed ice, de ijsblokjes, en alle Boiron-purees, de cassis ook. De passievruchten- en aardbeienpuree worden hieruit ontdooid naar FRA3, middelste plank." })) +
+      chefIn(et({ en: "Underneath where {chef} stands: the crushed ice, the cubed ice, and all the Boiron purees. The passion fruit and strawberry purees are thawed from here into FRA3, middle shelf.",
+           nl: "Onder de plek waar {chef} staat: het crushed ice, de ijsblokjes, en alle Boiron-purees. De passievruchten- en aardbeienpuree worden hieruit ontdooid naar FRA3, middelste plank." })) +
       "</p></div>" +
       '<div class="panel"><h3>' + et({ en: "Ice", nl: "IJs" }) + "</h3><p>" +
       et({ en: "Crushed bucket then cubed bucket, behind the condiment holders at the station. Filled at open and again at the midpoint.",
