@@ -34,6 +34,8 @@ out = w[:i] + '\n' + FLAG + w[i:]
 
 out = out.replace('<title>Quatro</title>',
                   '<title>Quatro · Prep, FIFO and inventory</title>', 1)
+out = re.sub(r'<meta name="claude:search" content="[^"]*">',
+             '<meta name="claude:search" content="The crew version of an alcohol-free cocktail bar\'s operations app: prep and FIFO dates, inventory counts and the order of operations for opening, production and closing. Staff log batches and openings, tick off jobs and keep the waste and closing-drink lists. A warm, cream-coloured phone app with tabs and five languages.">', out, count=1)
 
 io.open('quatro-crew.html', 'w', encoding='utf-8').write(out)
 print('quatro-crew.html built: %d bytes' % len(out))
